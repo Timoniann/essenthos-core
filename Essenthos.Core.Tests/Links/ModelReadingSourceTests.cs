@@ -30,6 +30,16 @@ public sealed class ModelReadingSourceTests : IDisposable
     }
 
     [Fact]
+    public void A_model_reading_outranks_a_stated_source_only_when_calibrated_at_095_or_more_and_never_a_ruling()
+    {
+        var stated = MappingMethods.Rank(MappingMethods.Stated, null, null);
+        MappingMethods.Rank(MappingMethods.ModelReading, 0.95, null).Should().BeGreaterThan(stated)
+            .And.BeLessThan(MappingMethods.Rank(MappingMethods.Ruling, null, null));
+        MappingMethods.Rank(MappingMethods.ModelReading, 0.949, null).Should().BeLessThan(stated)
+            .And.BeGreaterThan(MappingMethods.Rank(MappingMethods.Composed, 0.99, null));
+    }
+
+    [Fact]
     public void Each_row_of_the_links_file_is_a_model_reading_claim_as_sure_as_the_file_says()
     {
         var store = Store();
