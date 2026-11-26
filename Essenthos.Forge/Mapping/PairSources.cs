@@ -76,6 +76,7 @@ internal static class PairSources
         new ComposedSource(),
         new PossessiveSource(),
         new NamesFirstSource(),
+        new ModelReadingSource(),
     ];
 
     /// <summary>
@@ -166,8 +167,9 @@ internal static class PairSources
         rows.RemoveAll(row => row.Status == MappingStatus.YieldsToStated);
 
         // A row of a source that writes another file of the pair is not carried into this one: that file holds it.
+        var stating = new Lazy<List<IPairSource>>(() => [.. registry.Where(source => source.States(store, pair))]);
         var written = MethodFiles.Write(store, pair, file, rows, Producer(file), inputs,
-            made => registry.Any(source => source.States(store, pair) && source.Makes(store, made)));
+            made => stating.Value.Any(source => source.Makes(store, made)));
         var side = MappingProducts.Of(pair, MappingProducts.StrongYielded);
         if (file == MappingMethods.Strong && (yielded.Count > 0 || store.Exists(side)))
         {

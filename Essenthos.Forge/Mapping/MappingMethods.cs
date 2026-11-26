@@ -114,9 +114,17 @@ internal static partial class MappingMethods
     /// other. In a pair where the composition reads attached words better than EVIDENTIA (<see cref="AttachedBelowComposed"/>),
     /// a verdict of the attached tier ranks just below the composition.
     /// </summary>
+    /// <summary>The calibrated probability from which a model reading outranks a stated source (PLN-2065).</summary>
+    public const double ModelOverStated = 0.95;
+
     public static int Rank(string method, double? confidence, string? evidence, bool laidStrong = false, bool attachedBelowComposed = false) => method switch
     {
         Manual or Ruling => 100,
+        // A model reading calibrated at 0.95 or more outranks a stated source (the owner, 2026-11-26: a source weighs
+        // much but is not certain). Its probability was measured on hand gold with the source's own say among the
+        // evidence, so it stands that high only where the source agrees or has been measured wrong in that case
+        // (the Open Hebrew Bible's KJV links on function words, PRB-2064). PLN-2065.
+        ModelReading when confidence >= ModelOverStated => 92,
         Stated => 90,
         Strong when confidence >= 0.9 && !laidStrong => 85,
         Evidentia => Tier(evidence) switch

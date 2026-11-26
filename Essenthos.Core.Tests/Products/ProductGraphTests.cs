@@ -216,7 +216,7 @@ public sealed class ProductGraphTests : IDisposable
         var graph = ProductGraph.Read(new ProductStore(TestResources.Shipped(".")));
 
         foreach (var kept in new[] { "mapping/pairs", "mapping/KJV-GRCBRENT/aligner", "mapping/KJV-BHSA/composed", "mapping/KJV-BHSA/hashes",
-                     "external/openbible/records" })
+                     "external/openbible/records", "model-links/KJV-BHSA" })
         {
             graph.Find(kept)!.Value.Declaration.Maker.Should().Be(ProductMaker.Kept, kept);
         }
@@ -232,6 +232,7 @@ public sealed class ProductGraphTests : IDisposable
                      ("records/facts/person-occupations", "occupations"), ("records/i18n/ukr/occupations", "occupations"),
                      ("records/derived/parallels", "cross-references"), ("external/tsk/cross-references", "cross-references"),
                      ("external/bibledata/topic-references", "topics"),
+                     ("mapping/KJV-BHSA/model-reading", "model-reading-pairs"),
                  })
         {
             graph.Find(made)!.Value.Declaration.Should().Match<ProductDeclaration>(d => d.Maker == ProductMaker.Build && d.Producer == producer, made);
