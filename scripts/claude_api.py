@@ -350,8 +350,21 @@ def batch_submit(requests, *, label='batch', cap_usd=None):
 
 
 def batch_wait(batch_id, poll=60):
+    """Wait for a batch to end. A dropped connection while polling is retried: the batch runs on regardless,
+    and losing the client here once lost the answers of two paid batches (TSK-2061)."""
+    import anthropic
+    misses = 0
     while True:
-        batch = client().messages.batches.retrieve(batch_id)
+        try:
+            batch = client().messages.batches.retrieve(batch_id)
+            misses = 0
+        except (anthropic.APIConnectionError, anthropic.APITimeoutError) as error:
+            misses += 1
+            if misses > 30:
+                raise
+            print(f'{batch_id}: polling failed ({type(error).__name__}), retrying', file=sys.stderr)
+            time.sleep(poll)
+            continue
         if batch.processing_status == 'ended':
             return batch
         time.sleep(poll)

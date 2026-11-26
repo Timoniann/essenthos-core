@@ -1,0 +1,635 @@
+"""
+The Haiku mapping pilot (TSK-2059): a Ukrainian lexicon of Hebrew forms, then map, check and score.
+
+  hm.py pick     --work W [--n 100]              choose the pilot verses (gold verses, spread evenly)
+  hm.py lexicon  --work W                        Ukrainian rendering of every form in the pilot verses
+  hm.py map      --work W --run R [--effort low] [--grammar]   map the pilot verses with the lexicon
+  hm.py check    --work W --run R --from M       a second reading that corrects run M
+  hm.py score    --work W --run R                precision and recall against the Codex gold
+
+Each paid step is one batch on the owner's key through scripts/claude_api.py, label haiku-map-<step>,
+all under one cap (TSK-2059).
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import claude_api  # noqa: E402
+
+MODEL = 'claude-haiku-5-5'
+CAP_USD = 100.0        # the owner's cap for 2026-11-26, every haiku-* label together (TSK-2059; the pilot had $5)
+SENT = []             # batch ids of the first chunks, already sent (--sent)
+CHUNK = 4000           # requests per batch: a batch holds at most 256 MB, and a map request is about 30 KB
+EXAMPLES = ['Gen.4.1', 'Gen.50.2', 'Exod.20.2', 'Lev.19.18', 'Gen.11.13', 'Exod.14.1']
+NO_WORD = '—'
+
+
+def custom_id(verse):
+    """A batch custom_id allows [A-Za-z0-9_-] only: '1 Sam.1.2' -> '1-Sam_1_2'."""
+    return verse.replace(' ', '-').replace('.', '_')
+
+
+def verse_id(custom):
+    return custom.replace('_', '.').replace('-', ' ')
+
+
+def load(work):
+    return [json.loads(line) for line in (work / 'verses.jsonl').open(encoding='utf-8')]
+
+
+def jdump(path, obj):
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def spent_all():
+    return sum(claude_api.spent(label) for label in
+               {r['label'] for r in claude_api.ledger_rows() if r['label'].startswith('haiku-')})
+
+
+def run(requests, label):
+    """Send in batches of CHUNK, all at once, then collect them all; the batch ids are kept in the ledger folder."""
+    chunks = [requests[i:i + CHUNK] for i in range(0, len(requests), CHUNK)]
+    ids, reserved = [], 0.0
+    for n, chunk in enumerate(chunks):
+        if n < len(SENT):  # sent by an earlier run that stopped (--sent): collect it, do not send it again
+            ids.append(SENT[n])
+            reserved += claude_api.batch_plan(chunk)['reserve_usd']
+            print(f'reusing {SENT[n]}: {len(chunk)} requests', flush=True)
+            continue
+        left = CAP_USD - spent_all() - reserved  # the batches already sent may still spend up to their reserve
+        ids.append(claude_api.batch_submit(chunk, label=label, cap_usd=claude_api.spent(label) + left))
+        reserved += claude_api.batch_plan(chunk)['reserve_usd']
+        print(f'sent {ids[-1]}: {len(chunk)} requests', flush=True)
+    out, failures = {}, {}
+    for batch_id in ids:
+        claude_api.batch_wait(batch_id)
+        answers, failed = claude_api.batch_results(batch_id, label=label)
+        failures.update(failed)
+        for cid, text in answers.items():
+            try:
+                out[cid] = json.loads(text)
+            except json.JSONDecodeError:
+                failures[cid] = 'bad json'
+    print(claude_api.format_summary(claude_api.summary(label)))
+    return out, failures
+
+
+def params(prompt, system, schema, effort, max_tokens, model=MODEL):
+    p = claude_api.build_params(prompt, system=system, model=model, effort=effort, max_tokens=max_tokens,
+                                schema=schema, ttl='5m')
+    if effort == 'low':
+        p['thinking'] = {'type': 'disabled'}
+    elif model != MODEL:
+        p['thinking'] = {'type': 'adaptive'}  # Sonnet does not think unless asked (runs n and p: 0 thinking tokens)
+    return p
+
+
+# ------------------------------------------------------------------------------------------------ pick
+
+def cmd_pick(a):
+    verses = [v for v in load(a.work) if v.get('gold') is not None and v['id'] not in EXAMPLES]
+    taken = set()
+    for f in a.work.glob('pilot*.json'):
+        taken |= set(json.loads(f.read_text(encoding='utf-8')))
+    verses = [v for v in verses if v['id'] not in taken]
+    step = len(verses) / a.n
+    pick = [verses[int((i + a.offset) * step)]['id'] for i in range(a.n)]
+    jdump(a.work / f'{a.pilot}.json', pick)
+    print(f'{len(pick)} pilot verses of {len(verses)} gold verses')
+
+
+def with_lamed(v):
+    """The owner's ruling of 2026-11-26 (GDE-0034): a word on a lamed infinitive also takes the bare לְ before it."""
+    heb = {h['p']: h for h in v['heb']}
+    gold = {tuple(x) for x in v['gold']}
+    held = {h for _, h in gold}
+    for u, h in list(gold):
+        before = heb.get(h - 1)
+        if ('infinitive construct' in heb[h]['morph'] and before and before['strong'] == 'H9005'
+                and before['p'] not in held):
+            gold.add((u, h - 1))
+    v['gold'] = sorted([u, h] for u, h in gold)
+    return v
+
+
+def pilot(a):
+    """The verses of a pilot (<pilot>.json, a list of ids) and the examples; --pilot all: every verse."""
+    ids = None if a.pilot == 'all' else set(json.loads((a.work / f'{a.pilot}.json').read_text(encoding='utf-8'))) | set(EXAMPLES)
+    out = [with_lamed(v) if v.get('gold') is not None else v for v in load(a.work) if ids is None or v['id'] in ids]
+    if LANG == 'en':
+        gold = EXAMPLE_GOLD_EN_NT if NT else EXAMPLE_GOLD_EN
+        for v in out:
+            if v['id'] in gold:
+                v['gold'] = [list(x) for x in gold[v['id']]]
+        return out
+    if NT:
+        for v in out:
+            if v['id'] in EXAMPLE_GOLD_NT:
+                v['gold'] = sorted({tuple(x) for x in v['gold']} | {tuple(x) for x in EXAMPLE_GOLD_NT[v['id']]})
+                v['gold'] = [list(x) for x in v['gold']]
+    return out
+
+
+# --------------------------------------------------------------------------------------------- lexicon
+
+LEXICON_SYSTEM = """<task>
+You write a Ukrainian lexicon of Biblical Hebrew word forms. It will be used to match each Hebrew word of a verse with the words of a Ukrainian Bible translation (Ivan Ohienko's), so every entry must say, in Ukrainian words, everything that this one written Hebrew word carries.
+</task>
+
+<input>
+Numbered lines: number. Hebrew form | grammar | English gloss | Strong number.
+In this corpus prefixes are separate words: the conjunction וְ, the prepositions בְּ לְ כְּ מִן, and the article הַ each come as a form of their own. A pronoun suffix stays on its word and the grammar shows it as "+ suffix 3msg "his"".
+</input>
+
+<rules>
+- Verb: the meaning in the person, number, gender and tense its form has. Put the subject pronoun that the verb's ending carries in parentheses: בָּרָא (qatal 3msg) "(він) створив"; wayyiqtol tells a past event: "(вона) сказала"; yiqtol 2msg "(ти) будеш їсти / їстимеш"; imperative "візьми"; infinitive "забальзамувати"; a participle "той, хто лікує / лікар".
+- Pronoun suffix: write the pronoun after "+": אִשְׁתּוֹ "жінка + його / свій"; on a verb it is the object: הוֹצֵאתִיךָ "(я) вивів + тебе"; on a preposition: לוֹ "йому / до нього", אֵלֶיךָ "до тебе / тобі".
+- A prefix or particle: וְ "і / та / й / а"; בְּ "в / у / на / при"; לְ "до / для / на"; כְּ "як"; מִן "з / від / ніж"; עַל "на / над / про". לְ before an infinitive: "щоб / (інфінітив)".
+- "—" only for the article הַ and the object marker אֵת (H853), which have no Ukrainian word. Never for a noun or verb, even when its English gloss starts with "the" or "of": עֵץ "the.tree" is "дерево".
+- Nouns and adjectives: the Ukrainian noun or adjective; plural for a plural.
+- Names: the traditional Ukrainian form Ohienko uses: יִצְחָק "Ісак", יוֹסֵף "Йосип", מִצְרַיִם "Єгипет / єгипетський", יְהוָה "Господь", אֱלֹהִים "Бог".
+- Up to three renderings separated by " / ", the commonest first. At most eight words in all; no explanations.
+</rules>
+
+<examples>
+<example>
+1. וַ | conjunction | and | H9000
+2. יֹּאמֶר | verb wayyiqtol qal 3msg | he.said | H559
+3. הַ | particle definite article | the | H9009
+4. עֲבָדָיו | noun mpl construct + suffix 3msg "his" | servants his | H5650
+5. אֵת | particle direct object marker | (et) | H853
+6. תֹּאכַל | verb yiqtol qal 2msg | you.will.eat | H398
+7. כָּמוֹךָ | preposition + suffix 2msg "yourself" | like yourself | H3644
+8. רֹפְאִים | verb participle active qal mpl | physicians | H7495
+→ {"items": [{"i": 1, "uk": "і / та / а"}, {"i": 2, "uk": "(він) сказав / промовив"}, {"i": 3, "uk": "—"}, {"i": 4, "uk": "раби + його / свої"}, {"i": 5, "uk": "—"}, {"i": 6, "uk": "(ти) будеш їсти / їстимеш"}, {"i": 7, "uk": "як ти сам / як самого себе"}, {"i": 8, "uk": "лікарі / ті, хто лікує"}]}
+</example>
+</examples>
+
+Answer with the JSON only: one item per numbered line, in order."""
+
+LEXICON_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['items'],
+                  'properties': {'items': {'type': 'array', 'items': {
+                      'type': 'object', 'additionalProperties': False, 'required': ['i', 'uk'],
+                      'properties': {'i': {'type': 'integer'}, 'uk': {'type': 'string'}}}}}}
+
+
+def cmd_lexicon(a):
+    forms = json.loads((a.work / 'forms.json').read_text(encoding='utf-8'))
+    lex_path = a.work / 'lexicon.json'
+    lexicon = json.loads(lex_path.read_text(encoding='utf-8')) if lex_path.exists() else {}
+    for k in [k for k, uk in lexicon.items() if uk.strip() == NO_WORD and forms[k]['strong'] not in ('H9009', 'H853')]:
+        del lexicon[k]   # v1 wrote "—" for words whose English gloss began with "the"
+    keys = sorted({h['key'] for v in pilot(a) for h in v['heb']} - set(lexicon))
+    keys = [k for k in keys if not forms[k]['elided']]
+    chunks = [keys[i:i + 40] for i in range(0, len(keys), 40)]
+    requests = []
+    for n, chunk in enumerate(chunks):
+        lines = [f'{i + 1}. {forms[k]["form"]} | {forms[k]["morph"] or "?"} | {forms[k]["gloss"]} | {forms[k]["strong"]}'
+                 for i, k in enumerate(chunk)]
+        requests.append((f'lex-{n:04d}', params('\n'.join(lines), LEXICON_SYSTEM, LEXICON_SCHEMA, 'low', 4000)))
+    print(f'{len(keys)} forms in {len(requests)} requests')
+    out, failures = run(requests, 'haiku-map-lexicon')
+    for n, chunk in enumerate(chunks):
+        items = {it['i']: it['uk'] for it in out.get(f'lex-{n:04d}', {}).get('items', [])}
+        for i, k in enumerate(chunk):
+            if i + 1 in items:
+                lexicon[k] = items[i + 1]
+    jdump(lex_path, lexicon)
+    print(f'lexicon {len(lexicon)} entries; failures {failures}')
+
+
+# ------------------------------------------------------------------------------------------------- map
+
+RULES = """<rules>
+A link says which Hebrew word(s) a Ukrainian word renders, in this verse, at this occurrence.
+
+1. Every Ukrainian word gets the Hebrew word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Hebrew.
+2. Prefixes are words of their own. A Ukrainian preposition or conjunction goes on the prefix of its own kind, the noun on the noun: «на початку» → «на» = בְּ, «початку» = רֵאשִׁית. «і», «та», «й», «а» = וְ; «до», «для» = לְ; «в», «у», «на» = בְּ; «як» = כְּ; «з», «від», «ніж» = מִן.
+3. The article הַ, an elided article [артикль] and the object marker אֵת are never the target of any Ukrainian word.
+4. A possessive or object pronoun goes on the word that carries the suffix: «жінку свою» → both = אִשְׁתּוֹ; «батька його» → both = אָבִיו; «вивів тебе» → both = הוֹצֵאתִיךָ. «свій» agrees with any person.
+5. Words Ukrainian needs for what one Hebrew form carries go on that form: a subject pronoun of the verb ending («вона завагітніла» → both = תַּהַר), an auxiliary («будеш любити» → both = אָהַבְתָּ; «Хай станеться» → both = יְהִי). When the Hebrew writes the pronoun as a word (אֲנִי, אַתָּה, הוּא), the Ukrainian pronoun goes on that word.
+6. A Ukrainian case ending may render a prefix: «Богові» for לַ + יְהוָה → «Богові» = both.
+7. Each noun of a construct chain renders its own noun; an adjective made from a noun goes on that noun («єгипетського краю» for אֶרֶץ מִצְרַיִם: «єгипетського» = מִצְרַיִם).
+8. Repeated words (וְ, a preposition, a name): take the occurrence in the same clause and order, never a neighbour.
+9. «Господь» renders יְהוָה and «Бог» אֱלֹהִים; Ohienko sometimes writes «Бог» for יְהוָה, which is then right. A name renders the same name.
+10. Infinitive absolute with its verb: «напевно помреш» → «напевно» = מוֹת, «помреш» = תָּמוּת.
+11. A number word goes on the number; a compound number whole to whole: «одинадцятеро», «одинадцять» for אַחַד עָשָׂר = both words; «дванадцять» for שְׁנֵים עָשָׂר = both. Age: «віку тридцяти літ» for בֶּן שְׁלֹשִׁים שָׁנָה → «віку» = בֶּן (the idiom "son of N years"), «тридцяти» = שְׁלֹשִׁים, «літ» = שָׁנָה.
+12. Map by intent: when Ukrainian says in several words what one Hebrew word carries, every one of those words goes on it: «по тому як» = אַחֲרֵי; «потім» = אַחֲרֵי + כֵן; «де» = אֲשֶׁר + שָׁם; an idiom whole to whole («не до вподоби» for וַיֵּרַע בְּעֵינָיו: «не», «до», «вподоби» = יֵּרַע). A relative «що», «який», «хто» for a participle goes on the participle («що ходить» = הֹלֵךְ). A copula «є», «був» supplied where the Hebrew has no verb goes on the predicate («хто був із ним» → «був» = עִמּוֹ).
+13. An infinitive with לְ: the Ukrainian verb goes on both («кажучи», «говорячи» for לֵאמֹר = לֵ + אמֹר; «забальзамувати» = לַ + חֲנֹט). A separate «щоб» goes on the לְ.
+14. Two forms of one verb side by side (an infinitive absolute and its finite verb, מוֹת תָּמוּת, מָהֹר יִמְהָרֶנָּה): the Ukrainian verb and its helpers («нехай», «будеш») go on the finite form; only an emphasis word («напевно», «конче») goes on the infinitive.
+15. A noun or verb never goes on a bare prefix alone. A prefix with no Ukrainian preposition of its own goes with its noun, the case doing its work («дня» for בַּ + יּוֹם = both).
+16. Words with nothing in the Hebrew stay unlinked: a subject noun the translator names where the Hebrew has only the verb's person («священик приведе» for יָבִיא: «священик» = []); a demonstrative «той», «ця» standing for the Hebrew article before a noun («того дня» for הַיּוֹם: «того» = []). But a pronoun that stands for the verb's person is the verb's own subject and goes on the verb: «А той відказав» for וַיֹּאמֶר → «той» = יֹּאמֶר; «він» for a 3ms verb, «вона» for a 3fs or passive verb («вона буде з'їдена» for יֵאָכֵל → «вона», «буде», «з'їдена» = יֵאָכֵל); «цей», «той» for a written זֶה, הוּא go on those words.
+17. «та й», «і ще», «а також» for one וְ: both words go on the וְ.
+18. A Ukrainian preposition the translator supplies for a Hebrew noun of place, time or manner that stands without a prefix (the noun alone means to/in/at) goes on that noun: «пішов до пустині» for הַמִּדְבָּרָה → «до» and «пустині» = מִּדְבָּרָה; «в той день» for הַיּוֹם → «в», «день» = יּוֹם; «на жертівнику» for הַמִּזְבֵּחַ with no בְּ → both = מִּזְבֵּחַ.
+19. A phrase that renders one Hebrew verb goes whole on that verb: «спочинеш від праці» for תִּשְׁבֹּת → all three = תִּשְׁבֹּת; «втратять свій плід» for שִׁכֵּלוּ → all = שִׁכֵּלוּ. Only a word with its own Hebrew word goes elsewhere.
+20. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Hebrew word is right, give "h": [] rather than a guess.
+</rules>"""
+
+# English: the King James Version against BHSA (guide linking-conventions, L3, L17, L23 and the owner's rulings).
+LANG = 'uk'
+RULES_EN = """<rules>
+A link says which Hebrew word(s) an English word renders, in this verse, at this occurrence.
+
+1. Every English word gets the Hebrew word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Hebrew.
+2. A word marked "(italic)" is printed in italics in the King James Version: the translators supplied it, and it stays unlinked ("h": []). "I am the LORD" with "am" in italics: "am" = [].
+3. Prefixes are words of their own. An English preposition or conjunction goes on the prefix or preposition of its own kind, the noun on the noun: "In the beginning" → "In" = בְּ, "beginning" = רֵאשִׁית. "and", "but", "then" = וְ; "to", "unto", "for" = לְ; "in", "with", "by" = בְּ; "as", "like" = כְּ; "from", "out of", "than" = מִן.
+4. "the" goes on the article הַ (or the hidden article [article] inside בַּ, לַ) where the Hebrew writes it. "the" and "of" of a construct noun go on that noun: "the land of Egypt" for אֶרֶץ מִצְרַיִם → "the", "land", "of" = אֶרֶץ; each "of" of a longer chain on the noun before it. "the LORD" → both = יְהוָה. "a", "an" go with their noun.
+5. The object marker אֵת (H853) is never the target of any word. A suffixed אֹתוֹ, אֹתָם carries a pronoun: "him", "them" go on it.
+6. A possessive or object pronoun goes on the word that carries the suffix: "his wife" → both = אִשְׁתּוֹ; "thy God" → both = אֱלֹהֶיךָ; "brought thee out" → all three = הוֹצֵאתִיךָ.
+7. Words English needs for what one Hebrew form carries go on that form: a subject pronoun of the verb ending ("she conceived" → both = תַּהַר), an auxiliary ("I have gotten" → all three = קָנִיתִי; "thou shalt love" → all three = אָהַבְתָּ; "Let there be" → all three = יְהִי). When the Hebrew writes the pronoun as a word (אָנֹכִי, אֲנִי, הוּא), the English pronoun goes on that word.
+8. "it came to pass" for וַיְהִי: "And" = וַ, "it came to pass" = יְהִי. "was", "were", "be" that render a written היה go on it; "was" over a Hebrew verb that says the predicate goes on that verb.
+9. An infinitive with לְ: "to embalm" for לַחֲנֹט → "to" = לַ, "embalm" = לַ + חֲנֹט; "saying" for לֵאמֹר = לֵ + אמֹר.
+10. Two forms of one verb side by side (an infinitive absolute and its finite verb): "thou shalt surely die" for מוֹת תָּמוּת → "surely" = מוֹת, "thou shalt die" = תָּמוּת.
+11. Repeated words (וְ, a preposition, a name): take the occurrence in the same clause and order, never a neighbour.
+12. "LORD" renders יְהוָה, "God" אֱלֹהִים; "Lord GOD" for אֲדֹנָי יְהוִה: "Lord" = אֲדֹנָי, "GOD" = יְהוִה. A name renders the same name.
+13. A number goes on the number; a compound number whole to whole ("four hundred and three years" → the numbers and "years" with the number words and both שָׁנָה/שָׁנִים).
+14. Map by intent: when English says in several words what one Hebrew word carries, every one of those words goes on it ("bear any grudge" for תִטֹּר → all three); an idiom whole to whole. A preposition the translators supply, not in italics, for a Hebrew noun of place, time or manner without a prefix goes on that noun ("in the day" for הַיּוֹם with no בְּ → "in" = יּוֹם).
+15. A noun or verb never goes on a bare prefix alone.
+16. A subject noun the translators name where the Hebrew has only the verb's person stays unlinked; a pronoun for the verb's person goes on the verb.
+17. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Hebrew word is right, give "h": [] rather than a guess.
+</rules>"""
+# The examples' gold for the King James Version, made by hand (the stored KJV links tie whole phrases together).
+EXAMPLE_GOLD_EN = {
+    'Gen.4.1': [[1, 1], [2, 3], [3, 4], [4, 6], [5, 7], [6, 7], [7, 8], [8, 9], [9, 9], [10, 10], [11, 11], [12, 13],
+                [13, 14], [14, 15], [15, 16], [16, 16], [17, 16], [18, 17], [19, 17], [20, 18], [21, 19], [22, 19]],
+    'Gen.50.2': [[1, 1], [2, 3], [3, 2], [4, 5], [5, 5], [6, 7], [7, 8], [8, 9], [9, 9], [9, 10], [10, 12], [11, 12],
+                 [12, 13], [13, 15], [14, 16], [15, 14], [16, 18]],
+    'Exod.20.2': [[1, 1], [3, 2], [4, 2], [5, 3], [6, 3], [7, 4], [8, 5], [9, 5], [10, 5], [11, 5], [12, 6], [13, 7],
+                  [14, 7], [15, 7], [16, 8], [17, 9], [18, 9], [19, 10], [20, 10], [21, 10], [22, 11]],
+    'Lev.19.18': [[1, 2], [2, 2], [3, 1], [4, 2], [5, 3], [5, 4], [6, 5], [7, 5], [8, 5], [9, 7], [10, 7], [11, 7],
+                  [12, 7], [13, 8], [14, 8], [15, 9], [16, 10], [17, 10], [18, 10], [19, 12], [20, 12], [21, 13],
+                  [22, 13], [23, 14], [25, 15], [26, 15]],
+    'Gen.11.13': [[1, 1], [2, 3], [3, 2], [4, 4], [5, 5], [6, 5], [7, 7], [8, 11], [9, 12], [10, 10], [11, 8],
+                  [12, 9], [12, 13], [13, 14], [14, 15], [15, 16], [16, 17], [17, 18]],
+    'Exod.14.1': [[1, 1], [2, 3], [3, 3], [4, 2], [5, 4], [6, 5], [7, 6], [7, 7]],
+}
+
+# The New Testament: Ohienko against Nestle 1904 (prepare.py --testament nt), the Greek rules of the hand-review prompt.
+NT = False
+EXAMPLES_NT = ['Matt.1.2', 'Matt.4.4', 'John.11.35', 'John.3.16', 'Mark.1.4', 'Luke.1.13']
+# Codex left a few right links out of these verses; an example must be exact, so its gold is completed by hand.
+EXAMPLE_GOLD_NT = {'Matt.4.4': [[16, 17]], 'John.3.16': [[13, 16]], 'Mark.1.4': [[5, 3], [12, 10]],
+                   'Luke.1.13': [[21, 23]]}
+RULES_NT = """<rules>
+A link says which Greek word(s) a Ukrainian word renders, in this verse, at this occurrence.
+
+1. Every Ukrainian word gets the Greek word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Greek.
+2. The article ὁ ἡ τό only marking a noun is never a target. Where it stands as a pronoun (ὁ δέ, οἱ δέ, ἡ δέ at the head of a clause, or before a participle), the pronoun goes on it, not on the verb or on καί: «А Він відповів» for ὁ δὲ ἀποκριθείς → «Він» = ὁ, «А» = δέ; «кожен, хто вірує» for πᾶς ὁ πιστεύων → «хто» = ὁ; «що христив» for ὁ βαπτίζων → «що» = ὁ.
+3. A participle: the Ukrainian verb or noun goes on it, and a relative «що», «який», «хто» or a «коли», «як» that renders it goes on it too when no article carries it («словом, що походить» for ῥήματι ἐκπορευομένῳ → «що», «походить» = ἐκπορευομένῳ).
+4. Words Ukrainian needs for what one Greek form carries go on that form: a subject pronoun of the verb ending («ти даси» for καλέσεις → both), an auxiliary («буде жити» for ζήσεται → both). When the Greek writes the pronoun (ἐγώ, σύ, αὐτός), the Ukrainian pronoun goes on that word.
+5. A case may render a preposition: a Ukrainian preposition the translator supplies for a Greek case goes, with its noun, on the Greek noun («хрищення на покаяння» for βάπτισμα μετανοίας → «на», «покаяння» = μετανοίας; «духом» for τῷ πνεύματι = πνεύματι). A Greek preposition goes on the Ukrainian preposition that renders it.
+6. A genitive pronoun μου, σου, αὐτοῦ, αὐτῶν renders the possessive («молитва твоя» → «твоя» = σου); take its own occurrence. «Свій» for a Greek αὐτοῦ goes on it; «свій» added with no Greek word stays unlinked.
+7. καί and δέ go on «і», «та», «а», «ж», «же», «й» that render them; an emphatic particle the translation does not render stays unlinked. «ти ж» for καί before the verb: «ж» = καί.
+8. One negation for οὐ μή goes on both. «Не» goes on οὐ, μή. οὐδέ, μηδέ («і не», «й не», «ані», «також не») take all the Ukrainian words that render them; a «то» opening the main clause after «коли», «якщо» stays unlinked.
+9. Repeated words (καί, the article, αὐτοῦ, a name): take the occurrence in the same clause and order, never a neighbour.
+10. Names render the same person. A name the translator supplies where the Greek has only the verb's person («сказав Ісус» for εἶπεν) stays unlinked; a pronoun for the verb's person («сказав він» for εἶπεν) goes on the verb. «Господь» renders κύριος, «Бог» θεός.
+11. «Бути» rendering a written εἰμί, γίνομαι goes on it. A copula «є» the translator supplies goes on the predicate.
+12. Map by intent: when Ukrainian says in several words what one Greek word carries, every one of those words goes on it («закапали сльози» for ἐδάκρυσεν → both; «виступив був» for ἐγένετο → both). An idiom whole to whole.
+13. A number word goes on the number; a compound number whole to whole.
+14. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Greek word is right, give "h": [] rather than a guess.
+</rules>"""
+
+# The King James Version's New Testament against Nestle 1904 (guide linking-conventions L3, L13, L16, L17, L20, L23).
+RULES_EN_NT = """<rules>
+A link says which Greek word(s) an English word renders, in this verse, at this occurrence.
+
+1. Every English word gets the Greek word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Greek.
+2. A word marked "(italic)" is printed in italics in the King James Version: the translators supplied it, and it stays unlinked ("h": []).
+3. The King James Version follows the Received Text, the Greek shown is Nestle 1904. A word the English has from a Greek word Nestle does not print stays unlinked: "his" in "his only begotten Son" for τὸν Υἱὸν τὸν μονογενῆ = []; "and" in "and preach" where Nestle has no καί = [].
+4. "the" goes on the Greek article ὁ ἡ τό where the Greek writes it ("the world" for τὸν κόσμον → "the" = τόν). A "the" the English adds before a noun with no article stays unlinked ("the baptism of repentance" for βάπτισμα μετανοίας → "the" = []). "a", "an" go with their noun. A Greek article the English does not render is never a target.
+5. Where the Greek article stands as a pronoun, the English pronoun goes on it: "But he answered" for ὁ δὲ ἀποκριθείς → "he" = ὁ; "he that", "they that" for ὁ, οἱ before a participle → "he" = ὁ, "that" with the participle; "whosoever believeth" for πᾶς ὁ πιστεύων → "whosoever" = πᾶς + ὁ.
+6. A case renders a preposition: "of" on a genitive noun or pronoun ("the remission of sins" → "of", "sins" = ἁμαρτιῶν; "the mouth of God" → "of", "God" = Θεοῦ); "to", "unto", "for" on a dative with no Greek preposition. A Greek preposition goes on the English preposition that renders it ("in the wilderness" → "in" = ἐν; "out of" for ἐκ, διά → both words).
+7. A genitive pronoun μου, σου, αὐτοῦ, ἡμῶν, ὑμῶν, αὐτῶν is the possessive's own word: "thy prayer" for ἡ δέησίς σου → "thy" = σου, "prayer" = δέησις; take its own occurrence.
+8. Words English needs for what one Greek form carries go on that form: a subject pronoun of the verb ending ("thou shalt call" for καλέσεις → all three), an auxiliary ("is heard" for εἰσηκούσθη → both; "shall live" for ζήσεται → both; "It is written" for Γέγραπται → all three). When the Greek writes the pronoun (ἐγώ, σύ, αὐτός, αὐτόν), the English pronoun goes on that word.
+9. A participle: the English verb goes on it, and a relative "that", "which", "who" rendering it goes on it too when no article carries it ("every word that proceedeth" for ῥήματι ἐκπορευομένῳ → "that", "proceedeth" = ἐκπορευομένῳ). "answered and said" for ἀποκριθεὶς εἶπεν: "answered" = ἀποκριθείς, "and" = [], "said" = εἶπεν.
+10. καί, δέ, γάρ, οὖν, ἀλλά: "and", "but", "now", "then", "for", "therefore" that render them go on them. An emphatic particle the English does not render stays unlinked.
+11. "not" goes on οὐ, μή; one "not" for οὐ μή goes on both; "neither", "nor" on οὐδέ, μηδέ, οὔτε.
+12. Repeated words (καί, the article, αὐτοῦ, a name): take the occurrence in the same clause and order, never a neighbour.
+13. Names render the same person ("Judas" for Ἰούδαν, "Elias" for Ἠλίας). A name the translators supply where the Greek has only the verb's person stays unlinked; a pronoun for the verb's person goes on the verb ("he gave" for ἔδωκεν → both). "Lord" renders κύριος, "God" θεός.
+14. "was", "were", "be", "is" that render a written εἰμί, γίνομαι go on it ("it came to pass" for ἐγένετο → all three). A copula the translators supply, not in italics, goes on the predicate.
+15. Map by intent: when English says in several words what one Greek word carries, every one of those words goes on it ("only begotten" for μονογενῆ → both; "did baptize" for ἐγένετο … βαπτίζων: "did" = ἐγένετο, "baptize" = βαπτίζων); an idiom whole to whole.
+16. A number goes on the number; a compound number whole to whole.
+17. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Greek word is right, give "h": [] rather than a guess.
+</rules>"""
+# The examples' gold for the King James Version's New Testament, made by hand.
+EXAMPLE_GOLD_EN_NT = {
+    'Matt.1.2': [[1, 1], [2, 2], [3, 4], [4, 6], [5, 5], [6, 7], [7, 9], [8, 11], [9, 10], [10, 12], [11, 14],
+                 [12, 15], [13, 18], [14, 17]],
+    'Matt.4.4': [[1, 2], [2, 1], [3, 3], [5, 4], [6, 5], [7, 5], [8, 5], [9, 12], [10, 10], [11, 6], [12, 10],
+                 [13, 7], [14, 8], [15, 9], [16, 13], [17, 14], [18, 15], [19, 16], [20, 17], [21, 17], [22, 18],
+                 [23, 18], [25, 19], [26, 20], [27, 20]],
+    'John.11.35': [[1, 3], [2, 1]],
+    'John.3.16': [[1, 2], [2, 5], [3, 1], [4, 3], [5, 6], [6, 7], [7, 8], [8, 13], [9, 13], [11, 12], [12, 12],
+                  [13, 10], [14, 14], [15, 15], [15, 16], [16, 17], [17, 18], [18, 19], [19, 21], [20, 20], [21, 21],
+                  [22, 22], [23, 23], [24, 25], [25, 24]],
+    'Mark.1.4': [[1, 2], [2, 1], [3, 4], [4, 5], [5, 6], [6, 7], [8, 8], [10, 9], [11, 10], [12, 10], [13, 11],
+                 [15, 12], [16, 13], [17, 13]],
+    'Luke.1.13': [[1, 2], [2, 5], [3, 6], [4, 1], [5, 3], [6, 4], [7, 8], [8, 7], [9, 9], [10, 10], [11, 14],
+                  [12, 13], [13, 11], [14, 11], [15, 15], [16, 18], [17, 17], [18, 19], [19, 20], [20, 20], [21, 22],
+                  [22, 21], [23, 21], [24, 23], [25, 24], [26, 24], [27, 24], [28, 27], [29, 26], [30, 28]],
+}
+
+MAP_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['m'],
+              'properties': {'m': {'type': 'array', 'items': {
+                  'type': 'object', 'additionalProperties': False, 'required': ['u', 'h', 'c'],
+                  'properties': {'u': {'type': 'integer'}, 'h': {'type': 'array', 'items': {'type': 'integer'}},
+                                 'c': {'type': 'integer'}}}}}}
+
+# With ECHO the answer repeats the Ukrainian word and the meaning of the Hebrew word(s) it chose, so the
+# model reads the line it points at instead of counting positions (run a/b lost one place in long verses).
+ECHO = False
+MAP_SCHEMA_ECHO = {'type': 'object', 'additionalProperties': False, 'required': ['m'],
+                   'properties': {'m': {'type': 'array', 'items': {
+                       'type': 'object', 'additionalProperties': False, 'required': ['u', 'w', 'h', 'g', 'c'],
+                       'properties': {'u': {'type': 'integer'}, 'w': {'type': 'string'},
+                                      'h': {'type': 'array', 'items': {'type': 'integer'}},
+                                      'g': {'type': 'string'}, 'c': {'type': 'integer'}}}}}}
+
+
+def schema():
+    return MAP_SCHEMA_ECHO if ECHO else MAP_SCHEMA
+
+
+def short(gloss):
+    return gloss.split(' / ')[0]
+
+
+def hebrew_block(v, lexicon, grammar):
+    lines = []
+    for h in v['heb']:
+        if h['el']:
+            lines.append(f'{h["p"]} [article] — the' if LANG == 'en' else f'{h["p"]} [артикль] — ')
+            continue
+        uk = lexicon.get(h['key'], h['gloss'])
+        if LANG == 'en' and h['strong'] == 'H9009':
+            uk = 'the'  # English "the" renders the article (guide linking-conventions L17); the lexicon writes "—"
+        elif LANG == 'en' and NT and uk.strip().startswith(NO_WORD):
+            # the Greek lexicon writes "— / the one" for the article; a few nouns got "—" by mistake
+            rest = [x.strip() for x in uk.strip()[1:].split('/') if x.strip() and x.strip() != 'the']
+            uk = ' / '.join(['the'] + rest) if h['strong'] == 'G3588' else h['gloss']
+        extra = f'   ({h["morph"]})' if grammar and h['morph'] else ''
+        lines.append(f'{h["p"]} {h["w"]} — {uk}{extra}')
+    tag = 'greek' if NT else 'hebrew'
+    return f'<{tag}>\n' + '\n'.join(lines) + f'\n</{tag}>'
+
+
+def ukrainian_block(v):
+    if LANG == 'en':
+        return '<english>\n' + '\n'.join(f'{u["p"]} {u["w"]}' + (' (italic)' if u.get('s') else '')
+                                         for u in v['uk']) + '\n</english>'
+    return '<ukrainian>\n' + '\n'.join(f'{u["p"]} {u["w"]}' for u in v['uk']) + '\n</ukrainian>'
+
+
+def gold_answer(v, lexicon):
+    by = {}
+    for u, h in v['gold']:
+        by.setdefault(u, []).append(h)
+    heb = {h['p']: h for h in v['heb']}
+    items = []
+    for u in v['uk']:
+        hs = sorted(by.get(u['p'], []))
+        if ECHO:
+            g = ' + '.join(short(lexicon.get(heb[h]['key'], heb[h]['gloss'])) for h in hs)
+            items.append({'u': u['p'], 'w': u['w'], 'h': hs, 'g': g, 'c': 3})
+        else:
+            items.append({'u': u['p'], 'h': hs, 'c': 3})
+    return json.dumps({'m': items}, ensure_ascii=False)
+
+
+def answer_shape():
+    if ECHO:
+        return ('{"u": its number, "w": the Ukrainian word, "h": [the Hebrew numbers it renders], '
+                '"g": the Ukrainian meaning written beside those Hebrew numbers ("" for none), "c": confidence}')
+    return '{"u": its number, "h": [the Hebrew numbers it renders], "c": confidence}'
+
+
+def map_system(verses, lexicon, grammar):
+    ex = {v['id']: v for v in verses if v['id'] in EXAMPLES}
+    shots = '\n'.join(f'<example>\n{hebrew_block(ex[i], lexicon, grammar)}\n{ukrainian_block(ex[i])}\n→ {gold_answer(ex[i], lexicon)}\n</example>'
+                      for i in EXAMPLES)
+    return f"""<task>
+You align a verse of Ivan Ohienko's Ukrainian Bible with the Hebrew original (BHSA), word by word. Each Hebrew word is numbered and shown with its Ukrainian meaning: everything that one written word carries, its suffix pronouns and the verb's subject included. The Ukrainian words are numbered. For every Ukrainian word say which Hebrew word(s) it renders.
+</task>
+
+{RULES}
+
+<examples>
+{shots}
+</examples>
+
+Answer with the JSON only: every Ukrainian word once, in order, as {answer_shape()}."""
+
+
+def system_for(verses, lexicon, grammar):
+    """map_system, for the New Testament with the Greek rules and wording."""
+    s = map_system(verses, lexicon, grammar)
+    if LANG == 'en':
+        s = (s.replace(RULES, RULES_EN_NT if NT else RULES_EN)
+              .replace("a verse of Ivan Ohienko's Ukrainian Bible", "a verse of the King James Version")
+              .replace("its Ukrainian meaning", "its English meaning")
+              .replace('Ukrainian', 'English'))
+    if not NT:
+        return s
+    return (s.replace(RULES, RULES_NT)
+             .replace("the Hebrew original (BHSA)", "the Greek original (Nestle 1904)")
+             .replace("its suffix pronouns and the verb's subject included", "its case and the verb's subject included")
+             .replace('Hebrew', 'Greek'))
+
+
+def cmd_map(a):
+    verses = pilot(a)
+    lexicon = json.loads((a.work / 'lexicon.json').read_text(encoding='utf-8'))
+    system = system_for(verses, lexicon, a.grammar)
+    requests = [(custom_id(v['id']), params(hebrew_block(v, lexicon, a.grammar) + '\n' + ukrainian_block(v),
+                                                   system, schema(), a.effort, 8000))
+                for v in verses if v['id'] not in EXAMPLES]
+    print(f'{len(requests)} verses, system prompt ~{claude_api.estimate_tokens(system)} tokens')
+    out, failures = run(requests, f'haiku-map-{a.run}')
+    jdump(a.work / f'run-{a.run}.json', {verse_id(cid): ans for cid, ans in out.items()})
+    print(f'failures {failures}')
+
+
+# ----------------------------------------------------------------------------------------------- check
+
+def cmd_check(a):
+    verses = pilot(a)
+    lexicon = json.loads((a.work / 'lexicon.json').read_text(encoding='utf-8'))
+    draft = json.loads((a.work / f'run-{a.source}.json').read_text(encoding='utf-8'))
+    system = map_system(verses, lexicon, a.grammar).replace(
+        "For every Ukrainian word say which Hebrew word(s) it renders.",
+        "Another aligner made a draft. Check every line of the draft against the rules and the meanings, "
+        "correct what is wrong (a wrong word, a neighbour, another occurrence, a missing link, a link the rules forbid), "
+        "keep what is right, and set the confidence you now have.")
+    requests = []
+    for v in verses:
+        if v['id'] not in draft:
+            continue
+        heb = {h['p']: h for h in v['heb']}
+        uk = {u['p']: u['w'] for u in v['uk']}
+        lines = []
+        for m in draft[v['id']]['m']:
+            tg = ' + '.join(f'{p} {heb[p]["w"]}' for p in m['h'] if p in heb) or '(none)'
+            lines.append(f'{m["u"]} {uk.get(m["u"], "?")} → {tg}  [c{m["c"]}]')
+        prompt = (hebrew_block(v, lexicon, a.grammar) + '\n' + ukrainian_block(v) +
+                  '\n<draft>\n' + '\n'.join(lines) + '\n</draft>')
+        requests.append((custom_id(v['id']), params(prompt, system, schema(), a.effort, 8000)))
+    out, failures = run(requests, f'haiku-map-{a.run}')
+    jdump(a.work / f'run-{a.run}.json', {verse_id(cid): ans for cid, ans in out.items()})
+    print(f'failures {failures}')
+
+
+# -------------------------------------------------------------------------------------------- escalate
+# The owner's ruling of 2026-11-26: Haiku's sure links (confidence 3) are taken as they are; every other word of
+# the verse goes to Sonnet, which sees the whole verse and Haiku's draft and decides only the unsure words.
+
+SONNET = 'claude-sonnet-5-5'
+BLIND = False
+
+
+def escalate_schema():
+    # Sonnet does not think on this task even when asked (adaptive thinking: 57 tokens for 88 verses, run q), so
+    # the answer starts with a written analysis of each unsure word, before the decisions.
+    base = schema()
+    return {'type': 'object', 'additionalProperties': False, 'required': ['analysis', 'm'],
+            'properties': {'analysis': {'type': 'string'}, 'm': base['properties']['m']}}
+
+
+def cmd_escalate(a):
+    verses = pilot(a)
+    lexicon = json.loads((a.work / 'lexicon.json').read_text(encoding='utf-8'))
+    draft = json.loads((a.work / f'run-{a.source}.json').read_text(encoding='utf-8'))
+    system = map_system(verses, lexicon, a.grammar).replace(
+        "For every Ukrainian word say which Hebrew word(s) it renders.",
+        "Another aligner made a draft. Its lines marked [sure] are settled. The lines marked [?] are the ones it was "
+        "unsure of (its guess may be shown or hidden as …; do not trust it): decide each of those words yourself from "
+        "the rules and the meanings, read with the settled lines "
+        "around them (a Hebrew word a sure line already took is rarely the target of another word, unless the rules "
+        "say several words render it).").replace(
+        "Answer with the JSON only: every Ukrainian word once, in order,",
+        "Answer with the JSON only. First \"analysis\": for each [?] word, a line or two: what it means here, which "
+        "Hebrew word carries that meaning, and which rule applies. Then \"m\": each [?] word once, in order, and no "
+        "other word,")
+    requests, unsure_of = [], {}
+    for v in verses:
+        if v['id'] not in draft:
+            continue
+        heb = {h['p']: h for h in v['heb']}
+        got = {m['u']: m for m in draft[v['id']]['m']}
+        unsure = [u['p'] for u in v['uk'] if u['p'] not in got or got[u['p']]['c'] < 3]
+        if not unsure:
+            continue
+        unsure_of[v['id']] = set(unsure)
+        lines = []
+        for u in v['uk']:
+            m = got.get(u['p'])
+            tg = ' + '.join(f'{p} {heb[p]["w"]}' for p in (m['h'] if m else []) if p in heb) or '(none)'
+            if BLIND and u['p'] in unsure_of[v['id']]:
+                tg = '…'  # the draft's guess hidden: Sonnet kept it nine times in ten when it saw it (run n)
+            lines.append(f'{u["p"]} {u["w"]} → {tg}  [{"?" if u["p"] in unsure_of[v["id"]] else "sure"}]')
+        prompt = (hebrew_block(v, lexicon, a.grammar) + '\n' + ukrainian_block(v) +
+                  '\n<draft>\n' + '\n'.join(lines) + '\n</draft>')
+        requests.append((custom_id(v['id']), params(prompt, system, escalate_schema(), a.effort, 6000 if a.model == SONNET else 12000, a.model)))
+    n_unsure = sum(len(x) for x in unsure_of.values())
+    n_all = sum(len(v['uk']) for v in verses if v['id'] in draft and v['id'] not in EXAMPLES)
+    print(f'{len(requests)} verses to {a.model}, {n_unsure} of {n_all} Ukrainian words unsure')
+    out, failures = run(requests, f'haiku-map-{a.run}')
+    merged = {}
+    for vid, ans in draft.items():
+        if custom_id(vid) not in out:  # no answer (cut off, bad JSON): the draft stands
+            merged[vid] = ans
+            continue
+        sonnet = {m['u']: m for m in out[custom_id(vid)].get('m', [])
+                  if m['u'] in unsure_of.get(vid, set())}
+        merged[vid] = {'m': [m for m in ans['m'] if m['u'] not in unsure_of.get(vid, set())] + list(sonnet.values())}
+    jdump(a.work / f'run-{a.run}.json', merged)
+    print(f'failures {failures}')
+
+
+# ----------------------------------------------------------------------------------------------- score
+
+FUNCTION = {'H9000', 'H9001', 'H9002', 'H9003', 'H9004', 'H9005', 'H9006', 'H9007', 'H9008', 'H9009', 'H853'}
+
+
+def cmd_score(a):
+    verses = {v['id']: v for v in pilot(a) if v['id'] not in EXAMPLES and v.get('gold') is not None}
+    answers = json.loads((a.work / f'run-{a.run}.json').read_text(encoding='utf-8'))
+    tp = fp = fn = 0
+    wrong_content = 0
+    by_conf = {}
+    exact = 0
+    report = []
+    for vid, v in verses.items():
+        gold = {tuple(x) for x in v['gold']}
+        ans = answers.get(vid)
+        if ans is None:
+            fn += len(gold)
+            continue
+        heb = {h['p']: h for h in v['heb']}
+        uk_pos = {x['p'] for x in v['uk']}
+        pred, conf = set(), {}
+        for m in ans['m']:
+            for h in m['h']:
+                if h in heb and m['u'] in uk_pos:
+                    pred.add((m['u'], h))
+                    conf[(m['u'], h)] = m['c']
+        tp += len(pred & gold)
+        fp += len(pred - gold)
+        fn += len(gold - pred)
+        exact += pred == gold
+        for pair in pred:
+            c = conf[pair]
+            s = by_conf.setdefault(c, [0, 0])
+            s[0 if pair in gold else 1] += 1
+        gold_u = {u for u, _ in gold}
+        for u, h in pred - gold:
+            if u in gold_u and heb[h]['strong'] not in FUNCTION:
+                wrong_content += 1
+        if pred != gold:
+            uk = {x['p']: x['w'] for x in v['uk']}
+            miss = sorted(gold - pred)
+            extra = sorted(pred - gold)
+            report.append(f'## {vid}\n  extra: ' + '; '.join(f'{uk[u]}={heb[h]["w"]}' for u, h in extra) +
+                          '\n  missing: ' + '; '.join(f'{uk[u]}={heb[h]["w"]}' for u, h in miss))
+    p = tp / (tp + fp) if tp + fp else 0
+    r = tp / (tp + fn) if tp + fn else 0
+    f = 2 * p * r / (p + r) if p + r else 0
+    print(f'run {a.run}: {len(answers)}/{len(verses)} verses answered; pairs P {p:.3f} R {r:.3f} F1 {f:.3f}; '
+          f'verses exact {exact}; wrong content-word targets {wrong_content}')
+    for c in sorted(by_conf):
+        ok, bad = by_conf[c]
+        print(f'  confidence {c}: {ok + bad} pairs, precision {ok / (ok + bad):.3f}')
+    (a.work / f'diff-{a.run}.txt').write_text('\n'.join(report), encoding='utf-8')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('cmd')
+    ap.add_argument('--work', required=True, type=Path)
+    ap.add_argument('--n', type=int, default=100)
+    ap.add_argument('--run', default='a')
+    ap.add_argument('--source', default='a')
+    ap.add_argument('--effort', default='low')
+    ap.add_argument('--grammar', action='store_true')
+    ap.add_argument('--pilot', default='pilot')
+    ap.add_argument('--offset', type=float, default=0.0)
+    ap.add_argument('--echo', action='store_true')
+    ap.add_argument('--blind', action='store_true', help='escalate: hide the draft for the unsure words')
+    ap.add_argument('--model', default=SONNET, help='escalate: the model that decides the unsure words')
+    ap.add_argument('--testament', choices=('ot', 'nt'), default='ot')
+    ap.add_argument('--lang', choices=('uk', 'en'), default='uk', help='en: the King James Version')
+    ap.add_argument('--sent', default='', help='comma-separated batch ids already sent for the first chunks')
+    a = ap.parse_args()
+    global ECHO, BLIND, NT
+    ECHO, BLIND, NT = a.echo, a.blind, a.testament == 'nt'
+    if NT:
+        EXAMPLES[:] = EXAMPLES_NT
+    global LANG
+    LANG = a.lang
+    SENT[:] = [x for x in a.sent.split(',') if x]
+    {'pick': cmd_pick, 'lexicon': cmd_lexicon, 'map': cmd_map, 'check': cmd_check, 'escalate': cmd_escalate, 'score': cmd_score}[a.cmd](a)
+
+
+if __name__ == '__main__':
+    main()
