@@ -61,7 +61,11 @@ public sealed class ProvenanceTieTests : IDisposable
         words[darkness].MappingProvenance.Should().Be("lexical:0.9");
     }
 
-    /// <summary>The corpus's order of methods is the merge's, each corpus method at the highest rank of the file methods it gathers.</summary>
+    /// <summary>
+    /// The corpus's order of methods is the merge's, each corpus method at the highest rank of the file methods it gathers,
+    /// read at 0.9: a model reading calibrated at 0.95 or more outranks a stated source in the merge (PLN-2065), which decides
+    /// which link stands, not how two standing links of equal confidence are ordered in a pane.
+    /// </summary>
     [Fact]
     public void TheCorpusRanksItsMethodsAsTheMergeDoes()
     {
@@ -73,7 +77,7 @@ public sealed class ProvenanceTieTests : IDisposable
         ];
         var highest = files
             .GroupBy(MappingMethods.DatabaseMethod)
-            .ToDictionary(group => group.Key, group => group.Max(file => MappingMethods.Rank(file, 1.0, "safe tier")));
+            .ToDictionary(group => group.Key, group => group.Max(file => MappingMethods.Rank(file, 0.9, "safe tier")));
 
         Enum.GetValues<LinkMethod>().OrderByDescending(LinkMethodPrecedence.Of)
             .Should().Equal(highest.OrderByDescending(pair => pair.Value).Select(pair => pair.Key));
