@@ -180,6 +180,10 @@ Resources/Essenthos/lexicon/strong-*.jsonl
 Resources/Essenthos/geez/*
 !Resources/Essenthos/geez/LICENCE.md
 
+# The word links a language model read and scripts/haiku-map/calibrate.py calibrated (model-links/<pair>.tsv): kept products
+# too, read by model-reading-pairs; the backup keeps them.
+Resources/Essenthos/model-links/
+
 # Raw model output of generation runs: tens to hundreds of MB, rewritten while a run works. A run writes under
 # Resources/Essenthos/generation/<run>/ (the backup mirrors Resources/ whole, so it is kept there while it works); what a
 # loader reads from it is committed under its own path, and the finished run folder moves to
