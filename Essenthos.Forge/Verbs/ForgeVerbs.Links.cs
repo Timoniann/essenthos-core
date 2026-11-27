@@ -73,6 +73,9 @@ internal static partial class ForgeVerbs
         var store = new Products.ProductStore(Option(args, "--from") ?? forge.Resources);
         var texts = new ProductTexts(store);
 
+        // A middle text added to a composition through the others is so by the pair's declaration (ComposedPair.Added).
+        var added = ComposedSource.Pairs.Any(p => p.From == from && p.To == to && p.Vias.SequenceEqual(vias) && p.Added);
+
         // A trial: the same three readings and the same merge, scored against what the corpus holds and written nowhere.
         // --books trains on a few canonical books alone, which is the cheap first look; --explain <file> writes every answer
         // each reading gave, for asking why a word was left bare.
@@ -83,7 +86,7 @@ internal static partial class ForgeVerbs
             forge.Logger.LogInformation("\n{Report}", await composer.Measure(
                 from, vias, to, minimum ?? AlignmentPipeline.DefaultMinimumConfidence,
                 Option(args, "--books") is { } books ? books.Split(',').Select(int.Parse).ToHashSet() : null,
-                precision, Option(args, "--explain"), args.Contains("--daughter"), Agreeing(args), args.Contains("--refuse-unmeasured")));
+                precision, Option(args, "--explain"), args.Contains("--daughter"), Agreeing(args), args.Contains("--refuse-unmeasured"), added));
             return 0;
         }
 
@@ -109,7 +112,7 @@ internal static partial class ForgeVerbs
         // --refuse-unmeasured: what one family of readings found is refused where nothing measured that combination (NOT-0228),
         // instead of written from the threshold. Off by default until the owner has seen what it removes (PRB-1607).
         var pair = new ComposedPair(from, vias, to, minimum, precision, args.Contains("--unmeasured"), args.Contains("--daughter"), Agreeing(args),
-            args.Contains("--refuse-unmeasured"));
+            args.Contains("--refuse-unmeasured"), added);
         return await WriteMethodFile(forge, args, MappingMethods.Composed, pair.Name, new ComposedSource([pair]));
     }
 
