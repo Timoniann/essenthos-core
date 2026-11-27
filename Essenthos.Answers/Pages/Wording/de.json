@@ -509,6 +509,10 @@
       "title": "Ihre Lesezeichen",
       "description": "Jeder Vers und jedes Kapitel, das Sie markiert haben, in der Reihenfolge der Bibel."
     },
+    "drafts": {
+      "title": "Ihre Entwürfe",
+      "description": "Ihre eigenen Studien, Predigten und Notizen, mit den Versen, auf die sie sich stützen."
+    },
     "admin": {
       "title": "Verwaltung",
       "description": "Vorschläge, Leser und Aktivität."

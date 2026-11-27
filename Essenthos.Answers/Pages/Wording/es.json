@@ -512,6 +512,10 @@
       "title": "Tus marcadores",
       "description": "Cada versículo y capítulo que has marcado, en el orden de la Biblia."
     },
+    "drafts": {
+      "title": "Tus borradores",
+      "description": "Tus propios estudios, sermones y notas, con los versículos en que se apoyan."
+    },
     "admin": {
       "title": "Administración",
       "description": "Sugerencias, lectores y actividad."

@@ -509,6 +509,10 @@
       "title": "Your bookmarks",
       "description": "Every verse and chapter you have bookmarked, in the order of the Bible."
     },
+    "drafts": {
+      "title": "Your drafts",
+      "description": "Your own studies, sermons and notes, with the verses they use."
+    },
     "admin": {
       "title": "Admin",
       "description": "Suggestions, readers and activity."

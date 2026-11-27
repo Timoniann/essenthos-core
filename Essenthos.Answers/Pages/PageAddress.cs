@@ -84,6 +84,7 @@ internal static class PageSections
         new("account", "/account", Private: true, Listed: false),
         new("settings", "/settings", Private: true, Listed: false),
         new("bookmarks", "/bookmarks", Private: true, Listed: false),
+        new("drafts", "/drafts", Private: true, Listed: false),
         new("admin", "/admin", Private: true, Listed: false),
     ];
 
@@ -353,6 +354,10 @@ internal sealed record PageAddress(SiteLanguage Language, PageKind Kind, string 
 
             case ["suggestions", var id] when id != "new":
                 return InSection(language, rest, PageSections.Named("suggestions"));
+
+            // A draft is its author's alone (FTR-2045): the page server answers its address, never indexes it.
+            case ["drafts", _]:
+                return InSection(language, rest, PageSections.Named("drafts"));
 
             case ["admin", ..]:
                 return InSection(language, rest, PageSections.Named("admin"));

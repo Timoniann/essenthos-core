@@ -30,7 +30,7 @@ internal static class PageEndpoints
     private const string Llms = "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\"";
 
     /// <summary>A reader's own pages, which no crawler has any business in.</summary>
-    private static readonly string[] Private = ["/account", "/bookmarks", "/admin"];
+    private static readonly string[] Private = ["/account", "/bookmarks", "/drafts", "/admin"];
 
     public static void MapPages(this IEndpointRouteBuilder routes)
     {
