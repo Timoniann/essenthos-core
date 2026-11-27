@@ -1,5 +1,6 @@
 using System.Text;
 using Essenthos.Core.Mapping;
+using Essenthos.Core.Utils;
 
 namespace Essenthos.Core.Loading.Links;
 
@@ -106,7 +107,7 @@ internal static class KinHop
     internal static string Fold(string surface)
     {
         var folded = new StringBuilder(surface.Length);
-        foreach (var letter in surface.ToLowerInvariant().Normalize(NormalizationForm.FormC))
+        foreach (var letter in UnicodeNormalization.Composed(surface.ToLowerInvariant()))
         {
             switch (letter)
             {
