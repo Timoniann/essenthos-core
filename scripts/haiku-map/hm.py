@@ -766,7 +766,8 @@ def cmd_score(a):
     exact = 0
     report = []
     for vid, v in verses.items():
-        gold = {tuple(x) for x in v['gold']}
+        skip = set(v.get('unsure', ()))       # words a hand gold marked unsure are left out of the measure
+        gold = {tuple(x) for x in v['gold'] if x[0] not in skip}
         ans = answers.get(vid)
         if ans is None:
             fn += len(gold)
@@ -776,7 +777,7 @@ def cmd_score(a):
         pred, conf = set(), {}
         for m in ans['m']:
             for h in m['h']:
-                if h in heb and m['u'] in uk_pos:
+                if h in heb and m['u'] in uk_pos and m['u'] not in skip:
                     pred.add((m['u'], h))
                     conf[(m['u'], h)] = m['c']
         tp += len(pred & gold)
