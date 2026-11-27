@@ -84,10 +84,13 @@ internal sealed class ComposedSource : IPairSource
         new("GRCBRENT", ["KJV"], "BHSA", Unmeasured: true),
         new("GEEZ81", ["GRCBRENT"], "BHSA", Unmeasured: true, Daughter: true),
 
-        // Swete's and Ottley's Greek and Brenton's English reach the Hebrew only as far as Brenton's Greek does (TSK-1939).
-        new("SWETE", ["GRCBRENT"], "BHSA", Unmeasured: true, Daughter: true),
-        new("OTTLEY", ["GRCBRENT"], "BHSA", Unmeasured: true, Daughter: true),
-        new("BRENTON", ["GRCBRENT"], "BHSA", Unmeasured: true, Daughter: true),
+        // Ottley's Greek and Brenton's English reach the Hebrew through Swete's calibrated model reading and Brenton's Greek
+        // together: only what both middle texts carry to the same Hebrew word stands, from the floor read by hand (TSK-2079:
+        // 49 of 50 and 48 of 50 right; either middle text alone read 13 to 36 of 40 or 50). Swete is not composed: its model
+        // reading states the Hebrew, and what a composition added on the words the reading leaves bare read 9 of 36 right; left
+        // out, it is in no proxy cycle with the texts composed through it, so a new reading of Swete draws them again.
+        new("OTTLEY", ["SWETE", "GRCBRENT"], "BHSA", Unmeasured: true, Daughter: true),
+        new("BRENTON", ["SWETE", "GRCBRENT"], "BHSA", Unmeasured: true, Daughter: true),
         new("YLT", English, "BHSA"),
         new("YLT", English, "NESTLE1904"),
 

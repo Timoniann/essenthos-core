@@ -346,9 +346,9 @@ internal sealed class CompositionPipeline(ProductTexts texts, AlignerFiles align
         var floors = HandFloors.Read(texts.Store, pair);
         var hand = HandFloors.AsRoutes(pair, floors, viaSlugs);
 
-        // A daughter read through one middle text has that one way to the target; where a hand floor measured it, what another
-        // text of its language would borrow is never read, and no proxy's hops are trained for it.
-        if (proposed.Written.Count == 0 && proposed.Reduced.Count == 0 && viaSlugs.Count == 1 && hand.ContainsKey(Routes.Middles[0]))
+        // A daughter reaches the target through its middle texts alone; where a hand floor measured every combination of them,
+        // what another text of its language would borrow is never read, and no proxy's hops are trained for it.
+        if (proposed.Written.Count == 0 && proposed.Reduced.Count == 0 && MiddleCombinations(viaSlugs.Count).All(hand.ContainsKey))
         {
             return (Admission.Everything(minimumConfidence).With(hand).RefusingUnmeasured(refuseUnmeasured), "  by its hand floor alone");
         }
@@ -420,6 +420,12 @@ internal sealed class CompositionPipeline(ProductTexts texts, AlignerFiles align
 
         return (Admission.Borrow(measured, [.. viaSlugs], minimumConfidence, precision), report.ToString());
     }
+
+    /// <summary>Every route through the first <paramref name="count"/> middle texts alone: each one, and each of them together.</summary>
+    internal static IEnumerable<Route> MiddleCombinations(int count) =>
+        Enumerable.Range(1, (1 << Math.Min(count, Routes.Middles.Length)) - 1)
+            .Select(set => Routes.Middles.Where((_, i) => (set & (1 << i)) != 0).Aggregate(Route.None, (route, middle) => route | middle));
+
     /// <summary>
     /// A route as another composition numbers it, renumbered for this one: its middle texts are
     /// this pair's, named in another order or with one left out.
