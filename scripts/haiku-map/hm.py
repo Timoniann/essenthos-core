@@ -7,8 +7,9 @@ The Haiku mapping pilot (TSK-2059): a Ukrainian lexicon of Hebrew forms, then ma
   hm.py check    --work W --run R --from M       a second reading that corrects run M
   hm.py score    --work W --run R                precision and recall against the Codex gold
 
-Each paid step is one batch on the owner's key through scripts/claude_api.py, label haiku-map-<step>,
-all under one cap (TSK-2059).
+Each paid step is one batch on the owner's key through scripts/claude_api.py, label haiku-map-<step>; --cap
+is what the labels under --cap-prefix may spend together (RUL-0199), and nothing is sent without it.
+--lang en maps the King James Version, --lang ru the Synodal (--gold: its blind hand gold, for score).
 """
 import argparse
 import json
@@ -19,7 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import claude_api  # noqa: E402
 
 MODEL = 'claude-haiku-5-5'
-CAP_USD = 100.0        # the owner's cap for 2026-11-26, every haiku-* label together (TSK-2059; the pilot had $5)
+CAP_USD = 0.0          # --cap: what the labels under CAP_PREFIX may spend together, as the owner set it (RUL-0199)
+CAP_PREFIX = 'haiku-'  # --cap-prefix: the ledger labels that cap counts
 SENT = []             # batch ids of the first chunks, already sent (--sent)
 CHUNK = 4000           # requests per batch: a batch holds at most 256 MB, and a map request is about 30 KB
 EXAMPLES = ['Gen.4.1', 'Gen.50.2', 'Exod.20.2', 'Lev.19.18', 'Gen.11.13', 'Exod.14.1']
@@ -45,7 +47,7 @@ def jdump(path, obj):
 
 def spent_all():
     return sum(claude_api.spent(label) for label in
-               {r['label'] for r in claude_api.ledger_rows() if r['label'].startswith('haiku-')})
+               {r['label'] for r in claude_api.ledger_rows() if r['label'].startswith(CAP_PREFIX)})
 
 
 def run(requests, label):
@@ -118,6 +120,8 @@ def pilot(a):
     """The verses of a pilot (<pilot>.json, a list of ids) and the examples; --pilot all: every verse."""
     ids = None if a.pilot == 'all' else set(json.loads((a.work / f'{a.pilot}.json').read_text(encoding='utf-8'))) | set(EXAMPLES)
     out = [with_lamed(v) if v.get('gold') is not None else v for v in load(a.work) if ids is None or v['id'] in ids]
+    if LANG == 'ru':
+        return ru_verses(out)
     if LANG == 'en':
         gold = EXAMPLE_GOLD_EN_NT if NT else EXAMPLE_GOLD_EN
         for v in out:
@@ -331,6 +335,112 @@ EXAMPLE_GOLD_EN_NT = {
                   [22, 21], [23, 21], [24, 23], [25, 24], [26, 24], [27, 24], [28, 27], [29, 26], [30, 28]],
 }
 
+# Russian: the Synodal against BHSA and Nestle 1904 (--lang ru; guide linking-conventions, hand-review/RUSV/text.json).
+# The edition prints words of its own or from the Septuagint in square brackets; prepare.py --supplied marks them.
+GOLD = None
+RULES_RU = """<rules>
+A link says which Hebrew word(s) a Russian word renders, in this verse, at this occurrence.
+
+1. Every Russian word gets the Hebrew word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Hebrew.
+2. A word marked "(bracketed)" is printed in square brackets in the Synodal: the translators added it or took it from the Greek Septuagint, and it stays unlinked ("h": []). So do words and clauses the Synodal has from the Septuagint where the Hebrew has nothing, and words of a neighbouring verse where the Synodal divides verses its own way.
+3. Prefixes are words of their own. A Russian preposition or conjunction goes on the prefix of its own kind, the noun on the noun: «В начале» → «В» = בְּ, «начале» = רֵאשִׁית. «и», «а», «но» = וְ; «к», «для» = לְ; «в», «во», «на» = בְּ; «как» = כְּ; «из», «от», «нежели», «чем» = מִן.
+4. The article הַ, an elided article [артикль] and the object marker אֵת (H853) are never the target of any Russian word. A suffixed אֹתוֹ, אֹתָם carries a pronoun: «его», «их» go on it. אֵת meaning "with" is a preposition: «от Господа» for אֶת יְהוָה → «от» = אֶת.
+5. A possessive or object pronoun goes on the word that carries the suffix: «жену свою» → both = אִשְׁתּוֹ; «отца его» → both = אָבִיו; «вывел тебя» → both = הוֹצֵאתִיךָ. «свой» agrees with any person.
+6. Words Russian needs for what one Hebrew form carries go on that form: a subject pronoun of the verb ending («она зачала» → both = תַּהַר), an auxiliary or a particle of wish or command («будешь любить» → both = אָהַבְתָּ; «да будет» → both = יְהִי; «пусть придет» → both on the verb). When the Hebrew writes the pronoun as a word (אֲנִי, אָנֹכִי, אַתָּה, הוּא), the Russian pronoun goes on that word.
+7. A Russian case ending may render a prefix or a preposition: «Господу» for לַ + יְהוָה → «Господу» = both; «Моисею» for אֶל מֹשֶׁה → «Моисею» = both.
+8. Each noun of a construct chain renders its own noun («сыны Израилевы» for בְּנֵי יִשְׂרָאֵל: «сыны» = בְּנֵי, «Израилевы» = יִשְׂרָאֵל); an adjective made from a noun goes on that noun («земли Египетской» for אֶרֶץ מִצְרַיִם: «Египетской» = מִצְרַיִם; «горою святою Моею» for הַר קָדְשִׁי: «святою», «Моею» = קָדְשִׁי).
+9. Repeated words (וְ, a preposition, a name): take the occurrence in the same clause and order, never a neighbour.
+10. «Господь» renders יְהוָה and «Бог» אֱלֹהִים; «Господь Бог» for יְהוָה אֱלֹהִים word for word; «Иегова» renders יְהוָה. In אֲדֹנָי יְהוִה («Владыка Господь», «Господь Бог») the first word renders אֲדֹנָי and the second יְהוִה. A name renders the same name.
+11. Two forms of one verb side by side (an infinitive absolute and its finite verb, מוֹת תָּמוּת): «смертью умрешь» → «смертью» = מוֹת, «умрешь» = תָּמוּת. The Russian verb and its helpers («будешь», «да») go on the finite form; only a word of its own for the emphasis («непременно», «смертью») goes on the infinitive.
+12. A number word goes on the number; a compound number whole to whole: «одиннадцать» for אַחַד עָשָׂר = both words; «двенадцать» for שְׁנֵים עָשָׂר = both. Age: «тридцати лет» for בֶּן שְׁלֹשִׁים שָׁנָה → «тридцати» = שְׁלֹשִׁים, «лет» = שָׁנָה; a word of its own for בֶּן goes on בֶּן.
+13. Map by intent: when Russian says in several words what one Hebrew word carries, every one of those words goes on it: «после того как» = אַחֲרֵי; «потом» = אַחֲרֵי + כֵן; «где» = אֲשֶׁר + שָׁם; an idiom whole to whole. A relative «который», «что», «кто» for a participle goes on the participle («который ходит» = הֹלֵךְ). A copula «есть», «был», «будет» supplied where the Hebrew has no verb goes on the predicate («кто был с ним» → «был» = עִמּוֹ).
+14. An infinitive with לְ: the Russian verb goes on both («говоря» for לֵאמֹר = לֵ + אמֹר; «бальзамировать» = לַ + חֲנֹט). A separate «чтобы» goes on the לְ.
+15. A noun or verb never goes on a bare prefix alone. A prefix with no Russian preposition of its own goes with its noun, the case doing its work («дня» for בַּ + יּוֹם = both).
+16. Words with nothing in the Hebrew stay unlinked: a subject noun the translator names where the Hebrew has only the verb's person («священник принесет» for יָבִיא: «священник» = []); a demonstrative «тот», «сей», «этот» standing for the Hebrew article before a noun («того дня» for הַיּוֹם: «того» = []); an «и» the translator adds. But a pronoun that stands for the verb's person is the verb's own subject and goes on the verb: «И он сказал» for וַיֹּאמֶר → «он» = יֹּאמֶר; «тот», «сей», «этот» for a written זֶה, הוּא go on those words.
+17. «и», «а», «но», «да» go on the וְ they render; «и ... также», «а также» for one וְ: both words go on the וְ.
+18. A Russian preposition the translator supplies for a Hebrew noun of place, time or manner that stands without a prefix (the noun alone means to/in/at) goes on that noun: «пошел в пустыню» for הַמִּדְבָּרָה → «в» and «пустыню» = מִּדְבָּרָה; «в тот день» for הַיּוֹם → «в», «день» = יּוֹם.
+19. A phrase that renders one Hebrew verb goes whole on that verb: «не имей злобы на» for לֹא תִטֹּר → «не» = לֹא, «имей», «злобы», «на» = תִטֹּר. Only a word with its own Hebrew word goes elsewhere.
+20. Where the Synodal renders a Hebrew word after the Septuagint's reading, that word is still its counterpart when the meaning corresponds.
+21. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Hebrew word is right, give "h": [] rather than a guess.
+</rules>"""
+# The examples' gold for the Synodal, made by hand from the verses (2026-11-27).
+EXAMPLE_GOLD_RU = {
+    'Gen.4.1': [[1, 3], [2, 4], [3, 6], [4, 7], [5, 7], [6, 8], [7, 9], [8, 9], [9, 10], [10, 11], [11, 13], [12, 14],
+                [13, 15], [14, 16], [15, 16], [16, 17], [17, 18], [18, 19]],
+    'Gen.50.2': [[1, 1], [2, 2], [3, 3], [4, 5], [5, 5], [6, 8], [7, 9], [7, 10], [8, 12], [9, 12], [10, 13], [11, 16],
+                 [12, 14], [13, 18]],
+    'Exod.20.2': [[1, 1], [2, 2], [3, 3], [4, 3], [5, 4], [6, 5], [7, 5], [8, 6], [9, 7], [10, 8], [11, 9], [12, 10],
+                  [13, 11]],
+    'Lev.19.18': [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 5], [7, 5], [8, 7], [9, 8], [10, 8], [11, 9], [12, 10],
+                  [13, 11], [13, 12], [14, 12], [15, 13], [16, 13], [17, 13], [18, 14],
+                  [19, 15]],
+    'Gen.11.13': [[1, 4], [2, 5], [3, 7], [4, 3], [5, 2], [6, 11], [6, 12], [7, 8], [8, 9], [8, 13], [9, 14], [10, 15],
+                  [11, 16], [12, 17], [13, 18]],
+    'Exod.14.1': [[1, 1], [2, 2], [3, 3], [4, 4], [4, 5], [5, 6], [5, 7]],
+}
+RULES_RU_NT = """<rules>
+A link says which Greek word(s) a Russian word renders, in this verse, at this occurrence.
+
+1. Every Russian word gets the Greek word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Greek.
+2. A word marked "(bracketed)" is printed in square brackets in the Synodal: the translators added it, and it stays unlinked ("h": []).
+3. The Synodal follows the Received Text; the Greek shown is Nestle 1904. A Russian word rendering a Greek word Nestle does not print stays unlinked and never goes on another Nestle word: «Своего» in «Сына Своего Единородного» for τὸν Υἱὸν τὸν μονογενῆ = []; «и» before a verb where Nestle has no καί = [].
+4. The article ὁ ἡ τό only marking a noun is never a target. Where it stands as a pronoun (ὁ δέ, οἱ δέ, ἡ δέ at the head of a clause, or before a participle), the pronoun goes on it, not on the verb or on καί: «Он же сказал» for ὁ δὲ … εἶπεν → «Он» = ὁ, «же» = δέ; «всякий, кто верует» for πᾶς ὁ πιστεύων → «кто» = ὁ; «тех, которые» for τούς before a participle → «тех» = τούς.
+5. A participle: the Russian verb, participle or gerund goes on it, and a relative «который», «что», «кто» or a «когда» that renders it goes on it too when no article carries it («словом, исходящим» for ῥήματι ἐκπορευομένῳ → «исходящим» = ἐκπορευομένῳ; «в ответ» for ἀποκριθείς → both words).
+6. Words Russian needs for what one Greek form carries go on that form: a subject pronoun of the verb ending («ты наречешь» for καλέσεις → both), an auxiliary («будет жить» for ζήσεται → both). When the Greek writes the pronoun (ἐγώ, σύ, αὐτός), the Russian pronoun goes on that word.
+7. A case may stand for a preposition. A Russian preposition the translator supplies for a Greek case goes, with its noun, on the Greek noun. A Greek preposition that the Russian renders only by the case of its noun or pronoun goes on that word with the noun or pronoun («сказал ему» for εἶπεν πρὸς αὐτόν → «ему» = πρός + αὐτόν; «хлебом» for ἐπ᾽ ἄρτῳ → both). A Greek preposition goes on the Russian preposition that renders it.
+8. A genitive pronoun μου, σου, αὐτοῦ, αὐτῶν renders the possessive («молитва твоя» → «твоя» = σου); take its own occurrence. «Свой» for a Greek αὐτοῦ goes on it; «свой» added with no Greek word stays unlinked.
+9. καί and δέ go on «и», «а», «но», «же», «да» that render them («Ангел же» for ὁ … ἄγγελος … δέ: «же» = δέ); an emphatic «же» the Greek does not have stays unlinked. γάρ = «ибо», «потому что», «ведь»; οὖν = «итак», «потому».
+10. «не» goes on οὐ, μή; one «не» for οὐ μή goes on both. οὐδέ, μηδέ («и не», «ни», «также не») take all the Russian words that render them; a «то» opening the main clause after «если», «когда» stays unlinked.
+11. Repeated words (καί, the article, αὐτοῦ, a name): take the occurrence in the same clause and order, never a neighbour.
+12. Names render the same person. A name the translator supplies where the Greek has only the verb's person («сказал Иисус» for εἶπεν) stays unlinked; a pronoun for the verb's person («сказал он» for εἶπεν) goes on the verb. «Господь» renders κύριος, «Бог» θεός.
+13. «быть» rendering a written εἰμί, γίνομαι goes on it. A copula «есть» the translator supplies goes on the predicate.
+14. Map by intent: when Russian says in several words what one Greek word carries, every one of those words goes on it («в ответ» for ἀποκριθείς; «не имел детей» for ἄτεκνος → all); an idiom whole to whole.
+15. A number word goes on the number; a compound number whole to whole.
+16. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Greek word is right, give "h": [] rather than a guess.
+</rules>"""
+EXAMPLE_GOLD_RU_NT = {
+    'Matt.1.2': [[1, 1], [2, 2], [3, 4], [4, 5], [5, 7], [6, 9], [7, 10], [8, 12], [9, 14], [10, 15], [11, 17], [12, 18]],
+    'Matt.4.4': [[1, 1], [2, 2], [3, 4], [5, 3], [6, 3], [7, 5], [8, 6], [9, 7], [9, 8], [10, 9], [11, 10], [12, 10],
+                 [13, 12], [14, 13], [15, 15], [16, 14], [16, 16], [17, 17], [18, 18], [19, 19], [20, 20]],
+    'John.11.35': [[1, 3], [2, 1]],
+    'John.3.16': [[1, 2], [2, 1], [3, 3], [4, 5], [5, 7], [6, 8], [7, 13], [8, 10], [10, 12], [11, 14], [12, 15],
+                  [13, 17], [14, 18], [15, 19], [16, 20], [17, 21], [18, 22], [19, 23], [20, 24], [21, 25]],
+    'Mark.1.4': [[1, 1], [2, 2], [3, 4], [4, 5], [5, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13]],
+    'Luke.1.13': [[1, 6], [2, 2], [3, 1], [4, 3], [4, 4], [5, 7], [6, 8], [7, 9], [8, 10], [9, 11], [10, 13], [11, 14],
+                  [12, 15], [13, 17], [14, 18], [15, 19], [16, 20], [17, 22], [18, 21], [19, 23], [20, 24], [21, 27],
+                  [22, 26], [23, 28]],
+}
+
+
+def ru_verses(verses):
+    """The examples take their hand gold; with --gold the verses of a blind hand gold take its pairs and unsure words."""
+    hand = json.loads(GOLD.read_text(encoding='utf-8')) if GOLD else {}
+    examples = EXAMPLE_GOLD_RU_NT if NT else EXAMPLE_GOLD_RU
+    for v in verses:
+        if v['id'] in examples:
+            v['gold'] = [list(x) for x in examples[v['id']]]
+        elif v['id'] in hand:
+            v['gold'] = [list(x) for x in hand[v['id']]['pairs']]
+            v['unsure'] = list(hand[v['id']].get('unsure', ()))
+    return verses
+
+
+def russian_block(v):
+    return '<russian>\n' + '\n'.join(f'{u["p"]} {u["w"]}' + (' (bracketed)' if u.get('s') else '')
+                                     for u in v['uk']) + '\n</russian>'
+
+
+def russian_system(s):
+    s = (s.replace(RULES, RULES_RU_NT if NT else RULES_RU)
+          .replace("a verse of Ivan Ohienko's Ukrainian Bible", "a verse of the Russian Synodal Bible")
+          .replace('Ukrainian', 'Russian'))
+    if NT:
+        s = (s.replace("the Hebrew original (BHSA)", "the Greek original (Nestle 1904)")
+              .replace("its suffix pronouns and the verb's subject included", "its case and the verb's subject included")
+              .replace('Hebrew', 'Greek'))
+    return s
+
+
 MAP_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['m'],
               'properties': {'m': {'type': 'array', 'items': {
                   'type': 'object', 'additionalProperties': False, 'required': ['u', 'h', 'c'],
@@ -376,6 +486,8 @@ def hebrew_block(v, lexicon, grammar):
 
 
 def ukrainian_block(v):
+    if LANG == 'ru':
+        return russian_block(v)
     if LANG == 'en':
         return '<english>\n' + '\n'.join(f'{u["p"]} {u["w"]}' + (' (italic)' if u.get('s') else '')
                                          for u in v['uk']) + '\n</english>'
@@ -425,6 +537,8 @@ Answer with the JSON only: every Ukrainian word once, in order, as {answer_shape
 def system_for(verses, lexicon, grammar):
     """map_system, for the New Testament with the Greek rules and wording."""
     s = map_system(verses, lexicon, grammar)
+    if LANG == 'ru':
+        return russian_system(s)
     if LANG == 'en':
         s = (s.replace(RULES, RULES_EN_NT if NT else RULES_EN)
               .replace("a verse of Ivan Ohienko's Ukrainian Bible", "a verse of the King James Version")
@@ -567,7 +681,7 @@ def cmd_score(a):
             fn += len(gold)
             continue
         heb = {h['p']: h for h in v['heb']}
-        uk_pos = {x['p'] for x in v['uk']}
+        uk_pos = {x['p'] for x in v['uk']} - set(v.get('unsure', ()))   # a hand gold's unsure words are not scored
         pred, conf = set(), {}
         for m in ans['m']:
             for h in m['h']:
@@ -618,15 +732,18 @@ def main():
     ap.add_argument('--blind', action='store_true', help='escalate: hide the draft for the unsure words')
     ap.add_argument('--model', default=SONNET, help='escalate: the model that decides the unsure words')
     ap.add_argument('--testament', choices=('ot', 'nt'), default='ot')
-    ap.add_argument('--lang', choices=('uk', 'en'), default='uk', help='en: the King James Version')
+    ap.add_argument('--lang', choices=('uk', 'en', 'ru'), default='uk', help='en: the King James Version; ru: the Synodal')
+    ap.add_argument('--gold', type=Path, help='ru: a hand gold {verse: {"pairs": [[u, h], ...], "unsure": [u, ...]}}')
+    ap.add_argument('--cap', type=float, default=0.0, help='USD the labels under --cap-prefix may spend together')
+    ap.add_argument('--cap-prefix', default='haiku-')
     ap.add_argument('--sent', default='', help='comma-separated batch ids already sent for the first chunks')
     a = ap.parse_args()
     global ECHO, BLIND, NT
     ECHO, BLIND, NT = a.echo, a.blind, a.testament == 'nt'
     if NT:
         EXAMPLES[:] = EXAMPLES_NT
-    global LANG
-    LANG = a.lang
+    global LANG, GOLD, CAP_USD, CAP_PREFIX
+    LANG, GOLD, CAP_USD, CAP_PREFIX = a.lang, a.gold, a.cap, a.cap_prefix
     SENT[:] = [x for x in a.sent.split(',') if x]
     {'pick': cmd_pick, 'lexicon': cmd_lexicon, 'map': cmd_map, 'check': cmd_check, 'escalate': cmd_escalate, 'score': cmd_score}[a.cmd](a)
 
