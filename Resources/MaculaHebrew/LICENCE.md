@@ -64,8 +64,21 @@ Into `word_parsing`, one row per BHSA word a morph was placed on:
 | `lemma` | of the main morph |
 | `lang` | Hebrew or Aramaic, so a reader is told which |
 
+Into the key of the form dictionaries (`form_meaning`, `form_occurrence`; `Resources/Essenthos/lexicon/forms.tsv`),
+read and never stored or served:
+
+| column | why |
+|---|---|
+| `pos`, `type`, `stem`, `person`, `gender`, `number`, `state`, `morph` | the grammar of a BHSA word in words (`verb qatal qal 3msg`), as `scripts/haiku-map/prepare.py` described each form to the language model that wrote the dictionaries |
+| `gloss`, `english` | the English gloss in the same description (Cherith Glosses, Andi Wu, CC BY 4.0) |
+| `text` | to give each morph to its BHSA word by consonants, as the script did |
+
+The key finds the meaning the model wrote for that form; the meaning is served, the key and the gloss
+in it are not. The dictionaries were written from these descriptions, so MACULA Hebrew and the Cherith
+Glosses are credited on them (dataset `form-meaning`).
+
 Left: `subjref` (the subject of a verb's clause; a translation's words for the verb include the verb
-itself and its object, the reason it is left on the Greek too), `frame`, `stem`, `morph`, `greek`,
+itself and its object, the reason it is left on the Greek too), `frame`, `greek`,
 `greekstrong`, `strongnumberx`, `transliteration`, `extends`, and everything named not loaded above.
 
 ## The join to BHSA, and it is checked rather than claimed

@@ -2797,6 +2797,92 @@ namespace Essenthos.Core.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Essenthos.Core.Database.Entities.FormMeaning", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    b.Property<string>("De")
+                        .HasColumnType("text")
+                        .HasColumnName("de");
+
+                    b.Property<string>("El")
+                        .HasColumnType("text")
+                        .HasColumnName("el");
+
+                    b.Property<string>("En")
+                        .HasColumnType("text")
+                        .HasColumnName("en");
+
+                    b.Property<string>("Es")
+                        .HasColumnType("text")
+                        .HasColumnName("es");
+
+                    b.Property<string>("Form")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("form");
+
+                    b.Property<DateOnly>("Made")
+                        .HasColumnType("date")
+                        .HasColumnName("made");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("model");
+
+                    b.Property<string>("Ru")
+                        .HasColumnType("text")
+                        .HasColumnName("ru");
+
+                    b.Property<string>("Run")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("run");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("source");
+
+                    b.Property<string>("Uk")
+                        .HasColumnType("text")
+                        .HasColumnName("uk");
+
+                    b.HasKey("Id")
+                        .HasName("pk_form_meaning");
+
+                    b.ToTable("form_meaning", null, t =>
+                        {
+                            t.HasComment("What a written form of BHSA or Nestle 1904 (its spelling, MACULA's parsing and gloss) means in Ukrainian, English, Russian, German, Spanish and, for a Hebrew form, Koine Greek, as a language model rendered it once for every place the form stands. A machine rendering of the form, not of the word in its verse.");
+
+                            t.HasCheckConstraint("ck_form_meaning_says_something", "coalesce(uk, en, ru, de, es, el) IS NOT NULL");
+
+                            t.HasCheckConstraint("ck_form_meaning_source_not_empty", "length(btrim(\"source\")) > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Essenthos.Core.Database.Entities.FormOccurrence", b =>
+                {
+                    b.Property<long>("WordId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("word_id");
+
+                    b.Property<int>("FormId")
+                        .HasColumnType("integer")
+                        .HasColumnName("form_id");
+
+                    b.HasKey("WordId")
+                        .HasName("pk_form_occurrence");
+
+                    b.ToTable("form_occurrence", null, t =>
+                        {
+                            t.HasComment("Which form of form_meaning each word of BHSA and Nestle 1904 is: a word is an occurrence of its form.");
+                        });
+                });
+
             modelBuilder.Entity("Essenthos.Core.Database.Entities.GeezLexiconEntry", b =>
                 {
                     b.Property<int>("Id")
@@ -7903,6 +7989,18 @@ namespace Essenthos.Core.Migrations
                     b.Navigation("From");
 
                     b.Navigation("To");
+                });
+
+            modelBuilder.Entity("Essenthos.Core.Database.Entities.FormOccurrence", b =>
+                {
+                    b.HasOne("Essenthos.Core.Database.Entities.Word", "Word")
+                        .WithMany()
+                        .HasForeignKey("WordId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_form_occurrence_word_word_id");
+
+                    b.Navigation("Word");
                 });
 
             modelBuilder.Entity("Essenthos.Core.Database.Entities.GeezWordGloss", b =>

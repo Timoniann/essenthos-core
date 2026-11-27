@@ -40,3 +40,25 @@ Not Strong's and not a translation of him. The entries of the six prefixes BHSA 
 Open Hebrew Bible (H9000 וְ, H9003 בְּ, H9004 כְּ, H9005 לְ, H9008 הֲ, H9009 הַ), which Strong's dictionary has no entry
 for: short grammar notes in English, Ukrainian, German and Spanish, written for this project by a language model
 (claude-opus-5-5, 2026-11-18), as every row's `source` says. This project's own work.
+
+## The form dictionaries (`uk.json`, `en.json`, `ru.json`, `de.json`, `es.json`, `el.json`, `greek-*.json`)
+
+Not Strong's either, and not a translation of anybody's text. What each written form of the Hebrew Bible (BHSA) and
+of the Greek New Testament (Nestle 1904) means in Ukrainian, English, Russian, German, Spanish and, for a Hebrew form,
+Koine Greek, written by a language model (claude-haiku-5-5, Anthropic) on 2026-11-26 in batches on the owner's key
+(TSK-2061), by `scripts/haiku-map/lexicon.py`. `forms.tsv` names each file, its original, language, model, day and
+run; the run is archived under `generation/model-links-haiku-2026-11-26-v1/lexicon`. The files are model output and
+stay out of git; the disk and the backup keep them.
+
+- **Keyed by** the form as BHSA or Nestle spells it (or MACULA Greek's normalised spelling), its grammar in words and
+  its English gloss, as `scripts/haiku-map/prepare.py` described the form to the model. The descriptions are made from
+  **MACULA Hebrew** and **MACULA Greek Linguistic Datasets** (© 2022-2024 Biblica, Inc., CC BY 4.0), whose glosses
+  are **Andi Wu's Cherith Glosses** (CC BY 4.0) and, for the Greek, the **Berean Interlinear**'s (public domain);
+  the Hebrew grammar is the **Open Scriptures Hebrew Bible**'s (CC BY 4.0). BHSA's own gloss (CC BY-NC 4.0) stands in
+  where MACULA could not be joined to a word. Nothing of those descriptions is served; the key only finds the meaning.
+- **Form-level, not contextual.** One meaning per form wherever it stands; a form with two parsings or two glosses is
+  two keys. The Hebrew was read by eye on a pilot of 200 forms a language before the whole run; no entry was checked
+  one by one.
+- **What a reader is owed.** The word card shows a meaning under the gloss as a machine rendering of the form, with
+  the model and the day, never in place of the gloss or the dictionary entry. This project's own work, under
+  CC BY-NC 4.0 (dataset `form-meaning`), crediting MACULA as above.
