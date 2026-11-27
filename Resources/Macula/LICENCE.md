@@ -110,6 +110,14 @@ Taken, into `word_referent` rows (one per word referred to, both ends Nestle 190
 |---|---|
 | `referent` | which word a pronoun, a relative or an article standing for a person refers back to; the reader shows the record that word names |
 
+Read into the key of the form dictionaries (`form_meaning`, `form_occurrence`;
+`Resources/Essenthos/lexicon/forms.tsv`), and never stored or served: `normalized`, the features above
+in words (`verb aorist active indicative 3sg`), and the gloss, `gloss` (the Berean Interlinear, public
+domain) or else `english` (Cherith Glosses for the Greek New Testament, Andi Wu, CC BY 4.0), as
+`scripts/haiku-map/prepare.py` described each Nestle form to the language model that wrote the
+dictionaries. The meaning the model wrote is served; the key and the gloss in it are not. MACULA Greek
+is credited on the dictionaries (dataset `form-meaning`).
+
 Left where it is, each for a reason and each worth its own piece of work rather than a column
 smuggled in beside a morphology:
 

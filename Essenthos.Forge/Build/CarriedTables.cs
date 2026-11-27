@@ -74,6 +74,8 @@ internal static class CarriedTables
         Plain("lexicon_article", "id:int, dictionary, strong_number, ordinal:int, entry, headword, status, body, source"),
         Plain("strong_counterpart", "hebrew, greek, septuagint:int, greek_words:int, hebrew_linked:int, greek_linked:int, stated:int, dictionary, statement",
             order: "hebrew, greek"),
+        Plain("form_meaning", "id:int, form, uk, en, ru, de, es, el, model, run, made:date, source"),
+        Plain("form_occurrence", "word_id:bigint, form_id:int", order: "word_id"),
     ];
 
     public static IReadOnlyList<string> Tables => [.. All.Select(c => c.Table).Distinct()];

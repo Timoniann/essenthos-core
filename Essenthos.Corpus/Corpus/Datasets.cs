@@ -857,7 +857,8 @@ public static class Datasets
             + "of each word's part of speech. It is made over the Westminster Leningrad Codex, the same "
             + "manuscript BHSA prints, and placed on BHSA's words by their letters. The morphology under "
             + "it is the Open Scriptures Hebrew Bible's. The word senses of the Semantic Dictionary of "
-            + "Biblical Hebrew and the glossing layers bound into the same repository are not taken.",
+            + "Biblical Hebrew are not taken, nor are the glossing layers bound into the same repository, "
+            + "but as the description of a form from which this project's form dictionaries were made.",
             "MACULA Hebrew Linguistic Datasets", Parsings: true,
             Citation: "MACULA Hebrew Linguistic Datasets, available at "
                 + "https://github.com/Clear-Bible/macula-hebrew/",
@@ -1088,6 +1089,25 @@ public static class Datasets
             Sources.GeezGlossPrefix,
             Obliges: "Attribution, non-commercial use only, and ShareAlike, as Dillmann's lexicon it names its "
                 + "dictionary forms by."),
+
+        // What each written form of the originals means, rendered by a language model from the form's spelling and MACULA's
+        // parsing and gloss: this project's own work, under the licence the owner set for all of it. MACULA's terms ask only
+        // for attribution, given below.
+        new("form-meaning", "The meaning of each Hebrew and Greek word form",
+            "this project; rendered by a language model (Claude Haiku 5.5, Anthropic) on 26 November 2026",
+            "CC BY-NC 4.0",
+            "https://creativecommons.org/licenses/by-nc/4.0/",
+            "https://essenthos.org",
+            "What each written form of the Hebrew Bible (BHSA) and of the Greek New Testament (Nestle 1904) means in "
+            + "Ukrainian, English, Russian, German and Spanish, and a Hebrew form in Koine Greek: the meaning, the person a "
+            + "verb's ending carries, a pronoun suffix, the number. Each form, as it is spelled and as MACULA parses and "
+            + "glosses it, was rendered once for every place it stands, not read in its verse, and a word's card shows it "
+            + "as a machine rendering of the form. The Hebrew was read by eye on 200 forms a language first; nothing was checked form by form. "
+            + "Each form was described to the model by MACULA's parsing and English gloss: MACULA Hebrew and MACULA Greek "
+            + "Linguistic Datasets, © 2022-2024 Biblica, Inc., CC BY 4.0 (https://github.com/Clear-Bible/macula-hebrew/, "
+            + "https://github.com/Clear-Bible/macula-greek/), with Andi Wu's Cherith Glosses (CC BY 4.0) and, for the Greek, "
+            + "the Berean Interlinear's glosses (public domain).",
+            Sources.FormMeaningPrefix, Glossary: true, OwnWork: true),
 
         // The links an EVIDENTIA run proposed and a reviewer accepted: this project's own work, under the
         // one licence the owner set for all of it (2026-10-29). UDPipe's analysis is evidence the rules

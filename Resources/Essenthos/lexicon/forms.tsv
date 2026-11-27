@@ -1,0 +1,18 @@
+# product    Essenthos/lexicon/forms.tsv
+# producer   by hand
+# The form dictionaries a language model wrote (TSK-2061): what each written form of BHSA or Nestle 1904 means, one JSON
+#   object per original and language under Resources/Essenthos/lexicon/, keyed by form, grammar and English gloss as
+#   scripts/haiku-map/prepare.py keyed them. Model output, kept on disk and in the backup, not in git. forge build reads them
+#   into form_meaning and form_occurrence; a language is one of uk en ru de es el, and an original's files come from one run.
+file	original	language	model	made	run
+uk.json	BHSA	uk	claude-haiku-5-5	2026-11-26	model-links-haiku-2026-11-26-v1
+en.json	BHSA	en	claude-haiku-5-5	2026-11-26	model-links-haiku-2026-11-26-v1
+ru.json	BHSA	ru	claude-haiku-5-5	2026-11-26	model-links-haiku-2026-11-26-v1
+de.json	BHSA	de	claude-haiku-5-5	2026-11-26	model-links-haiku-2026-11-26-v1
+es.json	BHSA	es	claude-haiku-5-5	2026-11-26	model-links-haiku-2026-11-26-v1
+el.json	BHSA	el	claude-haiku-5-5	2026-11-26	model-links-haiku-2026-11-26-v1
+greek-uk.json	NESTLE1904	uk	claude-haiku-5-5	2026-11-26	model-links-haiku-2026-11-26-v1
+greek-en.json	NESTLE1904	en	claude-haiku-5-5	2026-11-26	model-links-haiku-2026-11-26-v1
+greek-ru.json	NESTLE1904	ru	claude-haiku-5-5	2026-11-26	model-links-haiku-2026-11-26-v1
+greek-de.json	NESTLE1904	de	claude-haiku-5-5	2026-11-26	model-links-haiku-2026-11-26-v1
+greek-es.json	NESTLE1904	es	claude-haiku-5-5	2026-11-26	model-links-haiku-2026-11-26-v1

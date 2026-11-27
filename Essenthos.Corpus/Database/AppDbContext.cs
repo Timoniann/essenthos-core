@@ -199,6 +199,12 @@ public class AppDbContext : DbContext
     /// <summary>What a Ge'ez word means where it stands, as a language model read it beside the Greek.</summary>
     public DbSet<GeezWordGloss> GeezWordGlosses { get; set; } = null!;
 
+    /// <summary>What each written form of the originals means in the reader's language, as a language model rendered it.</summary>
+    public DbSet<FormMeaning> FormMeanings { get; set; } = null!;
+
+    /// <summary>The form of <see cref="FormMeanings"/> each word of BHSA and Nestle 1904 is.</summary>
+    public DbSet<FormOccurrence> FormOccurrences { get; set; } = null!;
+
     /// <summary>What a commentary wrote, each comment over the span of the text it was written on.</summary>
     public DbSet<CommentaryEntry> CommentaryEntries { get; set; } = null!;
 
@@ -1266,6 +1272,29 @@ public class AppDbContext : DbContext
                     + "English translation beside it: lemma, sense, the line under the word, the Greek words it renders. "
                     + "Nobody checked a row; the reader is told it is a model's reading.");
             });
+        });
+
+        modelBuilder.Entity<FormMeaning>(entity =>
+        {
+            entity.ToTable("form_meaning", table =>
+            {
+                table.HasCheckConstraint("ck_form_meaning_source_not_empty", "length(btrim(\"source\")) > 0");
+                table.HasCheckConstraint("ck_form_meaning_says_something", "coalesce(uk, en, ru, de, es, el) IS NOT NULL");
+                table.HasComment(
+                    "What a written form of BHSA or Nestle 1904 (its spelling, MACULA's parsing and gloss) means in Ukrainian, "
+                    + "English, Russian, German, Spanish and, for a Hebrew form, Koine Greek, as a language model rendered it "
+                    + "once for every place the form stands. A machine rendering of the form, not of the word in its verse.");
+            });
+        });
+
+        modelBuilder.Entity<FormOccurrence>(entity =>
+        {
+            entity.HasOne(w => w.Word)
+                .WithMany()
+                .HasForeignKey(w => w.WordId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.ToTable("form_occurrence", table => table.HasComment("Which form of form_meaning each word of BHSA and Nestle 1904 is: a word is an occurrence of its form."));
         });
 
         modelBuilder.Entity<LexiconGloss>(entity =>

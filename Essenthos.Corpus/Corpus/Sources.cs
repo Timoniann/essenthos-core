@@ -234,6 +234,9 @@ internal static class Sources
     /// <summary>What every row of the Ge'ez words read in context by a model begins with; the run and model follow.</summary>
     public const string GeezGlossPrefix = "Ge'ez words read in context by a language model for Essenthos";
 
+    /// <summary>What every row of the form dictionaries begins with; the model, run, day and the morphology it was keyed by follow.</summary>
+    public const string FormMeaningPrefix = "Word forms of the originals rendered by a language model for Essenthos";
+
     /// <summary>The King James, the Russian Synodal and the Ohienko Ukrainian, as bible4u spells them.</summary>
     public const string KingJamesSlug = "KJV";
 

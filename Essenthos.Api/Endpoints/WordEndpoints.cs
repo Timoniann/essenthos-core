@@ -1,7 +1,9 @@
-﻿using Essenthos.Core.Corpus;
-﻿using System.Text.Json;
+﻿using System.Globalization;
+using Essenthos.Core.Corpus;
+using System.Text.Json;
 using Essenthos.Core.Database;
 using Essenthos.Core.Database.Entities.Enums;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Essenthos.Core.Endpoints;
@@ -37,6 +39,7 @@ internal static class WordEndpoints
         routes.MapGet("/words/{corpus}/{id:long}", async (
             string corpus,
             long id,
+            [FromQuery] string? language,
             AppDbContext db,
             ICanonIndex canon,
             CancellationToken cancellationToken) =>
@@ -83,10 +86,11 @@ internal static class WordEndpoints
                 .Distinct()
                 .ToList();
 
-            if (text.Id is var _ && await db.Texts
-                    .Where(t => t.Id == text.Id)
-                    .Select(t => t.Kind)
-                    .FirstAsync(cancellationToken) != TextKind.Translation)
+            var original = await db.Texts
+                .Where(t => t.Id == text.Id)
+                .Select(t => t.Kind)
+                .FirstAsync(cancellationToken) != TextKind.Translation;
+            if (original)
             {
                 witnesses.Insert(0, id);
             }
@@ -113,6 +117,7 @@ internal static class WordEndpoints
                     entry.TwotReference, false, stated);
 
             var supplied = await Supplied(db, id, cancellationToken);
+            var form = original ? await FormMeaningOf(db, id, language, cancellationToken) : null;
 
             var syntax = await Syntax(db, id, cancellationToken);
             var named = await Annotations.AllOf(db, id, cancellationToken);
@@ -143,8 +148,40 @@ internal static class WordEndpoints
                 syntax)
             {
                 Entities = named,
+                FormMeaning = form,
             });
         });
+    }
+
+    /// <summary>The column of <c>form_meaning</c> a language code of the API reads; null for a language it has none in.</summary>
+    private static Func<Database.Entities.FormMeaning, string?>? FormLanguage(string? language) => language switch
+    {
+        "ukr" => m => m.Uk,
+        "eng" => m => m.En,
+        "rus" => m => m.Ru,
+        "deu" => m => m.De,
+        "spa" => m => m.Es,
+        "ell" => m => m.El,
+        _ => null,
+    };
+
+    /// <summary>
+    /// What the word's written form means in the language asked for, or nothing: never another language's in its place,
+    /// since a reader who cannot read that language is not helped by it, and the English gloss is on the card already.
+    /// </summary>
+    internal static async Task<FormMeaningResponse?> FormMeaningOf(AppDbContext db, long id, string? language, CancellationToken cancellationToken)
+    {
+        if (FormLanguage(language) is not { } column)
+        {
+            return null;
+        }
+
+        var form = await db.FormOccurrences.Where(f => f.WordId == id)
+            .Join(db.FormMeanings, f => f.FormId, m => m.Id, (_, m) => m)
+            .FirstOrDefaultAsync(cancellationToken);
+        return form is not null && column(form) is { } text
+            ? new FormMeaningResponse(text, language!, form.Model, form.Made.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))
+            : null;
     }
 
     /// <summary>
@@ -355,7 +392,20 @@ internal record WordDetailResponse(
     /// that names nothing. <see cref="Entity"/> stays for a client that reads one.
     /// </summary>
     public IReadOnlyList<EntityRefResponse> Entities { get; init; } = [];
+
+    /// <summary>
+    /// What this written form means in the language asked for (<c>?language=ukr</c>), as a language model rendered it
+    /// once for every place the form stands; null where none was asked for, the word is no original's, or no meaning
+    /// was made in that language.
+    /// </summary>
+    public FormMeaningResponse? FormMeaning { get; init; }
 }
+
+/// <param name="Text">The meaning: <c>(він) створив</c>.</param>
+/// <param name="Language">The language it is in, as asked.</param>
+/// <param name="Model">The model that rendered it, as its maker names it: <c>claude-haiku-5-5</c>.</param>
+/// <param name="Made">The day it was rendered, <c>2026-11-26</c>.</param>
+internal record FormMeaningResponse(string Text, string Language, string Model, string Made);
 
 /// <param name="Reference">
 /// Where this rendering stands in the shared frame, not in its own text's numbering.
