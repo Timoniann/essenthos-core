@@ -13,7 +13,7 @@ namespace Essenthos.Core.Tests.Links;
 /// </summary>
 public sealed class RedrawsTests : IDisposable
 {
-    private const string Pair = "RUSV-BHSA";
+    private const string Pair = "UBIO-BHSA";
 
     private readonly string _root = Path.Combine(Path.GetTempPath(), "essenthos-redraws", Guid.NewGuid().ToString("N"));
     private readonly ProductStore _store;
@@ -22,7 +22,7 @@ public sealed class RedrawsTests : IDisposable
     public RedrawsTests()
     {
         _store = new ProductStore(_root);
-        ProductCorpus.Text(_store, "RUSV", "rus", ProductCorpus.Genesis(["в", "начале"]));
+        ProductCorpus.Text(_store, "UBIO", "ukr", ProductCorpus.Genesis(["в", "начале"]));
         ProductCorpus.Text(_store, "BHSA", "hbo", ProductCorpus.Genesis(["בְּ", "רֵאשִׁית"]));
         var graph = Path.Combine(_root, ProductStore.EssenthosFolder, "build", "products.tsv");
         Directory.CreateDirectory(Path.GetDirectoryName(graph)!);
@@ -63,9 +63,9 @@ public sealed class RedrawsTests : IDisposable
     [Fact]
     public void A_composition_is_due_once_its_texts_words_moved()
     {
-        ProductCorpus.Text(_store, "RUSV", "rus", ProductCorpus.Genesis(["в", "начале", "сотворил"]));
+        ProductCorpus.Text(_store, "UBIO", "ukr", ProductCorpus.Genesis(["в", "начале", "сотворил"]));
 
-        Due().Should().ContainSingle().Which.Why.Should().Contain("texts/RUSV/words");
+        Due().Should().ContainSingle().Which.Why.Should().Contain("texts/UBIO/words");
     }
 
     [Fact]
@@ -105,9 +105,9 @@ public sealed class RedrawsTests : IDisposable
     }
 
     [Theory]
-    [InlineData("RUSV-BHSA\tfinal\tPRB-0001\twhy", "never draws again")]
-    [InlineData("RUSV-BHSA\tcomposed\t\twhy", "names nothing that lifts it")]
-    [InlineData("RUSV-BHSA\tcomposed\tPRB-0001\twhy\nRUSV-BHSA\tcomposed\tPRB-0002\twhy", "held twice")]
+    [InlineData("UBIO-BHSA\tfinal\tPRB-0001\twhy", "never draws again")]
+    [InlineData("UBIO-BHSA\tcomposed\t\twhy", "names nothing that lifts it")]
+    [InlineData("UBIO-BHSA\tcomposed\tPRB-0001\twhy\nUBIO-BHSA\tcomposed\tPRB-0002\twhy", "held twice")]
     public void A_hold_that_could_bind_nothing_or_never_be_lifted_stops_the_build(string lines, string message)
     {
         Holds(lines);
@@ -174,10 +174,10 @@ public sealed class RedrawsTests : IDisposable
         File.WriteAllText(path, content);
     }
 
-    /// <summary>A composition of RUSV through KJV that reads its own final and the middle text's, as a declared one does.</summary>
+    /// <summary>A composition of UBIO through KJV that reads its own final and the middle text's, as a declared one does.</summary>
     private sealed class Composition : IPairSource
     {
-        private const string Hop = "Alignments/RUSV-KJV/inputs-0123456789abcdef/alignment/pharaoh.txt";
+        private const string Hop = "Alignments/UBIO-KJV/inputs-0123456789abcdef/alignment/pharaoh.txt";
 
         /// <summary>Whether drawing it trains its hop to KJV, storing an answer it reads from then on.</summary>
         public bool Trains { get; set; }

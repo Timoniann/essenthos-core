@@ -80,7 +80,9 @@ internal sealed class ComposedSource : IPairSource
         new("ALM1911", ["RV1909", "KJV"], "NESTLE1904", Agreeing: 3),
         new("LSG1910", English, "BHSA"),
         new("LSG1910", English, "NESTLE1904"),
-        new("RUSV", English, "BHSA"),
+        // The Synodal is not composed to BHSA: its calibrated model reading states the Hebrew (TSK-2069, 95.6% of BHSA), the
+        // composition added 741 links beside it and its redraw read about 72% right (PRB-2040). Removed on the owner's word
+        // 2026-11-27; the file is archived in E:\EssenthosArchive\mapping-RUSV-BHSA-composed-2026-11-27.
         new("GRCBRENT", ["KJV"], "BHSA", Unmeasured: true),
         new("GEEZ81", ["GRCBRENT"], "BHSA", Unmeasured: true, Daughter: true),
 
