@@ -136,7 +136,7 @@ public sealed class HandFloorsTests : IDisposable
         MappingProducts.Methods(_store, Pair).Should().BeEmpty();
         HandFloors.Read(_store, "KJV-BHSA").Should().ContainSingle().Which.Name.Should().Be(HandFloors.Others,
             "without a line of its own a pair still refuses every combination");
-        HandFloors.Read(_store, "SWETE-BHSA").Should().BeEmpty("a daughter reaches its target through its middle text by design");
+        HandFloors.Read(_store, "OTTLEY-BHSA").Should().BeEmpty("a daughter reaches its target through its middle texts by design");
     }
 
     private IReadOnlyList<HandFloor> Lines(string pair, params string[] lines)
@@ -280,5 +280,34 @@ public sealed class HandFloorsTests : IDisposable
         measured.RefusingUnmeasured().Admits(lone).Should().BeFalse();
         measured.RefusingUnmeasured().Admits(agreed).Should().BeTrue("two families of readings found it");
         Admission.Everything(0.25).RefusingUnmeasured().Admits(lone).Should().BeTrue("a pair nothing measured is left as it is run");
+    }
+
+    [Fact]
+    public void A_daughter_through_two_middle_texts_is_admitted_by_its_hand_floors_alone_when_they_name_every_combination()
+    {
+        CompositionPipeline.MiddleCombinations(1).Should().Equal(Route.Composed);
+        CompositionPipeline.MiddleCombinations(2).Should().Equal(Route.Composed, Route.ComposedAgain, Route.Composed | Route.ComposedAgain);
+        var hand = HandFloors.AsRoutes("OTTLEY-BHSA",
+            [
+                HandFloors.Parse("OTTLEY-BHSA", new HandFloorRow("through swete and through grcbrent", "0.8", "0.98", "50", "49 of 50")),
+                HandFloors.Parse("OTTLEY-BHSA", new HandFloorRow("through swete", HandFloorRow.Refused, "0.6", "50", "33 of 50")),
+            ],
+            ["SWETE", "GRCBRENT"]);
+
+        CompositionPipeline.MiddleCombinations(2).All(hand.ContainsKey).Should().BeFalse("Brenton's Greek alone has no line, so proxies are read");
+        hand = HandFloors.AsRoutes("OTTLEY-BHSA",
+            [
+                HandFloors.Parse("OTTLEY-BHSA", new HandFloorRow("through swete and through grcbrent", "0.8", "0.98", "50", "49 of 50")),
+                HandFloors.Parse("OTTLEY-BHSA", new HandFloorRow("through swete", HandFloorRow.Refused, "0.6", "50", "33 of 50")),
+                HandFloors.Parse("OTTLEY-BHSA", new HandFloorRow("through grcbrent", HandFloorRow.Refused, "0.325", "40", "13 of 40")),
+            ],
+            ["SWETE", "GRCBRENT"]);
+        CompositionPipeline.MiddleCombinations(2).All(hand.ContainsKey).Should().BeTrue();
+
+        var admission = Admission.Everything(0.25).With(hand);
+        admission.Admits(new RoutedLink(1, 1, 0.85, Route.Composed | Route.ComposedAgain)).Should().BeTrue("both middle texts carry it, from 0.80");
+        admission.Admits(new RoutedLink(1, 1, 0.7, Route.Composed | Route.ComposedAgain)).Should().BeFalse();
+        admission.Admits(new RoutedLink(1, 1, 0.99, Route.Composed)).Should().BeFalse("Swete alone is refused");
+        admission.Admits(new RoutedLink(1, 1, 0.99, Route.ComposedAgain)).Should().BeFalse("Brenton's Greek alone is refused");
     }
 }
