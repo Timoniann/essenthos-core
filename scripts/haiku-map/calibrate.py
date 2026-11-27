@@ -142,10 +142,14 @@ def records(verses, stored, haiku, ruled=None):
     accepted, who, refused = ruled or ({}, {}, set())
     for v in verses:
         heb = {h['p']: h for h in v['heb']}
+        # a packet of several verses (prepare.py --septuagint) numbers its words through the packet and keeps each
+        # word's own verse and position ("v", "vp"); a packet of one verse has neither and its numbers are positions
+        where = {p: (h.get('v', v['heb_addr']), h.get('vp', p)) for p, h in heb.items()}
+        at = {a: p for p, a in where.items()}
+        hverses = {a for a, _ in where.values()}
         func = {p: h['el'] or (h['morph'] or '?').split(' ')[0] in FUNCTION_POS or h['strong'] in hm.FUNCTION
                 for p, h in heb.items()}
         ans = haiku.get(v['id'])
-        st = stored.get(v['addr'], {})
         gold = None
         if v.get('gold') is not None:
             gold = collections.defaultdict(set)
@@ -153,19 +157,20 @@ def records(verses, stored, haiku, ruled=None):
                 gold[u].add(h)
         for u in v['uk']:
             p = u['p']
+            uaddr, up = u.get('v', v['addr']), u.get('vp', p)
             hset, hc = ans.get(p, (set(), 0)) if ans else (None, 0)
-            by = st.get(p, {})
-            acc = accepted.get(v['addr'], {}).get(p)
-            manual = {pos for addr, pos in acc if addr == v['heb_addr']} if acc else set()
-            makers = sorted(who.get(v['addr'], {}).get(p, ())) if acc else []
-            outside = any(addr != v['heb_addr'] for addr, _ in by)
-            me = f"{v['addr']}.{p}"
+            by = stored.get(uaddr, {}).get(up, {})
+            acc = accepted.get(uaddr, {}).get(up)
+            manual = {at[a] for a in acc if a in at} if acc else set()
+            makers = sorted(who.get(uaddr, {}).get(up, ())) if acc else []
+            outside = any(addr not in hverses for addr, _ in by)
+            me = f"{uaddr}.{up}"
             cand = {}
-            for (addr, pos), tg in by.items():
-                if addr == v['heb_addr'] and pos in heb and (me, f'{addr}.{pos}') not in refused:
-                    cand.setdefault(pos, set()).update(tg)
+            for a, tg in by.items():
+                if a in at and (me, f'{a[0]}.{a[1]}') not in refused:
+                    cand.setdefault(at[a], set()).update(tg)
             for pos in hset or ():
-                if pos in heb and (me, f"{v['heb_addr']}.{pos}") not in refused:
+                if pos in heb and (me, f"{where[pos][0]}.{where[pos][1]}") not in refused:
                     cand.setdefault(pos, set())
             pairs = {}
             for pos, tg in cand.items():
@@ -178,7 +183,8 @@ def records(verses, stored, haiku, ruled=None):
                 pairs[pos] = (hk, ''.join(sorted(tg)), 'f' if func[pos] else 'c')
             word_sig = ('e' + str(hc) if hset is not None and not hset else 'l' if hset else 'n',
                         'st' if by else '-', 's' if u.get('s') else '-')
-            yield {'vid': v['id'], 'addr': v['addr'], 'oaddr': v['heb_addr'], 'u': p, 'w': u['w'],
+            yield {'vid': v['id'], 'addr': v['addr'], 'oaddr': v['heb_addr'], 'u': p, 'w': u['w'], 'from': me,
+                   'to': {pos: f'{a}.{q}' for pos, (a, q) in where.items()},
                    'pairs': pairs, 'manual': manual if acc else None, 'makers': makers, 'outside': outside,
                    'wsig': word_sig,
                    'gold': None if gold is None or p in v.get('unsure', ()) else gold.get(p, set())}
@@ -322,8 +328,7 @@ def main():
             got, prob, how, rejected = decide(r, pair, word)
             counts[how] += 1
             if how == 'model':
-                links += [(f"{r['addr']}.{r['u']}", f"{r['oaddr']}.{h}", prob if len(got) == 1 else pair.p(r['pairs'][h]))
-                          for h in got]
+                links += [(r['from'], r['to'][h], prob if len(got) == 1 else pair.p(r['pairs'][h])) for h in got]
             counts[how, 'low'] += prob < 0.8
             sigs = ';'.join(f'{pos}:{"|".join(s)}' for pos, s in sorted(r['pairs'].items()))
             f.write(f"{r['vid']}\t{r['addr']}\t{r['u']}\t{r['w']}\t{r['oaddr']}\t{','.join(map(str, got))}\t"
