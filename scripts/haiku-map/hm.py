@@ -6,6 +6,7 @@ The Haiku mapping pilot (TSK-2059): a Ukrainian lexicon of Hebrew forms, then ma
   hm.py map      --work W --run R [--effort low] [--grammar]   map the pilot verses with the lexicon
   hm.py check    --work W --run R --from M       a second reading that corrects run M
   hm.py score    --work W --run R                precision and recall against the Codex gold
+  hm.py dry      --work W --pilot P --n 20       build a pilot's requests, send nothing, price the whole run
 
 Each paid step is one batch on the owner's key through scripts/claude_api.py, label haiku-map-<step>,
 all under one cap (TSK-2059).
@@ -23,7 +24,12 @@ CAP_USD = 100.0        # the owner's cap for 2026-11-26, every haiku-* label tog
 SENT = []             # batch ids of the first chunks, already sent (--sent)
 CHUNK = 4000           # requests per batch: a batch holds at most 256 MB, and a map request is about 30 KB
 EXAMPLES = ['Gen.4.1', 'Gen.50.2', 'Exod.20.2', 'Lev.19.18', 'Gen.11.13', 'Exod.14.1']
+EXAMPLES_UK = list(EXAMPLES)
 NO_WORD = '—'
+
+
+def max_tokens_for(v):
+    return grc_max_tokens(v) if LANG == 'grc' else 8000
 
 
 def custom_id(verse):
@@ -118,6 +124,15 @@ def pilot(a):
     """The verses of a pilot (<pilot>.json, a list of ids) and the examples; --pilot all: every verse."""
     ids = None if a.pilot == 'all' else set(json.loads((a.work / f'{a.pilot}.json').read_text(encoding='utf-8'))) | set(EXAMPLES)
     out = [with_lamed(v) if v.get('gold') is not None else v for v in load(a.work) if ids is None or v['id'] in ids]
+    if LANG == 'grc':
+        g = a.work / 'gold' / 'swete.gold'     # the blind hand gold ({id: {"pairs": [[u, h]], "unsure": [u]}})
+        hand = json.loads(g.read_text(encoding='utf-8')) if g.exists() else {}
+        for v in out:
+            if v['id'] in EXAMPLE_GOLD_GRC:
+                v['gold'] = [list(x) for x in EXAMPLE_GOLD_GRC[v['id']]]
+            elif v['id'] in hand:
+                v['gold'], v['unsure'] = hand[v['id']]['pairs'], hand[v['id']].get('unsure', [])
+        return out
     if LANG == 'en':
         gold = EXAMPLE_GOLD_EN_NT if NT else EXAMPLE_GOLD_EN
         for v in out:
@@ -357,6 +372,8 @@ def short(gloss):
 
 
 def hebrew_block(v, lexicon, grammar):
+    if LANG == 'grc':
+        return grc_hebrew_block(v, lexicon)
     lines = []
     for h in v['heb']:
         if h['el']:
@@ -376,6 +393,8 @@ def hebrew_block(v, lexicon, grammar):
 
 
 def ukrainian_block(v):
+    if LANG == 'grc':
+        return grc_greek_block(v)
     if LANG == 'en':
         return '<english>\n' + '\n'.join(f'{u["p"]} {u["w"]}' + (' (italic)' if u.get('s') else '')
                                          for u in v['uk']) + '\n</english>'
@@ -383,6 +402,8 @@ def ukrainian_block(v):
 
 
 def gold_answer(v, lexicon):
+    if LANG == 'grc':
+        return grc_gold_answer(v)
     by = {}
     for u, h in v['gold']:
         by.setdefault(u, []).append(h)
@@ -424,6 +445,8 @@ Answer with the JSON only: every Ukrainian word once, in order, as {answer_shape
 
 def system_for(verses, lexicon, grammar):
     """map_system, for the New Testament with the Greek rules and wording."""
+    if LANG == 'grc':
+        return grc_system(verses, lexicon)
     s = map_system(verses, lexicon, grammar)
     if LANG == 'en':
         s = (s.replace(RULES, RULES_EN_NT if NT else RULES_EN)
@@ -443,13 +466,194 @@ def cmd_map(a):
     lexicon = json.loads((a.work / 'lexicon.json').read_text(encoding='utf-8'))
     system = system_for(verses, lexicon, a.grammar)
     requests = [(custom_id(v['id']), params(hebrew_block(v, lexicon, a.grammar) + '\n' + ukrainian_block(v),
-                                                   system, schema(), a.effort, 8000))
+                                                   system, schema(), a.effort, max_tokens_for(v)))
                 for v in verses if v['id'] not in EXAMPLES]
     print(f'{len(requests)} verses, system prompt ~{claude_api.estimate_tokens(system)} tokens')
     out, failures = run(requests, f'haiku-map-{a.run}')
     jdump(a.work / f'run-{a.run}.json', {verse_id(cid): ans for cid, ans in out.items()})
     print(f'failures {failures}')
 
+
+# ------------------------------------------------------------------------------------------- Septuagint
+# Swete's Greek against BHSA (TSK-2070; prepare.py --septuagint SWETE): the Greek is the translation side ("uk" in
+# the packets, so pick, score and calibrate read it unchanged) and the Hebrew the original. The Hebrew words show the
+# Septuagint-Greek lexicon of BHSA forms (lexicon.json, from Resources/Essenthos/lexicon/el.json) and the English one
+# (lexicon-en.json, from en.json). The Greek renders a Hebrew text that was not always the Masoretic one: pluses,
+# minuses and other readings stay unlinked (correctness over coverage). The examples' gold is made by hand.
+EXAMPLES_GRC = ['Gen.1.1', 'Gen.2.2', 'Gen.4.8', 'Exod.20.2', 'Gen.50.2', 'Exod.14.1', 'Pss.22.1']
+EXAMPLE_GOLD_GRC = {
+    'Gen.1.1': [[1, 1], [2, 2], [3, 3], [4, 4], [5, 4], [6, 6], [7, 7], [8, 8], [9, 10], [10, 11]],
+    # ἕκτῃ "sixth" where BHSA has הַשְּׁבִיעִי "seventh": another reading, unlinked; ἡμέρᾳ without ἐν = בַּ + יּוֹם
+    'Gen.2.2': [[1, 1], [2, 2], [3, 3], [4, 3], [5, 4], [6, 5], [7, 6], [8, 7], [10, 9], [11, 9], [12, 9], [13, 10],
+                [14, 11], [15, 12], [16, 13], [17, 15], [18, 14], [18, 16], [19, 17], [20, 18], [21, 19], [22, 20],
+                [23, 21], [24, 21], [25, 21], [26, 22], [27, 23]],
+    # Διέλθωμεν εἰς τὸ πεδίον: a plus the Masoretic text lacks, unlinked
+    'Gen.4.8': [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 6], [8, 6], [13, 7], [14, 8], [15, 9], [16, 10],
+                [17, 10], [18, 10], [19, 11], [20, 12], [21, 13], [22, 14], [23, 15], [24, 16], [25, 17], [26, 18],
+                [27, 19], [28, 19], [29, 19], [30, 20], [31, 21], [32, 21]],
+    'Exod.20.2': [[1, 1], [2, 2], [3, 2], [4, 3], [5, 3], [6, 3], [7, 4], [8, 5], [9, 5], [10, 6], [11, 7], [12, 8],
+                  [13, 9], [14, 10], [15, 11]],
+    'Gen.50.2': [[1, 1], [2, 2], [3, 3], [4, 5], [5, 5], [6, 5], [7, 7], [8, 8], [9, 9], [9, 10], [10, 12], [11, 12],
+                 [12, 12], [13, 13], [14, 14], [15, 15], [16, 16], [17, 18], [18, 18]],
+    'Exod.14.1': [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [6, 7]],
+    # καί: a plus; οὐδέν με ὑστερήσει "nothing shall I lack" for לֹא אֶחְסָר
+    'Pss.22.1': [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 5], [8, 6], [9, 7], [10, 7]],
+}
+RULES_GRC = """<rules>
+A link says which Hebrew word(s) a Greek word of the Septuagint renders, in this verse, at this occurrence. The Septuagint was translated from a Hebrew text that was not always the one shown here (BHSA): Greek words with no counterpart in it are normal.
+
+1. Every Greek word gets the Hebrew word(s) it renders, literally or freely, or none ("h": []) when the Hebrew shown has nothing it renders.
+2. Pluses stay unlinked: a Greek word, phrase or clause the Hebrew does not have (Gen 4:8 «Διέλθωμεν εἰς τὸ πεδίον»: each = []), an explanatory addition, a καί or δέ where the Hebrew has no וְ. Hebrew words the Greek leaves out simply get no Greek word.
+3. Another reading stays unlinked: a Greek word that stands where a Hebrew word stands but says what that word does not mean (ἕκτῃ "sixth" where the Hebrew has הַשְּׁבִיעִי "seventh") = []. A free rendering of the same meaning is linked: a synonym, a paraphrase of the same verb, κύριος for אֱלֹהִים, θεός for יְהוָה. Never link a word only because it stands in the same place.
+4. The order may differ: link by meaning, not by position. Repeated words (וְ, a preposition, a name): take the occurrence in the same clause.
+5. Prefixes are words of their own. A Greek preposition or conjunction goes on the prefix or preposition it renders: ἐν, ἐπί = בְּ; εἰς, πρός = לְ or אֶל; ἐκ, ἀπό = מִן; ὡς, καθώς = כְּ; καί, δέ = וְ; «καὶ ἐγένετο» for וַיְהִי → καί = וַ, ἐγένετο = יְהִי. The Greek noun goes on the noun.
+6. A Greek case that renders a prefix with no Greek preposition: the Greek word goes on the prefix and its noun (τῇ ἡμέρᾳ for בַּיּוֹם → ἡμέρᾳ = בַּ + יּוֹם; τῷ θεῷ for לֵאלֹהִים → θεῷ = לֵ + אלֹהִים; αὐτῷ for לוֹ). An indeclinable name shows the case by its article: τῷ Δαυείδ for לְדָוִד → τῷ = לְ, Δαυείδ = דָוִד.
+7. The Greek article goes on the Hebrew article הַ (or the unwritten [article] inside בַּ, לַ, כַּ) where the Hebrew noun has one. Where the Hebrew noun has none but is definite by itself (a name, יְהוָה, אֱלֹהִים, a noun with a pronoun suffix, a construct noun before a definite noun), the article goes with its noun's Hebrew word: ὁ θεός for אֱלֹהִים → both = אֱלֹהִים; τὰ ἔργα αὐτοῦ for מְלַאכְתּוֹ → all three. The article of an infinitive goes with the infinitive (ἐν τῷ εἶναι αὐτούς for בִּהְיוֹתָם → τῷ, εἶναι, αὐτούς = הְיוֹתָם), but τοῦ before an infinitive for לְ goes on the לְ. An article before an indefinite Hebrew noun stays unlinked.
+8. The object marker אֵת (H853) is never the target of any word, nor is a לְ that only marks the object; in Ecclesiastes σύν renders אֵת and goes on it. A suffixed אֹתוֹ, אֹתָם carries a pronoun: αὐτόν, αὐτούς go on it.
+9. A pronoun goes on the word that carries the Hebrew suffix: τὸν ἀδελφὸν αὐτοῦ for אָחִיו → all three; ἐξήγαγόν σε for הוֹצֵאתִיךָ → both. When the Hebrew writes the pronoun as a word (אָנֹכִי, אֲנִי, הוּא), the Greek pronoun goes on that word; a Greek αὐτός, ἐγώ for the verb's own person goes on the verb.
+10. An infinitive with לְ: a Greek infinitive or participle alone goes on both (ἐνταφιάσαι for לַחֲנֹט = לַ + חֲנֹט; λέγων for לֵאמֹר = לֵ + אמֹר). With τοῦ, ὥστε or ἵνα before it, that word goes on the לְ and the verb on the infinitive.
+11. Map by intent: several Greek words that together render one Hebrew word all go on it (ποιμαίνει με for רֹעִי → both), and one Greek word that renders several Hebrew words goes on all of them (ἐναντίον for לִפְנֵי = לִ + פְנֵי; ἀναβλέψας for וַיִּשָּׂא עֵינָיו → יִּשָּׂא + עֵינָיו). An idiom whole to whole.
+12. A copula εἰμί the Greek adds in a Hebrew clause without a verb goes on the predicate (ἐγώ εἰμι κύριος for אֲנִי יְהוָה → εἰμι = יְהוָה). ἐγένετο, ἦν, ἔσται for a written היה go on it.
+13. An infinitive absolute with its finite verb: each Greek word to its own (θανάτῳ ἀποθανεῖσθε for מוֹת תְּמֻתוּן → θανάτῳ = מוֹת, ἀποθανεῖσθε = תְּמֻתוּן); a single Greek verb goes on the finite verb.
+14. Names: the Greek form of the same name (Μωυσῆς = מֹשֶׁה, Ἰσραήλ = יִשְׂרָאֵל); in a list match names by identity, not by order. κύριος renders יְהוָה, θεός אֱלֹהִים; κύριος ὁ θεός for יְהוָה אֱלֹהִים word for word. A name the Greek supplies where the Hebrew has only the verb's person stays unlinked.
+15. Numbers: a compound number whole to whole; a different number stays unlinked.
+16. The Greek and the Hebrew may each span several verses, marked "(Swete 3:1)" and "(BHSA 2:25)": link where the words correspond, across those marks.
+17. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Hebrew word is right, give "h": [] rather than a guess.
+</rules>"""
+LEX_EN = {}           # --lang grc: the English lexicon of the packets (lexicon-en.json)
+
+
+def grc_hebrew_block(v, lexicon):
+    lines, verse = [], None
+    many = len({h.get('v') for h in v['heb']}) > 1
+    for h in v['heb']:
+        if many and h.get('v') != verse:
+            verse = h['v']
+            lines.append(f'(BHSA {verse.split(".", 1)[1]})')
+        if h['el']:
+            lines.append(f'{h["p"]} [article] — ὁ / ἡ / τό · the')
+            continue
+        en = 'the' if h['strong'] == 'H9009' else LEX_EN.get(h['key'], h['gloss'])   # en.json writes "—" for it
+        lines.append(f'{h["p"]} {h["w"]} — {lexicon.get(h["key"], "?")} · {en}')
+    return '<hebrew>\n' + '\n'.join(lines) + '\n</hebrew>'
+
+
+def grc_greek_block(v):
+    lines, verse = [], None
+    many = len({u.get('v') for u in v['uk']}) > 1
+    for u in v['uk']:
+        if many and u.get('v') != verse:
+            verse = u['v']
+            lines.append(f'(Swete {verse.split(".", 1)[1]})')
+        lines.append(f'{u["p"]} {u["w"]}')
+    return '<greek>\n' + '\n'.join(lines) + '\n</greek>'
+
+
+def grc_gold_answer(v):
+    by = {}
+    for u, h in v['gold']:
+        by.setdefault(u, []).append(h)
+    heb = {h['p']: h for h in v['heb']}
+    items = []
+    for u in v['uk']:
+        hs = sorted(by.get(u['p'], []))
+        g = ' + '.join('the' if heb[h]['el'] or heb[h]['strong'] == 'H9009' else
+                       short(LEX_EN.get(heb[h]['key'], heb[h]['gloss'])) for h in hs)
+        items.append({'u': u['p'], 'w': u['w'], 'h': hs, 'g': g, 'c': 3} if ECHO else {'u': u['p'], 'h': hs, 'c': 3})
+    return json.dumps({'m': items}, ensure_ascii=False)
+
+
+def grc_system(verses, lexicon):
+    ex = {v['id']: v for v in verses if v['id'] in EXAMPLES_GRC}
+    shots = '\n'.join(f'<example>\n{grc_hebrew_block(ex[i], lexicon)}\n{grc_greek_block(ex[i])}\n→ {grc_gold_answer(ex[i])}\n</example>'
+                      for i in EXAMPLES_GRC)
+    shape = ('{"u": its number, "w": the Greek word, "h": [the Hebrew numbers it renders], '
+             '"g": the English meaning written beside those Hebrew numbers ("" for none), "c": confidence}'
+             if ECHO else '{"u": its number, "h": [the Hebrew numbers it renders], "c": confidence}')
+    return f"""<task>
+You align a verse of the Septuagint (Swete's edition) with the Hebrew text (BHSA), word by word. Each Hebrew word is numbered and shown with how the Septuagint usually renders it and its English meaning ("Greek · English"); both say everything that one written word carries, its suffix pronouns and the verb's subject included. The Greek words are numbered. For every Greek word say which Hebrew word(s) it renders.
+</task>
+
+{RULES_GRC}
+
+<examples>
+{shots}
+</examples>
+
+Answer with the JSON only: every Greek word once, in order, as {shape}."""
+
+
+def grc_max_tokens(v):
+    """Output grows with the Greek words (about 90 tokens a word with thinking in run ot1); a packet of several
+    verses can hold 190 words."""
+    return min(32000, max(8000, 160 * len(v['uk'])))
+
+
+ARCHIVE = Path(__file__).resolve().parents[2] / 'Resources' / 'Essenthos' / 'generation' / 'model-links-haiku-2026-11-26-v1'
+
+
+def cmd_dry(a):
+    """No request is sent: a pilot's requests are built, the system prompt and one request written out, and the whole
+    run priced from the measured tokens of yesterday's Ohienko OT run (ot1, the archive's ledger and packets), scaled
+    by the estimator's bias on those same packets."""
+    verses = pilot(a)
+    lexicon = json.loads((a.work / 'lexicon.json').read_text(encoding='utf-8'))
+    system = system_for(verses, lexicon, a.grammar)
+    reqs = [(custom_id(v['id']), params(hebrew_block(v, lexicon, a.grammar) + '\n' + ukrainian_block(v),
+                                        system, schema(), a.effort, max_tokens_for(v)))
+            for v in verses if v['id'] not in EXAMPLES][:a.n]
+    out = a.work / 'dry'
+    out.mkdir(exist_ok=True)
+    (out / 'system.txt').write_text(system, encoding='utf-8')
+    jdump(out / 'request.json', {'custom_id': reqs[0][0], 'params': reqs[0][1]})
+    plan = claude_api.batch_plan(reqs)
+    sys_tok = claude_api.estimate_tokens(system)
+    uniq0 = claude_api.estimate_tokens(reqs[0][1]['messages'][0]['content'][-1]['text'])
+    print(f'{len(reqs)} requests built, none sent; system prompt ~{sys_tok} tokens (estimate) -> {out / "system.txt"}')
+    print(f'one request -> {out / "request.json"}: unique part ~{uniq0} tokens, max_tokens {reqs[0][1]["max_tokens"]}')
+    print(f'batch plan of the {len(reqs)}: reserve ${plan["reserve_usd"]} (upper bound), cached prefixes '
+          f'{plan["cached_prefixes"]}, uncached {plan["uncached_requests"]}')
+
+    arch = Path(a.archive) if a.archive else ARCHIVE
+    rows = [json.loads(line) for line in (arch / 'usage.jsonl').open(encoding='utf-8')]
+    rows = [r for r in rows if r['label'] == 'haiku-map-ot1']
+    meas = {k: sum(r.get(k) or 0 for r in rows) for k in ('input', 'cache_read', 'output', 'thinking', 'usd')}
+    ub = [json.loads(line) for line in (arch / 'ohienko-ot' / 'verses.jsonl').open(encoding='utf-8')]
+    ub_lex = json.loads((arch / 'ohienko-ot' / 'lexicon.json').read_text(encoding='utf-8'))
+    global LANG
+    lang, LANG = LANG, 'uk'
+    examples, EXAMPLES[:] = list(EXAMPLES), EXAMPLES_UK
+    try:
+        ub_uniq = sum(claude_api.estimate_tokens(hebrew_block(v, ub_lex, False) + '\n' + ukrainian_block(v))
+                      for v in ub if v['id'] not in EXAMPLES_UK)
+        ub_ex = [v for v in ub if v['id'] in EXAMPLES_UK]
+        ub_sys = claude_api.estimate_tokens(map_system(ub_ex, ub_lex, False))
+        ub_echo = [m for v in ub_ex if v.get('gold') for m in json.loads(gold_answer(v, ub_lex))['m']]
+    finally:
+        LANG = lang
+        EXAMPLES[:] = examples
+    ub_words = sum(len(v['uk']) for v in ub if v['id'] not in EXAMPLES_UK)
+    real_per_est = meas['input'] / ub_uniq                 # uncached tokens paid per estimated token
+    cache_per_req = meas['cache_read'] / len(rows)         # the cached system prompt, per request
+    think = meas['thinking'] / ub_words                    # thinking tokens per word
+    visible = (meas['output'] - meas['thinking']) / ub_words
+    per = lambda ms: sum(claude_api.estimate_tokens(json.dumps(m, ensure_ascii=False)) for m in ms) / len(ms)  # noqa: E731
+    ex = [v for v in verses if v['id'] in EXAMPLES]
+    echo_ratio = per([m for v in ex for m in json.loads(grc_gold_answer(v))['m']]) / per(ub_echo)
+    allv = [v for v in load(a.work) if v['id'] not in EXAMPLES]
+    words = sum(len(v['uk']) for v in allv)
+    uniq_all = sum(claude_api.estimate_tokens(hebrew_block(v, lexicon, False) + '\n' + ukrainian_block(v)) for v in allv)
+    price = claude_api.PRICES[MODEL]
+    inp = uniq_all * real_per_est
+    cache = len(allv) * cache_per_req * sys_tok / ub_sys
+    outp = words * (think + visible * echo_ratio)
+    usd = (inp * price['input'] + cache * price['cache_read'] + outp * price['output']) / 2 / 1e6
+    print(f'measured (ot1): {len(rows)} requests, {ub_words} words, ${meas["usd"]:.2f}; uncached {meas["input"]:,} '
+          f'tokens ({real_per_est:.2f} paid per estimated), cache read {cache_per_req:,.0f}/request, output '
+          f'{think + visible:.1f}/word ({think:.1f} thinking)')
+    print(f'whole Swete run: {len(allv)} packets, {words:,} Greek words; uncached ~{inp / 1e6:.1f}M, cache read '
+          f'~{cache / 1e6:.1f}M, output ~{outp / 1e6:.1f}M tokens (echo {echo_ratio:.2f}x the Ukrainian per word) '
+          f'-> ~${usd:.2f} at batch prices; with 10% retries ~${usd * 1.1:.2f}')
 
 # ----------------------------------------------------------------------------------------------- check
 
@@ -618,7 +822,9 @@ def main():
     ap.add_argument('--blind', action='store_true', help='escalate: hide the draft for the unsure words')
     ap.add_argument('--model', default=SONNET, help='escalate: the model that decides the unsure words')
     ap.add_argument('--testament', choices=('ot', 'nt'), default='ot')
-    ap.add_argument('--lang', choices=('uk', 'en'), default='uk', help='en: the King James Version')
+    ap.add_argument('--lang', choices=('uk', 'en', 'grc'), default='uk',
+                    help="en: the King James Version; grc: Swete's Septuagint against BHSA")
+    ap.add_argument('--archive', default='', help='dry: the 2026-11-26 archive (its ledger prices the run)')
     ap.add_argument('--sent', default='', help='comma-separated batch ids already sent for the first chunks')
     a = ap.parse_args()
     global ECHO, BLIND, NT
@@ -627,8 +833,12 @@ def main():
         EXAMPLES[:] = EXAMPLES_NT
     global LANG
     LANG = a.lang
+    if LANG == 'grc':
+        EXAMPLES[:] = EXAMPLES_GRC
+        LEX_EN.update(json.loads((a.work / 'lexicon-en.json').read_text(encoding='utf-8')))
     SENT[:] = [x for x in a.sent.split(',') if x]
-    {'pick': cmd_pick, 'lexicon': cmd_lexicon, 'map': cmd_map, 'check': cmd_check, 'escalate': cmd_escalate, 'score': cmd_score}[a.cmd](a)
+    {'pick': cmd_pick, 'lexicon': cmd_lexicon, 'map': cmd_map, 'check': cmd_check, 'escalate': cmd_escalate, 'score': cmd_score,
+     'dry': cmd_dry}[a.cmd](a)
 
 
 if __name__ == '__main__':
