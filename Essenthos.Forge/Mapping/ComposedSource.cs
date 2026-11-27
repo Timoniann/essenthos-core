@@ -7,8 +7,13 @@ namespace Essenthos.Core.Mapping;
 /// A pair composed through its middle texts, as the corpus's runs of <c>compose</c> last ran it (<see cref="CompositionPipeline"/>).
 /// </summary>
 /// <param name="Vias">
-/// The middle texts, one to three, in the order their routes are numbered. A third is added to a composition through the first two
-/// (the Elberfelder's New Testament through Luther, PRB-0863), whose floors stand for what it does not find.
+/// The middle texts, one to three, in the order their routes are numbered. A middle text in the source's own language is reached
+/// by the words both write as well as by the model (<see cref="KinHop"/>): Kulish through Ohienko.
+/// </param>
+/// <param name="Added">
+/// The last middle text is added to a composition through the others, whose floors stand for what it does not find: what it finds
+/// with only one other family of readings is written only where that composition writes the same (the Elberfelder's New
+/// Testament through Luther, PRB-0863; <see cref="Admission.Keeping"/>).
 /// </param>
 /// <param name="RefuseUnmeasured">
 /// Refuse what one family of readings found where nothing measured that combination, instead of writing it from the
@@ -24,7 +29,8 @@ internal sealed record ComposedPair(
     bool Unmeasured = false,
     bool Daughter = false,
     int Agreeing = 1,
-    bool RefuseUnmeasured = false)
+    bool RefuseUnmeasured = false,
+    bool Added = false)
 {
     public string Name => MappingProducts.Pair(From, To);
 }
@@ -60,14 +66,16 @@ internal sealed class ComposedSource : IPairSource
         new("TYN1534", English, "NESTLE1904"),
         new("NPU2022", English, "NESTLE1904"),
         new("ELB1905", English, "BHSA"),
-        new("ELB1905", ["KJV", "BSB", "LUTH1912"], "NESTLE1904"),
+        new("ELB1905", ["KJV", "BSB", "LUTH1912"], "NESTLE1904", Added: true),
         new("BBE", English, "BHSA"),
         new("BBE", English, "NESTLE1904"),
         new("NPU2022", English, "BHSA"),
         new("RUSV", ["KJV"], "NESTLE1904"),
         new("RUSV", ["KJV"], "TR1894"),
-        new("UKR1871", English, "BHSA"),
-        new("UKR1871", English, "NESTLE1904"),
+
+        // Kulish also through Ohienko, whose links to the originals a calibrated model reading and the hand review state (TSK-2072).
+        new("UKR1871", ["KJV", "BSB", "UBIO"], "BHSA"),
+        new("UKR1871", ["KJV", "BSB", "UBIO"], "NESTLE1904"),
         new("ALM1911", ["RV1909", "KJV"], "BHSA", Unmeasured: true),
         new("ALM1911", ["RV1909", "KJV"], "NESTLE1904", Agreeing: 3),
         new("LSG1910", English, "BHSA"),
@@ -139,7 +147,7 @@ internal sealed class ComposedSource : IPairSource
         var aligner = new AlignerFiles(texts, new AlignmentPipeline(null, new LineLogger<AlignmentPipeline>(log)));
         var composer = new CompositionPipeline(texts, aligner, new LineLogger<CompositionPipeline>(log));
         var (_, rows) = composer.Run(composed.From, composed.Vias, composed.To, composed.Minimum, composed.Precision, composed.Unmeasured,
-            composed.Daughter, composed.Agreeing, composed.RefuseUnmeasured).GetAwaiter().GetResult();
+            composed.Daughter, composed.Agreeing, composed.RefuseUnmeasured, composed.Added).GetAwaiter().GetResult();
         return rows;
     }
 

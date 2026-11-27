@@ -97,6 +97,7 @@ internal sealed class CompositionPipeline(ProductTexts texts, AlignerFiles align
         bool daughter = false,
         int agreeing = 1,
         bool refuseUnmeasured = false,
+        bool added = false,
         CancellationToken cancellationToken = default)
     {
         var started = Stopwatch.StartNew();
@@ -109,7 +110,7 @@ internal sealed class CompositionPipeline(ProductTexts texts, AlignerFiles align
         var proposed = await Propose(fromSlug, viaSlugs, toSlug, false, null, cancellationToken, daughter);
         var statements = Key(fromSlug, toSlug);
         var (admission, _) = await Admit(fromSlug, viaSlugs, toSlug, proposed, statements, threshold, precision, false, null,
-            refuseUnmeasured, daughter, cancellationToken);
+            refuseUnmeasured, daughter, added, cancellationToken);
         if (admission.Floors.Count == 0 && !unmeasured)
         {
             throw new InvalidOperationException(
@@ -161,6 +162,7 @@ internal sealed class CompositionPipeline(ProductTexts texts, AlignerFiles align
         bool daughter = false,
         int agreeing = 1,
         bool refuseUnmeasured = false,
+        bool added = false,
         CancellationToken cancellationToken = default)
     {
         var started = Stopwatch.StartNew();
@@ -170,7 +172,7 @@ internal sealed class CompositionPipeline(ProductTexts texts, AlignerFiles align
         var scope = CompositionTrial.Scope(texts, fromSlug, toSlug, statements, books);
         var every = Merge(proposed, Admission.Everything(minimumConfidence));
         var (admission, measured) = await Admit(fromSlug, viaSlugs, toSlug, proposed, statements, minimumConfidence, precision, true, books,
-            refuseUnmeasured, daughter, cancellationToken);
+            refuseUnmeasured, daughter, added, cancellationToken);
 
         if (explain is not null)
         {
@@ -286,6 +288,13 @@ internal sealed class CompositionPipeline(ProductTexts texts, AlignerFiles align
             var first = await aligner.Proposals(
                 fromSlug, viaSlug, Workspace(fromSlug, viaSlug, trial, books), AgreementFloor,
                 books: books, cancellationToken: cancellationToken);
+
+            // A middle text in the source's own language is reached by the words both write as well as by the model (KinHop).
+            if (KinHop.Kin(source.Language, texts[viaSlug].Language))
+            {
+                first = KinHop.Proposals(aligner, fromSlug, viaSlug, first);
+            }
+
             var (pairs, split) = Compose(first, _links.Carried(viaSlug, toSlug, daughter), joins, Routes.Split(first, Form));
             composed.Add(pairs);
             splits.Add(split);
@@ -317,6 +326,7 @@ internal sealed class CompositionPipeline(ProductTexts texts, AlignerFiles align
     /// </summary>
     /// <param name="refuseUnmeasured">See <see cref="Admission.RefusingUnmeasured"/>.</param>
     /// <param name="daughter">See <see cref="Run"/>: the middle text is the way a daughter reaches the target, and it is not refused.</param>
+    /// <param name="added">See <see cref="ComposedPair.Added"/>.</param>
     private async Task<(Admission Admission, string Measured)> Admit(
         string fromSlug,
         IReadOnlyList<string> viaSlugs,
@@ -329,6 +339,7 @@ internal sealed class CompositionPipeline(ProductTexts texts, AlignerFiles align
         IReadOnlySet<int>? books,
         bool refuseUnmeasured,
         bool daughter,
+        bool added,
         CancellationToken cancellationToken)
     {
         var pair = MappingProducts.Pair(fromSlug, toSlug);
@@ -345,9 +356,9 @@ internal sealed class CompositionPipeline(ProductTexts texts, AlignerFiles align
         var (admission, measured) = await Measured(fromSlug, viaSlugs, toSlug, proposed, statements, minimumConfidence, precision, trial, books,
             cancellationToken);
 
-        // A third middle text is one added to a composition through the first two: what those find without it keeps the floors
-        // that composition sets (Admission.Keeping, PRB-0863).
-        if (viaSlugs.Count == Routes.Middles.Length)
+        // A middle text added to a composition through the others: what those find without it keeps the floors that composition
+        // sets (Admission.Keeping, PRB-0863).
+        if (added && viaSlugs.Count > 1)
         {
             var before = viaSlugs.Take(viaSlugs.Count - 1).ToList();
             var proposedWithout = proposed.Through(before.Count);
