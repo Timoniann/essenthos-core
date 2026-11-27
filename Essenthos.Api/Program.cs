@@ -193,6 +193,7 @@ v1.MapChapterBookmarks();
 v1.MapFavoriteTexts();
 v1.MapBookmarkColors();
 v1.MapColumnSets();
+v1.MapDrafts();
 v1.MapChanges();
 v1.MapSuggestions();
 v1.MapAdmin();

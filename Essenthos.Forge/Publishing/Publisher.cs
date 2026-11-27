@@ -906,15 +906,15 @@ internal sealed class Publisher(
             }
         }
 
-        // Readers' bookmarks are addressed canonically and cannot move, but a release can lose the verse
-        // under one. That is somebody's mark losing its place, so it stops the publication.
+        // Readers' bookmarks and the verses of their drafts are addressed canonically and cannot move, but a
+        // release can lose the verse under one. That is somebody's mark losing its place, so it stops the publication.
         if (await BookmarkAnchors.Unresolved(host, target, cancellationToken) is { } lost)
         {
             if (lost.Count > 0)
             {
                 foreach (var point in lost.Take(20))
                 {
-                    logger.LogError("No verse at {Book} {Chapter}:{Verse}{Text} in {Name}, and a reader's bookmark is anchored there",
+                    logger.LogError("No verse at {Book} {Chapter}:{Verse}{Text} in {Name}, and a reader's bookmark or draft is anchored there",
                         BookReferences.Name(point.Book), point.Chapter, point.Verse,
                         point.Text.Length == 0 ? "" : $" in {point.Text}", record.Name);
                 }

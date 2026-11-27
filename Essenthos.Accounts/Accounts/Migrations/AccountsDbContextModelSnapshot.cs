@@ -520,6 +520,164 @@ namespace Essenthos.Core.Accounts.Migrations
                     b.ToTable("device", (string)null);
                 });
 
+            modelBuilder.Entity("Essenthos.Core.Accounts.Draft", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("account_id");
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(1000000)
+                        .HasColumnType("character varying(1000000)")
+                        .HasColumnName("body");
+
+                    b.Property<int>("BodyLength")
+                        .HasColumnType("integer")
+                        .HasColumnName("body_length");
+
+                    b.Property<long>("ContentRevision")
+                        .HasColumnType("bigint")
+                        .HasColumnName("content_revision");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("note");
+
+                    b.Property<long>("Revision")
+                        .HasColumnType("bigint")
+                        .HasColumnName("revision");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_draft");
+
+                    b.HasIndex("Revision")
+                        .HasDatabaseName("ix_draft_revision");
+
+                    b.HasIndex("AccountId", "UpdatedAt")
+                        .HasDatabaseName("ix_draft_account_id_updated_at");
+
+                    b.ToTable("draft", (string)null);
+                });
+
+            modelBuilder.Entity("Essenthos.Core.Accounts.DraftVerse", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("AddedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("added_at");
+
+                    b.Property<int>("Book")
+                        .HasColumnType("integer")
+                        .HasColumnName("book");
+
+                    b.Property<int>("Chapter")
+                        .HasColumnType("integer")
+                        .HasColumnName("chapter");
+
+                    b.Property<Guid>("DraftId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("draft_id");
+
+                    b.Property<int>("EndChapter")
+                        .HasColumnType("integer")
+                        .HasColumnName("end_chapter");
+
+                    b.Property<int>("EndVerse")
+                        .HasColumnType("integer")
+                        .HasColumnName("end_verse");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.Property<string>("Text")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("text");
+
+                    b.Property<int>("Verse")
+                        .HasColumnType("integer")
+                        .HasColumnName("verse");
+
+                    b.HasKey("Id")
+                        .HasName("pk_draft_verse");
+
+                    b.HasIndex("DraftId", "Position")
+                        .HasDatabaseName("ix_draft_verse_draft_id_position");
+
+                    b.ToTable("draft_verse", (string)null);
+                });
+
+            modelBuilder.Entity("Essenthos.Core.Accounts.DraftVersion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("At")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("at");
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(1000000)
+                        .HasColumnType("character varying(1000000)")
+                        .HasColumnName("body");
+
+                    b.Property<int>("BodyLength")
+                        .HasColumnType("integer")
+                        .HasColumnName("body_length");
+
+                    b.Property<Guid>("DraftId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("draft_id");
+
+                    b.Property<DateTimeOffset>("StartedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("started_at");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.HasKey("Id")
+                        .HasName("pk_draft_version");
+
+                    b.HasIndex("DraftId", "StartedAt")
+                        .HasDatabaseName("ix_draft_version_draft_id_started_at");
+
+                    b.ToTable("draft_version", (string)null);
+                });
+
             modelBuilder.Entity("Essenthos.Core.Accounts.FavoriteText", b =>
                 {
                     b.Property<Guid>("Id")
@@ -896,6 +1054,36 @@ namespace Essenthos.Core.Accounts.Migrations
                         .HasConstraintName("fk_device_account_account_id");
                 });
 
+            modelBuilder.Entity("Essenthos.Core.Accounts.Draft", b =>
+                {
+                    b.HasOne("Essenthos.Core.Accounts.Account", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_draft_account_account_id");
+                });
+
+            modelBuilder.Entity("Essenthos.Core.Accounts.DraftVerse", b =>
+                {
+                    b.HasOne("Essenthos.Core.Accounts.Draft", null)
+                        .WithMany("Verses")
+                        .HasForeignKey("DraftId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_draft_verse_draft_draft_id");
+                });
+
+            modelBuilder.Entity("Essenthos.Core.Accounts.DraftVersion", b =>
+                {
+                    b.HasOne("Essenthos.Core.Accounts.Draft", null)
+                        .WithMany()
+                        .HasForeignKey("DraftId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_draft_version_draft_draft_id");
+                });
+
             modelBuilder.Entity("Essenthos.Core.Accounts.FavoriteText", b =>
                 {
                     b.HasOne("Essenthos.Core.Accounts.Account", null)
@@ -969,6 +1157,11 @@ namespace Essenthos.Core.Accounts.Migrations
             modelBuilder.Entity("Essenthos.Core.Accounts.Account", b =>
                 {
                     b.Navigation("Credentials");
+                });
+
+            modelBuilder.Entity("Essenthos.Core.Accounts.Draft", b =>
+                {
+                    b.Navigation("Verses");
                 });
 #pragma warning restore 612, 618
         }

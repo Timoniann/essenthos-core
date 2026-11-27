@@ -36,6 +36,12 @@ public class AccountsDbContext(DbContextOptions<AccountsDbContext> options) : Db
 
     public DbSet<FavoriteText> FavoriteTexts => Set<FavoriteText>();
 
+    public DbSet<Draft> Drafts => Set<Draft>();
+
+    public DbSet<DraftVerse> DraftVerses => Set<DraftVerse>();
+
+    public DbSet<DraftVersion> DraftVersions => Set<DraftVersion>();
+
     public DbSet<Suggestion> Suggestions => Set<Suggestion>();
 
     public DbSet<SuggestionMessage> SuggestionMessages => Set<SuggestionMessage>();
@@ -176,6 +182,38 @@ public class AccountsDbContext(DbContextOptions<AccountsDbContext> options) : Db
             favorite.HasIndex(f => f.Revision);
             favorite.HasQueryFilter(f => f.DeletedAt == null);
             favorite.HasOne<Account>().WithMany().HasForeignKey(f => f.AccountId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        model.Entity<Draft>(draft =>
+        {
+            draft.ToTable("draft");
+            draft.Property(d => d.Id).ValueGeneratedNever();
+            draft.Property(d => d.Title).HasMaxLength(Limits.DraftTitle);
+            draft.Property(d => d.Note).HasMaxLength(Limits.DraftNote);
+            draft.Property(d => d.Body).HasMaxLength(Limits.DraftBody);
+            draft.HasIndex(d => new { d.AccountId, d.UpdatedAt });
+            draft.HasIndex(d => d.Revision);
+            draft.HasQueryFilter(d => d.DeletedAt == null);
+            draft.HasOne<Account>().WithMany().HasForeignKey(d => d.AccountId).OnDelete(DeleteBehavior.Cascade);
+            draft.HasMany(d => d.Verses).WithOne().HasForeignKey(v => v.DraftId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        model.Entity<DraftVerse>(verse =>
+        {
+            verse.ToTable("draft_verse");
+            verse.Property(v => v.Id).ValueGeneratedNever();
+            verse.Property(v => v.Text).HasMaxLength(Limits.TextSlug);
+            verse.HasIndex(v => new { v.DraftId, v.Position });
+        });
+
+        model.Entity<DraftVersion>(version =>
+        {
+            version.ToTable("draft_version");
+            version.Property(v => v.Id).ValueGeneratedNever();
+            version.Property(v => v.Title).HasMaxLength(Limits.DraftTitle);
+            version.Property(v => v.Body).HasMaxLength(Limits.DraftBody);
+            version.HasIndex(v => new { v.DraftId, v.StartedAt });
+            version.HasOne<Draft>().WithMany().HasForeignKey(v => v.DraftId).OnDelete(DeleteBehavior.Cascade);
         });
 
         model.Entity<Suggestion>(suggestion =>
@@ -394,6 +432,37 @@ public static class Limits
 
     /// <summary>The name a reader gives a set of columns.</summary>
     public const int ColumnSetName = 60;
+
+    /// <summary>A draft's title: a heading, not a paragraph.</summary>
+    public const int DraftTitle = 200;
+
+    /// <summary>The short note a draft can carry in the list of drafts.</summary>
+    public const int DraftNote = 1_000;
+
+    /// <summary>One draft's body, in characters: a long book's worth of Markdown, not a file store.</summary>
+    public const int DraftBody = 1_000_000;
+
+    /// <summary>
+    /// The characters one account's drafts hold between them — ten thousand pages — so that the drafts
+    /// and the versions kept of them grow the accounts database, which shares its disk with the corpus,
+    /// by a bounded amount an account.
+    /// </summary>
+    public const int DraftCharactersPerAccount = 20_000_000;
+
+    /// <summary>How many drafts one account keeps: more than a lifetime of sermons.</summary>
+    public const int DraftsPerAccount = 1_000;
+
+    /// <summary>How many drafts one account may start in a day: more than anyone starts by hand.</summary>
+    public const int DraftsPerDay = 100;
+
+    /// <summary>How many passages one draft gathers: a long study's references, not a concordance.</summary>
+    public const int DraftVerses = 500;
+
+    /// <summary>How many versions of its text a draft keeps; an older one goes when a newer is kept.</summary>
+    public const int DraftVersionsKept = 50;
+
+    /// <summary>How long a draft's newest version takes the saves made to it before a save starts another.</summary>
+    public const int DraftVersionMinutes = 10;
 
     /// <summary>A suggestion's main text: a long letter, not a manuscript.</summary>
     public const int SuggestionBody = 10_000;

@@ -4,9 +4,10 @@ using System.Text;
 namespace Essenthos.Core.Publishing;
 
 /// <summary>
-/// Whether every reader's bookmark still lands on a verse in the release about to be served.
+/// Whether every reader's bookmark, and every verse gathered for a draft, still lands on a verse in the
+/// release about to be served.
 ///
-/// Bookmarks are addressed canonically, so a release cannot move one — but it can lose the verse
+/// Both are addressed canonically, so a release cannot move one — but it can lose the verse
 /// under it: a text withdrawn, a versification corrected so that a verse number stops existing.
 /// A bookmark left pointing at nothing — with somebody's comment on it — has quietly lost its place,
 /// and that is found here, before the swap, rather than by the reader.
@@ -37,7 +38,9 @@ internal static class BookmarkAnchors
         var tombstones = await host.Sql(app,
             "SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'bookmark' AND column_name = 'deleted_at'",
             cancellationToken) == "1";
-        var points = Parse(await host.Sql(app, Anchors(tombstones), cancellationToken));
+        var drafts = await host.Sql(app,
+            "SELECT 1 FROM pg_tables WHERE schemaname = 'public' AND tablename = 'draft_verse'", cancellationToken) == "1";
+        var points = Parse(await host.Sql(app, Anchors(tombstones, drafts), cancellationToken));
 
         var missing = new List<Point>();
         foreach (var chunk in points.Chunk(Batch))
@@ -48,13 +51,22 @@ internal static class BookmarkAnchors
         return missing;
     }
 
-    /// <summary>The addresses of the bookmarks that are still the reader's: both ends of every passage.</summary>
-    internal static string Anchors(bool tombstones)
+    /// <summary>
+    /// The addresses of the bookmarks that are still the reader's, and of the verses gathered for drafts
+    /// when the database has them: both ends of every passage. A removed draft takes its verses with it,
+    /// so every row of <c>draft_verse</c> is a live draft's.
+    /// </summary>
+    internal static string Anchors(bool tombstones, bool drafts = false)
     {
         var live = tombstones ? " WHERE deleted_at IS NULL" : string.Empty;
-        return
+        var query =
             $"SELECT DISTINCT coalesce(text, ''), book, chapter, verse FROM bookmark{live} " +
             $"UNION SELECT DISTINCT coalesce(text, ''), book, end_chapter, end_verse FROM bookmark{live}";
+        return drafts
+            ? query +
+              " UNION SELECT DISTINCT coalesce(text, ''), book, chapter, verse FROM draft_verse" +
+              " UNION SELECT DISTINCT coalesce(text, ''), book, end_chapter, end_verse FROM draft_verse"
+            : query;
     }
 
     /// <summary>psql's unaligned rows, <c>text|book|chapter|verse</c>, one to a line.</summary>

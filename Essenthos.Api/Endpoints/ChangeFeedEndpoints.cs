@@ -10,7 +10,7 @@ namespace Essenthos.Core.Endpoints;
 ///     GET /v1/me/changes?since=0&amp;take=500
 ///
 /// Every row a device synchronises — the profile, devices, bookmarks, chapter bookmarks, favourite
-/// texts — carries a revision from one sequence, so the changes are those with a higher revision than
+/// texts, drafts — carries a revision from one sequence, so the changes are those with a higher revision than
 /// the one the client holds, oldest first. A row the reader removed is a tombstone: it comes back with
 /// <c>deletedAt</c> set and without its content, which is the only way a client learns it is gone.
 ///
@@ -19,6 +19,10 @@ namespace Essenthos.Core.Endpoints;
 /// beyond the page, to be asked for straight away from that revision. The limit counts changes across
 /// every collection, and revisions come from one sequence and are never reused, so following the cursor
 /// misses nothing and repeats nothing.
+///
+/// A draft comes as its summary, without its body or its verses: its <c>revision</c> moves on any change
+/// to it and its <c>contentRevision</c> only when its text was saved, so a client reads the draft again
+/// (<c>GET /v1/me/drafts/{id}</c>) when either moved past what it holds.
 ///
 /// Nothing in it addresses the corpus by a row id: a passage is its book, chapter and verse.
 /// </summary>
@@ -75,6 +79,15 @@ internal static class ChangeFeedEndpoints
             .Where(f => f.AccountId == account && f.Revision > since)
             .OrderBy(f => f.Revision).Take(take + 1)
             .ToListAsync(cancellationToken);
+        var drafts = await db.Drafts.IgnoreQueryFilters().AsNoTracking()
+            .Where(d => d.AccountId == account && d.Revision > since)
+            .OrderBy(d => d.Revision).Take(take + 1)
+            .Select(d => new
+            {
+                d.Id, d.Revision, d.DeletedAt, d.Title, d.Note, d.BodyLength, d.ContentRevision, Verses = d.Verses.Count,
+                d.CreatedAt, d.UpdatedAt,
+            })
+            .ToListAsync(cancellationToken);
         var devices = await db.Devices.IgnoreQueryFilters().AsNoTracking()
             .Where(d => d.AccountId == account && d.Revision > since)
             .OrderBy(d => d.Revision).Take(take + 1)
@@ -90,6 +103,13 @@ internal static class ChangeFeedEndpoints
         all.AddRange(chapters.Select(b => (b.Revision, (object)Describe(b))));
         all.AddRange(favorites.Select(f => (f.Revision, (object)Describe(f))));
         all.AddRange(devices.Select(d => (d.Revision, (object)Describe(d))));
+        all.AddRange(drafts.Select(d => (d.Revision, (object)new DraftChange(
+            d.Id,
+            d.Revision,
+            d.DeletedAt,
+            d.DeletedAt is null
+                ? new DraftSummaryResponse(d.Id, d.Title, d.Note, d.BodyLength, d.ContentRevision, d.Verses, d.CreatedAt, d.UpdatedAt)
+                : null))));
 
         var page = all.OrderBy(c => c.Revision).Take(take).ToList();
         return new ChangesResponse(
@@ -99,7 +119,8 @@ internal static class ChangeFeedEndpoints
             [.. page.Select(c => c.Change).OfType<BookmarkChange>()],
             [.. page.Select(c => c.Change).OfType<ChapterBookmarkChange>()],
             [.. page.Select(c => c.Change).OfType<FavoriteTextChange>()],
-            [.. page.Select(c => c.Change).OfType<DeviceChange>()]);
+            [.. page.Select(c => c.Change).OfType<DeviceChange>()],
+            [.. page.Select(c => c.Change).OfType<DraftChange>()]);
     }
 
     private static BookmarkChange Describe(Bookmark bookmark) => new(
@@ -150,7 +171,8 @@ internal record ChangesResponse(
     IReadOnlyList<BookmarkChange> Bookmarks,
     IReadOnlyList<ChapterBookmarkChange> ChapterBookmarks,
     IReadOnlyList<FavoriteTextChange> FavoriteTexts,
-    IReadOnlyList<DeviceChange> Devices);
+    IReadOnlyList<DeviceChange> Devices,
+    IReadOnlyList<DraftChange> Drafts);
 
 internal record ProfileChange(
     long Revision,
@@ -178,6 +200,9 @@ internal record ChapterBookmarkChange(
 internal record FavoriteTextChange(string Text, long Revision, DateTimeOffset? DeletedAt, FavoriteTextResponse? Favorite);
 
 internal record DeviceChange(Guid Id, long Revision, DateTimeOffset? DeletedAt, DeviceDetail? Device);
+
+/// <param name="DeletedAt">When the author removed it; then <paramref name="Draft"/> is null.</param>
+internal record DraftChange(Guid Id, long Revision, DateTimeOffset? DeletedAt, DraftSummaryResponse? Draft);
 
 /// <summary>What a device is called to its reader. Its settings and its history are not in the feed.</summary>
 internal record DeviceDetail(string Kind, string Os, string Browser, string? Model, DateTimeOffset? SignedOutAt);

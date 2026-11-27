@@ -256,7 +256,7 @@ internal static class BookmarkEndpoints
     /// not after the end, both ends inside one book, both verses real — in the text named, when a text
     /// is named, and in some text otherwise.
     /// </summary>
-    private static async Task<(BookmarkAnchor? Anchor, string? Problem)> Anchor(
+    internal static async Task<(BookmarkAnchor? Anchor, string? Problem)> Anchor(
         AppDbContext corpus,
         ICanonIndex canon,
         string? book,
