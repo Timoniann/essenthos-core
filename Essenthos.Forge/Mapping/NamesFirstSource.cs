@@ -26,7 +26,10 @@ namespace Essenthos.Core.Mapping;
 ///
 /// <para>
 /// <strong>A name is placed only where neither word is linked yet</strong>, as the database's pass wrote it after every
-/// other step of the recipe: by the pair's stated, Strong, aligner, composed, lexical and possessive files, a supporting
+/// other step of the recipe, and the free names of a verse are paired among themselves (<see cref="NamePlacement.Place"/>):
+/// counted with the linked ones, a second «Господь» was paired with the יְהוָה a composition had already given the first,
+/// and the Church Slavonic lost 422 names, most of them right, with nothing in their place (PRB-2093). The words linked are
+/// those of the pair's stated, Strong, aligner, composed, lexical and possessive files, a supporting
 /// numbering's rows aside (<see cref="StrongNumberSource.Supporting"/>). A row the pair's hand floors refuse keeps no name off
 /// a word (<see cref="HandFloors.Refuses"/>): the merge never lets it stand, and GNV1599-BHSA, given a model it never had and
 /// holds refused, lost Beth-hashittah and Ebrewes to its guesses (PRB-1957). An aligner the floors admit still keeps names off:
@@ -119,11 +122,12 @@ internal sealed class NamesFirstSource : IPairSource
         var originals = texts.Shared($"names-first originals {toText}", () => Originals(store, to, records, toIds));
         var folded = new HashSet<long>();
         var named = Named(store, from, records, fromIds, folded);
-        var (linkedSources, linkedTargets) = Linked(store, pair, fromIds, toIds);
+        var linked = Linked(store, pair, fromIds, toIds, originals);
+        var (linkedSources, linkedTargets) = (linked.Sources, linked.Targets);
         var capitalised = Capitalised(from);
 
         var verses = Verses(source, target, from, to, originals, named, capitalised, folded);
-        var placings = NamePlacement.Place(verses);
+        var placings = Kept(NamePlacement.Place(verses, linked), NamePlacement.Place(verses), policy);
         var rows = Placings(placings, policy, linkedSources, linkedTargets)
             .Select(group => new MappingRow(from.Key(group.Source).Own.ToString(),
                 string.Join(' ', group.Targets.Order().Select(id => to.Key(id).Own.ToString())), "renders", Method,
@@ -156,6 +160,20 @@ internal sealed class NamesFirstSource : IPairSource
         var named = Named(store, from, records, fromIds, folded);
         var verses = Verses(source, target, from, to, originals, named, Capitalised(from), folded);
         return [.. NamePlacement.Place(verses).Where(policy.Places)];
+    }
+
+    /// <summary>
+    /// The pairs placed with the free mentions paired among themselves (<see cref="NamePlacement.Place"/>), and those placed
+    /// with every mention counted, as before, whose words the first leave alone: a mention a link pairs is not always seen
+    /// as one (a word linked to a pronoun of the original still counts on its side), and counting it as before keeps Joab's
+    /// hand in 2 Samuel 20:10 named where the free mentions stand one against two.
+    /// </summary>
+    internal static List<NamePlacing> Kept(IReadOnlyList<NamePlacing> free, IReadOnlyList<NamePlacing> counted, NamePolicy policy)
+    {
+        var kept = free.Where(policy.Places).ToList();
+        var (sources, targets) = (kept.Select(placing => placing.Source).ToHashSet(), kept.Select(placing => placing.Target).ToHashSet());
+        kept.AddRange(counted.Where(placing => policy.Places(placing) && !sources.Contains(placing.Source) && !targets.Contains(placing.Target)));
+        return kept;
     }
 
     /// <summary>
@@ -423,11 +441,18 @@ internal sealed class NamesFirstSource : IPairSource
         return slug;
     }
 
-    /// <summary>The words of either text some link of the pair's earlier method files names, but a row its floors refuse.</summary>
-    private static (HashSet<long> Sources, HashSet<long> Targets) Linked(
-        ProductStore store, string pair, IReadOnlyDictionary<string, int> fromIds, IReadOnlyDictionary<string, int> toIds)
+    /// <summary>
+    /// The words of either text some link of the pair's earlier method files names, but a row its floors refuse, and the
+    /// translation's words such a link joins to a word of the original that names someone (<paramref name="originals"/>).
+    /// </summary>
+    private static LinkedWords Linked(
+        ProductStore store,
+        string pair,
+        IReadOnlyDictionary<string, int> fromIds,
+        IReadOnlyDictionary<string, int> toIds,
+        IReadOnlyDictionary<long, Original> originals)
     {
-        var (sources, targets) = (new HashSet<long>(), new HashSet<long>());
+        var (sources, targets, onNames) = (new HashSet<long>(), new HashSet<long>(), new HashSet<long>());
         var floors = HandFloors.Read(store, pair);
         foreach (var method in Before)
         {
@@ -440,12 +465,18 @@ internal sealed class NamesFirstSource : IPairSource
             using var reader = store.Open(product, MappingRow.Schema);
             foreach (var row in reader.Rows().Where(row => !StrongNumberSource.Supporting(row.Source) && !HandFloors.Refuses(floors, row)))
             {
-                sources.UnionWith(PairLinkFiles.Words(row.From, fromIds).Select(id => (long)id));
-                targets.UnionWith(PairLinkFiles.Words(row.To, toIds).Select(id => (long)id));
+                var from = PairLinkFiles.Words(row.From, fromIds).Select(id => (long)id).ToList();
+                var to = PairLinkFiles.Words(row.To, toIds).Select(id => (long)id).ToList();
+                sources.UnionWith(from);
+                targets.UnionWith(to);
+                if (to.Exists(originals.ContainsKey))
+                {
+                    onNames.UnionWith(from);
+                }
             }
         }
 
-        return (sources, targets);
+        return new LinkedWords(sources, targets, onNames);
     }
 
     /// <summary>
