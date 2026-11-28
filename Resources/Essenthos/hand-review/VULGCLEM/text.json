@@ -1,0 +1,18 @@
+{
+ "name": "the Clementine Vulgate",
+ "title": "Clementine Vulgate (VULGCLEM) against BHSA and Nestle 1904",
+ "language": "Latin",
+ "targets": {"ot": "BHSA", "nt": "NESTLE1904"},
+ "pass": "Vulgate pass",
+ "notes": [
+  "Latin has no article: the Hebrew article הַ and the Greek article ὁ ἡ τό are usually unanswered. A Latin pronoun or demonstrative that renders the Greek article standing as a pronoun (ὁ δέ «ille autem») links to it.",
+  "Prepositions are often absorbed into case endings: «Domino» for לַיהוָה links to both לַ and יהוָה; «terrae» for a genitive or a construct chain links to its noun. A Latin preposition links to the Hebrew prefix or Greek preposition it renders («in principio»: «in» → בְּ, «principio» → רֵאשִׁית).",
+  "Each noun of a Hebrew construct chain renders its own noun; the Latin genitive links to the second noun («filii Israel»: «filii» → בְּנֵי, «Israel» → יִשְׂרָאֵל).",
+  "The enclitic -que («filiique») and -ne are part of one Latin word: the word links to the noun or verb it carries and also to the וְ/καί that -que renders.",
+  "Possessives and object pronouns («eius», «suum», «tuus», «eum», «tibi») link to the word carrying the suffix; a subject pronoun the Latin verb ending carries needs no word. Deponent verbs («locutus est», «ingressus est») are active in meaning: both words link to the one verb.",
+  "Two-word verb forms («locutus est», «factum est», «erit») link to the one original verb. «factum est» for וַיְהִי links to יְהִי, «et» to וַ.",
+  "The Vulgate renders sense for sense in places: a Latin word with no counterpart in the Hebrew or Greek shown stays unlinked; a free rendering of the same meaning is linked.",
+  "The Vulgate New Testament was translated from a Greek text that is not Nestle 1904: a Latin word with no Nestle counterpart stays unlinked, never on another Nestle word.",
+  "The corpus numbers this text by the Vulgate's versification (Psalms after the Septuagint, titles as verses); the frame line shows which Hebrew verses each verse maps to."
+ ]
+}
