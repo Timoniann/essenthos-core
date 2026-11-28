@@ -13,7 +13,7 @@ is what the labels under --cap-prefix may spend together (RUL-0199), and nothing
 --lang en maps the King James Version, --lang ru the Synodal (--gold: its blind hand gold, for score), --lang la the
 Clementine Vulgate (--gold as for ru).
 --examples gives another Ukrainian translation its own name, example verses with hand gold, and added rules.
---lang de maps Luther 1912 or the Elberfelder 1905, --lang es the Reina-Valera 1909; --text picks the examples' gold.
+--lang de maps Luther 1912 or the Elberfelder 1905, --lang es the Reina-Valera 1909 (OT and NT); --text picks the examples' gold.
 """
 import argparse
 import json
@@ -534,7 +534,30 @@ A link says which Hebrew word(s) a Spanish word renders, in this verse, at this 
 19. A phrase that renders one Hebrew verb goes whole on that verb. Only a word with its own Hebrew word goes elsewhere.
 20. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Hebrew word is right, give "h": [] rather than a guess.
 </rules>"""
-# The examples' gold, made by hand from each text's verses (2026-11-28).
+RULES_ES_NT = """<rules>
+A link says which Greek word(s) a Spanish word renders, in this verse, at this occurrence.
+
+1. Every Spanish word gets the Greek word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Greek.
+2. A word marked "(italic)" is printed in italics in the Reina-Valera: the revisers supplied it, and it stays unlinked ("h": []).
+3. The Reina-Valera follows the Received Text; the Greek shown is Nestle 1904. A Spanish word rendering a Greek word Nestle does not print stays unlinked and never goes on another Nestle word: «su» in «á su Hijo unigénito» for τὸν Υἱὸν τὸν μονογενῆ = []; «y» before a verb where Nestle has no καί = [].
+4. The Spanish article («el», «la», «los», «las», «lo») goes on the Greek article ὁ ἡ τό where the Greek writes it («el ángel» for ὁ ἄγγελος → «el» = ὁ). An article the Spanish adds before a Greek noun with no article stays unlinked, and never goes on that noun («con el pan» for ἐπ᾽ ἄρτῳ → «el» = []; «de la boca» for διὰ στόματος → «la» = []). A Greek article the Spanish does not render is never a target («Dios» for ὁ Θεός; «tu oración» for ἡ δέησίς σου), and a Spanish noun or verb never goes on a Greek article. «un», «una» go with their noun.
+5. «del» and «al» carry a preposition and an article. «del» for a Greek genitive with its article goes on the article and the noun («del hombre» for τοῦ ἀνθρώπου → both); for a genitive with no article, on the noun alone («el bautismo del arrepentimiento» for βάπτισμα μετανοίας → «del», «arrepentimiento» = μετανοίας, «el» = []). «al» goes on the Greek article, and on the preposition or the dative its «a» renders («amó Dios al mundo» for ἠγάπησεν ὁ Θεὸς τὸν κόσμον → «al» = τόν).
+6. The personal «á» before a direct object marks the object as the Greek accusative does: it renders nothing («engendró á Isaac» → «á» = []). «á» rendering εἰς, πρός, ἐπί goes on that preposition («se fué á un lugar» for ἀπῆλθεν εἰς τόπον → «á» = εἰς); «á» for a dative with no Greek preposition goes with its noun or pronoun on the dative («á vosotros» for ὑμῖν → both).
+7. Where the Greek article stands as a pronoun (ὁ δέ, οἱ δέ, ἡ δέ at the head of a clause, or before a participle), the Spanish pronoun or relative goes on it, not on the verb or on καί: «Mas él respondiendo» for ὁ δὲ ἀποκριθείς → «Mas» = δέ, «él» = ὁ; «todo aquel que en él cree» for πᾶς ὁ πιστεύων → «todo» = πᾶς, «aquel», «que» = ὁ, «cree» = πιστεύων; «los que» before a participle → both = the article.
+8. A participle: the Spanish verb or gerund goes on it, and a relative «que», «el cual» rendering it goes on it too when no article carries it («toda palabra que sale» for ῥήματι ἐκπορευομένῳ → «que», «sale» = ἐκπορευομένῳ). «respondiendo dijo» for ἀποκριθεὶς εἶπεν: each on its own word.
+9. Words Spanish needs for what one Greek form carries go on that form: a subject pronoun of the verb ending, an auxiliary or a periphrasis («ha sido oída» for εἰσηκούσθη → all three; «ha dado» for ἔδωκεν → both; «Escrito está» for Γέγραπται → both), and a reflexive or passive «se» («se pierda» for ἀπόληται → both). When the Greek writes the pronoun (ἐγώ, σύ, αὐτός, αὐτόν, αὐτῷ, ἑαυτόν), the Spanish pronoun or clitic goes on that word («díjole» for εἶπεν αὐτῷ → «díjole» = εἶπεν + αὐτῷ).
+10. A case may stand for a preposition. «de» for a Greek genitive goes, with its noun, on the genitive noun («remisión de pecados» → «de», «pecados» = ἁμαρτιῶν; «la boca de Dios» → «de», «Dios» = Θεοῦ); a «para», «á» supplied for a dative goes on the dative. A Greek preposition that the Spanish renders only by a pronoun goes on that pronoun with it («le dijo» for εἶπεν πρὸς αὐτόν → «le» = πρός + αὐτόν). A Greek preposition goes on the Spanish preposition that renders it («en el desierto» for ἐν τῇ ἐρήμῳ → «en» = ἐν, «el» = τῇ; «para remisión» → «para» = εἰς).
+11. A genitive pronoun μου, σου, αὐτοῦ, ἡμῶν, ὑμῶν, αὐτῶν is the possessive's own word: «tu oración» for ἡ δέησίς σου → «tu» = σου, «oración» = δέησις; «su nombre» for τὸ ὄνομα αὐτοῦ → «su» = αὐτοῦ; take its own occurrence. A «su» the Spanish adds with no Greek pronoun stays unlinked.
+12. καί, δέ, γάρ, οὖν, ἀλλά, ὅτι, ἵνα: «y», «é», «mas», «pero», «pues», «entonces», «porque», «así que», «sino», «que», «para que» that render them go on them. An emphatic particle the Greek does not have stays unlinked.
+13. «no» goes on οὐ, μή; one «no» for οὐ μή goes on both; «ni», «tampoco», «ni aun» on οὐδέ, μηδέ, οὔτε.
+14. Repeated words (καί, the article, αὐτοῦ, a name): take the occurrence in the same clause and order, never a neighbour.
+15. Names render the same person. A name the translator supplies where the Greek has only the verb's person («dijo Jesús» for εἶπεν) stays unlinked; a pronoun for the verb's person («dijo él» for εἶπεν) goes on the verb. «Señor» renders κύριος, «Dios» θεός.
+16. «ser», «estar», «haber» rendering a written εἰμί, γίνομαι go on it («aconteció» for ἐγένετο). A copula the translator supplies, not in italics, goes on the predicate.
+17. Map by intent: when Spanish says in several words what one Greek word carries, every one of those words goes on it («de tal manera» for Οὕτως → all three; «para que» for ἵνα → both); one Spanish word for two Greek words goes on both («Bautizaba» for ἐγένετο … βαπτίζων → both); an idiom whole to whole.
+18. A number word goes on the number; a compound number whole to whole.
+19. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Greek word is right, give "h": [] rather than a guess.
+</rules>"""
+# The examples' gold, made by hand from each text's verses (2026-11-28; RV1909 NT 2026-11-29).
 EXAMPLE_GOLD_LUTH = {
     'Gen.4.1': [[1, 1], [2, 3], [3, 4], [4, 7], [5, 7], [6, 6], [7, 8], [8, 9], [9, 9], [10, 9], [11, 10], [12, 11],
                 [13, 13], [14, 13], [15, 14], [16, 15], [17, 16], [18, 16], [19, 17], [20, 17], [21, 16], [22, 18],
@@ -579,6 +602,22 @@ EXAMPLE_GOLD_RV = {
                   [12, 13], [13, 14], [14, 15], [15, 16], [16, 17], [17, 18]],
     'Exod.14.1': [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [6, 7]],
 }
+EXAMPLE_GOLD_RV_NT = {
+    'Matt.1.2': [[1, 1], [2, 2], [4, 4], [5, 6], [6, 5], [7, 7], [9, 9], [10, 11], [11, 10], [12, 12], [14, 14],
+                 [15, 15], [17, 18], [18, 17]],
+    'Matt.4.4': [[1, 2], [2, 1], [3, 3], [4, 4], [5, 5], [6, 5], [7, 6], [8, 7], [9, 9], [11, 8], [12, 10], [13, 11],
+                 [14, 12], [15, 13], [16, 14], [17, 15], [18, 16], [19, 17], [20, 17], [21, 18], [23, 19], [24, 20],
+                 [25, 20]],
+    'John.11.35': [[2, 1], [3, 3]],
+    'John.3.16': [[1, 2], [2, 1], [3, 1], [4, 1], [5, 3], [6, 5], [7, 6], [8, 7], [9, 8], [10, 13], [11, 13], [14, 10],
+                  [15, 12], [16, 14], [17, 14], [18, 15], [19, 16], [20, 16], [21, 18], [22, 19], [23, 17], [24, 20],
+                  [25, 21], [26, 21], [27, 22], [28, 23], [29, 24], [30, 25]],
+    'Mark.1.4': [[1, 1], [1, 4], [2, 2], [3, 5], [4, 6], [5, 7], [7, 8], [9, 9], [10, 10], [11, 10], [12, 11], [13, 12],
+                 [14, 13], [15, 13]],
+    'Luke.1.13': [[1, 2], [2, 5], [3, 6], [4, 3], [4, 4], [5, 1], [6, 9], [7, 7], [8, 8], [9, 10], [10, 14], [11, 13],
+                  [12, 11], [13, 11], [14, 11], [15, 15], [16, 18], [17, 17], [18, 19], [19, 22], [20, 20], [21, 21],
+                  [22, 21], [23, 23], [24, 24], [25, 27], [26, 26], [27, 28]],
+}
 EXAMPLE_GOLD_ELB = {
     'Gen.4.1': [[1, 1], [2, 2], [3, 3], [4, 4], [5, 6], [6, 7], [7, 7], [8, 8], [9, 9], [10, 9], [11, 9], [12, 10],
                 [13, 11], [14, 13], [15, 14], [16, 15], [17, 15], [18, 16], [19, 16], [20, 17], [21, 17], [22, 16],
@@ -618,8 +657,9 @@ FOREIGN = {
            'article': ('[Artikel]', 'der / die / das'),
            'texts': {'LUTH1912': ("Luther's German Bible (1912 revision)", EXAMPLE_GOLD_LUTH, EXAMPLE_GOLD_LUTH_NT),
                      'ELB1905': ('the Elberfelder Bible (1905)', EXAMPLE_GOLD_ELB, EXAMPLE_GOLD_ELB_NT)}},
-    'es': {'language': 'Spanish', 'rules': (RULES_ES, None), 'mark': 'italic', 'article': ('[artículo]', 'el / la / los / las'),
-           'texts': {'RV1909': ('the Reina-Valera Bible (1909)', EXAMPLE_GOLD_RV, None)}},
+    'es': {'language': 'Spanish', 'rules': (RULES_ES, RULES_ES_NT), 'mark': 'italic',
+           'article': ('[artículo]', 'el / la / los / las'),
+           'texts': {'RV1909': ('the Reina-Valera Bible (1909)', EXAMPLE_GOLD_RV, EXAMPLE_GOLD_RV_NT)}},
 }
 
 
