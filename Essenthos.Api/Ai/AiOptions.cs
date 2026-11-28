@@ -35,8 +35,8 @@ public sealed record AiOptions(
             section.GetValue("MaxTokens", 4096),
             section["Effort"] is { Length: > 0 } effort ? effort : null,
             section.GetValue("MostPerQuestionUsd", 0.05m),
-            section.GetValue("SignedInDailyUsd", 0.50m),
-            section.GetValue("AnonymousDailyUsd", 0.20m),
+            section.GetValue("SignedInDailyUsd", 0.20m),
+            section.GetValue("AnonymousDailyUsd", 0.05m),
             section.GetValue("CacheDays", 7),
             section["ClientSalt"] is { Length: > 0 } salt ? salt : null);
         if (options.MaxRounds < 2 || options.MaxTokens < 256 || options.CacheDays < 0)
