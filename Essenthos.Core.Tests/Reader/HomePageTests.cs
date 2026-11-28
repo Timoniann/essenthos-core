@@ -34,22 +34,23 @@ public sealed class HomePageTests(WitnessDatabase database) : IDisposable
     public void Dispose() => Directory.Delete(_folder, recursive: true);
 
     [Theory]
-    [InlineData("en", "What Essenthos is", "Read", "Study", "Explore", "Open to all", "How the links are made and checked")]
-    [InlineData("uk", "Що таке Essenthos", "Читати", "Вивчати", "Досліджувати", "Відкрито для всіх", "Як створюють і перевіряють зв’язки між словами")]
-    [InlineData("de", "Was Essenthos ist", "Lesen", "Studieren", "Erkunden", "Offen für alle", "Wie die Verknüpfungen entstehen und geprüft werden")]
-    [InlineData("es", "Qué es Essenthos", "Leer", "Estudiar", "Explorar", "Abierto a todos", "Cómo se hacen y se comprueban los enlaces")]
+    [InlineData("en", "What Essenthos is", "More about Essenthos", "Read", "Study", "Explore", "Open to all", "How the links are made and checked")]
+    [InlineData("uk", "Що таке Essenthos", "Докладніше про Essenthos", "Читати", "Вивчати", "Досліджувати", "Відкрито для всіх", "Як створюють і перевіряють зв’язки між словами")]
+    [InlineData("de", "Was Essenthos ist", "Mehr über Essenthos", "Lesen", "Studieren", "Erkunden", "Offen für alle", "Wie die Verknüpfungen entstehen und geprüft werden")]
+    [InlineData("es", "Qué es Essenthos", "Más sobre Essenthos", "Leer", "Estudiar", "Explorar", "Abierto a todos", "Cómo se hacen y se comprueban los enlaces")]
     public void TheHomePageSaysWhatTheSiteIsUnderItsHeadingsInItsLanguage(
-        string code, string site, string read, string study, string explore, string open, string method)
+        string code, string site, string more, string read, string study, string explore, string open, string method)
     {
         var language = SiteLanguage.All.Single(l => l.Code == code);
         var page = PageViews.Home(language, PageWording.Compiled(code), [new BookLink(1, "Genesis")]);
         var html = PageHtml.Render(Shell, page, language, Origin);
 
         Regex.Matches(page.Body, "<section><h2>([^<]*)</h2>").Select(m => WebUtility.HtmlDecode(m.Groups[1].Value))
-            .Should().Equal(site, read, study, explore, open, method);
+            .Should().Equal(site, more, read, study, explore, open, method);
         var sections = Regex.Matches(page.Body, "<section>.*?</section>").Select(m => m.Value).ToList();
-        sections[0].Should().MatchRegex("^<section><h2>[^<]+</h2><p>[^<]+</p></section>$");
-        sections.Skip(1).Should().AllSatisfy(section =>
+        sections.Take(2).Should().AllSatisfy(section =>
+            section.Should().MatchRegex("^<section><h2>[^<]+</h2><p>[^<]+</p></section>$"));
+        sections.Skip(2).Should().AllSatisfy(section =>
             section.Should().MatchRegex("^<section><h2>[^<]+</h2>(<p>[^<]+</p>)?(<h3>[^<]+</h3><p>[^<]+</p>)+</section>$"));
         var words = sections.Sum(section =>
             Regex.Replace(section, "<[^>]+>", " ").Split(' ', StringSplitOptions.RemoveEmptyEntries).Length);

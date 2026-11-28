@@ -6,6 +6,9 @@
     "description": "Lesen Sie die Bibel neben dem hebräischen und griechischen Text, aus dem sie übersetzt wurde, Wort für Wort — mit dem Strong-Wörterbuch, einer Enzyklopädie der Personen und Orte, Zeitleiste und Karte.",
     "about": {
       "heading": "Was Essenthos ist",
+      "statement": "Essenthos ist ein kostenloses Projekt zum Studium der Bibel.",
+      "statementMore": "Übersetzungen stehen neben den Urtexten, und ihre Wörter führen zum hebräischen und griechischen Text.",
+      "moreHeading": "Mehr über Essenthos",
       "intro": "Essenthos ist ein kostenloses, nichtkommerzielles Projekt zum Studium und zur Erforschung der Bibel. Es stellt Übersetzungen neben die hebräischen und griechischen Texte, aus denen sie übersetzt wurden, verknüpft ihre Wörter und beschreibt die Personen, Orte und Dinge, die der Text nennt.",
       "groups": {
         "read": {
