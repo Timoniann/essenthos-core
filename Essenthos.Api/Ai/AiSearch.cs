@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using Essenthos.Core.Accounts;
 using Microsoft.EntityFrameworkCore;
@@ -37,6 +38,9 @@ public sealed partial class AiSearch(
         ["verse", "chapter", "strong", "concordance", "search", "record", "event", "family", "text"];
 
     private const int MostCards = 5;
+
+    /// <summary>The most verses left out a chosen step names; more are only counted.</summary>
+    private const int MostApartNamed = 3;
 
     public async Task<AiSearchResponse> Search(string query, string language, AiCaller caller, CancellationToken cancellationToken)
     {
@@ -167,6 +171,7 @@ public sealed partial class AiSearch(
         var messages = new List<ModelMessage> { ModelMessage.User($"Reader's language: {language}\nQuery: {query}") };
         var trace = new List<AiTraceStep>();
         var urls = new HashSet<string>(StringComparer.Ordinal);
+        var found = new List<ToolFound>();
         var results = new StringBuilder();
         var usage = ModelUsage.None;
         var cost = 0m;
@@ -182,8 +187,7 @@ public sealed partial class AiSearch(
 
             if (reply.Calls.FirstOrDefault(c => c.Name == SearchTools.Answer) is { } answer)
             {
-                trace.Add(new AiTraceStep(round, SearchTools.Answer, answer.Input, "answered", false));
-                return Answered(answer.Input, urls, results.ToString(), trace, usage, cost, round);
+                return Answered(answer.Input, urls, found, results.ToString(), trace, usage, cost, round);
             }
 
             var calls = reply.Calls.ToList();
@@ -200,8 +204,9 @@ public sealed partial class AiSearch(
             for (var i = 0; i < calls.Count; i++)
             {
                 var outcome = outcomes[i];
-                trace.Add(new AiTraceStep(round, calls[i].Name, calls[i].Input, outcome.Summary, outcome.IsError));
+                trace.Add(new AiTraceStep(round, calls[i].Name, calls[i].Input, outcome.Summary, outcome.IsError, outcome.IsError ? null : outcome.Result));
                 urls.UnionWith(outcome.Urls);
+                found.AddRange(outcome.Found ?? []);
                 results.Append(outcome.Content).Append('\n');
                 parts.Add(new ToolResultPart(calls[i].Id, outcome.Content, outcome.IsError));
             }
@@ -222,12 +227,20 @@ public sealed partial class AiSearch(
         return new Asked(AiStates.NoAnswer, null, null, [], trace, usage, cost, trace.Count == 0 ? 0 : trace.Max(t => t.Round), []);
     }
 
-    private static Asked Answered(JsonElement input, HashSet<string> urls, string results, List<AiTraceStep> trace, ModelUsage usage, decimal cost, int rounds)
+    private static Asked Answered(
+        JsonElement input,
+        HashSet<string> urls,
+        IReadOnlyList<ToolFound> found,
+        string results,
+        List<AiTraceStep> trace,
+        ModelUsage usage,
+        decimal cost,
+        int rounds)
     {
         var answer = input.TryGetProperty("answer", out var a) && a.ValueKind == JsonValueKind.String && a.GetString()!.Trim() is { Length: > 0 } text
             ? text
             : null;
-        bool? found = input.TryGetProperty("found", out var f) && f.ValueKind is JsonValueKind.True or JsonValueKind.False ? f.GetBoolean() : null;
+        bool? isFound = input.TryGetProperty("found", out var f) && f.ValueKind is JsonValueKind.True or JsonValueKind.False ? f.GetBoolean() : null;
         var cards = new List<AiCard>();
         if (input.TryGetProperty("cards", out var given) && given.ValueKind == JsonValueKind.Array)
         {
@@ -254,7 +267,54 @@ public sealed partial class AiSearch(
             }
         }
 
-        return new Asked(AiStates.Answered, answer, found, cards, trace, usage, cost, rounds, Unsupported(answer, results));
+        trace.Add(new AiTraceStep(rounds, SearchTools.Answer, input, "answered", false, Chosen(cards, found)));
+        return new Asked(AiStates.Answered, answer, isFound, cards, trace, usage, cost, rounds, Unsupported(answer, results));
+    }
+
+    /// <summary>
+    /// What the answer kept of what the searches found: the unit of its first card that a search turned
+    /// up, how many such pages it kept of how many were found, and, for verses, those left out that hold
+    /// every word searched for but not side by side. Null when nothing found was left out, since then
+    /// the cards already say it all.
+    /// </summary>
+    internal static AiStepResult? Chosen(IReadOnlyList<AiCard> cards, IReadOnlyList<ToolFound> found)
+    {
+        var pages = new Dictionary<string, ToolFound>(StringComparer.Ordinal);
+        foreach (var page in found)
+        {
+            // A verse read after it was searched keeps what the search said of its words.
+            if (!pages.TryGetValue(page.Url, out var known) || (known.Match is null && page.Match is not null))
+            {
+                pages[page.Url] = page;
+            }
+        }
+
+        var unit = cards.Select(c => pages.GetValueOrDefault(c.Url)?.Unit).FirstOrDefault(u => u is not null);
+        if (unit is null)
+        {
+            return null;
+        }
+
+        var pool = pages.Values.Where(p => p.Unit == unit).ToList();
+        var kept = cards.Where(c => pages.TryGetValue(c.Url, out var p) && p.Unit == unit).ToList();
+        if (pool.Count <= kept.Count)
+        {
+            return null;
+        }
+
+        var keptUrls = kept.Select(c => c.Url).ToHashSet(StringComparer.Ordinal);
+        var apart = pool.Where(p => !keptUrls.Contains(p.Url) && p.Match == Endpoints.VerseSearch.Every && p.Verse is not null).ToList();
+        var verses = unit == AiFoundUnits.Verse;
+        return new AiStepResult(AiStepKinds.Chosen)
+        {
+            Count = kept.Count,
+            Of = pool.Count,
+            Unit = unit,
+            Verses = verses ? kept.Select(c => pages[c.Url].Verse).OfType<AiVerse>().ToList() : null,
+            Titles = verses ? null : kept.Select(c => c.Title).ToList(),
+            Apart = apart.Count > 0 ? apart.Take(MostApartNamed).Select(p => p.Verse!).ToList() : null,
+            ApartCount = apart.Count > 0 ? apart.Count : null,
+        };
     }
 
     /// <summary>
@@ -480,8 +540,107 @@ public sealed record AiSearchRequest(string? Query, string? Language);
 public sealed record AiCard(string Type, string Title, string Url, string Why);
 
 /// <param name="Round">The call of the model that asked for it, from 1.</param>
-/// <param name="Summary">What the tool gave back, in a line; <c>refused: …</c> when it refused.</param>
-public sealed record AiTraceStep(int Round, string Tool, JsonElement Arguments, string Summary, bool Error);
+/// <param name="Summary">What the tool gave back, in a line of English for the admins; <c>refused: …</c> when it refused.</param>
+/// <param name="Result">The same as a kind and its figures, which the web words in the reader's language; null for a refusal, and for an answer that chose nothing out of more.</param>
+public sealed record AiTraceStep(int Round, string Tool, JsonElement Arguments, string Summary, bool Error, AiStepResult? Result = null);
+
+/// <summary>The kinds of <see cref="AiStepResult"/>, one per thing a step can come back with.</summary>
+public static class AiStepKinds
+{
+    public const string Texts = "texts";
+    public const string VersesRead = "verses-read";
+    public const string VersesFound = "verses-found";
+    public const string Entries = "entries";
+    public const string Entry = "entry";
+    public const string Renderings = "renderings";
+    public const string Occurrences = "occurrences";
+    public const string VerseWords = "verse-words";
+    public const string Records = "records";
+    public const string Record = "record";
+    public const string Events = "events";
+    public const string Family = "family";
+
+    /// <summary>The answer kept some of the pages the searches found and left the rest.</summary>
+    public const string Chosen = "chosen";
+}
+
+/// <summary>The units a search finds pages in, which a <see cref="AiStepKinds.Chosen"/> step counts.</summary>
+public static class AiFoundUnits
+{
+    public const string Verse = "verse";
+    public const string Record = "record";
+    public const string Entry = "entry";
+    public const string Event = "event";
+}
+
+/// <summary>
+/// What one step of "how I found it" came back with, as figures rather than words, so the reader reads
+/// it in their own language. Only the fields of its <see cref="Kind"/> are filled; names come as the
+/// tools gave them (a record's name in the reader's language), verses as addresses the web names.
+/// </summary>
+public sealed record AiStepResult(string Kind)
+{
+    /// <summary>How many: texts, verses, entries, records, events, family ties, renderings, occurrences, words, or pages kept.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Count { get; init; }
+
+    /// <summary>The text searched or read, by id.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Text { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Number { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Lemma { get; init; }
+
+    /// <summary>A record's or a person's name, as the tool gave it in the reader's language.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Name { get; init; }
+
+    /// <summary>The original a verse's words were read against, by id.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Original { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Occurrences { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Relationships { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Events { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AiVerse? Verse { get; init; }
+
+    /// <summary>Chosen: how many pages of <see cref="Unit"/> the searches found, of which <see cref="Count"/> were kept.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Of { get; init; }
+
+    /// <summary>Chosen: one of <see cref="AiFoundUnits"/>.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Unit { get; init; }
+
+    /// <summary>Chosen verses: the ones kept.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<AiVerse>? Verses { get; init; }
+
+    /// <summary>Chosen records, entries or events: the kept cards' titles.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<string>? Titles { get; init; }
+
+    /// <summary>Chosen verses: the first few left out that hold every word searched for, though not side by side.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<AiVerse>? Apart { get; init; }
+
+    /// <summary>How many verses left out hold the words apart, of which <see cref="Apart"/> names the first few.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ApartCount { get; init; }
+}
+
+/// <summary>A verse as its text numbers it; the book by its canon ordinal, slug and English name, which the web names in the reader's language.</summary>
+public sealed record AiVerse(int Book, string Slug, string Name, int Chapter, int Verse);
 
 public sealed record AiUsageResponse(long InputTokens, long CacheReadTokens, long CacheWriteTokens, long OutputTokens, int Rounds);
 

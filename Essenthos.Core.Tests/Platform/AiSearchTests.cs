@@ -124,6 +124,81 @@ public sealed class AiSearchRulesTests
     }
 
     [Fact]
+    public async Task AVerseSearchGivesItsCountAsFiguresAndEachVerseItFoundWithHowItHeldTheWords()
+    {
+        var outcome = await new SearchTools(new CannedApi(ShieldOfFaith)).Call(
+            "search_verses", JsonDocument.Parse("""{"text":"UBIO","query":"щит віри"}""").RootElement, "ukr", CancellationToken.None);
+
+        outcome.Summary.Should().Be("\"щит віри\" in UBIO: 3 verses", "the admins keep the English line");
+        outcome.Result.Should().BeEquivalentTo(new AiStepResult(AiStepKinds.VersesFound) { Count = 3, Text = "UBIO" });
+        outcome.Found.Should().Equal(
+            new ToolFound("/verse/ephesians/6/16", AiFoundUnits.Verse, new AiVerse(49, "ephesians", "Ephesians", 6, 16), "phrase"),
+            new ToolFound("/verse/romans/3/3", AiFoundUnits.Verse, new AiVerse(45, "romans", "Romans", 3, 3), "all"),
+            new ToolFound("/verse/leviticus/26/22", AiFoundUnits.Verse, new AiVerse(3, "leviticus", "Leviticus", 26, 22), "all"));
+    }
+
+    [Fact]
+    public void TheAnswerSaysWhatItKeptOfWhatTheSearchesFoundAndWhichLeftOutHoldTheWordsApart()
+    {
+        var found = new[]
+        {
+            new ToolFound("/verse/ephesians/6/16", AiFoundUnits.Verse, new AiVerse(49, "ephesians", "Ephesians", 6, 16), "phrase"),
+            new ToolFound("/verse/romans/3/3", AiFoundUnits.Verse, new AiVerse(45, "romans", "Romans", 3, 3), "all"),
+            new ToolFound("/verse/leviticus/26/22", AiFoundUnits.Verse, new AiVerse(3, "leviticus", "Leviticus", 26, 22), "all"),
+            new ToolFound("/verse/ephesians/6/16", AiFoundUnits.Verse, new AiVerse(49, "ephesians", "Ephesians", 6, 16)),
+        };
+        var cards = new[]
+        {
+            new AiCard("verse", "Ефесян 6:16", "/verse/ephesians/6/16", "the shield of faith"),
+            new AiCard("search", "щит віри", "/search?q=щит віри&corpus=UBIO", "every verse"),
+        };
+
+        var chosen = AiSearch.Chosen(cards, found);
+
+        chosen.Should().BeEquivalentTo(new AiStepResult(AiStepKinds.Chosen)
+        {
+            Count = 1,
+            Of = 3,
+            Unit = AiFoundUnits.Verse,
+            Verses = [new AiVerse(49, "ephesians", "Ephesians", 6, 16)],
+            Apart = [new AiVerse(45, "romans", "Romans", 3, 3), new AiVerse(3, "leviticus", "Leviticus", 26, 22)],
+            ApartCount = 2,
+        }, "a verse read again is one verse, and the search page is not a verse");
+
+        AiSearch.Chosen([cards[0]], found.Take(1).ToArray()).Should().BeNull("nothing found was left out");
+        AiSearch.Chosen([cards[1]], found).Should().BeNull("no card is a page a search found");
+
+        var records = new[]
+        {
+            new ToolFound("/people/joseph", AiFoundUnits.Record),
+            new ToolFound("/people/joseph-2", AiFoundUnits.Record),
+        };
+        AiSearch.Chosen([new AiCard("record", "Яків", "/people/jacob", ""), new AiCard("record", "Йосип", "/people/joseph", "")], records)
+            .Should().BeEquivalentTo(new AiStepResult(AiStepKinds.Chosen) { Count = 1, Of = 2, Unit = AiFoundUnits.Record, Titles = ["Йосип"] });
+    }
+
+    [Fact]
+    public void AStepsResultIsSentWithOnlyItsOwnFieldsAndAStepStoredWithoutOneStillReads()
+    {
+        var step = new AiTraceStep(2, "search_verses", JsonDocument.Parse("{}").RootElement, "3 verses", false,
+            new AiStepResult(AiStepKinds.VersesFound) { Count = 3, Text = "UBIO" });
+        JsonSerializer.Serialize(step, AppJsonSerializerContext.Default.AiTraceStep)
+            .Should().Contain("\"result\":{\"kind\":\"verses-found\",\"count\":3,\"text\":\"UBIO\"}");
+
+        var stored = JsonSerializer.Deserialize("""[{"round":1,"tool":"answer","arguments":{},"summary":"answered","error":false}]""",
+            AppJsonSerializerContext.Default.IReadOnlyListAiTraceStep)!;
+        stored.Single().Result.Should().BeNull();
+    }
+
+    private const string ShieldOfFaith =
+        """
+        {"total":3,"partial":false,"suggestion":null,"items":[
+          {"corpus":"UBIO","book":{"ordinal":49,"name":"Ephesians","slug":"ephesians"},"chapter":6,"verse":16,"snippet":"візьміть <em>щита</em> <em>віри</em>","match":"phrase","canonicalChapter":6,"canonicalVerse":16},
+          {"corpus":"UBIO","book":{"ordinal":45,"name":"Romans","slug":"romans"},"chapter":3,"verse":3,"snippet":"не <em>вірували</em> ... <em>знищить</em>","match":"all","canonicalChapter":3,"canonicalVerse":3},
+          {"corpus":"UBIO","book":{"ordinal":3,"name":"Leviticus","slug":"leviticus"},"chapter":26,"verse":22,"snippet":"<em>звірину</em> ... <em>винищить</em>","match":"all","canonicalChapter":26,"canonicalVerse":22}]}
+        """;
+
+    [Fact]
     public void ANumberNoToolResultHoldsIsReported()
     {
         AiSearch.Unsupported("G26 is rendered «любов» 57 times; with its forms 109.", """{"number":"G26","renderings":["любов ×57"],"containingIt":110}""")
@@ -161,6 +236,12 @@ public sealed class AiSearchRulesTests
     {
         public Task<LocalAnswer> Get(string route, IReadOnlyDictionary<string, string>? values, string? query, CancellationToken cancellationToken) =>
             throw new NotSupportedException();
+    }
+
+    private sealed class CannedApi(string body) : ILocalApi
+    {
+        public Task<LocalAnswer> Get(string route, IReadOnlyDictionary<string, string>? values, string? query, CancellationToken cancellationToken) =>
+            Task.FromResult(new LocalAnswer(200, body));
     }
 
     private sealed class FailingApi : ILocalApi
@@ -272,6 +353,10 @@ public sealed class AiSearchStoreTests : IAsyncLifetime
         response.Cards.Select(c => c.Url).Should().Equal(["/people/jacob", "/verse/genesis/30/24"], "a page no tool named is dropped");
         response.Trace.Select(t => t.Tool).Should().Equal("search_records", "strong_entry", SearchTools.Answer);
         response.Trace[0].Round.Should().Be(1);
+        response.Trace[0].Result.Should().BeEquivalentTo(new AiStepResult(AiStepKinds.Records) { Count = 2 });
+        response.Trace[^1].Result.Should().BeEquivalentTo(
+            new AiStepResult(AiStepKinds.Chosen) { Count = 1, Of = 2, Unit = AiFoundUnits.Record, Titles = ["/people/jacob"] },
+            "Jacob was kept of the two records the searches found");
         response.Usage.Rounds.Should().Be(2);
         response.Usage.InputTokens.Should().Be(2_000);
         response.Usage.CacheReadTokens.Should().Be(6_000);
@@ -288,7 +373,7 @@ public sealed class AiSearchStoreTests : IAsyncLifetime
         stored.CostUsd.Should().Be(response.Cost);
         stored.Rounds.Should().Be(2);
         stored.Language.Should().Be("ukr");
-        stored.Trace.Should().Contain("search_records");
+        stored.Trace.Should().Contain("search_records").And.Contain("\"chosen\"", "the stored trace keeps its figures");
         (await check.AiAnswerCache.SingleAsync()).QuestionId.Should().Be(stored.Id);
     }
 
@@ -543,7 +628,9 @@ public sealed class AiSearchStoreTests : IAsyncLifetime
 
         public Task<ToolOutcome> Call(string name, JsonElement input, string language, CancellationToken cancellationToken) =>
             Task.FromResult(new ToolOutcome("""{"records":[{"slug":"jacob","url":"/people/jacob"}],"verse":"Genesis 30:2"}""", $"{name} ran",
-                ["/people/jacob", "/verse/genesis/30/24"]));
+                ["/people/jacob", "/verse/genesis/30/24"],
+                Result: new AiStepResult(AiStepKinds.Records) { Count = 2 },
+                Found: [new ToolFound("/people/jacob", AiFoundUnits.Record), new ToolFound("/people/esau", AiFoundUnits.Record)]));
 
         private sealed class NoApi : ILocalApi
         {

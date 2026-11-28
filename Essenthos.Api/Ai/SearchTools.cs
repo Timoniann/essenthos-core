@@ -10,8 +10,23 @@ using Essenthos.Core.Strong;
 
 namespace Essenthos.Core.Ai;
 
-/// <summary>What one tool call gave back: the text the model reads, a line for the trace, and the site pages it named.</summary>
-public sealed record ToolOutcome(string Content, string Summary, IReadOnlyList<string> Urls, bool IsError = false);
+/// <summary>
+/// What one tool call gave back: the text the model reads, a line of English for the admins, the same
+/// as figures for the reader's trace, the site pages it named, and of those the ones it found by
+/// searching, among which the answer chooses.
+/// </summary>
+public sealed record ToolOutcome(
+    string Content,
+    string Summary,
+    IReadOnlyList<string> Urls,
+    bool IsError = false,
+    AiStepResult? Result = null,
+    IReadOnlyList<ToolFound>? Found = null);
+
+/// <summary>A page a search turned up: a verse a verse search found, a record a record search found.</summary>
+/// <param name="Unit">One of <see cref="AiFoundUnits"/>.</param>
+/// <param name="Match">For a verse search's hit, how it held the words: <c>phrase</c> side by side, <c>all</c> every word apart, <c>most</c> most of them.</param>
+public sealed record ToolFound(string Url, string Unit, AiVerse? Verse = null, string? Match = null);
 
 /// <summary>The tools the AI search may call, and how a call is carried out.</summary>
 public interface ISearchTools
@@ -111,7 +126,8 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             });
         }
 
-        return Done(new JsonObject { ["texts"] = texts }, $"{texts.Count} texts{(language is null ? "" : " in " + language)}", urls);
+        return Done(new JsonObject { ["texts"] = texts }, $"{texts.Count} texts{(language is null ? "" : " in " + language)}", urls,
+            new AiStepResult(AiStepKinds.Texts) { Count = texts.Count });
     }
 
     private async Task<ToolOutcome> GetVerses(JsonElement input, CancellationToken cancellationToken)
@@ -127,6 +143,7 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
         var json = answer.Json();
         var verses = new JsonArray();
         var urls = new List<string>();
+        var found = new List<ToolFound>();
         foreach (var verse in Items(json))
         {
             var (slug, name) = Book(verse);
@@ -134,6 +151,7 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             var number = Int(verse, "verse");
             var url = PageAddress.SingleVersePath(BookReferences.ResolveOrdinal(slug) ?? 0, chapter, number);
             urls.Add(url);
+            found.Add(new ToolFound(url, AiFoundUnits.Verse, Verse(verse, chapter, number)));
             verses.Add(new JsonObject { ["ref"] = $"{name} {chapter}:{number}", ["text"] = Str(verse, "text"), ["url"] = url });
         }
 
@@ -143,7 +161,8 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             result["missing"] = JsonNode.Parse(missing.GetRawText());
         }
 
-        return Done(result, $"{verses.Count} verses of {text}", urls);
+        return Done(result, $"{verses.Count} verses of {text}", urls,
+            new AiStepResult(AiStepKinds.VersesRead) { Count = verses.Count, Text = Str(json, "corpus") ?? text }, found);
     }
 
     private async Task<ToolOutcome> SearchVerses(JsonElement input, CancellationToken cancellationToken)
@@ -161,6 +180,7 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
         var hits = new JsonArray();
         var searchUrl = "/search?" + Query(("q", query), ("corpus", text), ("book", book));
         var urls = new List<string> { searchUrl };
+        var found = new List<ToolFound>();
         foreach (var hit in Items(json))
         {
             var (slug, name) = Book(hit);
@@ -168,6 +188,7 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             var verse = hit.TryGetProperty("canonicalVerse", out var v) && v.ValueKind == JsonValueKind.Number ? v.GetInt32() : Int(hit, "verse");
             var url = PageAddress.SingleVersePath(BookReferences.ResolveOrdinal(slug) ?? 0, chapter, verse);
             urls.Add(url);
+            found.Add(new ToolFound(url, AiFoundUnits.Verse, Verse(hit, Int(hit, "chapter"), Int(hit, "verse")), Str(hit, "match")));
             hits.Add(new JsonObject
             {
                 ["ref"] = $"{name} {Int(hit, "chapter")}:{Int(hit, "verse")}",
@@ -199,7 +220,8 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             result["suggestion"] = suggestion;
         }
 
-        return Done(result, $"\"{query}\" in {text}: {total} verses", urls);
+        return Done(result, $"\"{query}\" in {text}: {total} verses", urls,
+            new AiStepResult(AiStepKinds.VersesFound) { Count = total, Text = text }, found);
     }
 
     private async Task<ToolOutcome> StrongSearch(JsonElement input, string language, CancellationToken cancellationToken)
@@ -244,7 +266,8 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             result["more"] = $"{total - entries.Count} more entries; search with a more exact word";
         }
 
-        return Done(result, $"\"{query}\": {total} entries", urls);
+        return Done(result, $"\"{query}\": {total} entries", urls,
+            new AiStepResult(AiStepKinds.Entries) { Count = total }, urls.Select(u => new ToolFound(u, AiFoundUnits.Entry)).ToList());
     }
 
     private async Task<ToolOutcome> StrongEntry(JsonElement input, string language, CancellationToken cancellationToken)
@@ -289,7 +312,8 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             result["related"] = related;
         }
 
-        return Done(result, $"{Str(entry, "strongNumber")} {Str(entry, "lemma")}", [url]);
+        return Done(result, $"{Str(entry, "strongNumber")} {Str(entry, "lemma")}", [url],
+            new AiStepResult(AiStepKinds.Entry) { Number = Str(entry, "strongNumber"), Lemma = Str(entry, "lemma") });
     }
 
     private async Task<ToolOutcome> StrongRenderings(JsonElement input, CancellationToken cancellationToken)
@@ -347,7 +371,8 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             };
         }
 
-        return Done(result, $"{number} in {corpus}: {Int(json, "occurrences")} occurrences, {renderings.Count} renderings", urls);
+        return Done(result, $"{number} in {corpus}: {Int(json, "occurrences")} occurrences, {renderings.Count} renderings", urls,
+            new AiStepResult(AiStepKinds.Renderings) { Number = number, Text = corpus, Occurrences = Int(json, "occurrences"), Count = renderings.Count });
     }
 
     private async Task<ToolOutcome> WordOriginals(JsonElement input, string language, CancellationToken cancellationToken)
@@ -405,7 +430,8 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             ["translates"] = witnesses,
             ["url"] = url,
         };
-        return Done(result, $"\"{word}\" in {corpus}: {Int(json, "occurrences")} occurrences", urls);
+        return Done(result, $"\"{word}\" in {corpus}: {Int(json, "occurrences")} occurrences", urls,
+            new AiStepResult(AiStepKinds.Occurrences) { Text = corpus, Count = Int(json, "occurrences") });
     }
 
     private async Task<ToolOutcome> VerseWordLinks(JsonElement input, CancellationToken cancellationToken)
@@ -472,7 +498,14 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             ["note"] = "each line: the word = the original words a link joins it to [Strong numbers] (how the link was made); a word with no '=' has no link",
             ["url"] = url,
         };
-        return Done(result, $"{BookReferences.Name(address.Book)} {address.Chapter}:{address.Verse}: {words.Count} words of {text} against {original}", [url]);
+        return Done(result, $"{BookReferences.Name(address.Book)} {address.Chapter}:{address.Verse}: {words.Count} words of {text} against {original}", [url],
+            new AiStepResult(AiStepKinds.VerseWords)
+            {
+                Count = words.Count,
+                Text = text,
+                Original = original,
+                Verse = new AiVerse(address.Book, slug, BookReferences.Name(address.Book), address.Chapter, address.Verse),
+            });
     }
 
     private async Task<ToolOutcome> SearchRecords(JsonElement input, string language, CancellationToken cancellationToken)
@@ -516,7 +549,8 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             result["more"] = $"{total - records.Count} more records with that name";
         }
 
-        return Done(result, $"\"{query}\": {total} records", urls);
+        return Done(result, $"\"{query}\": {total} records", urls,
+            new AiStepResult(AiStepKinds.Records) { Count = total }, urls.Select(u => new ToolFound(u, AiFoundUnits.Record)).ToList());
     }
 
     private async Task<ToolOutcome> GetRecord(JsonElement input, string language, CancellationToken cancellationToken)
@@ -633,7 +667,8 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             result["familyTreeUrl"] = tree;
         }
 
-        return Done(result, $"{name} ({kind}): {lines.Count} relationships, {events.Count} events", urls);
+        return Done(result, $"{name} ({kind}): {lines.Count} relationships, {events.Count} events", urls,
+            new AiStepResult(AiStepKinds.Record) { Name = name, Relationships = relationships.Count, Events = events.Count });
     }
 
     private async Task<ToolOutcome> Events(JsonElement input, string language, CancellationToken cancellationToken)
@@ -680,7 +715,8 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             result["more"] = $"{total - events.Count} more events";
         }
 
-        return Done(result, $"events of {person ?? query}: {total}", urls);
+        return Done(result, $"events of {person ?? query}: {total}", urls,
+            new AiStepResult(AiStepKinds.Events) { Count = total }, urls.Select(u => new ToolFound(u, AiFoundUnits.Event)).ToList());
     }
 
     private async Task<ToolOutcome> Family(JsonElement input, string language, CancellationToken cancellationToken)
@@ -740,10 +776,11 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
         }
 
         return Done(result, $"{name}: {ties.Count} family ties",
-            [url, $"/people/{slug}", .. ties.Take(60).Select(t => Str(t, "slug")).OfType<string>().Select(other => $"/people/{other}")]);
+            [url, $"/people/{slug}", .. ties.Take(60).Select(t => Str(t, "slug")).OfType<string>().Select(other => $"/people/{other}")],
+            new AiStepResult(AiStepKinds.Family) { Name = name, Count = ties.Count });
     }
 
-    private static ToolOutcome Done(JsonObject result, string summary, IReadOnlyList<string> urls)
+    private static ToolOutcome Done(JsonObject result, string summary, IReadOnlyList<string> urls, AiStepResult step, IReadOnlyList<ToolFound>? found = null)
     {
         var text = result.ToJsonString(Compact);
         if (text.Length > MostCharacters)
@@ -751,7 +788,17 @@ public sealed partial class SearchTools(ILocalApi api) : ISearchTools
             text = text[..MostCharacters] + "… [cut here: the result was longer; ask a narrower question]";
         }
 
-        return new ToolOutcome(text, summary, urls.Distinct().ToList());
+        return new ToolOutcome(text, summary, urls.Distinct().ToList(), Result: step, Found: found ?? []);
+    }
+
+    /// <summary>A verse as its text numbers it, its book by the canon's ordinal and the frame's name.</summary>
+    private static AiVerse Verse(JsonElement json, int chapter, int verse)
+    {
+        var (slug, name) = Book(json);
+        var ordinal = json.TryGetProperty("book", out var book) && Int(book, "ordinal") is > 0 and var given
+            ? given
+            : BookReferences.ResolveOrdinal(slug) ?? 0;
+        return new AiVerse(ordinal, slug, name, chapter, verse);
     }
 
     private static ToolOutcome Refused(string message) =>
