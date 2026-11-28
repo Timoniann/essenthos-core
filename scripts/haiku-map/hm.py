@@ -11,6 +11,7 @@ The Haiku mapping pilot (TSK-2059): a Ukrainian lexicon of Hebrew forms, then ma
 Each paid step is one batch on the owner's key through scripts/claude_api.py, label haiku-map-<step>; --cap
 is what the labels under --cap-prefix may spend together (RUL-0199), and nothing is sent without it.
 --lang en maps the King James Version, --lang ru the Synodal (--gold: its blind hand gold, for score).
+--lang de maps Luther 1912 or the Elberfelder 1905, --lang es the Reina-Valera 1909; --text picks the examples' gold.
 """
 import argparse
 import json
@@ -31,7 +32,11 @@ NO_WORD = '—'
 
 
 def max_tokens_for(v):
-    return grc_max_tokens(v) if LANG == 'grc' else 8000
+    if LANG == 'grc':
+        return grc_max_tokens(v)
+    if LANG in ('de', 'es'):
+        return min(16000, max(8000, 300 * len(v['uk'])))   # 4 of 100 Spanish pilot verses ran past max(4000, 170 a word)
+    return 8000
 
 
 def custom_id(verse):
@@ -52,26 +57,21 @@ def jdump(path, obj):
 
 
 def spent_all():
+    prefixes = tuple(CAP_PREFIX.split(','))
     return sum(claude_api.spent(label) for label in
-               {r['label'] for r in claude_api.ledger_rows() if r['label'].startswith(CAP_PREFIX)})
+               {r['label'] for r in claude_api.ledger_rows() if r['label'].startswith(prefixes)})
 
 
 def run(requests, label):
-    """Send in batches of CHUNK, all at once, then collect them all; the batch ids are kept in the ledger folder."""
-    chunks = [requests[i:i + CHUNK] for i in range(0, len(requests), CHUNK)]
-    ids, reserved = [], 0.0
-    for n, chunk in enumerate(chunks):
-        if n < len(SENT):  # sent by an earlier run that stopped (--sent): collect it, do not send it again
-            ids.append(SENT[n])
-            reserved += claude_api.batch_plan(chunk)['reserve_usd']
-            print(f'reusing {SENT[n]}: {len(chunk)} requests', flush=True)
-            continue
-        left = CAP_USD - spent_all() - reserved  # the batches already sent may still spend up to their reserve
-        ids.append(claude_api.batch_submit(chunk, label=label, cap_usd=claude_api.spent(label) + left))
-        reserved += claude_api.batch_plan(chunk)['reserve_usd']
-        print(f'sent {ids[-1]}: {len(chunk)} requests', flush=True)
-    out, failures = {}, {}
-    for batch_id in ids:
+    """Send in batches of at most CHUNK while the cap holds the upper-bound reserve of every batch still running; when
+    the next one does not fit, collect the oldest running batch (its reserve becomes what it cost) and try again, and
+    halve a chunk that does not fit alone. At the cap nothing more is sent: the running batches are collected and the
+    answers so far returned. The batch ids are kept in the ledger folder."""
+    queue = [requests[i:i + CHUNK] for i in range(0, len(requests), CHUNK)]
+    pending, out, failures, n = [], {}, {}, 0
+
+    def collect():
+        batch_id, _ = pending.pop(0)
         claude_api.batch_wait(batch_id)
         answers, failed = claude_api.batch_results(batch_id, label=label)
         failures.update(failed)
@@ -80,6 +80,35 @@ def run(requests, label):
                 out[cid] = json.loads(text)
             except json.JSONDecodeError:
                 failures[cid] = 'bad json'
+
+    while queue:
+        chunk = queue.pop(0)
+        reserve = claude_api.batch_plan(chunk)['reserve_usd']
+        if n < len(SENT):  # sent by an earlier run that stopped (--sent): collect it, do not send it again
+            pending.append((SENT[n], reserve))
+            n += 1
+            print(f'reusing {SENT[n - 1]}: {len(chunk)} requests', flush=True)
+            continue
+        left = CAP_USD - spent_all() - sum(r for _, r in pending)
+        if reserve > left and pending:
+            collect()
+            queue.insert(0, chunk)
+            continue
+        if reserve > left and len(chunk) > 50:
+            queue[:0] = [chunk[:len(chunk) // 2], chunk[len(chunk) // 2:]]
+            continue
+        try:
+            pending.append((claude_api.batch_submit(chunk, label=label, cap_usd=claude_api.spent(label) + left),
+                            reserve))
+        except claude_api.BudgetExceeded as stop:
+            print(f'stopped at the cap: {stop}; {sum(len(c) for c in queue) + len(chunk)} requests not sent', flush=True)
+            for c in [chunk] + queue:
+                failures.update({cid: 'not sent (cap)' for cid, _ in c})
+            break
+        n += 1
+        print(f'sent {pending[-1][0]}: {len(chunk)} requests', flush=True)
+    while pending:
+        collect()
     print(claude_api.format_summary(claude_api.summary(label)))
     return out, failures
 
@@ -135,8 +164,8 @@ def pilot(a):
             elif v['id'] in hand:
                 v['gold'], v['unsure'] = hand[v['id']]['pairs'], hand[v['id']].get('unsure', [])
         return out
-    if LANG == 'ru':
-        return ru_verses(out)
+    if LANG in FOREIGN:
+        return foreign_verses(out)
     if LANG == 'en':
         gold = EXAMPLE_GOLD_EN_NT if NT else EXAMPLE_GOLD_EN
         for v in out:
@@ -427,10 +456,180 @@ EXAMPLE_GOLD_RU_NT = {
 }
 
 
-def ru_verses(verses):
+# German: Luther 1912 and the Elberfelder 1905 against BHSA and Nestle 1904 (--lang de); Spanish: the Reina-Valera
+# 1909 against BHSA (--lang es). The conventions of guide linking-conventions as the English rulings apply them: the
+# article renders הַ or ὁ where the original writes one (L17, L37), a construct's "of" goes on the construct noun.
+RULES_DE = """<rules>
+A link says which Hebrew word(s) a German word renders, in this verse, at this occurrence.
+
+1. Every German word gets the Hebrew word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Hebrew. Words of a neighbouring verse, where the translation divides verses its own way, stay unlinked.
+2. Prefixes are words of their own. A German preposition or conjunction goes on the prefix or preposition of its own kind, the noun on the noun: «Am Anfang» → «Am» = בְּ, «Anfang» = רֵאשִׁית. «und», «aber», «da», «so» = וְ; «zu», «für» = לְ; «in», «mit», «durch», «an» = בְּ; «wie», «als» = כְּ; «von», «aus» = מִן; «denn», «als» of a comparison = מִן.
+3. The German article («der», «die», «das», «den», «dem», «des») goes on the Hebrew article הַ, or on the hidden article [Artikel] inside בַּ, לַ, כַּ, where the Hebrew writes one; a contraction («im», «am», «zum», «zur», «vom», «beim», «ins») goes on the prefix and on that article. Where the Hebrew noun has no article but is definite by itself (a name, a suffix, a construct before a definite noun), the article goes with that noun: «der HERR» → both = יְהוָה; «den Kain» → both = קַיִן; «das Haus des Königs» for בֵּית הַמֶּלֶךְ → «das», «Haus» = בֵּית, «des» = הַ, «Königs» = מֶּלֶךְ. A construct noun is definite when its genitive is, and the article before it goes on the construct noun, not on the article of the genitive: «die Kinder Israel» for בְּנֵי יִשְׂרָאֵל → «die», «Kinder» = בְּנֵי; «die Fürsten des Volkes» for שָׂרֵי הָעָם → «die», «Fürsten» = שָׂרֵי, «des» = הָ, «Volkes» = עָם. Before an indefinite Hebrew noun an added article stays unlinked. «ein», «eine» go with their noun.
+4. Only an article word goes on הַ or [Artikel]. A noun, adjective, participle or number goes on its own Hebrew word alone, never on the article as well («die Ärzte» for הָרֹפְאִים → «die» = הָ, «Ärzte» = רֹפְאִים; «unser jüngster Bruder» for אָחִינוּ הַקָּטֹן → «jüngster» = קָּטֹן; «Gutes und Böses» for הַטּוֹב וְהָרָע → «Gutes» = טּוֹב, «Böses» = רָע). Where the German has no article word, the Hebrew article stays without a link. When the Hebrew writes a demonstrative (זֶה, זֹאת, אֵלֶּה, הַהוּא, הַהִיא), the German «dieser», «jener», «derselbe» goes on that word alone, never also on an article («an diesem Tage» for בַּיּוֹם הַזֶּה → «an» = בַּ, «diesem» = זֶּה, «Tage» = יּוֹם).
+5. The object marker אֵת (H853) is never the target of any word. A suffixed אֹתוֹ, אֹתָם carries a pronoun: «ihn», «sie» go on it. אֵת meaning "with" is a preposition: «mit dem HERRN» for אֶת יְהוָה → «mit» = אֶת.
+6. A possessive or object pronoun goes on the word that carries the suffix: «sein Weib» → both = אִשְׁתּוֹ; «seinen Vater» → both = אָבִיו; «dich … geführt habe» → all = הוֹצֵאתִיךָ.
+7. Words German needs for what one Hebrew form carries go on that form: a subject pronoun of the verb ending («sie ward schwanger» → all three = תַּהַר), an auxiliary («habe … gewonnen» → all = קָנִיתִי; «sollst lieben» → both = אָהַבְתָּ; «Es werde» → both = יְהִי), a reflexive «sich», the «es» of «es geschah», and the separated particle of a separable verb at the end of the clause («führte … heraus» → both = הוֹצִיא; «stand … auf» → both = קוּם). When the Hebrew writes the pronoun as a word (אָנֹכִי, אֲנִי, אַתָּה, הוּא), the German pronoun goes on that word.
+8. A German case may render a prefix: a dative with no preposition of its own for לְ goes on the לְ and its noun («gab es Mose» for לְמֹשֶׁה → «Mose» = both; «den Göttern opfern» for זֹבְחִים לֵאלֹהֵיהֶם → «Göttern» = לֵ + אלֹהֵיהֶם).
+9. Each noun of a construct chain renders its own noun; a German genitive needs no extra word («Kinder Israel» for בְּנֵי יִשְׂרָאֵל: «Kinder» = בְּנֵי, «Israel» = יִשְׂרָאֵל). A compound noun that renders two Hebrew words goes on both («Ägyptenland» for אֶרֶץ מִצְרַיִם; «Kriegsleute» for אַנְשֵׁי מִלְחָמָה; «Diensthause» for בֵּית עֲבָדִים); a compound for one word goes on it («Brandopfer» = עֹלָה). An adjective made from a noun goes on that noun.
+10. Repeated words (וְ, a preposition, a name): take the occurrence in the same clause and order, never a neighbour.
+11. «HERR» and «Jehova» render יְהוָה, «Gott» אֱלֹהִים; «Gott der HERR» for יְהוָה אֱלֹהִים word for word. In «Herr HERR» for אֲדֹנָי יְהוִה the first word renders אֲדֹנָי, the second יְהוִה. A name renders the same name.
+12. Two forms of one verb side by side (an infinitive absolute and its finite verb, מוֹת תָּמוּת): the German verb and its helpers go on the finite form; only a word of its own for the emphasis goes on the infinitive («des Todes sterben» → «des», «Todes» = מוֹת, «sterben» = תָּמוּת; «gewißlich» = the infinitive).
+13. A number word goes on the number; a compound number whole to whole («vierhundertunddrei» for שָׁלֹשׁ … וְאַרְבַּע מֵאוֹת = all four; «zwölf» for שְׁנֵים עָשָׂר = both); «Jahre» goes on every שָׁנָה of the number.
+14. Map by intent: when German says in several words what one Hebrew word carries, every one of those words goes on it: «nachdem» = אַחֲרֵי; «darnach» = אַחֲרֵי (+ the infinitive it stands for); «wo» = אֲשֶׁר + שָׁם; an idiom whole to whole («rachgierig sein» = תִקֹּם). A relative «der», «welcher», «so» for a participle goes on the participle. A copula «ist», «bin», «war» supplied where the Hebrew has no verb goes on the predicate («Ich bin der HERR» for אֲנִי יְהוָה → «bin» = יְהוָה).
+15. An infinitive with לְ: «zu» goes on the לְ, the German verb on both (לֶאֱכֹל «zu essen» → «zu» = לֶ, «essen» = לֶ + אֱכֹל). A «daß» that renders it goes on the לְ. For לֵאמֹר the German verb («sprach», «sagte», «sagend») goes on לֵ + אמֹר; an «und» there with no וְ stays unlinked.
+16. A noun or verb never goes on a bare prefix alone. A prefix with no German preposition of its own goes with its noun, the case doing its work.
+17. Words with nothing in the Hebrew stay unlinked: a subject noun the translator names where the Hebrew has only the verb's person («der Priester soll bringen» for יָבִיא: «der», «Priester» = []); an «und», «denn» the translator adds. A demonstrative «dieser», «jener», «derselbe» standing for the Hebrew article alone goes on the article; for a written זֶה, הוּא it goes on that word. A pronoun that stands for the verb's person is the verb's own subject and goes on the verb.
+18. A German preposition the translator supplies for a Hebrew noun of place, time or manner that stands without a prefix goes on that noun: «in die Wüste» for הַמִּדְבָּרָה → «in» and «Wüste» = מִּדְבָּרָה, «die» = הַ.
+19. A phrase that renders one Hebrew verb goes whole on that verb: «Zorn halten gegen» for תִטֹּר → all three = תִטֹּר. Only a word with its own Hebrew word goes elsewhere.
+20. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Hebrew word is right, give "h": [] rather than a guess.
+</rules>"""
+RULES_DE_NT = """<rules>
+A link says which Greek word(s) a German word renders, in this verse, at this occurrence.
+
+1. Every German word gets the Greek word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Greek.
+2. The Greek shown is Nestle 1904; the translation may follow another Greek text (Luther the Received Text). A German word rendering a Greek word Nestle does not print stays unlinked and never goes on another Nestle word: «seinen» in «seinen eingeborenen Sohn» for τὸν Υἱὸν τὸν μονογενῆ = []; «und» before a verb where Nestle has no καί = [].
+3. The German article goes on the Greek article ὁ ἡ τό where the Greek writes it («die Welt» for τὸν κόσμον → «die» = τόν). An article the German adds before a noun with no Greek article stays unlinked, and never goes on that noun («von der Taufe der Buße» for βάπτισμα μετανοίας → «der» = [] both times; «dem Gerechten» for δικαίῳ → «dem» = []). A Greek article the German does not render is never a target, and a German noun or verb never goes on a Greek article. «ein», «eine» go with their noun.
+4. Where the Greek article stands as a pronoun, the German pronoun goes on it, not on the verb or on καί: «Er aber antwortete» for ὁ δὲ ἀποκριθείς → «Er» = ὁ, «aber» = δέ; «alle, die an ihn glauben» for πᾶς ὁ πιστεύων → «die» = ὁ, «glauben» = πιστεύων; «der Mensch» for ὁ ἄνθρωπος → «der» = ὁ.
+5. A participle: the German verb goes on it, and a relative «der», «welcher», «so», «das» rendering it goes on it too when no article carries it («einem jeglichen Wort, das … geht» for ῥήματι ἐκπορευομένῳ → «das», «geht» = ἐκπορευομένῳ). «antwortete und sprach» for ἀποκριθεὶς εἶπεν: «antwortete» = ἀποκριθείς, «und» = [], «sprach» = εἶπεν.
+6. Words German needs for what one Greek form carries go on that form: a subject pronoun of the verb ending («sollst du … heißen» for καλέσεις → all three), an auxiliary («ist erhört» for εἰσηκούσθη → both; «hat … geliebt» for ἠγάπησεν → both; «Es steht geschrieben» for Γέγραπται → all three), a reflexive «sich», and the separated particle of a separable verb («ging … hinaus» → both). When the Greek writes the pronoun (ἐγώ, σύ, αὐτός, αὐτόν), the German pronoun goes on that word.
+7. A case may stand for a preposition. A German preposition the translator supplies for a Greek case goes, with its noun, on the Greek noun («predigte von der Taufe» for κηρύσσων βάπτισμα → «von», «Taufe» = βάπτισμα). A Greek preposition that the German renders only by the case of its noun or pronoun goes on that word with the noun or pronoun («sagte ihm» for εἶπεν πρὸς αὐτόν → «ihm» = πρός + αὐτόν). A Greek preposition goes on the German preposition that renders it; a contraction («vom», «zur», «im») goes on the preposition and on the Greek article when there is one.
+8. A genitive pronoun μου, σου, αὐτοῦ, ἡμῶν, ὑμῶν, αὐτῶν is the possessive's own word: «dein Gebet» for ἡ δέησίς σου → «dein» = σου, «Gebet» = δέησις; take its own occurrence. «des Namen» for τὸ ὄνομα αὐτοῦ → «des» = αὐτοῦ.
+9. καί, δέ, γάρ, οὖν, ἀλλά: «und», «aber», «da», «nun», «denn», «also», «sondern» that render them go on them. An emphatic particle the Greek does not have stays unlinked.
+10. «nicht», «kein» go on οὐ, μή; one «nicht» for οὐ μή goes on both; «weder», «noch», «auch nicht» on οὐδέ, μηδέ, οὔτε.
+11. Repeated words (καί, the article, αὐτοῦ, a name): take the occurrence in the same clause and order, never a neighbour.
+12. Names render the same person. A name the translator supplies where the Greek has only the verb's person («sprach Jesus» for εἶπεν) stays unlinked; a pronoun for the verb's person («sprach er» for εἶπεν) goes on the verb. «HERR», «Herr» render κύριος, «Gott» θεός.
+13. «sein», «werden» rendering a written εἰμί, γίνομαι go on it («es begab sich» for ἐγένετο → all three). A copula «ist» the translator supplies goes on the predicate.
+14. Map by intent: when German says in several words what one Greek word carries, every one of those words goes on it («gingen die Augen über» for ἐδάκρυσεν → all four; «auf daß» for ἵνα → both); an idiom whole to whole.
+15. A number word goes on the number; a compound number whole to whole.
+16. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Greek word is right, give "h": [] rather than a guess.
+</rules>"""
+RULES_ES = """<rules>
+A link says which Hebrew word(s) a Spanish word renders, in this verse, at this occurrence.
+
+1. Every Spanish word gets the Hebrew word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Hebrew. Words of a neighbouring verse, where the translation divides verses its own way, stay unlinked.
+2. A word marked "(italic)" is printed in italics in the Reina-Valera: the revisers supplied it, and it stays unlinked ("h": []).
+3. Prefixes are words of their own. A Spanish preposition or conjunction goes on the prefix or preposition of its own kind, the noun on the noun: «En el principio» → «En» = בְּ, «principio» = רֵאשִׁית. «y», «é», «mas», «pero», «entonces» = וְ; «á», «para» = לְ; «en», «con», «por» = בְּ; «como» = כְּ; «de», «desde», «que» of a comparison = מִן. The old spelling writes the preposition «a» as «á».
+4. The object marker אֵת (H853) is never the target of any word. The personal «á» before a direct object («conoció á su mujer» for אֶת אִשְׁתּוֹ) marks the object as אֵת does: «á» = []. A suffixed אֹתוֹ, אֹתָם carries a pronoun: «le», «lo», «los» go on it. אֵת meaning "with" is a preposition: «con» = אֶת. «á» for אֶל or לְ goes on it.
+5. The Spanish article («el», «la», «los», «las», «lo») goes on the Hebrew article הַ, or on the hidden article [artículo] inside בַּ, לַ, כַּ, where the Hebrew writes one. Where the Hebrew noun has no article but is definite by itself (a name, a suffix, a construct before a definite noun), the article goes with that noun: «la tierra de Egipto» for אֶרֶץ מִצְרַיִם → «la», «tierra», «de» = אֶרֶץ, «Egipto» = מִצְרַיִם. Before an indefinite Hebrew noun an added article stays unlinked. «un», «una» go with their noun. Only an article word goes on הַ or [artículo]: a noun, adjective, participle or number goes on its own Hebrew word alone, never on the article as well («los médicos» for הָרֹפְאִים → «los» = הָ, «médicos» = רֹפְאִים). Where the Spanish has no article word, the Hebrew article stays without a link.
+6. «del» and «al» carry a preposition and an article: «al rey» for לַמֶּלֶךְ → «al» = לַ + [artículo], «rey» = מֶּלֶךְ; «la casa del rey» for בֵּית הַמֶּלֶךְ → «la», «casa» = בֵּית, «del» = בֵּית + הַ, «rey» = מֶּלֶךְ; «del monte» for מִן הָהָר → «del» = מִן + הָ. A «de» of a construct chain with no Hebrew word of its own goes on the construct noun before it, never on the genitive after it: «los hijos de Israel» for בְּנֵי יִשְׂרָאֵל → «los», «hijos», «de» = בְּנֵי, «Israel» = יִשְׂרָאֵל; «la tribu de Judá» for מַטֵּה יְהוּדָה → «la», «tribu», «de» = מַטֵּה; «príncipes de millares» for שָׂרֵי אֲלָפִים → «príncipes», «de» = שָׂרֵי, «millares» = אֲלָפִים. A «de» that renders מִן goes on מִן. When «á», «para», «en» renders a prefix, the noun after it goes on its own word alone («á los Rubenitas» for לָרֻאוּבֵנִי → «á» = לָ, «Rubenitas» = רֻאוּבֵנִי).
+7. A possessive or a clitic pronoun goes on the word that carries the suffix: «su mujer» → both = אִשְׁתּוֹ; «te saqué» → both = הוֹצֵאתִיךָ; «díjole» for וַיֹּאמֶר לוֹ → «díjole» = יֹּאמֶר + לוֹ.
+8. Words Spanish needs for what one Hebrew form carries go on that form: a subject pronoun of the verb ending («ella concibió» → both = תַּהַר), an auxiliary or a periphrasis («Adquirido he» → both = קָנִיתִי; «ha de», «había de» → on the verb), a reflexive or passive «se» («te vengarás» → both = תִקֹּם), and a relative «el cual», «la cual», «que» standing for the verb's subject («la cual concibió» → all three = תַּהַר). When the Hebrew writes the pronoun as a word (אָנֹכִי, אֲנִי, אַתָּה, הוּא), the Spanish pronoun goes on that word.
+9. Each noun of a construct chain renders its own noun; an adjective made from a noun goes on that noun.
+10. Repeated words (וְ, a preposition, a name): take the occurrence in the same clause and order, never a neighbour.
+11. «Jehová» renders יְהוָה, «Dios» אֱלֹהִים; «Jehová Dios» for יְהוָה אֱלֹהִים word for word. In «Señor Jehová» for אֲדֹנָי יְהוִה the first word renders אֲדֹנָי, the second יְהוִה. A name renders the same name.
+12. Two forms of one verb side by side (an infinitive absolute and its finite verb, מוֹת תָּמוּת): the Spanish verb and its helpers go on the finite form; only a word of its own for the emphasis goes on the infinitive («de cierto morirás» → «de», «cierto» = מוֹת, «morirás» = תָּמוּת).
+13. A number word goes on the number; parts go to parts where they correspond («cuatrocientos y tres» for שָׁלֹשׁ … וְאַרְבַּע מֵאוֹת → «cuatrocientos» = אַרְבַּע + מֵאוֹת, «y» = וְ, «tres» = שָׁלֹשׁ); «años» goes on every שָׁנָה of the number.
+14. Map by intent: when Spanish says in several words what one Hebrew word carries, every one of those words goes on it: «después que» = אַחֲרֵי; «después de esto» = אַחֲרֵי + כֵן; «donde» = אֲשֶׁר + שָׁם; an idiom whole to whole («ni guardarás rencor» for וְלֹא תִטֹּר → «ni» = וְ + לֹא, «guardarás», «rencor» = תִטֹּר). A relative «que», «el que» for a participle goes on the participle. A copula «es», «soy», «era» supplied, not in italics, where the Hebrew has no verb goes on the predicate («Yo soy Jehová» for אֲנִי יְהוָה → «soy» = יְהוָה).
+15. An infinitive with לְ: a separate «para», «á», «que» goes on the לְ, the Spanish verb on both («para comer» for לֶאֱכֹל → «para» = לֶ, «comer» = לֶ + אֱכֹל; «que embalsamasen» for לַחֲנֹט → «que» = לַ, «embalsamasen» = לַ + חֲנֹט). «diciendo» for לֵאמֹר = לֵ + אמֹר.
+16. A noun or verb never goes on a bare prefix alone. A prefix with no Spanish preposition of its own goes with its noun.
+17. Words with nothing in the Hebrew stay unlinked: a subject noun the translator names where the Hebrew has only the verb's person; a «y» the translator adds. A demonstrative «aquel», «este» standing for the Hebrew article alone goes on the article; for a written זֶה, הוּא it goes on that word. A pronoun that stands for the verb's person goes on the verb.
+18. A Spanish preposition the translator supplies for a Hebrew noun of place, time or manner that stands without a prefix goes on that noun: «al desierto» for הַמִּדְבָּרָה → «al» = מִּדְבָּרָה + הַ, «desierto» = מִּדְבָּרָה.
+19. A phrase that renders one Hebrew verb goes whole on that verb. Only a word with its own Hebrew word goes elsewhere.
+20. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Hebrew word is right, give "h": [] rather than a guess.
+</rules>"""
+# The examples' gold, made by hand from each text's verses (2026-11-28).
+EXAMPLE_GOLD_LUTH = {
+    'Gen.4.1': [[1, 1], [2, 3], [3, 4], [4, 7], [5, 7], [6, 6], [7, 8], [8, 9], [9, 9], [10, 9], [11, 10], [12, 11],
+                [13, 13], [14, 13], [15, 14], [16, 15], [17, 16], [18, 16], [19, 17], [20, 17], [21, 16], [22, 18],
+                [23, 19], [24, 19]],
+    'Gen.50.2': [[1, 1], [2, 3], [3, 2], [4, 5], [5, 5], [6, 7], [7, 8], [8, 9], [9, 10], [10, 12], [11, 12], [12, 9],
+                 [12, 10], [13, 13], [14, 15], [15, 16], [16, 14], [17, 18]],
+    'Exod.20.2': [[1, 1], [2, 2], [3, 2], [4, 2], [5, 3], [6, 3], [7, 4], [8, 5], [9, 5], [10, 6], [11, 7], [11, 8],
+                  [12, 9], [14, 10], [14, 11], [15, 5], [16, 5]],
+    'Lev.19.18': [[1, 2], [2, 2], [3, 1], [4, 2], [5, 2], [6, 3], [6, 4], [7, 5], [8, 5], [9, 5], [10, 7], [11, 7],
+                  [12, 8], [13, 8], [14, 10], [15, 10], [16, 12], [17, 11], [17, 12], [18, 10], [19, 13], [20, 13],
+                  [21, 13], [23, 14], [24, 15], [25, 15], [26, 15]],
+    'Gen.11.13': [[1, 1], [2, 2], [3, 4], [3, 5], [4, 8], [4, 10], [4, 11], [4, 12], [5, 9], [5, 13], [6, 14], [7, 15],
+                  [8, 16], [9, 17], [10, 18]],
+    'Exod.14.1': [[1, 1], [2, 3], [3, 3], [4, 2], [5, 4], [6, 5], [8, 6], [8, 7]],
+}
+EXAMPLE_GOLD_LUTH_NT = {
+    'Matt.1.2': [[1, 1], [2, 2], [3, 4], [4, 5], [5, 7], [6, 9], [7, 10], [8, 12], [9, 14], [10, 15], [11, 18], [12, 17]],
+    'Matt.4.4': [[1, 2], [2, 1], [3, 3], [5, 4], [6, 5], [7, 5], [8, 5], [9, 11], [10, 12], [11, 10], [12, 6], [13, 7],
+                 [14, 8], [15, 9], [16, 13], [17, 14], [18, 15], [19, 15], [20, 16], [21, 17], [22, 18], [24, 19],
+                 [25, 20], [26, 17]],
+    'John.11.35': [[2, 3], [3, 1], [4, 1], [5, 1], [6, 1]],
+    'John.3.16': [[1, 1], [2, 3], [3, 5], [4, 6], [5, 7], [6, 3], [7, 8], [8, 13], [10, 12], [11, 10], [12, 13], [13, 14],
+                  [14, 14], [15, 15], [16, 16], [17, 18], [18, 19], [19, 17], [20, 20], [21, 21], [22, 21], [23, 22],
+                  [25, 25], [26, 24], [27, 23]],
+    'Mark.1.4': [[1, 2], [3, 1], [4, 5], [5, 6], [6, 7], [7, 4], [9, 8], [10, 9], [12, 9], [14, 10], [15, 11], [16, 12],
+                 [18, 13]],
+    'Luke.1.13': [[1, 2], [2, 5], [3, 6], [4, 1], [5, 3], [6, 4], [7, 8], [8, 8], [9, 7], [10, 9], [11, 10], [12, 14],
+                  [13, 13], [14, 11], [15, 11], [16, 15], [17, 18], [18, 17], [19, 19], [20, 20], [21, 22], [22, 21],
+                  [23, 21], [24, 20], [25, 27], [26, 26], [27, 24], [28, 24], [29, 28], [30, 24]],
+}
+EXAMPLE_GOLD_RV = {
+    'Gen.4.1': [[1, 1], [2, 4], [3, 3], [5, 7], [6, 7], [7, 6], [8, 9], [9, 9], [10, 9], [11, 10], [12, 11], [14, 13],
+                [15, 14], [16, 15], [17, 16], [18, 16], [19, 17], [20, 18], [21, 19]],
+    'Gen.50.2': [[1, 1], [2, 2], [3, 3], [5, 5], [6, 8], [7, 5], [8, 9], [9, 9], [9, 10], [11, 12], [12, 12], [13, 13],
+                 [14, 15], [15, 16], [16, 14], [18, 18]],
+    'Exod.20.2': [[1, 1], [2, 2], [3, 2], [4, 3], [5, 3], [6, 4], [7, 5], [8, 5], [9, 6], [10, 7], [11, 7], [12, 7],
+                  [13, 8], [14, 9], [15, 10], [16, 10], [17, 11]],
+    'Lev.19.18': [[1, 1], [2, 2], [3, 2], [4, 3], [4, 4], [5, 5], [6, 5], [8, 7], [9, 7], [10, 7], [11, 8], [12, 8],
+                  [13, 9], [14, 10], [15, 11], [16, 12], [17, 12], [18, 13], [19, 13], [20, 13], [21, 13], [22, 14],
+                  [23, 15]],
+    'Gen.11.13': [[1, 1], [2, 2], [3, 3], [4, 4], [5, 4], [6, 5], [8, 7], [9, 11], [9, 12], [10, 10], [11, 8], [12, 9],
+                  [12, 13], [13, 14], [14, 15], [15, 16], [16, 17], [17, 18]],
+    'Exod.14.1': [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [6, 7]],
+}
+EXAMPLE_GOLD_ELB = {
+    'Gen.4.1': [[1, 1], [2, 2], [3, 3], [4, 4], [5, 6], [6, 7], [7, 7], [8, 8], [9, 9], [10, 9], [11, 9], [12, 10],
+                [13, 11], [14, 13], [15, 14], [16, 15], [17, 15], [18, 16], [19, 16], [20, 17], [21, 17], [22, 16],
+                [23, 18], [24, 19]],
+    'Gen.50.2': [[1, 1], [2, 3], [3, 2], [4, 5], [5, 5], [6, 7], [7, 8], [8, 12], [9, 12], [10, 9], [10, 10], [11, 13],
+                 [12, 15], [13, 16], [14, 14], [15, 18], [16, 14]],
+    'Exod.20.2': [[1, 1], [2, 2], [3, 2], [4, 3], [5, 3], [6, 4], [7, 5], [8, 5], [9, 5], [10, 5], [11, 6], [12, 7],
+                  [13, 7], [14, 8], [15, 9], [17, 10], [19, 11]],
+    'Lev.19.18': [[1, 2], [2, 2], [3, 2], [4, 1], [5, 2], [6, 3], [7, 7], [8, 7], [9, 8], [10, 8], [11, 4], [12, 5],
+                  [13, 9], [14, 10], [15, 12], [16, 11], [16, 12], [17, 10], [18, 13], [19, 13], [20, 13], [21, 14],
+                  [22, 15], [23, 15]],
+    'Gen.11.13': [[1, 1], [2, 3], [3, 2], [4, 4], [5, 5], [6, 7], [7, 5], [8, 5], [9, 8], [9, 10], [9, 11], [9, 12],
+                  [10, 9], [10, 13], [11, 14], [12, 15], [13, 16], [14, 17], [15, 18]],
+    'Exod.14.1': [[1, 1], [2, 3], [3, 2], [4, 4], [5, 5], [7, 6], [7, 7]],
+}
+EXAMPLE_GOLD_ELB_NT = {
+    'Matt.1.2': [[1, 1], [2, 2], [3, 4], [4, 5], [5, 6], [6, 7], [7, 9], [8, 10], [9, 11], [10, 12], [11, 14], [12, 15],
+                 [13, 18], [14, 17]],
+    'Matt.4.4': [[1, 5], [2, 5], [3, 5], [4, 6], [5, 7], [6, 8], [7, 9], [8, 10], [9, 11], [10, 12], [11, 10], [12, 13],
+                 [13, 14], [14, 15], [15, 16], [16, 17], [17, 18], [19, 19], [20, 20], [21, 17]],
+    'John.11.35': [[1, 3], [2, 1], [3, 1]],
+    'John.3.16': [[1, 2], [2, 1], [3, 3], [4, 5], [5, 6], [6, 7], [7, 3], [8, 8], [9, 13], [11, 12], [12, 10], [13, 13],
+                  [14, 14], [15, 14], [16, 15], [17, 16], [18, 18], [19, 19], [20, 17], [21, 20], [22, 21], [23, 21],
+                  [24, 22], [25, 25], [26, 24], [27, 23]],
+    'Mark.1.4': [[1, 2], [2, 1], [4, 4], [5, 5], [6, 6], [7, 7], [9, 8], [11, 9], [13, 10], [14, 11], [15, 12], [17, 13]],
+    'Luke.1.13': [[1, 5], [2, 6], [3, 2], [4, 1], [5, 3], [6, 4], [7, 8], [8, 8], [9, 7], [10, 9], [11, 10], [12, 14],
+                  [13, 13], [14, 11], [15, 11], [16, 15], [17, 18], [18, 17], [19, 19], [20, 20], [21, 22], [22, 21],
+                  [23, 21], [24, 20], [25, 23], [26, 24], [27, 24], [28, 27], [29, 26], [30, 28], [31, 24]],
+}
+TEXT = 'RUSV'   # --text: the translation, which picks the examples' gold
+# --lang: the language's name, its rules (OT, NT), how the edition's supplied words are marked, the hidden article as
+# the Hebrew block shows it, and per text its name and the examples' gold (OT, NT).
+FOREIGN = {
+    'ru': {'language': 'Russian', 'rules': (RULES_RU, RULES_RU_NT), 'mark': 'bracketed', 'article': None,
+           'texts': {'RUSV': ('the Russian Synodal Bible', EXAMPLE_GOLD_RU, EXAMPLE_GOLD_RU_NT)}},
+    'de': {'language': 'German', 'rules': (RULES_DE, RULES_DE_NT), 'mark': None,
+           'article': ('[Artikel]', 'der / die / das'),
+           'texts': {'LUTH1912': ("Luther's German Bible (1912 revision)", EXAMPLE_GOLD_LUTH, EXAMPLE_GOLD_LUTH_NT),
+                     'ELB1905': ('the Elberfelder Bible (1905)', EXAMPLE_GOLD_ELB, EXAMPLE_GOLD_ELB_NT)}},
+    'es': {'language': 'Spanish', 'rules': (RULES_ES, None), 'mark': 'italic', 'article': ('[artículo]', 'el / la / los / las'),
+           'texts': {'RV1909': ('the Reina-Valera Bible (1909)', EXAMPLE_GOLD_RV, None)}},
+}
+
+
+def foreign_text():
+    lang = FOREIGN[LANG]
+    if TEXT not in lang['texts']:
+        sys.exit(f'--lang {LANG} has no example gold for --text {TEXT}: one of {", ".join(lang["texts"])}')
+    name, ot, nt = lang['texts'][TEXT]
+    if (nt if NT else ot) is None or lang['rules'][1 if NT else 0] is None:
+        sys.exit(f'--lang {LANG} --text {TEXT} has no rules or example gold for the {"New" if NT else "Old"} Testament')
+    return name, nt if NT else ot
+
+
+def foreign_verses(verses):
     """The examples take their hand gold; with --gold the verses of a blind hand gold take its pairs and unsure words."""
     hand = json.loads(GOLD.read_text(encoding='utf-8')) if GOLD else {}
-    examples = EXAMPLE_GOLD_RU_NT if NT else EXAMPLE_GOLD_RU
+    examples = foreign_text()[1]
     for v in verses:
         if v['id'] in examples:
             v['gold'] = [list(x) for x in examples[v['id']]]
@@ -440,21 +639,23 @@ def ru_verses(verses):
     return verses
 
 
-def russian_block(v):
-    return '<russian>\n' + '\n'.join(f'{u["p"]} {u["w"]}' + (' (bracketed)' if u.get('s') else '')
-                                     for u in v['uk']) + '\n</russian>'
+def foreign_block(v):
+    lang = FOREIGN[LANG]
+    tag = lang['language'].lower()
+    mark = f' ({lang["mark"]})' if lang['mark'] else ''
+    return f'<{tag}>\n' + '\n'.join(f'{u["p"]} {u["w"]}' + (mark if u.get('s') else '') for u in v['uk']) + f'\n</{tag}>'
 
 
-def russian_system(s):
-    s = (s.replace(RULES, RULES_RU_NT if NT else RULES_RU)
-          .replace("a verse of Ivan Ohienko's Ukrainian Bible", "a verse of the Russian Synodal Bible")
-          .replace('Ukrainian', 'Russian'))
+def foreign_system(s):
+    lang = FOREIGN[LANG]
+    s = (s.replace(RULES, lang['rules'][1 if NT else 0])
+          .replace("a verse of Ivan Ohienko's Ukrainian Bible", f"a verse of {foreign_text()[0]}")
+          .replace('Ukrainian', lang['language']))
     if NT:
         s = (s.replace("the Hebrew original (BHSA)", "the Greek original (Nestle 1904)")
               .replace("its suffix pronouns and the verb's subject included", "its case and the verb's subject included")
               .replace('Hebrew', 'Greek'))
     return s
-
 
 MAP_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['m'],
               'properties': {'m': {'type': 'array', 'items': {
@@ -487,7 +688,9 @@ def hebrew_block(v, lexicon, grammar):
     lines = []
     for h in v['heb']:
         if h['el']:
-            lines.append(f'{h["p"]} [article] — the' if LANG == 'en' else f'{h["p"]} [артикль] — ')
+            article = FOREIGN.get(LANG, {}).get('article')
+            lines.append(f'{h["p"]} [article] — the' if LANG == 'en' else
+                         f'{h["p"]} {article[0]} — {article[1]}' if article else f'{h["p"]} [артикль] — ')
             continue
         uk = lexicon.get(h['key'], h['gloss'])
         if LANG == 'en' and h['strong'] == 'H9009':
@@ -505,8 +708,8 @@ def hebrew_block(v, lexicon, grammar):
 def ukrainian_block(v):
     if LANG == 'grc':
         return grc_greek_block(v)
-    if LANG == 'ru':
-        return russian_block(v)
+    if LANG in FOREIGN:
+        return foreign_block(v)
     if LANG == 'en':
         return '<english>\n' + '\n'.join(f'{u["p"]} {u["w"]}' + (' (italic)' if u.get('s') else '')
                                          for u in v['uk']) + '\n</english>'
@@ -560,8 +763,8 @@ def system_for(verses, lexicon, grammar):
     if LANG == 'grc':
         return grc_system(verses, lexicon)
     s = map_system(verses, lexicon, grammar)
-    if LANG == 'ru':
-        return russian_system(s)
+    if LANG in FOREIGN:
+        return foreign_system(s)
     if LANG == 'en':
         s = (s.replace(RULES, RULES_EN_NT if NT else RULES_EN)
               .replace("a verse of Ivan Ohienko's Ukrainian Bible", "a verse of the King James Version")
@@ -938,20 +1141,22 @@ def main():
     ap.add_argument('--blind', action='store_true', help='escalate: hide the draft for the unsure words')
     ap.add_argument('--model', default=SONNET, help='escalate: the model that decides the unsure words')
     ap.add_argument('--testament', choices=('ot', 'nt'), default='ot')
-    ap.add_argument('--lang', choices=('uk', 'en', 'ru', 'grc'), default='uk',
-                    help="en: the King James Version; ru: the Synodal; grc: Swete's Septuagint against BHSA")
+    ap.add_argument('--lang', choices=('uk', 'en', 'ru', 'grc', 'de', 'es'), default='uk',
+                    help="en: the King James Version; ru: the Synodal; grc: Swete's Septuagint against BHSA; "
+                         "de: Luther 1912 or the Elberfelder 1905; es: the Reina-Valera 1909")
+    ap.add_argument('--text', default='RUSV', help='ru, de, es: the translation whose example gold the prompt shows')
     ap.add_argument('--archive', default='', help='dry: the 2026-11-26 archive (its ledger prices the run)')
-    ap.add_argument('--gold', type=Path, help='ru: a hand gold {verse: {"pairs": [[u, h], ...], "unsure": [u, ...]}}')
+    ap.add_argument('--gold', type=Path, help='ru, de, es: a hand gold {verse: {"pairs": [[u, h], ...], "unsure": [u, ...]}}')
     ap.add_argument('--cap', type=float, default=0.0, help='USD the labels under --cap-prefix may spend together')
-    ap.add_argument('--cap-prefix', default='haiku-')
+    ap.add_argument('--cap-prefix', default='haiku-', help='comma-separated label prefixes the cap counts together')
     ap.add_argument('--sent', default='', help='comma-separated batch ids already sent for the first chunks')
     a = ap.parse_args()
     global ECHO, BLIND, NT
     ECHO, BLIND, NT = a.echo, a.blind, a.testament == 'nt'
     if NT:
         EXAMPLES[:] = EXAMPLES_NT
-    global LANG, GOLD, CAP_USD, CAP_PREFIX
-    LANG, GOLD, CAP_USD, CAP_PREFIX = a.lang, a.gold, a.cap, a.cap_prefix
+    global LANG, GOLD, CAP_USD, CAP_PREFIX, TEXT
+    LANG, GOLD, CAP_USD, CAP_PREFIX, TEXT = a.lang, a.gold, a.cap, a.cap_prefix, a.text
     if LANG == 'grc':
         EXAMPLES[:] = EXAMPLES_GRC
         LEX_EN.update(json.loads((a.work / 'lexicon-en.json').read_text(encoding='utf-8')))

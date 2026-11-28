@@ -1,0 +1,17 @@
+{
+ "name": "Luther's German Bible (1912 revision)",
+ "title": "Luther 1912 (LUTH1912) against BHSA and Nestle 1904",
+ "language": "German",
+ "targets": {"ot": "BHSA", "nt": "NESTLE1904"},
+ "pass": "Luther pass",
+ "notes": [
+  "«Am Anfang»: «Am» → בְּ (with the elided article), «Anfang» → רֵאשִׁית. A German preposition goes on the prefix or preposition it renders, the noun on the noun; a dative that renders לְ with no «zu» of its own («gab es Mose») links to both לְ and the noun.",
+  "The German definite article goes on the Hebrew article הַ (or the elided article in בַּ/לַ) where the Hebrew writes one, and on the Greek article where the Greek writes one. «der HERR» for יְהוָה: both words on יְהוָה. An article before a construct noun made definite by its genitive goes with that noun; an indefinite «ein» goes with its noun; an article the German adds before a Greek noun with no article stays unlinked.",
+  "«und», «aber», «da», «so» link to וְ/καί/δέ when they render them; a supplied «und» stays unlinked. «Und es begab sich», «Und es geschah» for וַיְהִי: «Und» → וַ, «es begab sich» → יְהִי.",
+  "Possessives and object pronouns («sein», «ihr», «ihn», «ihm», «dich», «mein») link to the word carrying the suffix: «sein Weib» → אִשְׁתּוֹ (Gen 4:1). Subject pronouns of a verb ending link to the verb; a pronoun the original writes as a word links to that word.",
+  "Verb forms of several words link to the one original verb: auxiliaries («hat», «habe», «wird», «ward», «ist», «sollst»), a reflexive «sich», and the separated particle of a separable verb at the end of the clause («ging … hinaus», «stand … auf», «führte … heraus») all go on that verb. «zu» before an infinitive renders לְ; the infinitive goes on לְ and the infinitive (owner 2026-11-26).",
+  "A compound noun that renders two original words links to both («Ägyptenland» for אֶרֶץ מִצְרַיִם, «Kriegsleute» for אַנְשֵׁי מִלְחָמָה); a compound for one word links to that word («Brandopfer» → עֹלָה).",
+  "Luther's New Testament follows the Received Text, so a German word with no Nestle 1904 counterpart is not an error: leave it unlinked, and do not link it to another Nestle word.",
+  "The corpus numbers this text's chapters as the English Bibles do; psalm titles are part of verse 1 here while the Hebrew numbers the title as a verse of its own."
+ ]
+}

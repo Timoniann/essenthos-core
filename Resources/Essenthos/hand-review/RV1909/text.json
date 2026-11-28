@@ -1,0 +1,17 @@
+{
+ "name": "the Reina-Valera Bible (1909)",
+ "title": "Reina-Valera 1909 (RV1909) against BHSA and Nestle 1904",
+ "language": "Spanish",
+ "targets": {"ot": "BHSA", "nt": "NESTLE1904"},
+ "pass": "Reina-Valera pass",
+ "notes": [
+  "Words the edition prints in italics were supplied by the revisers and stay unlinked, as the King James italics.",
+  "«En el principio»: «En» → בְּ, «principio» → רֵאשִׁית. A Spanish preposition goes on the prefix or preposition it renders, the noun on the noun. The old spelling writes the preposition «a» as «á».",
+  "The personal «á» before a direct object («conoció á su mujer» for אֶת אִשְׁתּוֹ) marks the object as אֵת does and renders nothing: unlinked. «á» for אֶל or לְ links to it.",
+  "The Spanish definite article goes on the Hebrew article הַ (or the elided article) where the Hebrew writes one, and on the Greek article where the Greek writes one. «del» and «al» carry a preposition and an article: «al rey» for לַמֶּלֶךְ → לַ and the elided article; «la casa del rey» for בֵּית הַמֶּלֶךְ → «del» on בֵּית (the construct's «de») and הַ. «de» of a construct chain with no word of its own goes on the construct noun. An article added before a Greek noun with no article stays unlinked.",
+  "Enclitic and proclitic pronouns are part of what they render: «díjole» for וַיֹּאמֶר לוֹ → וַיֹּאמֶר and לוֹ; «se» of a reflexive or passive goes on the verb. Possessives («su», «mi», «tu») link to the word carrying the suffix.",
+  "Verb forms of several words («he adquirido», «Adquirido he», «será», «había de») link to the one original verb; a relative «el cual», «la cual» standing for the verb's subject goes on the verb.",
+  "Reina-Valera's New Testament follows the Received Text, so a Spanish word with no Nestle 1904 counterpart is not an error: leave it unlinked, and do not link it to another Nestle word.",
+  "The corpus numbers this text's chapters as the English Bibles do; psalm titles are part of verse 1 here while the Hebrew numbers the title as a verse of its own."
+ ]
+}
