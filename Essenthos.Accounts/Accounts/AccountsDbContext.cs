@@ -48,6 +48,14 @@ public class AccountsDbContext(DbContextOptions<AccountsDbContext> options) : Db
 
     public DbSet<AdminAction> AdminActions => Set<AdminAction>();
 
+    public DbSet<AiQuestion> AiQuestions => Set<AiQuestion>();
+
+    public DbSet<AiAnswerCache> AiAnswerCache => Set<AiAnswerCache>();
+
+    public DbSet<AiBalanceEvent> AiBalanceEvents => Set<AiBalanceEvent>();
+
+    public DbSet<AiSettingsRow> AiSettings => Set<AiSettingsRow>();
+
     /// <summary>When each sitemap list last changed, by a hash of what it lists.</summary>
     public DbSet<SitemapList> SitemapLists => Set<SitemapList>();
 
@@ -268,6 +276,61 @@ public class AccountsDbContext(DbContextOptions<AccountsDbContext> options) : Db
             action.HasIndex(a => new { a.AccountId, a.At });
         });
 
+        model.Entity<AiQuestion>(question =>
+        {
+            question.ToTable("ai_question");
+            question.Property(q => q.Id).ValueGeneratedNever();
+            question.Property(q => q.Tier).HasMaxLength(16);
+            question.Property(q => q.ClientHash).HasMaxLength(64);
+            question.Property(q => q.Query).HasMaxLength(AiLimits.Query);
+            question.Property(q => q.Normalised).HasMaxLength(AiLimits.Query);
+            question.Property(q => q.Language).HasMaxLength(16);
+            question.Property(q => q.Model).HasMaxLength(64);
+            question.Property(q => q.State).HasMaxLength(16);
+            question.Property(q => q.Cards).HasColumnType("jsonb");
+            question.Property(q => q.Trace).HasColumnType("jsonb");
+            question.Property(q => q.CostUsd).HasPrecision(12, 6);
+            question.Property(q => q.Error).HasMaxLength(1000);
+            // The admin list and the spend by day; a reader's spend today, signed in or by address.
+            question.HasIndex(q => q.At);
+            question.HasIndex(q => new { q.AccountId, q.At });
+            question.HasIndex(q => new { q.ClientHash, q.At });
+            // A question outlives its asker's account: what it cost is still spent.
+            question.HasOne<Account>().WithMany().HasForeignKey(q => q.AccountId).OnDelete(DeleteBehavior.SetNull);
+        });
+
+        model.Entity<AiAnswerCache>(cache =>
+        {
+            cache.ToTable("ai_answer_cache");
+            cache.HasKey(c => c.Key);
+            cache.Property(c => c.Key).HasMaxLength(64);
+            cache.Property(c => c.Normalised).HasMaxLength(AiLimits.Query);
+            cache.Property(c => c.Language).HasMaxLength(16);
+            cache.HasOne<AiQuestion>().WithMany().HasForeignKey(c => c.QuestionId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        model.Entity<AiBalanceEvent>(balance =>
+        {
+            balance.ToTable("ai_balance_event");
+            balance.Property(b => b.Kind).HasMaxLength(16);
+            balance.Property(b => b.AmountUsd).HasPrecision(12, 6);
+            balance.Property(b => b.Note).HasMaxLength(AiLimits.Note);
+            balance.Property(b => b.ActorName).HasMaxLength(Limits.DisplayName);
+            balance.HasIndex(b => b.At);
+        });
+
+        model.Entity<AiSettingsRow>(settings =>
+        {
+            settings.ToTable("ai_settings");
+            settings.Property(s => s.Id).ValueGeneratedNever();
+            settings.Property(s => s.SignedInDailyUsd).HasPrecision(12, 6);
+            settings.Property(s => s.AnonymousDailyUsd).HasPrecision(12, 6);
+            settings.Property(s => s.SignedInModel).HasMaxLength(64);
+            settings.Property(s => s.AnonymousModel).HasMaxLength(64);
+            settings.Property(s => s.UpdatedBy).HasMaxLength(Limits.DisplayName);
+            settings.Property(s => s.ClientSalt).HasMaxLength(64);
+        });
+
         model.Entity<AccountPhoto>(photo =>
         {
             photo.ToTable("account_photo");
@@ -377,6 +440,16 @@ public class AccountsDbContext(DbContextOptions<AccountsDbContext> options) : Db
 
     private IQueryable<long> NextRevisionQuery() =>
         Database.SqlQueryRaw<long>($"SELECT nextval('{RevisionSequence}') AS \"Value\"");
+}
+
+/// <summary>The lengths of the AI search's columns, which its endpoints check.</summary>
+public static class AiLimits
+{
+    /// <summary>A question: a long sentence or a short paragraph, not a document to be read.</summary>
+    public const int Query = 500;
+
+    /// <summary>The note an admin writes beside a balance.</summary>
+    public const int Note = 500;
 }
 
 /// <summary>The lengths the columns and the endpoints agree on.</summary>

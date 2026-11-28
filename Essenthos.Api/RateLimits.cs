@@ -49,6 +49,12 @@ internal sealed record RateLimitSettings(
     /// script needs on the pages themselves, and be refused both.
     /// </summary>
     public RateLimit Pages { get; init; } = RateLimits.DefaultPages;
+
+    /// <summary>
+    /// Questions to the AI search, counted per address on top of the rest: each costs money, so a burst
+    /// is held back here before the daily dollar limits come into it.
+    /// </summary>
+    public RateLimit Ai { get; init; } = RateLimits.DefaultAi;
 }
 
 /// <summary>
@@ -75,6 +81,9 @@ internal static class RateLimits
     /// <summary>The endpoint policy for a browser's Content-Security-Policy reports.</summary>
     public const string Reports = "reports";
 
+    /// <summary>The endpoint policy for a question to the AI search.</summary>
+    public const string Ai = "ai";
+
     public static readonly RateLimit DefaultReading = new(300, 200);
 
     public static readonly RateLimit DefaultExpensive = new(30, 20);
@@ -86,6 +95,8 @@ internal static class RateLimits
     public static readonly RateLimit DefaultReports = new(60, 30);
 
     public static readonly RateLimit DefaultPages = new(300, 100);
+
+    public static readonly RateLimit DefaultAi = new(10, 4);
 
     private const string PagesPrefix = "/v1/pages";
 
@@ -121,6 +132,7 @@ internal static class RateLimits
             Limit(section, "Reports", DefaultReports))
         {
             Pages = Limit(section, "Pages", DefaultPages),
+            Ai = Limit(section, "Ai", DefaultAi),
         };
     }
 
@@ -154,6 +166,7 @@ internal static class RateLimits
 
             options.AddPolicy(Expensive, context => Bucket(Client(context), settings.Expensive));
             options.AddPolicy(Reports, context => Bucket(Client(context), settings.Reports));
+            options.AddPolicy(Ai, context => Bucket("ai:" + Client(context), settings.Ai));
         });
     }
 

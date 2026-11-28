@@ -1,0 +1,514 @@
+using System.Diagnostics;
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Essenthos.Core.Accounts;
+using Microsoft.EntityFrameworkCore;
+
+namespace Essenthos.Core.Ai;
+
+/// <summary>Who is asking: a signed-in account, or an anonymous reader known only by a hash of the address.</summary>
+public sealed record AiCaller(string Tier, Guid? AccountId, string? ClientHash)
+{
+    public static AiCaller SignedIn(Guid account) => new(AiTiers.SignedIn, account, null);
+
+    public static AiCaller Anonymous(string clientHash) => new(AiTiers.Anonymous, null, clientHash);
+}
+
+/// <summary>
+/// The AI search: a question, the money and the reader's day checked, the answer cache asked, then the
+/// model in a loop over the site's tools until it calls <c>answer</c> or its rounds run out, and every
+/// question kept with what it cost. Every figure in an answer must come from a tool: the model is told
+/// so, the cards it gives are kept only when a tool named their page, and the numbers it writes that no
+/// tool result holds are returned as <c>unsupportedNumbers</c> for the admins to see.
+/// </summary>
+public sealed partial class AiSearch(
+    ILanguageModel model,
+    ISearchTools tools,
+    ModelPrices prices,
+    AiOptions options,
+    AccountsDbContext db,
+    TimeProvider time,
+    ILogger<AiSearch> logger)
+{
+    private static readonly HashSet<string> CardTypes =
+        ["verse", "chapter", "strong", "concordance", "search", "record", "event", "family", "text"];
+
+    private const int MostCards = 5;
+
+    public async Task<AiSearchResponse> Search(string query, string language, AiCaller caller, CancellationToken cancellationToken)
+    {
+        var clock = Stopwatch.StartNew();
+        var normalised = Normalise(query);
+        var question = new AiQuestion
+        {
+            Id = Guid.CreateVersion7(),
+            At = time.GetUtcNow(),
+            Tier = caller.Tier,
+            AccountId = caller.AccountId,
+            ClientHash = caller.ClientHash,
+            Query = query.Trim(),
+            Normalised = normalised,
+            Language = language,
+            Model = "",
+            State = AiStates.Off,
+            Cards = "[]",
+            Trace = "[]",
+        };
+
+        if (!options.Enabled || !model.Configured)
+        {
+            return Respond(question, [], [], null, null);
+        }
+
+        var settings = await Settings(cancellationToken);
+        var modelId = caller.Tier == AiTiers.SignedIn ? settings.SignedInModel : settings.AnonymousModel;
+        question.Model = modelId;
+
+        if (await Cached(normalised, language, settings.CacheDays, cancellationToken) is { } earlier)
+        {
+            question.State = earlier.State;
+            question.Answer = earlier.Answer;
+            question.Cards = earlier.Cards;
+            question.Trace = earlier.Trace;
+            question.Model = earlier.Model;
+            question.Cached = true;
+            question.CachedFrom = earlier.CachedFrom ?? earlier.Id;
+            return await Kept(question, clock, null, cancellationToken);
+        }
+
+        if (await Balance(cancellationToken) is { Available: <= 0 })
+        {
+            question.State = AiStates.Exhausted;
+            return await Kept(question, clock, null, cancellationToken);
+        }
+
+        var limit = await Limit(caller, settings, cancellationToken);
+        if (limit.SpentToday >= limit.DailyLimit)
+        {
+            question.State = AiStates.Limit;
+            return await Kept(question, clock, limit, cancellationToken);
+        }
+
+        Asked asked;
+        try
+        {
+            asked = await Ask(query.Trim(), language, modelId, cancellationToken);
+        }
+        catch (LanguageModelException e)
+        {
+            logger.LogWarning("The AI search could not ask {Model}: {Failure}, {Message}", modelId, e.Failure, e.Message);
+            question.Error = e.Message.Length > 1000 ? e.Message[..1000] : e.Message;
+            if (e.Failure == ModelFailure.InsufficientCredit)
+            {
+                db.AiBalanceEvents.Add(new AiBalanceEvent
+                {
+                    At = time.GetUtcNow(),
+                    Kind = AiBalanceEvent.Exhausted,
+                    AmountUsd = 0,
+                    Note = e.Message.Length > AiLimits.Note ? e.Message[..AiLimits.Note] : e.Message,
+                });
+                question.State = AiStates.Exhausted;
+            }
+            else
+            {
+                question.State = AiStates.Unavailable;
+            }
+
+            return await Kept(question, clock, null, cancellationToken);
+        }
+
+        question.State = asked.State;
+        question.Answer = asked.Answer;
+        question.Cards = JsonSerializer.Serialize(asked.Cards, AppJsonSerializerContext.Default.IReadOnlyListAiCard);
+        question.Trace = JsonSerializer.Serialize(asked.Trace, AppJsonSerializerContext.Default.IReadOnlyListAiTraceStep);
+        question.InputTokens = asked.Usage.Input;
+        question.CacheReadTokens = asked.Usage.CacheRead;
+        question.CacheWriteTokens = asked.Usage.CacheWrite;
+        question.OutputTokens = asked.Usage.Output;
+        question.Rounds = asked.Rounds;
+        question.CostUsd = asked.Cost;
+
+        if (asked.State == AiStates.Answered && settings.CacheDays > 0)
+        {
+            await Remember(question, cancellationToken);
+        }
+
+        return await Kept(question, clock, null, cancellationToken, asked.Found, asked.Unsupported);
+    }
+
+    /// <summary>What a reader may do now, without asking anything: the web shows the right buttons before a question is typed.</summary>
+    public async Task<AiStatusResponse> Status(AiCaller caller, CancellationToken cancellationToken)
+    {
+        if (!options.Enabled || !model.Configured)
+        {
+            return new AiStatusResponse(AiStates.Off, caller.Tier, null);
+        }
+
+        var settings = await Settings(cancellationToken);
+        if (await Balance(cancellationToken) is { Available: <= 0 })
+        {
+            return new AiStatusResponse(AiStates.Exhausted, caller.Tier, null);
+        }
+
+        var limit = await Limit(caller, settings, cancellationToken);
+        return new AiStatusResponse(limit.SpentToday >= limit.DailyLimit ? AiStates.Limit : "ready", caller.Tier, limit);
+    }
+
+    /// <summary>
+    /// The model's loop: it is given the question, calls tools, reads their results, and ends by calling
+    /// <c>answer</c>. The round before the last tells it so; a loop that has cost
+    /// <see cref="AiOptions.MostPerQuestionUsd"/> stops where it is.
+    /// </summary>
+    internal async Task<Asked> Ask(string query, string language, string modelId, CancellationToken cancellationToken)
+    {
+        var messages = new List<ModelMessage> { ModelMessage.User($"Reader's language: {language}\nQuery: {query}") };
+        var trace = new List<AiTraceStep>();
+        var urls = new HashSet<string>(StringComparer.Ordinal);
+        var results = new StringBuilder();
+        var usage = ModelUsage.None;
+        var cost = 0m;
+
+        for (var round = 1; round <= options.MaxRounds; round++)
+        {
+            var reply = await model.Complete(
+                new ModelRequest(modelId, SystemPrompt, tools.Definitions, messages.ToArray(), options.MaxTokens, CacheStablePrefix: true, options.Effort),
+                cancellationToken);
+            usage += reply.Usage;
+            cost += prices.Cost(prices.Knows(reply.Model) ? reply.Model : modelId, reply.Usage);
+            messages.Add(new ModelMessage(ModelRole.Assistant, reply.Parts));
+
+            if (reply.Calls.FirstOrDefault(c => c.Name == SearchTools.Answer) is { } answer)
+            {
+                trace.Add(new AiTraceStep(round, SearchTools.Answer, answer.Input, "answered", false));
+                return Answered(answer.Input, urls, results.ToString(), trace, usage, cost, round);
+            }
+
+            var calls = reply.Calls.ToList();
+            if (calls.Count == 0)
+            {
+                // A model that writes its answer as text rather than calling answer has still answered.
+                var text = reply.Text.Trim();
+                return new Asked(text.Length > 0 ? AiStates.Answered : AiStates.NoAnswer, text.Length > 0 ? text : null, null, [],
+                    trace, usage, cost, round, Unsupported(text, results.ToString()));
+            }
+
+            var outcomes = await Task.WhenAll(calls.Select(c => tools.Call(c.Name, c.Input, language, cancellationToken)));
+            var parts = new List<ModelPart>(calls.Count + 1);
+            for (var i = 0; i < calls.Count; i++)
+            {
+                var outcome = outcomes[i];
+                trace.Add(new AiTraceStep(round, calls[i].Name, calls[i].Input, outcome.Summary, outcome.IsError));
+                urls.UnionWith(outcome.Urls);
+                results.Append(outcome.Content).Append('\n');
+                parts.Add(new ToolResultPart(calls[i].Id, outcome.Content, outcome.IsError));
+            }
+
+            if (cost >= options.MostPerQuestionUsd)
+            {
+                break;
+            }
+
+            if (round == options.MaxRounds - 1)
+            {
+                parts.Add(new TextPart("Your next turn is the last one: call answer now with what the tools have given."));
+            }
+
+            messages.Add(new ModelMessage(ModelRole.User, parts));
+        }
+
+        return new Asked(AiStates.NoAnswer, null, null, [], trace, usage, cost, trace.Count == 0 ? 0 : trace.Max(t => t.Round), []);
+    }
+
+    private static Asked Answered(JsonElement input, HashSet<string> urls, string results, List<AiTraceStep> trace, ModelUsage usage, decimal cost, int rounds)
+    {
+        var answer = input.TryGetProperty("answer", out var a) && a.ValueKind == JsonValueKind.String && a.GetString()!.Trim() is { Length: > 0 } text
+            ? text
+            : null;
+        bool? found = input.TryGetProperty("found", out var f) && f.ValueKind is JsonValueKind.True or JsonValueKind.False ? f.GetBoolean() : null;
+        var cards = new List<AiCard>();
+        if (input.TryGetProperty("cards", out var given) && given.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var card in given.EnumerateArray())
+            {
+                if (card.ValueKind != JsonValueKind.Object)
+                {
+                    continue;
+                }
+
+                var url = Field(card, "url");
+                var type = Field(card, "type");
+                // A page the tools never named is a page the model made up.
+                if (url is null || type is null || !CardTypes.Contains(type) || !urls.Contains(url) || cards.Any(c => c.Url == url))
+                {
+                    continue;
+                }
+
+                cards.Add(new AiCard(type, Cut(Field(card, "title") ?? url, 200), url, Cut(Field(card, "why") ?? "", 300)));
+                if (cards.Count == MostCards)
+                {
+                    break;
+                }
+            }
+        }
+
+        return new Asked(AiStates.Answered, answer, found, cards, trace, usage, cost, rounds, Unsupported(answer, results));
+    }
+
+    /// <summary>
+    /// The numbers an answer writes that no tool result holds. A verse address's numbers and a year are
+    /// in the results when they came from them; a count the model added up itself is not.
+    /// </summary>
+    internal static IReadOnlyList<string> Unsupported(string? answer, string results)
+    {
+        if (string.IsNullOrEmpty(answer))
+        {
+            return [];
+        }
+
+        var held = Numbers().Matches(results).Select(m => m.Value).ToHashSet(StringComparer.Ordinal);
+        return Numbers().Matches(answer).Select(m => m.Value).Where(n => !held.Contains(n)).Distinct().ToList();
+    }
+
+    /// <summary>How the cache compares queries: lower case, one space between words, no punctuation at its ends.</summary>
+    internal static string Normalise(string query)
+    {
+        var words = Spaces().Replace(query.Trim().ToLowerInvariant(), " ");
+        return words.Trim(' ', '?', '!', '.', ',', ';', ':', '"', '\'', '«', '»', '“', '”', '„', '¿', '¡');
+    }
+
+    internal static string CacheKey(string normalised, string language) =>
+        Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(language + "\n" + normalised)));
+
+    /// <summary>The salted hash an anonymous reader is kept as.</summary>
+    public async Task<string> ClientHash(string client, CancellationToken cancellationToken)
+    {
+        var salt = options.ClientSalt ?? (await Settings(cancellationToken)).ClientSalt;
+        return Convert.ToHexStringLower(HMACSHA256.HashData(Encoding.UTF8.GetBytes(salt), Encoding.UTF8.GetBytes(client)));
+    }
+
+    /// <summary>The settings row, made from the configured defaults the first time it is needed.</summary>
+    public async Task<AiSettingsRow> Settings(CancellationToken cancellationToken)
+    {
+        if (await db.AiSettings.AsNoTracking().FirstOrDefaultAsync(s => s.Id == AiSettingsRow.Only, cancellationToken) is { } row)
+        {
+            return row;
+        }
+
+        row = new AiSettingsRow
+        {
+            Id = AiSettingsRow.Only,
+            SignedInDailyUsd = options.SignedInDailyUsd,
+            SignedInModel = options.DefaultModel,
+            AnonymousDailyUsd = options.AnonymousDailyUsd,
+            AnonymousModel = options.DefaultModel,
+            CacheDays = options.CacheDays,
+            UpdatedAt = time.GetUtcNow(),
+            ClientSalt = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(32)),
+        };
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"""
+            INSERT INTO ai_settings (id, signed_in_daily_usd, signed_in_model, anonymous_daily_usd, anonymous_model, cache_days, updated_at, client_salt)
+            VALUES ({row.Id}, {row.SignedInDailyUsd}, {row.SignedInModel}, {row.AnonymousDailyUsd}, {row.AnonymousModel}, {row.CacheDays}, {row.UpdatedAt}, {row.ClientSalt})
+            ON CONFLICT (id) DO NOTHING
+            """, cancellationToken);
+        return await db.AiSettings.AsNoTracking().FirstAsync(s => s.Id == AiSettingsRow.Only, cancellationToken);
+    }
+
+    /// <summary>The money left: the newest balance event's amount less what the questions after it cost.</summary>
+    public async Task<AiBalance> Balance(CancellationToken cancellationToken)
+    {
+        var last = await db.AiBalanceEvents.AsNoTracking()
+            .OrderByDescending(b => b.At).ThenByDescending(b => b.Id)
+            .FirstOrDefaultAsync(cancellationToken);
+        if (last is null)
+        {
+            return new AiBalance(0, 0, 0, null, null, null);
+        }
+
+        var spent = await db.AiQuestions.Where(q => q.At >= last.At).SumAsync(q => q.CostUsd, cancellationToken);
+        return new AiBalance(last.AmountUsd - spent, last.AmountUsd, spent, last.At, last.Kind, last.Note);
+    }
+
+    private async Task<AiLimitResponse> Limit(AiCaller caller, AiSettingsRow settings, CancellationToken cancellationToken)
+    {
+        var now = time.GetUtcNow();
+        var today = new DateTimeOffset(now.UtcDateTime.Date, TimeSpan.Zero);
+        var mine = db.AiQuestions.Where(q => q.At >= today);
+        mine = caller.AccountId is { } account
+            ? mine.Where(q => q.AccountId == account)
+            : mine.Where(q => q.ClientHash == caller.ClientHash);
+        var spent = await mine.SumAsync(q => q.CostUsd, cancellationToken);
+        var signedIn = caller.Tier == AiTiers.SignedIn;
+        var daily = signedIn ? settings.SignedInDailyUsd : settings.AnonymousDailyUsd;
+        return new AiLimitResponse(caller.Tier, daily, spent, !signedIn, today.AddDays(1));
+    }
+
+    private async Task<AiQuestion?> Cached(string normalised, string language, int days, CancellationToken cancellationToken)
+    {
+        if (days <= 0)
+        {
+            return null;
+        }
+
+        var since = time.GetUtcNow().AddDays(-days);
+        var key = CacheKey(normalised, language);
+        return await (
+                from c in db.AiAnswerCache
+                join q in db.AiQuestions on c.QuestionId equals q.Id
+                where c.Key == key && c.At >= since
+                select q)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
+    private async Task Remember(AiQuestion question, CancellationToken cancellationToken)
+    {
+        var key = CacheKey(question.Normalised, question.Language);
+        db.AiQuestions.Add(question);
+        await db.SaveChangesAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"""
+            INSERT INTO ai_answer_cache (key, normalised, language, question_id, at)
+            VALUES ({key}, {question.Normalised}, {question.Language}, {question.Id}, {question.At})
+            ON CONFLICT (key) DO UPDATE SET question_id = excluded.question_id, at = excluded.at
+            """, cancellationToken);
+    }
+
+    private async Task<AiSearchResponse> Kept(
+        AiQuestion question,
+        Stopwatch clock,
+        AiLimitResponse? limit,
+        CancellationToken cancellationToken,
+        bool? found = null,
+        IReadOnlyList<string>? unsupported = null)
+    {
+        question.DurationMs = (int)clock.ElapsedMilliseconds;
+        if (db.Entry(question).State == EntityState.Detached)
+        {
+            db.AiQuestions.Add(question);
+        }
+
+        await db.SaveChangesAsync(CancellationToken.None);
+        var cards = JsonSerializer.Deserialize(question.Cards, AppJsonSerializerContext.Default.IReadOnlyListAiCard) ?? [];
+        var trace = JsonSerializer.Deserialize(question.Trace, AppJsonSerializerContext.Default.IReadOnlyListAiTraceStep) ?? [];
+        return Respond(question, cards, trace, limit, found, unsupported);
+    }
+
+    private static AiSearchResponse Respond(
+        AiQuestion question,
+        IReadOnlyList<AiCard> cards,
+        IReadOnlyList<AiTraceStep> trace,
+        AiLimitResponse? limit,
+        bool? found,
+        IReadOnlyList<string>? unsupported = null) => new(
+        question.Id,
+        question.State,
+        question.Answer,
+        found,
+        cards,
+        trace,
+        new AiUsageResponse(question.InputTokens, question.CacheReadTokens, question.CacheWriteTokens, question.OutputTokens, question.Rounds),
+        question.CostUsd,
+        question.Cached,
+        question.Model.Length > 0 ? question.Model : null,
+        question.DurationMs,
+        limit,
+        unsupported is { Count: > 0 } ? unsupported : null);
+
+    private static string? Field(JsonElement json, string name) =>
+        json.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String && value.GetString()!.Trim() is { Length: > 0 } text
+            ? text
+            : null;
+
+    private static string Cut(string text, int length) => text.Length <= length ? text : text[..length];
+
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex Spaces();
+
+    [GeneratedRegex(@"\d+")]
+    private static partial Regex Numbers();
+
+    internal sealed record Asked(
+        string State,
+        string? Answer,
+        bool? Found,
+        IReadOnlyList<AiCard> Cards,
+        IReadOnlyList<AiTraceStep> Trace,
+        ModelUsage Usage,
+        decimal Cost,
+        int Rounds,
+        IReadOnlyList<string> Unsupported);
+
+    /// <summary>
+    /// What the model is told. The same bytes for every question, so the provider reads it, with the
+    /// tools before it, from its cache; the reader's language and query come in the first message.
+    /// </summary>
+    internal const string SystemPrompt =
+        """
+        You are the search of Essenthos, a Bible research site. The site compares the Hebrew, Aramaic and Greek originals with many translations word by word (each translated word is linked to the original words it renders), and has pages for the people, places and things of the text, their family trees and the events of the timeline.
+
+        A reader typed a question or a search. Find what they want with the tools, which read the site's own data, then call answer exactly once.
+
+        Rules:
+        1. Every number, name, date, place and verse address in your answer must come from a tool result in this conversation. Never answer from memory, even when you are sure; look it up. If the tools do not hold the answer, set found to false and say so plainly in one sentence, then give the cards that come closest.
+        2. Do not compute figures yourself: give the counts the tools give. When a word has several forms or a count can be read two ways, say what each number counts (for example: exactly this word N times; with its other forms M times).
+        3. Answer in the reader's language (given as an ISO 639 code), briefly: one to three sentences, no preamble, no Markdown. Write names as the reader's language writes them when a tool gives that form.
+        4. Cards are the site's pages that answer the question, best first, at most five; copy each url exactly as a tool gave it. The first card holds the answer itself: the record of the person or place the answer names (for "who was Joseph's father", Jacob's record), or the verse that says it; then the page of what was asked about. When the query is a plain search (words of a verse, a name, a story), the cards are the answer and answer may be null.
+        5. Use as few tool calls as the question needs; call several tools in one turn when they do not depend on each other.
+
+        How to find things:
+        - Texts are named by id. If the reader names no text, use the main one of their language: ukr UBIO, rus RUSV, eng KJV, deu LUTH1912, spa RV1909, fra LSG1910, por ALM1911, pol UBG2018, ces BKR1613, zho CUV. Originals: BHSA (Hebrew Old Testament), NESTLE1904 (Greek New Testament), GRCBRENT (Septuagint). Call list_texts for any other.
+        - A Strong number names one word of the original (G Greek, H Hebrew). For how a translation renders an original word: find the number (strong_search by the transliteration or an English meaning, e.g. agape, hesed, love), then strong_renderings with the text, and with word when the reader names the translated word.
+        - How many times a translation prints a word, and which originals it translates: word_originals (its occurrences). search_verses counts verses, not occurrences.
+        - For quoted or half-remembered words of a verse: search_verses in the text of the reader's language with the most distinctive words; then get_verses to read the verse when needed. When the words are not found there, try another text of the same language (ukr UKR1871 or NPU2022, eng WEB or BSB, deu ELB1905) or KJV before saying they are not in the Bible.
+        - For a story, a parable or an event of the text: search_verses for its key words (in KJV when the reader's text gives nothing) and give its verses as cards; events only add dates.
+        - For a person, place or thing: search_records, then get_record with the right slug (several records can share a name: pick by who they are). Family: get_record's relationships or family. Dates: events.
+        """;
+}
+
+/// <param name="Available">What may still be spent; zero or less is <c>exhausted</c>.</param>
+/// <param name="Amount">What the newest balance event set.</param>
+/// <param name="Spent">What the questions since then cost.</param>
+public sealed record AiBalance(decimal Available, decimal Amount, decimal Spent, DateTimeOffset? Since, string? Kind, string? Note);
+
+public sealed record AiSearchRequest(string? Query, string? Language);
+
+/// <param name="Url">A page of the site, without the interface language's prefix: <c>/strong/G26?corpus=UBIO</c>.</param>
+public sealed record AiCard(string Type, string Title, string Url, string Why);
+
+/// <param name="Round">The call of the model that asked for it, from 1.</param>
+/// <param name="Summary">What the tool gave back, in a line; <c>refused: …</c> when it refused.</param>
+public sealed record AiTraceStep(int Round, string Tool, JsonElement Arguments, string Summary, bool Error);
+
+public sealed record AiUsageResponse(long InputTokens, long CacheReadTokens, long CacheWriteTokens, long OutputTokens, int Rounds);
+
+/// <param name="SignInForMore">The reader is anonymous: signing in gives the larger limit.</param>
+/// <param name="ResetsAt">When the day ends and the limit starts again (midnight UTC).</param>
+public sealed record AiLimitResponse(string Tier, decimal DailyLimit, decimal SpentToday, bool SignInForMore, DateTimeOffset ResetsAt);
+
+/// <param name="Id">The stored question; null when the AI search is off and nothing was kept.</param>
+/// <param name="State">One of answered, no-answer, exhausted, limit, unavailable, off.</param>
+/// <param name="Found">False when the model said the tools did not hold the answer; null when it did not say.</param>
+/// <param name="Cost">What this question cost in US dollars; zero for a cached answer or a refusal.</param>
+/// <param name="Limit">The reader's day, when the state is <c>limit</c>.</param>
+/// <param name="UnsupportedNumbers">Numbers in the answer that no tool result holds, for the admins; null when there are none.</param>
+public sealed record AiSearchResponse(
+    Guid? Id,
+    string State,
+    string? Answer,
+    bool? Found,
+    IReadOnlyList<AiCard> Cards,
+    IReadOnlyList<AiTraceStep> Trace,
+    AiUsageResponse Usage,
+    decimal Cost,
+    bool Cached,
+    string? Model,
+    int DurationMs,
+    AiLimitResponse? Limit,
+    IReadOnlyList<string>? UnsupportedNumbers);
+
+/// <param name="State">ready, limit, exhausted or off.</param>
+public sealed record AiStatusResponse(string State, string Tier, AiLimitResponse? Limit);

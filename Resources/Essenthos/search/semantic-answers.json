@@ -1,0 +1,441 @@
+{
+ "about": "Expected answers of the fact questions in semantic-queries.json (FTR-2100), each read from the read API by scripts/ai-search-exam/facts.py. numbers_any: the answer holds at least one of these numbers; all: every group has one of its spellings in the answer; absent: the data does not hold it, so the right answer says so (found false) or gives 0. source: where the figure was read.",
+ "answers": {
+  "fact-uk-01": {
+   "numbers_any": [
+    "115",
+    "57"
+   ],
+   "source": "/v1/strong/G26/renderings?corpus=UBIO: exactly «любов» 57, renderings containing it 115, of 116 occurrences"
+  },
+  "fact-uk-02": {
+   "numbers_any": [
+    "115",
+    "57"
+   ],
+   "source": "/v1/strong/G26/renderings?corpus=UBIO: exactly «любов» 57, renderings containing it 115, of 116 occurrences"
+  },
+  "fact-en-03": {
+   "numbers_any": [
+    "25",
+    "28"
+   ],
+   "source": "/v1/strong/G26/renderings?corpus=KJV: exactly «charity» 25, renderings containing it 28, of 116 occurrences"
+  },
+  "fact-en-04": {
+   "numbers_any": [
+    "75",
+    "86"
+   ],
+   "source": "/v1/strong/G26/renderings?corpus=KJV: exactly «love» 75, renderings containing it 86, of 116 occurrences"
+  },
+  "fact-ru-05": {
+   "numbers_any": [
+    "49",
+    "62"
+   ],
+   "source": "/v1/strong/G26/renderings?corpus=RUSV: exactly «любовь» 49, renderings containing it 62, of 116 occurrences"
+  },
+  "fact-en-06": {
+   "numbers_any": [
+    "137",
+    "47"
+   ],
+   "source": "/v1/strong/H2617/renderings?corpus=KJV: exactly «mercy» 47, renderings containing it 137, of 247 occurrences"
+  },
+  "fact-uk-07": {
+   "numbers_any": [
+    "153",
+    "179"
+   ],
+   "source": "/v1/strong/G3056/renderings?corpus=UBIO: exactly «слово» 153, renderings containing it 179, of 331 occurrences"
+  },
+  "fact-en-08": {
+   "numbers_any": [
+    "173",
+    "238"
+   ],
+   "source": "/v1/strong/G4102/renderings?corpus=KJV: exactly «faith» 173, renderings containing it 238, of 243 occurrences"
+  },
+  "fact-uk-09": {
+   "numbers_any": [
+    "70",
+    "72"
+   ],
+   "source": "/v1/strong/G5485/renderings?corpus=UBIO: exactly «благодать» 70, renderings containing it 72, of 155 occurrences"
+  },
+  "fact-de-10": {
+   "numbers_any": [
+    "1247",
+    "747"
+   ],
+   "source": "/v1/strong/G2316/renderings?corpus=LUTH1912: exactly «Gott» 747, renderings containing it 1247, of 1311 occurrences"
+  },
+  "fact-es-11": {
+   "numbers_any": [
+    "232"
+   ],
+   "source": "/v1/strong/G3101/renderings?corpus=RV1909: exactly «discípulos» 232, renderings containing it 232, of 261 occurrences"
+  },
+  "fact-en-12": {
+   "numbers_any": [
+    "140",
+    "187"
+   ],
+   "source": "/v1/strong/H7965/renderings?corpus=KJV: exactly «peace» 140, renderings containing it 187, of 237 occurrences"
+  },
+  "fact-en-13": {
+   "numbers_any": [
+    "5"
+   ],
+   "source": "/v1/strong/H7965/renderings?corpus=KJV: unrendered 5 of 237"
+  },
+  "fact-uk-14": {
+   "numbers_any": [
+    "116"
+   ],
+   "source": "/v1/strong/G26/renderings?corpus=UBIO: 116 occurrences in NESTLE1904"
+  },
+  "fact-uk-15": {
+   "numbers_any": [
+    "151",
+    "80"
+   ],
+   "source": "/v1/renderings?corpus=UBIO&word=любов: every form 151, this spelling 80"
+  },
+  "fact-en-16": {
+   "numbers_any": [
+    "365",
+    "581"
+   ],
+   "source": "/v1/renderings?corpus=KJV&word=love: every form 581, this spelling 365"
+  },
+  "fact-ru-17": {
+   "numbers_any": [
+    "71",
+    "94"
+   ],
+   "source": "/v1/renderings?corpus=RUSV&word=любовь: every form 94, this spelling 71"
+  },
+  "fact-uk-18": {
+   "numbers_any": [
+    "118",
+    "204"
+   ],
+   "source": "/v1/renderings?corpus=UBIO&word=світло: every form 204, this spelling 118"
+  },
+  "fact-uk-19": {
+   "all": [
+    [
+     "Яків",
+     "Якова",
+     "Jacob"
+    ]
+   ],
+   "source": "/v1/entities/joseph: son-of jacob"
+  },
+  "fact-en-20": {
+   "all": [
+    [
+     "Rachel"
+    ]
+   ],
+   "source": "/v1/entities/joseph: son-of rachel"
+  },
+  "fact-en-21": {
+   "all": [
+    [
+     "Jesse"
+    ]
+   ],
+   "source": "/v1/entities/david: son-of jesse"
+  },
+  "fact-uk-22": {
+   "all": [
+    [
+     "Вірсавія",
+     "Вірсавії",
+     "Bathsheba",
+     "Батшева"
+    ]
+   ],
+   "source": "/v1/entities/solomon: son-of bathsheba"
+  },
+  "fact-ru-23": {
+   "all": [
+    [
+     "Сарра",
+     "Сарру",
+     "Сара",
+     "Sarah",
+     "Sarai"
+    ]
+   ],
+   "source": "/v1/entities/abram: husband-of sarai"
+  },
+  "fact-en-24": {
+   "all": [
+    [
+     "Terah"
+    ]
+   ],
+   "source": "/v1/entities/abram: son-of terah"
+  },
+  "fact-uk-25": {
+   "all": [
+    [
+     "Ісав",
+     "Ісава",
+     "Esau"
+    ],
+    [
+     "Яків",
+     "Якова",
+     "Jacob"
+    ]
+   ],
+   "source": "/v1/entities/isaac: father-of esau; father-of jacob"
+  },
+  "fact-de-26": {
+   "all": [
+    [
+     "Mirjam",
+     "Miriam"
+    ]
+   ],
+   "source": "/v1/entities/moses: brother-of miriam"
+  },
+  "fact-en-27": {
+   "all": [
+    [
+     "Boaz",
+     "Mahlon"
+    ]
+   ],
+   "source": "/v1/entities/ruth: wife-of boaz; wife-of mahlon"
+  },
+  "fact-es-28": {
+   "all": [
+    [
+     "Lea",
+     "Leah"
+    ],
+    [
+     "Raquel",
+     "Rachel"
+    ]
+   ],
+   "source": "/v1/entities/jacob: wife-of leah (inward); wife-of rachel (inward)"
+  },
+  "fact-uk-29": {
+   "all": [
+    [
+     "Адам",
+     "Adam"
+    ]
+   ],
+   "source": "/v1/entities/cain: son-of adam"
+  },
+  "fact-en-30": {
+   "all": [
+    [
+     "Uriah"
+    ]
+   ],
+   "source": "/v1/entities/bathsheba: wife-of uriah"
+  },
+  "fact-ru-31": {
+   "all": [
+    [
+     "Енох",
+     "Еноха",
+     "Enoch"
+    ]
+   ],
+   "source": "/v1/entities/methuselah: son-of enoch-2"
+  },
+  "fact-en-32": {
+   "all": [
+    [
+     "Mahlon"
+    ],
+    [
+     "Chilion"
+    ]
+   ],
+   "source": "/v1/entities/naomi: mother-of mahlon; mother-of chilion"
+  },
+  "fact-uk-33": {
+   "all": [
+    [
+     "Ревека",
+     "Ревеки",
+     "Ревекою",
+     "Rebekah",
+     "Ребека"
+    ]
+   ],
+   "source": "/v1/entities/jacob: son-of rebekah"
+  },
+  "fact-en-34": {
+   "all": [
+    [
+     "Amram"
+    ],
+    [
+     "Jochebed"
+    ]
+   ],
+   "source": "/v1/entities/moses: father-of amram (inward); mother-of jochebed (inward)"
+  },
+  "fact-en-35": {
+   "all": [
+    [
+     "Haran"
+    ]
+   ],
+   "source": "/v1/entities/lot: son-of haran"
+  },
+  "fact-en-36": {
+   "numbers_any": [
+    "1085"
+   ],
+   "source": "/v1/events/birthdavid1: Ussher 1085 BCE"
+  },
+  "fact-uk-37": {
+   "numbers_any": [
+    "1491"
+   ],
+   "source": "/v1/events/theexodus: Ussher 1491 BCE"
+  },
+  "fact-en-38": {
+   "numbers_any": [
+    "2305"
+   ],
+   "source": "/v1/events/beginflood: BibleData 2305 BCE"
+  },
+  "fact-ru-39": {
+   "numbers_any": [
+    "1571"
+   ],
+   "source": "/v1/events/birthmoses1: Ussher 1571 BCE"
+  },
+  "fact-de-40": {
+   "numbers_any": [
+    "991"
+   ],
+   "source": "/v1/events/birthsolomon1: BibleData 991 BCE"
+  },
+  "fact-en-41": {
+   "all": [
+    [
+     "Jesus wept"
+    ]
+   ],
+   "source": "/v1/verses?corpus=KJV&verses=john:11:35: Jesus wept."
+  },
+  "fact-uk-42": {
+   "all": [
+    [
+     "Бог є любов"
+    ]
+   ],
+   "source": "/v1/verses?corpus=UBIO&verses=1-john:4:8: Хто не любить, той Бога не пізнав, бо Бог є любов!"
+  },
+  "fact-en-43": {
+   "numbers_any": [
+    "2"
+   ],
+   "source": "/v1/search?corpus=KJV&q=Melchizedek: total 2"
+  },
+  "fact-uk-44": {
+   "numbers_any": [
+    "180"
+   ],
+   "source": "/v1/search?corpus=UBIO&q=світло: total 180"
+  },
+  "fact-en-45": {
+   "all": [
+    [
+     "G26"
+    ]
+   ],
+   "source": "/v1/strong/G26: ἀγάπη agápē"
+  },
+  "fact-uk-46": {
+   "all": [
+    [
+     "G3056"
+    ]
+   ],
+   "source": "/v1/strong/G3056: λόγος lógos"
+  },
+  "fact-en-47": {
+   "all": [
+    [
+     "πίστις",
+     "pistis",
+     "pístis"
+    ]
+   ],
+   "source": "/v1/strong/G4102: πίστις pístis"
+  },
+  "fact-es-48": {
+   "all": [
+    [
+     "אֱלֹהִים",
+     "elohim",
+     "ĕlôhîym",
+     "Elohim"
+    ]
+   ],
+   "source": "/v1/strong/H430: אֱלֹהִים ʼĕlôhîym"
+  },
+  "fact-uk-49": {
+   "all": [
+    [
+     "G26",
+     "ἀγάπη",
+     "агапе",
+     "agape"
+    ]
+   ],
+   "source": "/v1/strong/G26: ἀγάπη agápē"
+  },
+  "fact-en-50": {
+   "all": [
+    [
+     "H7225",
+     "רֵאשִׁית",
+     "reshit",
+     "rêʼshîyth"
+    ]
+   ],
+   "source": "/v1/strong/H7225: רֵאשִׁית rêʼshîyth"
+  },
+  "fact-en-51": {
+   "all": [
+    [
+     "G1145",
+     "δακρύω",
+     "ἐδάκρυσεν",
+     "dakryo",
+     "dakrúō"
+    ]
+   ],
+   "source": "/v1/strong/G1145: δακρύω dakrýō"
+  },
+  "fact-en-52": {
+   "absent": true,
+   "source": "/v1/search?corpus=KJV&q=computer: total 0"
+  },
+  "fact-uk-53": {
+   "absent": true,
+   "source": "/v1/search?corpus=UBIO&q=інтернет: total 0"
+  },
+  "fact-en-54": {
+   "absent": true,
+   "source": "/v1/entities/rachel and /v1/entities/laban: no mother or wife is recorded; Scripture does not name her"
+  }
+ }
+}
