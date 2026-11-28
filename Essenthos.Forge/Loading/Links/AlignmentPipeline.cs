@@ -1277,7 +1277,7 @@ internal sealed class AlignmentPipeline(AppDbContext? db, ILogger<AlignmentPipel
     /// </summary>
     internal static string Reduce(WordForms word, bool suppletion = false) => word.Language switch
     {
-        "rus" or "ukr" => SlavicStemmer.Stem(word.Surface, IsName(word), suppletion),
+        "rus" or "ukr" or "chu" => SlavicStemmer.Stem(word.Surface, IsName(word), suppletion),
         "eng" => EnglishStemmer.Stem(word.Surface),
         "grc" => GreekStemmer.Stem(word.Surface),
         "deu" => GermanStemmer.Stem(word.Surface),
@@ -1322,7 +1322,7 @@ internal sealed class AlignmentPipeline(AppDbContext? db, ILogger<AlignmentPipel
     /// them often enough; using the consonants instead raised precision by a quarter.
     /// </summary>
     internal static string Comparable(WordForms word, bool suppletion = false) =>
-        word.Language is "rus" or "ukr" or "eng" or "deu" or "spa" or "fra" or "por" or "gez" ? Reduce(word, suppletion)
+        word.Language is "rus" or "ukr" or "chu" or "eng" or "deu" or "spa" or "fra" or "por" or "gez" ? Reduce(word, suppletion)
         // A Greek witness with a lemma keeps it, and a word without one is reduced like any other
         // heavily inflected language rather than counted as eight words for one. Brenton had none
         // at all until GLAUx; it now has one on 97.1% of its words, so this is per word rather than

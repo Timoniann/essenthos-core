@@ -93,6 +93,13 @@ internal sealed class ComposedSource : IPairSource
         // out, it is in no proxy cycle with the texts composed through it, so a new reading of Swete draws them again.
         new("OTTLEY", ["SWETE", "GRCBRENT"], "BHSA", Unmeasured: true, Daughter: true),
         new("BRENTON", ["SWETE", "GRCBRENT"], "BHSA", Unmeasured: true, Daughter: true),
+
+        // The Church Slavonic reaches the originals through the text beside it in each testament: its New Testament through the
+        // Synodal, translated like it from the Byzantine Greek with cognate words, and its Old Testament through Swete, since it
+        // follows the Septuagint where the Synodal follows the Hebrew. Read by hand (TSK-2090): through the Synodal 77 of 80 right
+        // from 0.25; through Swete 58 of 60 from 0.80, and under it the Septuagint's pluses reach the Hebrew word beside them.
+        new("CSLELIZABETH", ["RUSV"], "NESTLE1904", Unmeasured: true, Daughter: true),
+        new("CSLELIZABETH", ["SWETE"], "BHSA", Unmeasured: true, Daughter: true),
         new("YLT", English, "BHSA"),
         new("YLT", English, "NESTLE1904"),
 
