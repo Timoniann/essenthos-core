@@ -92,6 +92,59 @@ public sealed class NamePlacementTests
         placed.Select(placing => (placing.Source, placing.Target)).Should().BeEquivalentTo([(1L, 10L), (3L, 11L)]);
     }
 
+    /// <summary>
+    /// The mentions another method's links pair are not counted among those the verse still has to pair (PRB-2093). In the
+    /// Elizabeth Bible's Leviticus 7:29 a composition links the first «Господу» to the first יְהוָה, and the consensus no longer
+    /// says whom that word names: counted against both יְהוָה, the second «Господу» named the entity once against twice and
+    /// was refused, and the second יְהוָה was left with no link.
+    /// </summary>
+    [Fact]
+    public void A_mention_another_method_pairs_leaves_the_free_ones_paired_among_themselves()
+    {
+        var verse = Verse((3, 7, 29),
+            [Word(1, "abraham", "eng"), Word(2, "said", "eng"), Word(3, "abraham", "eng", Abraham)],
+            [Target(10, 1, Avraham, Abraham), Target(11, 4, Avraham, Abraham)], 6);
+        var linked = new LinkedWords(new HashSet<long> { 1 }, new HashSet<long> { 10 }, new HashSet<long> { 1 });
+
+        NamePlacement.Place([verse]).Where(NamePolicy.Default.Places).Should().BeEmpty();
+        NamePlacement.Place([verse], linked).Where(NamePolicy.Default.Places)
+            .Select(placing => (placing.Source, placing.Target)).Should().Equal((3L, 11L));
+    }
+
+    /// <summary>
+    /// A translation word linked to a word that names nobody is never placed, but it is still a mention: the other is paired
+    /// with the original's mention in its own place, not with the first.
+    /// </summary>
+    [Fact]
+    public void A_word_linked_to_no_name_is_not_placed_and_still_counts_as_a_mention()
+    {
+        var verse = Verse((1, 22, 1),
+            [Word(1, "abraham", "eng", Abraham), Word(2, "said", "eng"), Word(3, "abraham", "eng", Abraham)],
+            [Target(10, 1, Avraham, Abraham), Target(11, 4, Avraham, Abraham)], 6);
+        var linked = new LinkedWords(new HashSet<long> { 1 }, new HashSet<long>(), new HashSet<long>());
+
+        NamePlacement.Place([verse], linked).Where(NamePolicy.Default.Places)
+            .Select(placing => (placing.Source, placing.Target)).Should().Equal((3L, 11L));
+    }
+
+    /// <summary>
+    /// Where the free mentions stand one against two because a linked word still counts on its side, names-pairs keeps what
+    /// counting every mention placed, as before: the Elberfelder's «Joabs Hand» of 2 Samuel 20:10, whose second Joab is
+    /// linked to a word that names nobody and whose original's second Joab is linked to another word.
+    /// </summary>
+    [Fact]
+    public void Names_pairs_keeps_what_counting_every_mention_placed_where_the_free_ones_stand_uneven()
+    {
+        var verse = Verse((10, 20, 10),
+            [Word(1, "joab", "eng", Abraham), Word(2, "and", "eng"), Word(3, "joab", "eng", Abraham)],
+            [Target(10, 1, Avraham, Abraham), Target(11, 4, Avraham, Abraham)], 6);
+        var linked = new LinkedWords(new HashSet<long> { 3 }, new HashSet<long> { 11 }, new HashSet<long>());
+
+        NamePlacement.Place([verse], linked).Where(NamePolicy.Default.Places).Should().BeEmpty();
+        Essenthos.Core.Mapping.NamesFirstSource.Kept(NamePlacement.Place([verse], linked), NamePlacement.Place([verse]), NamePolicy.Default)
+            .Select(placing => (placing.Source, placing.Target)).Should().Contain((1L, 10L));
+    }
+
     [Fact]
     public void Puts_one_translation_word_on_both_words_of_a_name_the_original_writes_as_two()
     {

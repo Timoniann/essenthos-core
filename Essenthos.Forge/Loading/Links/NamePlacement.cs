@@ -113,6 +113,16 @@ internal sealed record NamePlacing(
     public int Count => ((int)Signals & 1) + (((int)Signals >> 1) & 1) + (((int)Signals >> 2) & 1);
 }
 
+/// <summary>The words of a pair another method links already, by their ids, as names-pairs reads them (<see cref="NamePlacement.Place"/>).</summary>
+/// <param name="Sources">The translation's words some link names.</param>
+/// <param name="Targets">The original's words some link names.</param>
+/// <param name="OnNames">
+/// The translation's words some link joins to a word of the original that names someone: the link pairs that mention, so
+/// it is not one of those its verse still has to pair. A word linked to another word only is still a mention: a composed
+/// «Господь» on the verb beside יְהוָה leaves the order of the verse's other «Господь» as it was.
+/// </param>
+internal sealed record LinkedWords(IReadOnlySet<long> Sources, IReadOnlySet<long> Targets, IReadOnlySet<long> OnNames);
+
 /// <summary>
 /// Each name of the original placed on the word of the translation that writes it, by three signals
 /// that do not depend on each other's mistakes: whom the text's verses say the word names, the
@@ -148,13 +158,21 @@ internal static class NamePlacement
     /// </summary>
     public const double SpellingShare = 2.0 / 3;
 
-    public static IReadOnlyList<NamePlacing> Place(IReadOnlyList<NameVerse> verses)
+    /// <param name="verses">The verses where both texts stand and the original names someone.</param>
+    /// <param name="linked">
+    /// The words another method links already (<see cref="LinkedWords"/>), or null to place every word. A linked word is
+    /// never placed, and a mention the link pairs is not counted among those its verse still has to pair: where a
+    /// composition links the first «Господу» of Leviticus 7:29 to the first יְהוָה, the second meets the second (PRB-2093).
+    /// Counted with the linked ones, the second stood against both יְהוָה, an entity named once against twice, and neither
+    /// it nor the second יְהוָה was left with a link. The spellings are learned from every word.
+    /// </param>
+    public static IReadOnlyList<NamePlacing> Place(IReadOnlyList<NameVerse> verses, LinkedWords? linked = null)
     {
         var learned = Learn(verses);
         var placings = new List<NamePlacing>();
         for (var at = 0; at < verses.Count; at++)
         {
-            placings.AddRange(Settle(verses[at], at, learned));
+            placings.AddRange(Settle(verses[at], at, learned, linked));
         }
 
         return placings;
@@ -289,26 +307,37 @@ internal static class NamePlacement
     internal static IReadOnlyList<NamePlacing> Settle(
         NameVerse verse,
         int at,
-        Dictionary<string, Dictionary<(int Family, string Spelling), HashSet<int>>> learned)
+        Dictionary<string, Dictionary<(int Family, string Spelling), HashSet<int>>> learned,
+        LinkedWords? linked = null)
     {
         if (verse.Targets.Count == 0 || verse.Source.Count == 0)
         {
             return [];
         }
 
+        var free = new Free(verse, linked);
         var candidates = new List<Candidate>();
         for (var t = 0; t < verse.Targets.Count; t++)
         {
             var target = verse.Targets[t];
+            if (!free.Target(t))
+            {
+                continue;
+            }
+
             var namingTargets = Enumerable.Range(0, verse.Targets.Count)
-                .Where(other => verse.Targets[other].Families.Overlaps(target.Families))
+                .Where(other => free.Target(other) && verse.Targets[other].Families.Overlaps(target.Families))
                 .ToList();
             var namingSources = Enumerable.Range(0, verse.Source.Count)
-                .Where(word => verse.Source[word].Families.Overlaps(target.Families))
+                .Where(word => free.Counted(word) && verse.Source[word].Families.Overlaps(target.Families))
                 .ToList();
             for (var s = 0; s < verse.Source.Count; s++)
             {
                 var word = verse.Source[s];
+                if (!free.Source(s))
+                {
+                    continue;
+                }
 
                 // The verses say this word names someone else: no likeness of letters outweighs that.
                 // The Israelites are the people, and the יִשְׂרָאֵל of בְּנֵי יִשְׂרָאֵל is their father.
@@ -360,8 +389,8 @@ internal static class NamePlacement
             }
         }
 
-        var usedSource = new HashSet<int>();
-        var usedTarget = new HashSet<int>();
+        var usedSource = Enumerable.Range(0, verse.Source.Count).Where(s => !free.Source(s)).ToHashSet();
+        var usedTarget = Enumerable.Range(0, verse.Targets.Count).Where(t => !free.Target(t)).ToHashSet();
         var placed = new List<(int Source, int Target, Candidate Candidate)>();
         foreach (var candidate in candidates
                      .OrderByDescending(candidate => candidate.Count)
@@ -384,7 +413,7 @@ internal static class NamePlacement
         {
             var target = verse.Targets[t];
             placings.Add(new NamePlacing(verse.Address, verse.Source[s].Id, target.Id, candidate.Signals, candidate.Likeness,
-                target.Kind, Uneven(verse, target), Beside: false, candidate.Clear, Repeated(verse, target)));
+                target.Kind, Uneven(verse, target, free), Beside: false, candidate.Clear, Repeated(verse, target, free)));
         }
 
         foreach (var (s, t, candidate) in placed.Where(pair => verse.Targets[pair.Target].Proper).ToList())
@@ -402,21 +431,21 @@ internal static class NamePlacement
 
                 usedTarget.Add(other);
                 placings.Add(new NamePlacing(verse.Address, verse.Source[s].Id, verse.Targets[other].Id, candidate.Signals,
-                    candidate.Likeness, verse.Targets[other].Kind, Uneven(verse, target), Beside: true));
+                    candidate.Likeness, verse.Targets[other].Kind, Uneven(verse, target, free), Beside: true));
             }
 
             foreach (var other in new[] { s - 1, s + 1 })
             {
                 if (other < 0 || other >= verse.Source.Count || usedSource.Contains(other)
                     || !verse.Source[other].Families.Overlaps(target.Families)
-                    || verse.Source.Count(word => word.Families.Overlaps(target.Families)) > verse.Targets.Count(name => name.Families.Overlaps(target.Families)) + 1)
+                    || free.Sources().Count(word => word.Families.Overlaps(target.Families)) > free.Targets().Count(name => name.Families.Overlaps(target.Families)) + 1)
                 {
                     continue;
                 }
 
                 usedSource.Add(other);
                 placings.Add(new NamePlacing(verse.Address, verse.Source[other].Id, target.Id, candidate.Signals,
-                    candidate.Likeness, target.Kind, Uneven(verse, target), Beside: true));
+                    candidate.Likeness, target.Kind, Uneven(verse, target, free), Beside: true));
             }
         }
 
@@ -445,20 +474,44 @@ internal static class NamePlacement
     private static int Count(NameSignal signals) =>
         ((int)signals & 1) + (((int)signals >> 1) & 1) + (((int)signals >> 2) & 1);
 
-    /// <summary>Whether the entity is named more than once in the verse on either side (<see cref="NameTargetWord.Mentions"/>).</summary>
-    private static bool Repeated(NameVerse verse, NameTargetWord target) =>
-        verse.Targets.Count(other => other.Mentions.Overlaps(target.Mentions)) > 1
-        || verse.Source.Count(word => word.Families.Overlaps(target.Mentions)) > 1;
+    /// <summary>
+    /// Whether the entity is named more than once in the verse on either side (<see cref="NameTargetWord.Mentions"/>), among
+    /// the mentions no other method's link pairs.
+    /// </summary>
+    private static bool Repeated(NameVerse verse, NameTargetWord target, Free free) =>
+        free.Targets().Count(other => other.Mentions.Overlaps(target.Mentions)) > 1
+        || free.Sources().Count(word => word.Families.Overlaps(target.Mentions)) > 1;
 
     /// <summary>
-    /// Whether the entity is named more than once on either side and not as often on both, so which
-    /// mention is which is not given by their order (<see cref="NameTargetWord.Mentions"/>).
+    /// Whether the entity is named more than once on either side and not as often on both, among the mentions no other
+    /// method's link pairs, so which mention is which is not given by their order (<see cref="NameTargetWord.Mentions"/>).
     /// </summary>
-    private static bool Uneven(NameVerse verse, NameTargetWord target)
+    private static bool Uneven(NameVerse verse, NameTargetWord target, Free free)
     {
-        var source = verse.Source.Count(word => word.Families.Overlaps(target.Mentions));
-        var original = verse.Targets.Count(other => other.Mentions.Overlaps(target.Mentions));
+        var source = free.Sources().Count(word => word.Families.Overlaps(target.Mentions));
+        var original = free.Targets().Count(other => other.Mentions.Overlaps(target.Mentions));
         return (source > 1 || original > 1) && source != original;
+    }
+
+    /// <summary>
+    /// A verse's words as <see cref="LinkedWords"/> leave them: every word where nothing is linked. A word of the original
+    /// some link names is neither placed nor counted; a word of the translation some link names is not placed, and is still
+    /// counted among the mentions unless its link joins it to a word of the original that names someone.
+    /// </summary>
+    private sealed class Free(NameVerse verse, LinkedWords? linked)
+    {
+        /// <summary>Whether the translation's word may be placed: no link names it.</summary>
+        public bool Source(int index) => linked is null || !linked.Sources.Contains(verse.Source[index].Id);
+
+        /// <summary>Whether the translation's word counts among the mentions still to pair: no link joins it to a name.</summary>
+        public bool Counted(int index) => linked is null || !linked.OnNames.Contains(verse.Source[index].Id);
+
+        /// <summary>Whether the original's word may be placed and counts among the mentions: no link names it.</summary>
+        public bool Target(int index) => linked is null || !linked.Targets.Contains(verse.Targets[index].Id);
+
+        public IEnumerable<NameSourceWord> Sources() => verse.Source.Where((_, index) => Counted(index));
+
+        public IEnumerable<NameTargetWord> Targets() => verse.Targets.Where((_, index) => Target(index));
     }
 }
 
