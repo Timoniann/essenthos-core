@@ -833,6 +833,8 @@ public class SynodalFrameTests(Bible4u bible4u) : IClassFixture<Bible4u>
 
     private const int Isaiah = 23;
 
+    private const int Hosea = 28;
+
     private const int Revelation = 66;
 
     [Theory]
@@ -891,15 +893,87 @@ public class SynodalFrameTests(Bible4u bible4u) : IClassFixture<Bible4u>
             .Equal(new CanonicalReference(Psalms, 65, 2));
     }
 
+    /// <summary>
+    /// The Synodal's Hosea 11:1 opens with the Hebrew's 10:15b, «на заре погибнет царь Израилев», so it stands at
+    /// both verses; its 10:15, which ends before those words, stays where it is.
+    /// </summary>
+    [Fact]
+    public void HoseaElevenOneStandsWithTheEndOfTenFifteen()
+    {
+        var edition = EnglishEditions.Frame(bible4u.Synodal);
+
+        edition.Resolve(Hosea, 11, 1).Should()
+            .Equal(new CanonicalReference(Hosea, 10, 15), new CanonicalReference(Hosea, 11, 1));
+        edition.Resolve(Hosea, 10, 15).Should().Equal(new CanonicalReference(Hosea, 10, 15));
+        edition.Resolve(Hosea, 11, 2).Should().Equal(new CanonicalReference(Hosea, 11, 2));
+    }
+
     /// <summary>The King James comes from the same publisher and file format, and nothing here moves it.</summary>
     [Theory]
     [InlineData(SongOfSongs, 1, 1)]
     [InlineData(Psalms, 90, 2)]
     [InlineData(Isaiah, 3, 20)]
     [InlineData(Revelation, 20, 8)]
+    [InlineData(Hosea, 11, 1)]
     public void TheKingJamesIsNotMoved(int book, int chapter, int verse)
     {
         EnglishEditions.Frame(bible4u.KingJames).Resolve(book, chapter, verse).Should()
+            .Equal(new CanonicalReference(book, chapter, verse));
+    }
+}
+
+/// <summary>
+/// The Elberfelder of 1905 as eBible publishes it, whose New Testament verse numbers often stand where the German
+/// sentence breaks rather than where the Greek's verse begins: such a verse stands at both verses it holds words of.
+/// </summary>
+[Trait(TestCategory.Name, TestCategory.Corpus)]
+public class ElberfelderFrameTests(Ebible ebible) : IClassFixture<Ebible>
+{
+    private const int Matthew = 40;
+
+    private const int Luke = 42;
+
+    private const int Acts = 44;
+
+    private const int FirstTimothy = 54;
+
+    /// <summary>
+    /// Matthew 4:3 ends «Er aber antwortete und sprach:» and 23:1 «und sprach», which open the Greek's next verse;
+    /// Luke 9:44, Acts 8:19 and 1 Timothy 5:12 open with the last words of the Greek's verse before.
+    /// </summary>
+    [Theory]
+    [InlineData(Matthew, 4, 3, 3)]
+    [InlineData(Matthew, 23, 1, 1)]
+    [InlineData(Acts, 11, 25, 25)]
+    [InlineData(Luke, 9, 44, 43)]
+    [InlineData(Acts, 8, 19, 18)]
+    [InlineData(FirstTimothy, 5, 12, 11)]
+    public void AVerseHoldingWordsOfTheNextOrThePreviousGreekVerseStandsAtBoth(int book, int chapter, int verse, int first)
+    {
+        EnglishEditions.Frame(ebible.Elberfelder).Resolve(book, chapter, verse).Should()
+            .Equal(new CanonicalReference(book, chapter, first), new CanonicalReference(book, chapter, first + 1));
+    }
+
+    /// <summary>The verse on the other side of such a boundary keeps its own address.</summary>
+    [Theory]
+    [InlineData(Matthew, 4, 4)]
+    [InlineData(Matthew, 23, 2)]
+    [InlineData(Luke, 9, 43)]
+    [InlineData(Acts, 8, 18)]
+    public void TheVerseBesideItStaysWhereItIs(int book, int chapter, int verse)
+    {
+        EnglishEditions.Frame(ebible.Elberfelder).Resolve(book, chapter, verse).Should()
+            .Equal(new CanonicalReference(book, chapter, verse));
+    }
+
+    /// <summary>Luther comes from the same publisher in the English numbering, and nothing here moves it.</summary>
+    [Theory]
+    [InlineData(Matthew, 4, 3)]
+    [InlineData(Luke, 9, 44)]
+    [InlineData(Acts, 8, 19)]
+    public void LutherIsNotMoved(int book, int chapter, int verse)
+    {
+        EnglishEditions.Frame(ebible.Luther).Resolve(book, chapter, verse).Should()
             .Equal(new CanonicalReference(book, chapter, verse));
     }
 }
