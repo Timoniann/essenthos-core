@@ -50,6 +50,12 @@ internal static class PageSections
     /// </summary>
     public static readonly PageSection Reckonings = new("reckonings", "/events/reckonings", Listed: false);
 
+    /// <summary>
+    /// The AI search, where a reader asks a question in their own words. Not in <see cref="All"/> until the reader
+    /// that serves it is released, for the same reason as <see cref="Reckonings"/>; a question asked is never indexed.
+    /// </summary>
+    public static readonly PageSection Ask = new("ask", "/ask", Listed: false, Queries: ["q"]);
+
     /// <summary>Every such page the reader has, by its English address, as the reader's own route table has them.</summary>
     public static readonly IReadOnlyList<PageSection> All =
     [
@@ -306,6 +312,12 @@ internal sealed record PageAddress(SiteLanguage Language, PageKind Kind, string 
 
             case ["events", "reckonings"]:
                 return InSection(language, rest, PageSections.Reckonings);
+
+            case ["ask"]:
+                return InSection(language, rest, PageSections.Ask) with
+                {
+                    Private = query.TryGetValue("q", out var question) && question.Length > 0,
+                };
 
             case ["events", var slug]:
                 return new PageAddress(language, PageKind.Event, $"/events/{slug}") { Slug = slug };

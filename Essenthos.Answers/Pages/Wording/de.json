@@ -448,6 +448,10 @@
       "title": "Parallelstellen",
       "description": "Zwei Abschnitte, die dieselben Ereignisse erzählen, nebeneinander."
     },
+    "ask": {
+      "title": "Die KI zur Bibel fragen",
+      "description": "Stellen Sie eine Frage in eigenen Worten: Die Antwort verweist auf die Verse, Einträge und Wörter, aus denen sie stammt."
+    },
     "search": {
       "title": "In der Bibel suchen",
       "description": "Den Text jeder Bibel hier durchsuchen, in jeder ihrer Sprachen."

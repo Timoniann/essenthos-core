@@ -54,9 +54,18 @@ public sealed partial class ReaderRoutesTests
     [InlineData("/uk/settings")]
     [InlineData("/pages")]
     [InlineData("/lexicon/varied")]
+    [InlineData("/ask")]
+    [InlineData("/uk/ask")]
     public void APageTheReaderGainedLaterIsAPageHereToo(string address)
     {
         PageAddress.Parse(address).Kind.Should().Be(PageKind.Section);
+    }
+
+    [Fact]
+    public void AQuestionAskedOfTheAiIsAPageToOpenAndNeverOneToIndex()
+    {
+        PageAddress.Parse("/ask").Indexed.Should().BeTrue();
+        PageAddress.Parse("/ask", new Dictionary<string, string> { ["q"] = "who was Ruth" }).Indexed.Should().BeFalse();
     }
 
     [Theory]
