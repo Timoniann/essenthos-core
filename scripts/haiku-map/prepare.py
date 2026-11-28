@@ -390,11 +390,17 @@ def main():
     ap.add_argument('--supplied', default='', help='a file of word ids the edition marks as supplied (KJV italics)')
     ap.add_argument('--septuagint', default='', help='a Greek Old Testament (SWETE) against BHSA: see main_grc')
     ap.add_argument('--refresh', action='store_true', help='--septuagint: export again even when <work>/export exists')
-    ap.add_argument('--resources', default='', help="--septuagint: the main checkout's Resources (from a worktree)")
+    ap.add_argument('--resources', default='', help="the main checkout's Resources (from a worktree, NOT-0173)")
     args = ap.parse_args()
+    global MACULA_GREEK
+    if args.resources:
+        MACULA_GREEK = Path(args.resources) / 'Macula' / 'tsv' / 'macula-greek-Nestle1904.tsv'
     if args.septuagint:
         return main_grc(args)
     nt = args.testament == 'nt'
+    global MACULA
+    if args.resources:
+        MACULA = Path(args.resources) / 'MaculaHebrew' / 'tsv' / 'macula-hebrew.tsv'
     supplied = {int(x) for x in Path(args.supplied).read_text().split()} if args.supplied else set()
     work = Path(args.work)
     work.mkdir(parents=True, exist_ok=True)

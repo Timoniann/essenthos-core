@@ -6,7 +6,7 @@ For each translation word the candidates are the original words that any method 
 confidence 1-3) and each stored method of the export (aligner by its confidence band, stated-by-source, rule-based,
 lexical, strong-number). A candidate pair's signature is (Haiku's say on it, the stored methods that hold it, function
 or content word). How often each signature is right is measured on the gold verses, shrunk towards its coarser parent
-signature where the gold holds few of it; that rate is the pair's probability. A pair is accepted at p >= 0.5; a word
+signature where the gold holds few of it; that rate is the pair's probability. A pair is accepted at p >= 0.5 (--accept); a word
 with none accepted is decided unlinked, with the measured rate that such a word is truly unlinked. A manual link
 (Codex ruling or the owner's) is taken as it stands and alone: it is not calibrated, it is the reference.
 
@@ -267,6 +267,7 @@ def fold(vid):
 
 
 def main():
+    global ACCEPT
     ap = argparse.ArgumentParser()
     ap.add_argument('--text', required=True)
     ap.add_argument('--testament', choices=('ot', 'nt'), required=True)
@@ -277,7 +278,11 @@ def main():
     ap.add_argument('--links', type=Path, help='write the model links for Forge (model-links/<pair>.tsv)')
     ap.add_argument('--note', default='', help='the source text of every model link: model, run, calibration')
     ap.add_argument('--gold', type=Path, help='a gold of its own: {verse id: [[u, h], ...]} (replaces the packets\')')
+    ap.add_argument('--accept', type=float, default=ACCEPT,
+                    help='the calibrated probability a pair needs to be accepted; raise it for a pair whose merge '
+                         'stays under the precision bar at 0.5')
     a = ap.parse_args()
+    ACCEPT = a.accept
     hm.NT = a.testament == 'nt'
     verses = [hm.with_lamed(v) if v.get('gold') is not None and not hm.NT else v for v in hm.load(a.work)]
     if a.gold:
@@ -307,7 +312,7 @@ def main():
         for b, (n, ok) in bins.items():
             cbins[b][0] += n; cbins[b][1] += ok
     report = {
-        'words': len(recs), 'gold_words': cv['words'],
+        'words': len(recs), 'gold_words': cv['words'], 'accept': ACCEPT,
         'merged': prf(cv['tp'], cv['fp'], cv['fn']), 'merged_exact_words': round(cv['exact'] / max(1, cv['words']), 4),
         'haiku_alone': prf(cv['h_tp'], cv['h_fp'], cv['h_fn']), 'stored_union': prf(cv['s_tp'], cv['s_fp'], cv['s_fn']),
         'calibration': {f'{b / 10:.1f}-{(b + 1) / 10:.1f}': {'words': n, 'exact': round(ok / n, 3)}
