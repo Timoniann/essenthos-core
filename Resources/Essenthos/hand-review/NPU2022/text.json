@@ -1,0 +1,21 @@
+{
+ "name": "the New Ukrainian Translation (Biblica, 2022)",
+ "title": "New Ukrainian Translation (NPU2022) against BHSA and Nestle 1904",
+ "language": "Ukrainian",
+ "targets": {
+  "ot": "BHSA",
+  "nt": "NESTLE1904"
+ },
+ "pass": "NPU2022 pass",
+ "notes": [
+  "The text holds the New Testament and the Psalms only. It is a modern, often dynamic translation: it may reorder a clause, render one original word by a phrase or a phrase by one word, and add words that make the sense explicit. Link by intent: every Ukrainian word that renders an original word links to it; a word added only to explain («тому», «адже», «ось», a repeated noun, a name or subject supplied where the original has only the verb's person) stays unlinked. A name written for an original pronoun or for the Greek article standing as a pronoun renders it («Ісус же у відповідь» for ὁ δὲ ἀποκριθείς: «Ісус» → ὁ).",
+  "«на початку»: «на» → בְּ, «початку» → רֵאשִׁית. A dative such as «Господові» for לַיהוָה links to both לַ and יהוָה; a preposition the Ukrainian supplies where the original has none goes with its noun.",
+  "«і», «та», «й», «а», «але» link to וְ/καί/δέ when they render it; a supplied «і» stays unlinked.",
+  "Possessives and object pronouns («його», «її», «їх», «свій», «мій», «твій», «йому», «тобі») link to the word carrying the suffix or to the Greek pronoun. «свій» agrees with any person. Subject pronouns of a verb ending link to the verb.",
+  "Verb forms of two words link to the one original verb: «буде жити» → ζήσεται, «нехай буде» → יְהִי.",
+  "Greek δέ is rendered by «а», «але», «же», «ж», «і», or not at all: link the word that renders it; an emphatic «ж/же» that renders no word stays unlinked. A pronoun or demonstrative for the Greek article links to the article.",
+  "The translation writes «Господь» for יְהוָה and κύριος, «Бог» for אֱלֹהִים and θεός.",
+  "Its New Testament follows a critical Greek text, close to Nestle 1904; where it prints a Received-Text reading (Acts 8:37, the doxology of the Lord's Prayer) the words with no Nestle counterpart stay unlinked.",
+  "Its psalm titles are verse 1, as in the Hebrew; the corpus numbers its psalms by the Greek count (its Psalm 22 is the Hebrew Psalm 23). The frame says which Hebrew verse each verse is read against."
+ ]
+}

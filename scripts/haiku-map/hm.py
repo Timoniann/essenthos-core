@@ -11,6 +11,7 @@ The Haiku mapping pilot (TSK-2059): a Ukrainian lexicon of Hebrew forms, then ma
 Each paid step is one batch on the owner's key through scripts/claude_api.py, label haiku-map-<step>; --cap
 is what the labels under --cap-prefix may spend together (RUL-0199), and nothing is sent without it.
 --lang en maps the King James Version, --lang ru the Synodal (--gold: its blind hand gold, for score).
+--examples gives another Ukrainian translation its own name, example verses with hand gold, and added rules.
 """
 import argparse
 import json
@@ -28,6 +29,7 @@ CHUNK = 4000           # requests per batch: a batch holds at most 256 MB, and a
 EXAMPLES = ['Gen.4.1', 'Gen.50.2', 'Exod.20.2', 'Lev.19.18', 'Gen.11.13', 'Exod.14.1']
 EXAMPLES_UK = list(EXAMPLES)
 NO_WORD = '—'
+PROFILE = {}           # --examples: {"name", "ot"/"nt": {verse: [[u, h], ...]}, "rules_ot"/"rules_nt": [line, ...]}
 
 
 def max_tokens_for(v):
@@ -135,8 +137,8 @@ def pilot(a):
             elif v['id'] in hand:
                 v['gold'], v['unsure'] = hand[v['id']]['pairs'], hand[v['id']].get('unsure', [])
         return out
-    if LANG == 'ru':
-        return ru_verses(out)
+    if LANG == 'ru' or PROFILE:
+        return ru_verses(out, PROFILE.get('nt' if NT else 'ot'))
     if LANG == 'en':
         gold = EXAMPLE_GOLD_EN_NT if NT else EXAMPLE_GOLD_EN
         for v in out:
@@ -427,10 +429,10 @@ EXAMPLE_GOLD_RU_NT = {
 }
 
 
-def ru_verses(verses):
+def ru_verses(verses, examples=None):
     """The examples take their hand gold; with --gold the verses of a blind hand gold take its pairs and unsure words."""
     hand = json.loads(GOLD.read_text(encoding='utf-8')) if GOLD else {}
-    examples = EXAMPLE_GOLD_RU_NT if NT else EXAMPLE_GOLD_RU
+    examples = examples or (EXAMPLE_GOLD_RU_NT if NT else EXAMPLE_GOLD_RU)
     for v in verses:
         if v['id'] in examples:
             v['gold'] = [list(x) for x in examples[v['id']]]
@@ -562,6 +564,12 @@ def system_for(verses, lexicon, grammar):
     s = map_system(verses, lexicon, grammar)
     if LANG == 'ru':
         return russian_system(s)
+    if PROFILE:
+        return profile_system(s if not NT else s.replace(RULES, RULES_NT)
+                              .replace("the Hebrew original (BHSA)", "the Greek original (Nestle 1904)")
+                              .replace("its suffix pronouns and the verb's subject included",
+                                       "its case and the verb's subject included")
+                              .replace('Hebrew', 'Greek'))
     if LANG == 'en':
         s = (s.replace(RULES, RULES_EN_NT if NT else RULES_EN)
               .replace("a verse of Ivan Ohienko's Ukrainian Bible", "a verse of the King James Version")
@@ -573,6 +581,17 @@ def system_for(verses, lexicon, grammar):
              .replace("the Hebrew original (BHSA)", "the Greek original (Nestle 1904)")
              .replace("its suffix pronouns and the verb's subject included", "its case and the verb's subject included")
              .replace('Hebrew', 'Greek'))
+
+
+def profile_system(s):
+    """The system prompt of --examples: the translation's own name, and its added rules numbered after the others."""
+    s = s.replace("Ivan Ohienko's Ukrainian Bible", PROFILE['name']).replace('Ohienko sometimes', 'the translation sometimes')
+    extra = PROFILE.get('rules_nt' if NT else 'rules_ot', [])
+    if extra:
+        end = '\n</rules>'
+        last = int(s[:s.index(end)].rsplit('\n', 1)[1].split('.', 1)[0])
+        s = s.replace(end, ''.join(f'\n{last + i}. {r}' for i, r in enumerate(extra, 1)) + end, 1)
+    return s
 
 
 def cmd_map(a):
@@ -944,6 +963,7 @@ def main():
     ap.add_argument('--gold', type=Path, help='ru: a hand gold {verse: {"pairs": [[u, h], ...], "unsure": [u, ...]}}')
     ap.add_argument('--cap', type=float, default=0.0, help='USD the labels under --cap-prefix may spend together')
     ap.add_argument('--cap-prefix', default='haiku-')
+    ap.add_argument('--examples', type=Path, help="uk: another translation's name, example gold and added rules (JSON)")
     ap.add_argument('--sent', default='', help='comma-separated batch ids already sent for the first chunks')
     a = ap.parse_args()
     global ECHO, BLIND, NT
@@ -956,6 +976,9 @@ def main():
         EXAMPLES[:] = EXAMPLES_GRC
         LEX_EN.update(json.loads((a.work / 'lexicon-en.json').read_text(encoding='utf-8')))
     SENT[:] = [x for x in a.sent.split(',') if x]
+    if a.examples:
+        PROFILE.update(json.loads(a.examples.read_text(encoding='utf-8')))
+        EXAMPLES[:] = list(PROFILE[a.testament])
     {'pick': cmd_pick, 'lexicon': cmd_lexicon, 'map': cmd_map, 'check': cmd_check, 'escalate': cmd_escalate, 'score': cmd_score,
      'dry': cmd_dry}[a.cmd](a)
 
