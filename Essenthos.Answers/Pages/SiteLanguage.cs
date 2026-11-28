@@ -18,7 +18,7 @@ internal sealed record SiteLanguage(string Code, string Corpus, string Locale, s
     /// <summary>The address of a page in this language, from its English address.</summary>
     public string Path(string english) => Prefix + english;
 
-    public static readonly SiteLanguage English = new("en", "eng", "en_US", "BSB");
+    public static readonly SiteLanguage English = new("en", "eng", "en_US", "KJV");
 
     public static readonly SiteLanguage Ukrainian = new("uk", "ukr", "uk_UA", "UBIO");
 

@@ -172,22 +172,22 @@ public sealed class TextBoardTests : IDisposable
     {
         var paths = new DeskPaths(_root, Path.Combine(_root, "Resources"), _root);
         var switches = new SiteSwitches(paths, new ChangeLog(paths));
-        SiteSettings.ReadChoices(paths.SiteSettings)[SiteSettings.ReaderTranslation].Should().Be("BSB");
-
-        await switches.Choose(SiteSettings.ReaderTranslation, "KJV", "texts", "King James Version", "для перевірки");
-
         SiteSettings.ReadChoices(paths.SiteSettings)[SiteSettings.ReaderTranslation].Should().Be("KJV");
+
+        await switches.Choose(SiteSettings.ReaderTranslation, "BSB", "texts", "Berean Standard Bible", "для перевірки");
+
+        SiteSettings.ReadChoices(paths.SiteSettings)[SiteSettings.ReaderTranslation].Should().Be("BSB");
         SiteSettings.Read(paths.SiteSettings).Should().BeEquivalentTo(SiteSettings.Defaults(), "a choice leaves the switches as they were");
         var served = new Essenthos.Core.Endpoints.SiteSettingsFile(
             paths.SiteSettings, Microsoft.Extensions.Logging.Abstractions.NullLogger<Essenthos.Core.Endpoints.SiteSettingsFile>.Instance);
-        served.Choices[SiteSettings.ReaderTranslation].Should().Be("KJV");
+        served.Choices[SiteSettings.ReaderTranslation].Should().Be("BSB");
 
         var logged = new ChangeLog(paths).Read().Entries.Should().ContainSingle().Which;
         (logged.Section, logged.Action, logged.Target, logged.Label, logged.Needs)
-            .Should().Be(("texts", "choice", "setting/readerTranslation", "King James Version", null));
-        (logged.Before!.GetValue<string>(), logged.After!.GetValue<string>(), logged.Note).Should().Be(("BSB", "KJV", "для перевірки"));
+            .Should().Be(("texts", "choice", "setting/readerTranslation", "Berean Standard Bible", null));
+        (logged.Before!.GetValue<string>(), logged.After!.GetValue<string>(), logged.Note).Should().Be(("KJV", "BSB", "для перевірки"));
 
-        await switches.Choose(SiteSettings.ReaderTranslation, "KJV", "texts", "King James Version", null);
+        await switches.Choose(SiteSettings.ReaderTranslation, "BSB", "texts", "Berean Standard Bible", null);
         new ChangeLog(paths).Read().Entries.Should().ContainSingle("choosing what is already chosen changes nothing");
     }
 
@@ -195,7 +195,7 @@ public sealed class TextBoardTests : IDisposable
     public void AChoiceTheFileDoesNotStateAsTextIsAtItsDefault()
     {
         SiteSettings.ChoicesFrom(JsonNode.Parse("""{ "settings": { "readerTranslation": true } }"""))[SiteSettings.ReaderTranslation]
-            .Should().Be("BSB");
+            .Should().Be("KJV");
         SiteSettings.ChoicesFrom(JsonNode.Parse("""{ "settings": { "readerTranslation": " UBIO " } }"""))[SiteSettings.ReaderTranslation]
             .Should().Be("UBIO");
         SiteSettings.ChoicesFrom(null).Should().BeEquivalentTo(SiteSettings.ChoiceDefaults());

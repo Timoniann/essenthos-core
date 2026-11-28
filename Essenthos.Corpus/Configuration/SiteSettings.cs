@@ -23,7 +23,7 @@ public sealed record SiteChoice(string Key, string Default, IReadOnlyList<string
 /// the site is built or where it reads from stays configuration.
 ///
 /// <para>
-/// The file is <c>{ "about": "...", "settings": { "naveTopics": true, "readerTranslation": "BSB", ... } }</c>.
+/// The file is <c>{ "about": "...", "settings": { "naveTopics": true, "readerTranslation": "KJV", ... } }</c>.
 /// A switch or a choice it does not name is at its default, and a name it holds that is in neither
 /// <see cref="Catalogue"/> nor <see cref="Choices"/> is ignored, so a file written by a newer
 /// console never breaks an older API.
@@ -60,7 +60,7 @@ public static class SiteSettings
 
     public static readonly IReadOnlyList<SiteChoice> Choices =
     [
-        new(ReaderTranslation, "BSB"),
+        new(ReaderTranslation, "KJV"),
         new(OwnWorkLicence, OwnWorkLicences.Undecided, OwnWorkLicences.Ids),
     ];
 
