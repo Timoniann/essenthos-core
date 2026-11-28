@@ -254,8 +254,17 @@ internal static class StrongEndpoints
     /// every entry whose definition says "compare G2646" — and bare digits take the letter of the
     /// language asked for, or both. Anything else is a word: the lemma and the transliteration are
     /// compared without accents, because nobody types <em>philéō</em>, and the glosses as written.
-    /// A word answers the entry spelled exactly so first, then those it opens, then the rest:
-    /// <em>phileo</em> is philéō before kataphiléō.
+    /// A Hebrew transliteration is also compared as everyday spellings fold
+    /// (<see cref="DiacriticFolding.Transliteration"/>), because nobody types <em>shâlôwm</em>
+    /// either, and a spelling no folding reaches may name its entries in <see cref="StrongSpellings"/>.
+    /// A word answers the entry spelled exactly so (or named so by the list) first, then the one it
+    /// spells as everyday spellings fold, then those it opens, then the rest: <em>phileo</em> is
+    /// philéō before kataphiléō, <em>shalom</em> is shâlôwm before ʼĂbîyshâlôwm. Within each, an
+    /// entry placed there without the loose folding comes before one placed by it, and the Hebrew
+    /// word the Bible uses more often comes first: <em>ruach</em> is the spirit, H7307, before the
+    /// verb spelled the same. A word that spells a Greek entry exactly is Greek, and the Hebrew
+    /// words only the loose folding finds for it come last: <em>charis</em> is cháris and
+    /// chárisma before chârîyts.
     /// </summary>
     internal static IQueryable<StrongEntry> Matching(AppDbContext db, string? query, string? language)
     {
@@ -290,11 +299,16 @@ internal static class StrongEndpoints
         }
 
         var ranks = db.Database.SqlQueryRaw<WordRank>(
-            WordSearch, LikePatterns.Containing(term), LikePatterns.Exactly(term), LikePatterns.StartingWith(term));
+            WordSearch,
+            LikePatterns.Containing(term),
+            LikePatterns.Exactly(term),
+            LikePatterns.StartingWith(term),
+            StrongSpellings.Named(term),
+            term.Length >= ShortestLooseSpelling ? term : "");
         return
             from e in entries
             join r in ranks on e.StrongNumber equals r.StrongNumber
-            orderby r.Rank, e.StrongNumber.StartsWith("H") ? 0 : 1, e.StrongNumber.Length, e.StrongNumber
+            orderby r.Rank, r.Loosely, e.StrongNumber.StartsWith("H") ? 0 : 1, r.Occurrences descending, e.StrongNumber.Length, e.StrongNumber
             select e;
     }
 
@@ -310,22 +324,63 @@ internal static class StrongEndpoints
             .ThenBy(e => e.StrongNumber);
     }
 
-    private sealed record WordRank(string StrongNumber, int Rank);
+    /// <summary>
+    /// A shorter word has no trigram to look up in the loose index, so the loose folding would be
+    /// worked out for every entry on the first keystrokes; the accent folding still answers them.
+    /// </summary>
+    private const int ShortestLooseSpelling = 3;
+
+    private sealed record WordRank(string StrongNumber, int Rank, int Loosely, int Occurrences);
+
+    /// <summary>The term as the loose folding folds it.</summary>
+    private static string LooseTerm => DiacriticFolding.Transliteration("{4}");
 
     /// <summary>
     /// Folded in Postgres on both sides, with the expression the corpus's other folded columns
-    /// use: the API runs without ICU, so folding the term in C# would leave its accents on.
+    /// use: the API runs without ICU, so folding the term in C# would leave its accents on. The
+    /// parameters are the term as a pattern containing it, equal to it and opening with it, the
+    /// numbers <see cref="StrongSpellings"/> names for it, and the term itself for the loose
+    /// folding, empty when it is too short. The loose patterns are made after the folding, which
+    /// would otherwise undo their escapes. Each entry is ranked as the accent folding and the
+    /// glosses find it (0 exactly, 2 opening, 3 containing) and as the loose folding does (1, 2, 3);
+    /// an entry only the loose folding finds is 4 where the term spells a Greek entry exactly. The
+    /// occurrences are the compiler's count of a Hebrew word (a Greek one has none), read only to
+    /// order the words.
     /// </summary>
     internal static readonly string WordSearch =
-        "SELECT strong_number, CASE " +
-        $"WHEN {Folded("{1}")} THEN 0 WHEN {Folded("{2}")} THEN 1 ELSE 2 END AS rank " +
-        "FROM strong_entry WHERE " +
-        $"{Folded("{0}")} OR definition ILIKE {{0}} OR kjv_definition ILIKE {{0}}";
+        "SELECT strong_number, " +
+        "CASE WHEN fine IS NULL AND bool_or(fine = 0 AND strong_number LIKE 'G%') OVER () THEN 4 " +
+        "ELSE least(fine, loose) END AS rank, " +
+        "CASE WHEN fine IS NULL OR loose < fine THEN 1 ELSE 0 END AS loosely, occurrences FROM (" +
+        "SELECT e.strong_number, CASE " +
+        $"WHEN e.strong_number = ANY({{3}}) OR {Folded("{1}")} THEN 0 " +
+        $"WHEN {Folded("{2}")} THEN 2 " +
+        $"WHEN {Folded("{0}")} OR e.definition ILIKE {{0}} OR e.kjv_definition ILIKE {{0}} THEN 3 END AS fine, CASE " +
+        $"WHEN {Loosely($"= {LooseTerm}")} THEN 1 " +
+        $"WHEN {Loosely($"LIKE {Escaped(LooseTerm)} || '%'")} THEN 2 " +
+        $"WHEN {Loosely($"LIKE '%' || {Escaped(LooseTerm)} || '%'")} THEN 3 END AS loose, " +
+        "coalesce(p.occurrences, 0) AS occurrences " +
+        "FROM strong_entry e LEFT JOIN strong_profile p ON p.strong_number = e.strong_number WHERE " +
+        $"{Folded("{0}")} OR e.definition ILIKE {{0}} OR e.kjv_definition ILIKE {{0}} OR " +
+        $"e.strong_number = ANY({{3}}) OR {Loosely($"LIKE '%' || {Escaped(LooseTerm)} || '%'")}) AS matched";
 
     private static string Folded(string pattern)
     {
-        return $"{DiacriticFolding.Expression("lemma")} LIKE {DiacriticFolding.Expression(pattern)} OR " +
-               $"{DiacriticFolding.Expression("transliteration")} LIKE {DiacriticFolding.Expression(pattern)}";
+        return $"{DiacriticFolding.Expression("e.lemma")} LIKE {DiacriticFolding.Expression(pattern)} OR " +
+               $"{DiacriticFolding.Expression("e.transliteration")} LIKE {DiacriticFolding.Expression(pattern)}";
+    }
+
+    /// <summary>A Hebrew entry whose transliteration, folded loosely, compares so with the term.</summary>
+    private static string Loosely(string comparison)
+    {
+        return $"(e.strong_number LIKE 'H%' AND {LooseTerm} <> '' AND " +
+               $"{DiacriticFolding.Transliteration("e.transliteration")} {comparison})";
+    }
+
+    /// <summary>A folded term's own wildcards and escape character made characters, as <see cref="LikePatterns"/> does.</summary>
+    private static string Escaped(string folded)
+    {
+        return $"replace(replace(replace({folded}, '\\', '\\\\'), '%', '\\%'), '_', '\\_')";
     }
 
     /// <summary>

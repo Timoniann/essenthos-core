@@ -28,6 +28,8 @@
         <EmbeddedResource Include="Pages\Wording\*.json" LogicalName="Wording.%(Filename).json" />
         <!-- The passages that tell what happened where, which decide a record's story places (TSK-1235). -->
         <EmbeddedResource Include="Endpoints\NarrativePassages.tsv" LogicalName="NarrativePassages.tsv" />
+        <!-- Everyday spellings of Hebrew words the lexicon search cannot fold to (StrongSpellings). -->
+        <EmbeddedResource Include="Endpoints\StrongSpellings.tsv" LogicalName="StrongSpellings.tsv" />
         <EmbeddedResource Include="Pages\MovedChapters.tsv" LogicalName="MovedChapters.tsv" />
         <EmbeddedResource Include="Pages\NumberingTraditions.tsv" LogicalName="NumberingTraditions.tsv" />
     </ItemGroup>

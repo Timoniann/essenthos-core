@@ -1,4 +1,4 @@
-using Essenthos.Core.Database;
+﻿using Essenthos.Core.Database;
 using Essenthos.Core.Database.Entities;
 using Essenthos.Core.Endpoints;
 using Essenthos.Core.Migrations;
@@ -132,17 +132,135 @@ public sealed class StrongSearchTests : IDisposable
     }
 
     [Fact]
+    public void TheLooseSearchFoldsAsItsIndexWasBuilt()
+    {
+        DiacriticFolding.Transliteration("transliteration").Should().Be(
+            string.Format(HebrewTransliterationsFoldAsEverydaySpellings.Fold, "transliteration"),
+            "a new folding needs a migration that builds the loose trigram index again");
+    }
+
+    /// <summary>
+    /// Strong spells shalom shâlôwm and hesed chêçêd; a reader types neither, and the main entry has
+    /// to come before the names that hold the word (Abishalom, Paruach) and before a rarer word that
+    /// folds the same (the verb rûwach, ṭôrach).
+    /// </summary>
+    [Theory]
+    [InlineData("shalom", "H7965")]
+    [InlineData("hesed", "H2617")]
+    [InlineData("chesed", "H2617")]
+    [InlineData("khesed", "H2617")]
+    [InlineData("elohim", "H430")]
+    [InlineData("torah", "H8451")]
+    [InlineData("ruach", "H7307")]
+    [InlineData("tov", "H2896")]
+    [InlineData("tzedek", "H6664")]
+    [InlineData("sedeq", "H6664")]
+    [InlineData("shabbat", "H7676")]
+    [InlineData("nefesh", "H5315")]
+    public async Task AnEverydaySpellingFindsTheHebrewWordFirst(string query, string number)
+    {
+        HebrewWords();
+        await _db.SaveChangesAsync();
+
+        (await Numbers(query, null)).Should().StartWith(number);
+    }
+
+    [Fact]
+    public async Task TheWordSpelledSoComesBeforeTheNamesThatHoldIt()
+    {
+        HebrewWords();
+        await _db.SaveChangesAsync();
+
+        (await Numbers("shalom", null)).Should().Equal("H7965", "H53", "H3073");
+        (await Numbers("ruach", null)).Should().Equal("H7307", "H7306", "H6515");
+        (await Numbers("chesed", null)).Should().Equal("H2617", "H2618", "H3777");
+    }
+
+    /// <summary>
+    /// A k is a kaph or a qoph and never a cheth: kodesh is holiness, hodesh the month.
+    /// </summary>
+    [Fact]
+    public async Task AKIsNotACheth()
+    {
+        HebrewWords();
+        await _db.SaveChangesAsync();
+
+        (await Numbers("kodesh", null)).Should().Equal("H6944");
+        (await Numbers("hodesh", null)).Should().Equal("H2320");
+    }
+
+    /// <summary>
+    /// The kaph Strong writes k is written ch in melech, and a ch is a cheth everywhere else; the
+    /// spelling is in the list of those no folding reaches.
+    /// </summary>
+    [Fact]
+    public async Task AListedSpellingNamesItsEntry()
+    {
+        HebrewWords();
+        await _db.SaveChangesAsync();
+
+        StrongSpellings.Named(" Melech ").Should().Equal("H4428");
+        (await Numbers("melech", null)).Should().StartWith("H4428");
+    }
+
+    [Fact]
+    public void EveryListedSpellingIsWrittenAsTheSearchComparesIt()
+    {
+        StrongSpellings.All.Should().NotBeEmpty();
+        StrongSpellings.All.Keys.Should().OnlyContain(s => s.Length > 0 && s == s.ToLowerInvariant());
+        StrongSpellings.All.Values.SelectMany(n => n).Should().OnlyContain(n => n.StartsWith('H'));
+    }
+
+    /// <summary>
+    /// The loose folding reads Strong's Hebrew scheme; a Greek transliteration is compared only
+    /// without its accents, as before.
+    /// </summary>
+    [Fact]
+    public async Task GreekIsNotFoldedLoosely()
+    {
+        Entry("G5384", "φίλος", "phílos", "actively, fond, i.e. friendly", "friend");
+        await _db.SaveChangesAsync();
+
+        (await Numbers("philos", "greek")).Should().Equal("G5384");
+        (await Numbers("filos", "greek")).Should().BeEmpty();
+    }
+
+    /// <summary>
+    /// chârîyts folds loosely to what charis does, but a reader who spelled cháris exactly typed
+    /// Greek: the Greek words it opens come before the Hebrew one.
+    /// </summary>
+    [Fact]
+    public async Task AWordSpelledAsGreekKeepsItsGreekWordsFirst()
+    {
+        Entry("G5485", "χάρις", "cháris", "graciousness", "grace");
+        Entry("G5486", "χάρισμα", "chárisma", "a (divine) gratuity", "free gift");
+        Hebrew("H2757", "חָרִיץ", "chârîyts", "a threshing-sledge", "harrow, slice", 3);
+        await _db.SaveChangesAsync();
+
+        (await Numbers("charis", null)).Should().Equal("G5485", "G5486", "H2757");
+        (await Numbers("harits", null)).Should().Equal("H2757");
+    }
+
+    /// <summary>
+    /// Plain index scans are off as well as table scans: over the few rows of this test, reading the
+    /// whole number index costs less than the six lookups, which over the lexicon is the other way round.
+    /// </summary>
+    [Fact]
     public async Task ASpellingIsLookedUpThroughTheIndexes()
     {
-        await _db.Database.ExecuteSqlRawAsync("SET LOCAL enable_seqscan = off");
+        await _db.Database.ExecuteSqlRawAsync(
+            "SET LOCAL enable_seqscan = off; SET LOCAL enable_indexscan = off; SET LOCAL enable_indexonlyscan = off");
         var connection = (NpgsqlConnection)_db.Database.GetDbConnection();
         await using var explain = new NpgsqlCommand(
-            "EXPLAIN " + StrongEndpoints.WordSearch.Replace("{0}", "@contains").Replace("{1}", "@exactly").Replace("{2}", "@opening"),
+            "EXPLAIN " + StrongEndpoints.WordSearch.Replace("{0}", "@contains").Replace("{1}", "@exactly")
+                .Replace("{2}", "@opening").Replace("{3}", "@named").Replace("{4}", "@loose"),
             connection,
             (NpgsqlTransaction)_transaction.GetDbTransaction());
         explain.Parameters.AddWithValue("contains", "%phil%");
         explain.Parameters.AddWithValue("exactly", "phil");
         explain.Parameters.AddWithValue("opening", "phil%");
+        explain.Parameters.AddWithValue("named", Array.Empty<string>());
+        explain.Parameters.AddWithValue("loose", "phil");
 
         var plan = new List<string>();
         await using (var reader = await explain.ExecuteReaderAsync())
@@ -156,6 +274,7 @@ public sealed class StrongSearchTests : IDisposable
         string.Join('\n', plan).Should()
             .Contain("ix_strong_entry_lemma_folded").And.Contain("ix_strong_entry_transliteration_folded")
             .And.Contain("ix_strong_entry_definition").And.Contain("ix_strong_entry_kjv_definition")
+            .And.Contain("ix_strong_entry_transliteration_loose")
             .And.NotContain("Seq Scan");
     }
 
@@ -164,6 +283,43 @@ public sealed class StrongSearchTests : IDisposable
         return await StrongEndpoints.Matching(_db, query, language)
             .Select(e => e.StrongNumber)
             .ToListAsync();
+    }
+
+    /// <summary>Hebrew entries as Strong spells them, with how often each stands (BibleData's counts).</summary>
+    private void HebrewWords()
+    {
+        Hebrew("H7965", "שָׁלוֹם", "shâlôwm", "safe, i.e. (figuratively) well, happy, friendly", "peace", 236);
+        Hebrew("H53", "אֲבִישָׁלוֹם", "ʼĂbîyshâlôwm", "Abshalom, a son of David", "Abishalom, Absalom", 111);
+        Hebrew("H3073", "יְהֹוָה שָׁלוֹם", "Yᵉhôvâh shâlôwm", "Jehovah-Shalom, a symbolical name of an altar", "Jehovah-shalom", 1);
+        Hebrew("H7307", "רוּחַ", "rûwach", "wind; by resemblance breath", "spirit, wind", 378);
+        Hebrew("H7306", "רוּחַ", "rûwach", "to blow, i.e. breathe; to smell", "accept, smell", 11);
+        Hebrew("H6515", "פָּרוּחַ", "Pârûwach", "Paruach, an Israelite", "Paruah", 1);
+        Hebrew("H2617", "חֵסֵד", "chêçêd", "kindness; by implication (towards God) piety", "mercy", 248);
+        Hebrew("H2618", "חֶסֶד", "Cheçed", "Chesed, an Israelite", "Hesed", 1);
+        Hebrew("H3777", "כֶּשֶׂד", "Keçed", "Kesed, a relative of Abraham", "Chesed", 1);
+        Hebrew("H8451", "תּוֹרָה", "tôwrâh", "a precept or statute", "law", 219);
+        Hebrew("H2960", "טֹרַח", "ṭôrach", "a burden", "cumbrance, trouble", 2);
+        Hebrew("H2896", "טוֹב", "ṭôwb", "good (as an adjective) in the widest sense", "good", 561);
+        Hebrew("H2895", "טוֹב", "ṭôwb", "to be (transitive, do or make) good", "be well, please", 28);
+        Hebrew("H6664", "צֶדֶק", "tsedeq", "the right (natural, moral or legal)", "righteousness", 119);
+        Hebrew("H7676", "שַׁבָּת", "shabbâth", "intermission, i.e. the Sabbath", "sabbath", 111);
+        Hebrew("H7673", "שָׁבַת", "shâbath", "to repose, i.e. desist from exertion", "cease, rest", 71);
+        Hebrew("H5315", "נֶפֶשׁ", "nephesh", "a breathing creature", "soul", 753);
+        Hebrew("H6944", "קֹדֶשׁ", "qôdesh", "a sacred place or thing", "holy", 470);
+        Hebrew("H2320", "חֹדֶשׁ", "chôdesh", "the new moon; by implication, a month", "month", 283);
+        Hebrew("H4428", "מֶלֶךְ", "melek", "a king", "king, royal", 2523);
+    }
+
+    private void Hebrew(string number, string lemma, string transliteration, string definition, string kjv, int occurrences)
+    {
+        Entry(number, lemma, transliteration, definition, kjv);
+        _db.StrongProfiles.Add(new StrongProfile
+        {
+            StrongNumber = number,
+            Language = "hbo",
+            Occurrences = occurrences,
+            Source = "BibleData",
+        });
     }
 
     private void Entry(string number, string lemma, string transliteration, string definition, string kjv)

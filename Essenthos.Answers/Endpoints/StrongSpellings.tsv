@@ -1,0 +1,18 @@
+# Everyday spellings of Hebrew words that the folding of Strong's transliterations does not reach
+# (DiacriticFolding.Transliteration): the lexicon search takes each as naming its entries exactly.
+# One spelling per row, lower case, then the Strong numbers it names, comma-separated, tab between.
+#
+# A spelling goes here only when it cannot be folded to: a kaph written ch or kh (melech), another
+# form of the word than the one Strong spells (brit, shema, goel; chayim for chay), or the divine
+# name written with its consonants or with the vowels scholars give it (yhwh, yahweh).
+brit	H1285
+chaim	H2416
+chayim	H2416
+hayim	H2416
+goel	H1350
+melech	H4428
+melekh	H4428
+shema	H8085
+yahweh	H3068
+yhvh	H3068
+yhwh	H3068
