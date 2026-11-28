@@ -136,9 +136,57 @@ def record(label, model, usage, batch=False, request_id=None, **extra):
             'cache_write_5m': n['cache_write_5m'], 'cache_write_1h': n['cache_write_1h'],
             'thinking': n['thinking'], 'usd': cost(model, usage, batch)}
     line.update({k: v for k, v in extra.items() if v is not None})
-    with LEDGER.open('a', encoding='utf-8') as ledger:
-        ledger.write(json.dumps(line) + '\n')
+    append_line(LEDGER, json.dumps(line))
     return line
+
+
+def _lock(fd):
+    if os.name == 'nt':
+        import msvcrt
+        while True:
+            try:
+                msvcrt.locking(fd, msvcrt.LK_LOCK, 1)  # retries for about 10 s, then raises
+                return
+            except OSError:
+                continue
+    import fcntl
+    fcntl.flock(fd, fcntl.LOCK_EX)
+
+
+def _unlock(fd):
+    if os.name == 'nt':
+        import msvcrt
+        os.lseek(fd, 0, os.SEEK_SET)
+        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        return
+    import fcntl
+    fcntl.flock(fd, fcntl.LOCK_UN)
+
+
+def append_line(path, text):
+    """
+    Append one line to a shared log so that runs collecting at the same moment never interleave
+    (PRB-2096): the whole line goes out in one write while a lock file beside the log is held.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = (text.rstrip('\n') + '\n').encode('utf-8')
+    lock = os.open(str(path) + '.lock', os.O_RDWR | os.O_CREAT | getattr(os, 'O_BINARY', 0))
+    try:
+        os.lseek(lock, 0, os.SEEK_SET)
+        _lock(lock)
+        try:
+            fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT | getattr(os, 'O_BINARY', 0))
+            try:
+                view = memoryview(data)
+                while view:
+                    view = view[os.write(fd, view):]
+            finally:
+                os.close(fd)
+        finally:
+            _unlock(lock)
+    finally:
+        os.close(lock)
 
 
 def text_of(message):
@@ -342,10 +390,10 @@ def batch_submit(requests, *, label='batch', cap_usd=None):
         Request(custom_id=custom_id, params=MessageCreateParamsNonStreaming(**params))
         for custom_id, params in requests])
     LEDGER.parent.mkdir(exist_ok=True)
-    with (LEDGER.parent / 'batches.jsonl').open('a', encoding='utf-8') as log:
-        log.write(json.dumps({'at': dt.datetime.now(dt.timezone.utc).isoformat(), 'label': label,
-                              'batch': batch.id, 'requests': len(requests), 'reserve_usd': plan['reserve_usd'],
-                              'cached_prefixes': len(plan['cached_prefixes'])}) + '\n')
+    append_line(LEDGER.parent / 'batches.jsonl',
+                json.dumps({'at': dt.datetime.now(dt.timezone.utc).isoformat(), 'label': label,
+                            'batch': batch.id, 'requests': len(requests), 'reserve_usd': plan['reserve_usd'],
+                            'cached_prefixes': len(plan['cached_prefixes'])}))
     return batch.id
 
 
@@ -403,8 +451,17 @@ def run_batch(requests, *, label, cap_usd, poll=60, report=True):
 def ledger_rows(label=None):
     if not LEDGER.is_file():
         return []
-    rows = [json.loads(line) for line in LEDGER.read_text(encoding='utf-8').splitlines() if line.strip()]
-    return [row for row in rows if label is None or row['label'] == label]
+    rows, broken = [], 0
+    for line in LEDGER.read_text(encoding='utf-8').splitlines():
+        if not line.strip():
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            broken += 1  # a line torn before PRB-2096; counting the rest keeps the caps working
+    if broken:
+        print(f'ledger: {broken} unreadable line(s) skipped in {LEDGER}', file=sys.stderr)
+    return [row for row in rows if label is None or row.get('label') == label]
 
 
 def spent(label=None):
