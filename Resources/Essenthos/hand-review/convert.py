@@ -1,14 +1,17 @@
-"""The lead's step: results not yet converted become rulings rows of the text's pairs, with a report.
+"""The retired Codex hand review's last step, kept with its results: results not yet converted become rulings rows
+of the text's pairs, with a report.
 
-Only the lead commits rulings, so this is never run by the review itself. It first makes the export current (the
+The review ran from 2026-11-24 to 2026-11-28 (Ohienko against BHSA and Nestle 1904); its results here are the
+evidence for the rulings converted from them. It reads the text's settings and export through the Haiku pipeline's
+scripts/haiku-map/common.py and export.py. Only the lead commits rulings. It first makes the export current (the
 database read again if it moved), then for every results file not in converted.tsv:
   refuse  the pair must be a link of the database as it is now; that link's whole shape is refused, and where it
           held other words too, the rest of it is accepted. A refusal whose link is gone is dropped and reported.
   accept  every word must exist now; the shape is pinned. One over a word an earlier accept already pins, a
           duplicate, or one contradicting an existing ruling is dropped and reported.
-Without --apply it writes nothing but run/conversions/<time>/ (the report and the rows it would add). With --apply
-it appends the rows to mapping/<TEXT>-<original>/rulings.tsv and the files to converted.tsv; then commit both with
-the results.
+Without --apply it writes nothing but scripts/haiku-map/exports/<TEXT>/conversions/<time>/ (the report and the rows
+it would add). With --apply it appends the rows to mapping/<TEXT>-<original>/rulings.tsv and the files to
+converted.tsv; then commit both with the results.
 
 Usage: convert.py --text UBIO [--apply]
 """
@@ -16,13 +19,113 @@ import argparse
 import collections
 import hashlib
 import sys
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts' / 'haiku-map'))
 import export as exporter  # noqa: E402
-from common import (CONVERTED_HEADER, ResultTally, TextFolder, append_line, book_of, converted_files,  # noqa: E402
-                    read_log, read_result, result_files, word_sort_key)
+from common import TextFolder, read_result  # noqa: E402
+
+VERDICTS = ('ok', 'fixed', 'unsure')
+CORRECTIONS = ('refuse', 'accept')
+CONVERTED_HEADER = 'file\tsha256\tconverted\trefuse\taccept'
+
+_append_lock = threading.Lock()
+
+
+def append_line(path, header, line):
+    with _append_lock:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        new = not path.exists()
+        with open(path, 'a', encoding='utf-8', newline='\n') as handle:
+            if new:
+                handle.write(header + '\n')
+            handle.write(line + '\n')
+
+
+def book_of(address):
+    return int(address.split('.', 1)[0])
+
+
+def verse_sort_key(address):
+    """Canonical order of a verse address book.chapter:verse, with a lettered verse after its number."""
+    book, rest = address.split('.', 1)
+    chapter, verse = rest.split(':', 1)
+    digits = ''.join(ch for ch in verse if ch.isdigit())
+    return int(book), int(chapter), int(digits or 0), verse
+
+
+def word_sort_key(address):
+    verse, position = address.rsplit('.', 1)
+    return (*verse_sort_key(verse), int(position))
+
+
+def result_files(text):
+    return sorted(p for p in text.results.glob('*.tsv') if p.name != 'log.tsv') if text.results.is_dir() else []
+
+
+class ResultTally:
+    """What the results on disk add up to, reading again only the files that changed since the last count."""
+
+    def __init__(self, text):
+        self.text = text
+        self._seen = {}
+
+    def _count(self, path):
+        stamp = path.stat().st_mtime_ns
+        known = self._seen.get(path.name)
+        if known and known[0] == stamp:
+            return known[1]
+        verdicts, counts = {}, {k: 0 for k in VERDICTS + CORRECTIONS}
+        for row in read_result(path):
+            if row[0] in counts:
+                counts[row[0]] += 1
+            if row[0] in VERDICTS:
+                verdicts[row[1]] = row[0]
+        entry = (stamp, (verdicts, counts))
+        self._seen[path.name] = entry
+        return entry[1]
+
+    def read(self):
+        files = result_files(self.text)
+        names = {p.name for p in files}
+        for gone in set(self._seen) - names:
+            del self._seen[gone]
+        reviewed, totals = {}, {k: 0 for k in VERDICTS + CORRECTIONS}
+        for path in files:
+            verdicts, counts = self._count(path)
+            reviewed.update(verdicts)
+            for key, value in counts.items():
+                totals[key] += value
+        return {'files': len(files), 'reviewed': reviewed, 'counts': totals}
+
+
+def converted_files(text):
+    """file name -> sha256 of every results file already turned into rulings."""
+    if not text.converted.exists():
+        return {}
+    out = {}
+    for line in text.converted.read_text(encoding='utf-8').splitlines()[1:]:
+        cells = line.split('\t')
+        if len(cells) >= 2:
+            out[cells[0]] = cells[1]
+    return out
+
+
+def read_log(text):
+    """chunk file name -> its last log line as a dict."""
+    if not text.log.exists():
+        return {}
+    lines = text.log.read_text(encoding='utf-8').splitlines()
+    header = lines[0].split('\t') if lines else []
+    out = {}
+    for line in lines[1:]:
+        cells = line.split('\t')
+        if len(cells) == len(header):
+            row = dict(zip(header, cells))
+            out[row['file']] = row
+    return out
 
 
 def shape(words):
