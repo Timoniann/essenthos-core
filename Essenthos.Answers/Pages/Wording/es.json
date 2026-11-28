@@ -451,6 +451,10 @@
       "title": "Pasajes paralelos",
       "description": "Dos pasajes que narran los mismos hechos, lado a lado."
     },
+    "ask": {
+      "title": "Preguntar a la IA sobre la Biblia",
+      "description": "Haga una pregunta con sus propias palabras: la respuesta enlaza los versículos, fichas y palabras de donde sale."
+    },
     "search": {
       "title": "Buscar en la Biblia",
       "description": "Busque en el texto de cada Biblia que hay aquí, en cualquiera de sus idiomas."
