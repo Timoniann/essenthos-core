@@ -131,4 +131,6 @@ public class AdminAction
     public const string Noted = "note";
     public const string StatusChanged = "status";
     public const string Assigned = "assign";
+    public const string AiSettings = "ai-settings";
+    public const string AiBalance = "ai-balance";
 }

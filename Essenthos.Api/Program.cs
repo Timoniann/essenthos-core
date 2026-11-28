@@ -1,5 +1,6 @@
 ﻿using Essenthos.Core;
 using Essenthos.Core.Accounts;
+using Essenthos.Core.Ai;
 using Essenthos.Core.Configuration;
 using Essenthos.Core.Corpus;
 using Essenthos.Core.Database;
@@ -93,6 +94,9 @@ builder.Services.AddScoped<Sitemaps>();
 // configured. Reading needs none of it.
 var providers = builder.Services.AddAccounts(builder.Configuration);
 
+// The AI search: a language model over the site's own read endpoints, paid from a balance the admins set.
+var aiKeyPresent = builder.Services.AddAiSearch(builder.Configuration, builder.Environment.ContentRootPath);
+
 // Disposed on every return path, not only the one that serves. Draining the console logger's
 // background queue is what disposal does, and a command that returns without it loses whatever is
 // still queued — silently, and more of it the longer the report.
@@ -113,6 +117,8 @@ if (args is ["migrate", ..] || app.Environment.IsDevelopment())
         return;
     }
 }
+
+app.Logger.LogInformation("AI search: key present: {Present}", aiKeyPresent ? "yes" : "no");
 
 // Outermost, so the time and the status are what the reader got, a refusal or a fault included.
 app.UseRequestTiming(app.Configuration);
@@ -197,6 +203,7 @@ v1.MapDrafts();
 v1.MapChanges();
 v1.MapSuggestions();
 v1.MapAdmin();
+v1.MapAiSearch();
 v1.MapCspReports();
 v1.MapPages();
 

@@ -26,15 +26,7 @@ internal static class AdminEndpoints
 
     public static void MapAdmin(this IEndpointRouteBuilder routes)
     {
-        var admin = routes.MapGroup("/admin").RequireAuthorization().AddEndpointFilter(async (context, next) =>
-        {
-            var http = context.HttpContext;
-            var db = http.RequestServices.GetRequiredService<AccountsDbContext>();
-            var admins = http.RequestServices.GetRequiredService<Admins>();
-            return await admins.IsAdmin(db, http.User.AccountId(), http.RequestAborted)
-                ? await next(context)
-                : Results.Json(new ProblemResponse("This is for the site's admins."), statusCode: StatusCodes.Status403Forbidden);
-        });
+        var admin = routes.MapGroup("/admin").AdminsOnly();
 
         admin.MapGet("/summary", async (HttpContext context, AccountsDbContext db) =>
             Results.Ok(await Counts(db, context.User.AccountId(), context.RequestAborted)));
@@ -313,6 +305,24 @@ internal static class AdminEndpoints
                 .ToListAsync(context.RequestAborted);
             return Results.Ok(new AdminActionsResponse(page.Select(Describe).ToList(), total));
         });
+    }
+
+    /// <summary>
+    /// The group's routes answer an admin only: a signed-in account the database or the configuration
+    /// makes one, asked on every request.
+    /// </summary>
+    internal static RouteGroupBuilder AdminsOnly(this RouteGroupBuilder group)
+    {
+        group.RequireAuthorization().AddEndpointFilter(async (context, next) =>
+        {
+            var http = context.HttpContext;
+            var db = http.RequestServices.GetRequiredService<AccountsDbContext>();
+            var admins = http.RequestServices.GetRequiredService<Admins>();
+            return await admins.IsAdmin(db, http.User.AccountId(), http.RequestAborted)
+                ? await next(context)
+                : Results.Json(new ProblemResponse("This is for the site's admins."), statusCode: StatusCodes.Status403Forbidden);
+        });
+        return group;
     }
 
     /// <summary>What waits for the admins, and for this one.</summary>

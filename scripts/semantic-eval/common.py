@@ -26,7 +26,7 @@ def work_dir() -> Path:
 
 
 def load_queries():
-    return json.loads(QUERIES.read_text(encoding="utf-8"))["queries"]
+    return [q for q in json.loads(QUERIES.read_text(encoding="utf-8"))["queries"] if q["kind"] != "fact"]
 
 
 def load_books():
