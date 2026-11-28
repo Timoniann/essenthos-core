@@ -10,7 +10,8 @@ The Haiku mapping pilot (TSK-2059): a Ukrainian lexicon of Hebrew forms, then ma
 
 Each paid step is one batch on the owner's key through scripts/claude_api.py, label haiku-map-<step>; --cap
 is what the labels under --cap-prefix may spend together (RUL-0199), and nothing is sent without it.
---lang en maps the King James Version, --lang ru the Synodal (--gold: its blind hand gold, for score).
+--lang en maps the King James Version, --lang ru the Synodal (--gold: its blind hand gold, for score), --lang la the
+Clementine Vulgate (--gold as for ru).
 """
 import argparse
 import json
@@ -137,6 +138,8 @@ def pilot(a):
         return out
     if LANG == 'ru':
         return ru_verses(out)
+    if LANG == 'la':
+        return la_verses(out)
     if LANG == 'en':
         gold = EXAMPLE_GOLD_EN_NT if NT else EXAMPLE_GOLD_EN
         for v in out:
@@ -456,6 +459,144 @@ def russian_system(s):
     return s
 
 
+# Latin: the Clementine Vulgate against BHSA and Nestle 1904 (--lang la; guide linking-conventions,
+# hand-review/VULGCLEM/text.json). Latin has no article, absorbs prepositions into its cases, writes -que and -ne on
+# the word they join, and Jerome renders sense for sense in places.
+RULES_LA = """<rules>
+A link says which Hebrew word(s) a Latin word renders, in this verse, at this occurrence.
+
+1. Every Latin word gets the Hebrew word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Hebrew.
+2. The Vulgate renders sense for sense in places: it reorders, condenses, turns a finite verb into a participle or a relative clause, or leaves Hebrew words out (Gen 50:2 leaves out a whole clause). Link a Latin word to the Hebrew word whose meaning it renders, literally or freely; a Latin word with no counterpart in the Hebrew shown stays unlinked, and so does one that says what the Hebrew word there does not mean. Never link a word only because it stands in the same place.
+3. Prefixes are words of their own. A Latin preposition or conjunction goes on the prefix or preposition of its own kind, the noun on the noun: «in principio» → «in» = בְּ, «principio» = רֵאשִׁית. «et», «autem», «vero», «sed», «-que», and «igitur», «ergo», «porro», «itaque» standing for it, = וְ when they render it; a Latin verb, noun or pronoun never goes on וְ (only a conjunction word or -que renders it); «ad» = לְ or אֶל; «in», «cum» = בְּ; «sicut», «quasi» = כְּ; «de», «ex», «a», «ab», «quam» = מִן.
+4. Enclitics: -que is the וְ, -ne the question particle הֲ. «Vixitque» for וַ + יְחִי → «Vixitque» = both; «Praecepitque» for וַ + יְצַו → both. The word also goes on its own Hebrew word.
+5. Latin has no article: the article הַ, an elided article [article] and the object marker אֵת (H853) are never the target of any Latin word. A suffixed אֹתוֹ, אֹתָם carries a pronoun: «eum», «eos» go on it. אֵת meaning "with" is a preposition: «cum», «per», «a» = אֵת.
+6. A possessive or object pronoun goes on the word that carries the suffix: «uxorem suam» → both = אִשְׁתּוֹ; «patrem eius» → both = אָבִיו; «eduxi te» → both = הוֹצֵאתִיךָ; «Deus tuus» → both = אֱלֹהֶיךָ. «suus» agrees with any person.
+7. Words Latin needs for what one Hebrew form carries go on that form: a perfect passive or a deponent in two words («locutus est» → both = יְדַבֵּר; «factum est» for יְהִי → both; «ingressus est» → both on the verb), a subjunctive of wish («fiat» = יְהִי). When the Hebrew writes the pronoun as a word (אֲנִי, אָנֹכִי, אַתָּה, הוּא), the Latin pronoun goes on that word; «ego», «tu» the Latin adds for the verb's own person go on the verb.
+8. A Latin case renders a prefix or a preposition: one word in the dative, ablative or accusative goes on the prefix and its noun: «Domino» for לַ + יְהוָה → both; «Moysi» for אֶל מֹשֶׁה → both; «die» for בַּ + יּוֹם → both; «gladio» for בַּ + חֶרֶב → both.
+9. A construct chain: each noun renders its own noun, the Latin genitive the second one: «filii Israel» for בְּנֵי יִשְׂרָאֵל → «filii» = בְּנֵי, «Israel» = יִשְׂרָאֵל; «terra Aegypti» → «terra» = אֶרֶץ, «Aegypti» = מִצְרַיִם. An adjective made from a noun goes on that noun («montem sanctum meum» for הַר קָדְשִׁי: «sanctum», «meum» = קָדְשִׁי).
+10. Repeated words (וְ, a preposition, a name): take the occurrence in the same clause and order, never a neighbour.
+11. «Dominus» renders יְהוָה and «Deus» אֱלֹהִים; the Vulgate sometimes writes «Deus» for יְהוָה (Gen 4:1 «per Deum» for אֶת יְהוָה), which is then right. «Dominus Deus» for יְהוָה אֱלֹהִים word for word; in אֲדֹנָי יְהוִה («Domine Deus», «Dominus Deus») the first word renders אֲדֹנָי and the second יְהוִה. A name renders the same name, in any Latin spelling (Hevam = חַוָּה, Moysen = מֹשֶׁה).
+12. Two forms of one verb side by side (an infinitive absolute and its finite verb, מוֹת תָּמוּת): «morte morieris» → «morte» = מוֹת, «morieris» = תָּמוּת. A single Latin verb goes on the finite form.
+13. A number word goes on the number; a compound number whole to whole («duodecim» for שְׁנֵים עָשָׂר = both). A number that differs from the Hebrew's stays unlinked (Gen 11:13 «trecentis» where the Hebrew has four hundred = []); one «annis» for שָׁנִים and שָׁנָה goes on both.
+14. Map by intent: when Latin says in several words what one Hebrew word carries, every one of those words goes on it («quaeras ultionem» for תִקֹּם → both; «memor eris injuriae» for תִטֹּר → all three; «aromatibus condirent» for חֲנֹט → both); one Latin word that renders several Hebrew words goes on all of them («nec» for וְ + לֹא; «coram» for לִ + פְנֵי; «ubi» for אֲשֶׁר + שָׁם; «civium» for the idiom בְּנֵי עַמֶּךָ). An idiom whole to whole. A copula «est», «sum», «es», «erat» supplied where the Hebrew has no verb goes on the predicate, never on the subject pronoun («Ego sum Dominus» for אָנֹכִי יְהוָה → «sum» = יְהוָה; «pulvis es» for עָפָר אַתָּה → «es» = עָפָר).
+15. Where the Latin turns a Hebrew finite verb into a participle or a relative clause, it still renders that verb: «dicens» for וַתֹּאמֶר → «dicens» = תֹּאמֶר; «quae concepit» for וַתַּהַר → both = תַּהַר. A relative «qui», «quae», «quod» for a Hebrew participle goes on the participle; for אֲשֶׁר on אֲשֶׁר.
+16. An infinitive with לְ: a Latin verb alone goes on both («dicens» for לֵאמֹר = לֵ + אמֹר); a separate «ut», «ad» goes on the לְ and the verb on the infinitive.
+17. A noun or verb never goes on a bare prefix alone. A prefix with no Latin preposition of its own goes with its noun, the case doing its work.
+18. Words with nothing in the Hebrew stay unlinked: a subject noun the translator names where the Hebrew has only the verb's person; a demonstrative «ille», «iste», «hic» standing for the Hebrew article; an «et», «autem», «enim», «vero» the translator adds. But «ille», «hic», «iste», «is» for a written זֶה, הוּא go on those words, a Latin pronoun that stands for a Hebrew noun («ille» for עֵשָׂו) goes on that noun, and a pronoun for the verb's person goes on the verb.
+19. A Latin preposition the translator supplies for a Hebrew noun of place, time or manner with no prefix goes on that noun («in desertum» for הַמִּדְבָּרָה → both = מִּדְבָּרָה; «in die illa» for הַיּוֹם → «in», «die» = יּוֹם).
+20. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Hebrew word is right, give "h": [] rather than a guess.
+</rules>"""
+# The examples' gold for the Vulgate, made by hand from the verses (2026-11-28).
+EXAMPLE_GOLD_LA = {
+    # quae concepit for וַתַּהַר; dicens for וַתֹּאמֶר; per Deum for אֶת יְהוָה
+    'Gen.4.1': [[1, 3], [2, 1], [3, 4], [4, 7], [5, 7], [6, 6], [7, 9], [8, 9], [9, 10], [10, 11], [11, 13], [12, 15],
+                [13, 16], [14, 17], [15, 18], [16, 19]],
+    # the clause וַיַּחַנְטוּ הָרֹפְאִים אֶת יִשְׂרָאֵל is left out; aromatibus condirent = חֲנֹט
+    'Gen.50.2': [[1, 1], [1, 2], [2, 5], [3, 5], [4, 8], [5, 9], [6, 10], [7, 10], [8, 12]],
+    'Exod.20.2': [[1, 1], [2, 2], [3, 2], [4, 3], [5, 3], [6, 4], [7, 5], [8, 5], [9, 6], [10, 7], [11, 8], [12, 9],
+                  [13, 10], [14, 11]],
+    'Lev.19.18': [[1, 1], [2, 2], [3, 2], [4, 3], [4, 4], [5, 5], [6, 5], [7, 5], [8, 7], [8, 8], [9, 8], [10, 10],
+                  [11, 12], [12, 12], [13, 13], [14, 13], [15, 14], [16, 15]],
+    # trecentis (three hundred) where the Hebrew has four hundred: unlinked
+    'Gen.11.13': [[1, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 7], [7, 8], [8, 9], [8, 13], [9, 14], [10, 15],
+                  [11, 16], [12, 17], [13, 18]],
+    'Exod.14.1': [[1, 2], [2, 2], [3, 1], [4, 3], [5, 4], [6, 5], [7, 6], [7, 7]],
+}
+RULES_LA_NT = """<rules>
+A link says which Greek word(s) a Latin word renders, in this verse, at this occurrence.
+
+1. Every Latin word gets the Greek word(s) it renders, or none ("h": []) when the translator added it and it renders nothing in the Greek.
+2. The Vulgate was translated from a Greek text that is not Nestle 1904, and renders sense for sense in places. A Latin word rendering a Greek word Nestle does not print stays unlinked and never goes on another Nestle word: «suum» in «Filium suum unigenitum» for τὸν Υἱὸν τὸν μονογενῆ = []; «Et» where Nestle has no καί = []. Link by meaning, not by position.
+3. Latin has no article: the article ὁ ἡ τό only marking a noun is never a target. Where it stands as a pronoun (ὁ δέ, οἱ δέ, ἡ δέ at the head of a clause, or before a participle), the Latin pronoun or relative goes on it, not on the verb or on δέ: «Qui respondens dixit» for ὁ δὲ ἀποκριθεὶς εἶπεν → «Qui» = ὁ; «omnis qui credit» for πᾶς ὁ πιστεύων → «qui» = ὁ; «ille autem» for ὁ δέ → «ille» = ὁ, «autem» = δέ.
+4. A participle: the Latin participle or verb goes on it, and a relative «qui», «quod» or a «cum» that renders it goes on it too when no article carries it («verbo, quod procedit» for ῥήματι ἐκπορευομένῳ → «quod», «procedit» = ἐκπορευομένῳ).
+5. Words Latin needs for what one Greek form carries go on that form: a perfect passive or a deponent in two words («Scriptum est» for Γέγραπται → both; «exaudita est» for εἰσηκούσθη → both; «lacrimatus est» for ἐδάκρυσεν → both). When the Greek writes the pronoun (ἐγώ, σύ, αὐτός), the Latin pronoun goes on that word; «ego», «tu» the Latin adds for the verb's own person go on the verb.
+6. A case may stand for a preposition. A Latin preposition the translator supplies for a Greek case goes, with its noun, on the Greek noun. A Greek preposition that the Latin renders only by the case of its noun or pronoun goes on that word with the noun or pronoun («dixit ei» for εἶπεν πρὸς αὐτόν → «ei» = πρός + αὐτόν). A Greek preposition goes on the Latin preposition that renders it («in deserto» for ἐν τῇ ἐρήμῳ → «in» = ἐν, «deserto» = ἐρήμῳ).
+7. A genitive pronoun μου, σου, αὐτοῦ, ἡμῶν, ὑμῶν, αὐτῶν renders the possessive («deprecatio tua» → «tua» = σου; «fratres ejus» → «ejus» = αὐτοῦ); take its own occurrence. «suus» for a Greek αὐτοῦ, ἑαυτοῦ goes on it; «suus» added with no Greek word stays unlinked.
+8. Enclitics: -que is the καί or τε it renders, -ne a question particle; the word goes on its own Greek word and on that one.
+9. καί, δέ, τε go on «et», «autem», «vero», «-que», «sed» that render them; γάρ = «enim», «nam»; οὖν = «ergo», «igitur», «itaque»; ἀλλά = «sed». An «et», «autem» the Greek does not have stays unlinked.
+10. «non» goes on οὐ, μή; one «non» for οὐ μή goes on both; «ne» for μή before a subjunctive or imperative goes on μή; «neque», «nec» for οὐδέ, μηδέ, οὔτε.
+11. Repeated words (καί, the article, αὐτοῦ, a name): take the occurrence in the same clause and order, never a neighbour.
+12. Names render the same person, in any Latin spelling (Joannes = Ἰωάνης). A name the translator supplies where the Greek has only the verb's person stays unlinked; a pronoun for the verb's person goes on the verb. «Dominus» renders κύριος, «Deus» θεός.
+13. «esse», «fieri» rendering a written εἰμί, γίνομαι go on it («Fuit» for ἐγένετο). A copula «est» the translator supplies goes on the predicate.
+14. Map by intent: when Latin says in several words what one Greek word carries, every one of those words goes on it; one Latin word that renders several Greek words goes on all of them; an idiom whole to whole.
+15. A number word goes on the number; a compound number whole to whole.
+16. Confidence "c": 3 sure, 2 probable, 1 a guess. Correctness over coverage: when no Greek word is right, give "h": [] rather than a guess.
+</rules>"""
+EXAMPLE_GOLD_LA_NT = {
+    'Matt.1.2': [[1, 1], [2, 2], [3, 4], [4, 5], [5, 6], [6, 7], [7, 9], [8, 10], [9, 11], [10, 12], [11, 14], [12, 15],
+                 [13, 17], [14, 18]],
+    'Matt.4.4': [[1, 1], [2, 3], [3, 4], [4, 5], [5, 5], [6, 6], [7, 7], [8, 9], [9, 8], [10, 10], [11, 12], [12, 13],
+                 [13, 14], [14, 15], [15, 16], [16, 17], [17, 17], [18, 18], [19, 19], [20, 20]],
+    # Et: Nestle has no καί
+    'John.11.35': [[2, 1], [3, 1], [4, 3]],
+    # suum: Nestle has no αὐτοῦ
+    'John.3.16': [[1, 1], [2, 2], [3, 5], [4, 3], [5, 7], [6, 8], [7, 10], [9, 12], [10, 13], [11, 14], [12, 15],
+                  [13, 16], [14, 17], [15, 18], [16, 19], [17, 20], [18, 21], [19, 22], [20, 23], [21, 24], [22, 25]],
+    # et before praedicans: Nestle has no καί
+    'Mark.1.4': [[1, 1], [2, 2], [3, 5], [4, 7], [5, 4], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13]],
+    'Luke.1.13': [[1, 1], [2, 2], [3, 3], [4, 4], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 11], [12, 13],
+                  [13, 14], [14, 15], [15, 17], [16, 18], [17, 19], [18, 20], [19, 22], [20, 21], [21, 23], [22, 24],
+                  [23, 26], [24, 27], [25, 28]],
+}
+
+
+def la_verses(verses):
+    """The examples take their hand gold; with --gold the verses of a blind hand gold take its pairs and unsure words."""
+    hand = json.loads(GOLD.read_text(encoding='utf-8')) if GOLD else {}
+    examples = EXAMPLE_GOLD_LA_NT if NT else EXAMPLE_GOLD_LA
+    for v in verses:
+        if v['id'] in examples:
+            v['gold'] = [list(x) for x in examples[v['id']]]
+        elif v['id'] in hand:
+            v['gold'] = [list(x) for x in hand[v['id']]['pairs']]
+            v['unsure'] = list(hand[v['id']].get('unsure', ()))
+    return verses
+
+
+def latin_block(v):
+    return '<latin>\n' + '\n'.join(f'{u["p"]} {u["w"]}' for u in v['uk']) + '\n</latin>'
+
+
+LA_NEVER = {'H9009', 'H853'}
+
+
+def la_guarded(verses, answers):
+    """What the rules decide without the model, applied to its answers (the raw ones are kept beside them): in the
+    Old Testament no Latin word goes on the article or the object marker, and a word that also goes on another Hebrew
+    word goes on וְ only when it carries -que."""
+    if NT:
+        return answers
+    by_id = {v['id']: v for v in verses}
+    out = {}
+    for vid, ans in answers.items():
+        v = by_id.get(vid)
+        if v is None:
+            out[vid] = ans
+            continue
+        heb = {h['p']: h for h in v['heb']}
+        latin = {u['p']: u['w'] for u in v['uk']}
+        items = []
+        for m in ans.get('m', []):
+            hs = [h for h in m['h'] if h in heb and not heb[h]['el'] and heb[h]['strong'] not in LA_NEVER]
+            word = latin.get(m['u'], '').lower().strip('[]().,;:!?')
+            if len(hs) > 1 and not word.endswith('que'):
+                hs = [h for h in hs if heb[h]['strong'] != 'H9000'] or hs
+            items.append({**m, 'h': hs})
+        out[vid] = {**ans, 'm': items}
+    return out
+
+
+def latin_system(s):
+    s = (s.replace(RULES, RULES_LA_NT if NT else RULES_LA)
+          .replace("a verse of Ivan Ohienko's Ukrainian Bible", "a verse of the Clementine Vulgate (Latin)")
+          .replace('Ukrainian', 'Latin'))
+    if NT:
+        s = (s.replace("the Hebrew original (BHSA)", "the Greek original (Nestle 1904)")
+              .replace("its suffix pronouns and the verb's subject included", "its case and the verb's subject included")
+              .replace('Hebrew', 'Greek'))
+    return s
+
+
 MAP_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['m'],
               'properties': {'m': {'type': 'array', 'items': {
                   'type': 'object', 'additionalProperties': False, 'required': ['u', 'h', 'c'],
@@ -487,7 +628,8 @@ def hebrew_block(v, lexicon, grammar):
     lines = []
     for h in v['heb']:
         if h['el']:
-            lines.append(f'{h["p"]} [article] — the' if LANG == 'en' else f'{h["p"]} [артикль] — ')
+            lines.append(f'{h["p"]} [article] — the' if LANG == 'en' else
+                         f'{h["p"]} [article] — ' if LANG == 'la' else f'{h["p"]} [артикль] — ')
             continue
         uk = lexicon.get(h['key'], h['gloss'])
         if LANG == 'en' and h['strong'] == 'H9009':
@@ -507,6 +649,8 @@ def ukrainian_block(v):
         return grc_greek_block(v)
     if LANG == 'ru':
         return russian_block(v)
+    if LANG == 'la':
+        return latin_block(v)
     if LANG == 'en':
         return '<english>\n' + '\n'.join(f'{u["p"]} {u["w"]}' + (' (italic)' if u.get('s') else '')
                                          for u in v['uk']) + '\n</english>'
@@ -562,6 +706,8 @@ def system_for(verses, lexicon, grammar):
     s = map_system(verses, lexicon, grammar)
     if LANG == 'ru':
         return russian_system(s)
+    if LANG == 'la':
+        return latin_system(s)
     if LANG == 'en':
         s = (s.replace(RULES, RULES_EN_NT if NT else RULES_EN)
               .replace("a verse of Ivan Ohienko's Ukrainian Bible", "a verse of the King James Version")
@@ -584,7 +730,11 @@ def cmd_map(a):
                 for v in verses if v['id'] not in EXAMPLES]
     print(f'{len(requests)} verses, system prompt ~{claude_api.estimate_tokens(system)} tokens')
     out, failures = run(requests, f'haiku-map-{a.run}')
-    jdump(a.work / f'run-{a.run}.json', {verse_id(cid): ans for cid, ans in out.items()})
+    answers = {verse_id(cid): ans for cid, ans in out.items()}
+    if LANG == 'la':
+        jdump(a.work / f'run-{a.run}.raw.json', answers)
+        answers = la_guarded(verses, answers)
+    jdump(a.work / f'run-{a.run}.json', answers)
     print(f'failures {failures}')
 
 
@@ -938,10 +1088,11 @@ def main():
     ap.add_argument('--blind', action='store_true', help='escalate: hide the draft for the unsure words')
     ap.add_argument('--model', default=SONNET, help='escalate: the model that decides the unsure words')
     ap.add_argument('--testament', choices=('ot', 'nt'), default='ot')
-    ap.add_argument('--lang', choices=('uk', 'en', 'ru', 'grc'), default='uk',
-                    help="en: the King James Version; ru: the Synodal; grc: Swete's Septuagint against BHSA")
+    ap.add_argument('--lang', choices=('uk', 'en', 'ru', 'grc', 'la'), default='uk',
+                    help="en: the King James Version; ru: the Synodal; grc: Swete's Septuagint against BHSA; "
+                         "la: the Clementine Vulgate")
     ap.add_argument('--archive', default='', help='dry: the 2026-11-26 archive (its ledger prices the run)')
-    ap.add_argument('--gold', type=Path, help='ru: a hand gold {verse: {"pairs": [[u, h], ...], "unsure": [u, ...]}}')
+    ap.add_argument('--gold', type=Path, help='ru, la: a hand gold {verse: {"pairs": [[u, h], ...], "unsure": [u, ...]}}')
     ap.add_argument('--cap', type=float, default=0.0, help='USD the labels under --cap-prefix may spend together')
     ap.add_argument('--cap-prefix', default='haiku-')
     ap.add_argument('--sent', default='', help='comma-separated batch ids already sent for the first chunks')

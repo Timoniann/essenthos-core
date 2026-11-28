@@ -28,9 +28,10 @@ PER_REQUEST = 40
 # letters an entry of the language must not hold (a name half in Latin, «Еліhu»): such an entry is not kept,
 # so the next run asks again
 FOREIGN = {'uk': r'[A-Za-zÀ-ÿЁёЫыЭэЪъ]', 'ru': r'[A-Za-zÀ-ÿІіЇїЄєҐґ]', 'el': r'[A-Za-zÀ-ÿА-яЁёІіЇїЄєҐґ]',
-           'en': r'[А-яЁёΑ-ωІіЇїЄє]', 'de': r'[А-яЁёΑ-ωІіЇїЄє]', 'es': r'[А-яЁёΑ-ωІіЇїЄє]'}
+           'en': r'[А-яЁёΑ-ωІіЇїЄє]', 'de': r'[А-яЁёΑ-ωІіЇїЄє]', 'es': r'[А-яЁёΑ-ωІіЇїЄє]',
+           'la': r'[А-яЁёІіЇїЄєҐґͰ-Ͽἀ-῿א-ת]'}
 SCRIPT = {'uk': 'Ukrainian Cyrillic letters', 'ru': 'Russian Cyrillic letters', 'el': 'Greek letters',
-          'en': 'Latin letters', 'de': 'Latin letters', 'es': 'Latin letters'}
+          'en': 'Latin letters', 'de': 'Latin letters', 'es': 'Latin letters', 'la': 'Latin letters'}
 
 EXAMPLE_FORMS = [
     ('וַ', 'conjunction', 'and', 'H9000', 'καί'),
@@ -85,6 +86,14 @@ LANGS = {
         'answers': ['y / entonces / pero', '(él) dijo', '—', 'siervos + suyos / sus siervos', '—',
                     '(tú) comerás', 'como a ti mismo / como tú', 'médicos / los que sanan',
                     'a / para (para antes de un infinitivo)', 'árbol'],
+    },
+    'la': {
+        'name': 'Latin', 'bible': 'the Clementine Vulgate',
+        'names': 'יִצְחָק "Isaac", יוֹסֵף "Ioseph", מִצְרַיִם "Aegyptus / Aegyptius", יְהוָה "Dominus", אֱלֹהִים "Deus"',
+        'pronoun': '"(is) creavit"', 'suffix': 'אִשְׁתּוֹ "uxor + eius / sua"',
+        'answers': ['et / autem / -que', '(is) dixit / ait', '—', 'servi + eius / sui', '—',
+                    '(tu) comedes / vesceris', 'sicut te ipsum / sicut tu', 'medici / qui curant',
+                    'ad / in / ut (ante infinitivum)', 'lignum / arbor'],
     },
     'el': {
         'name': 'Koine Greek', 'bible': 'the Septuagint',
@@ -174,6 +183,8 @@ GREEK_ANSWERS = {
            'sagend / und sprach', 'Jesus', '(du) sollst lieben', 'der Himmel / himmlisch', 'damit / dass / auf dass'],
     'es': ['y / también / aun', '(él) dijo', '— / él (como pronombre)', 'su / de él', 'en / entre / con',
            'diciendo', 'Jesús', '(tú) amarás', 'de los cielos / celestial', 'para que / que / a fin de que'],
+    'la': ['et / etiam / autem', '(is) dixit / ait', '— / ille (ut pronomen)', 'eius / suus', 'in / inter / apud',
+           'dicens', 'Iesus', '(tu) diliges', 'caelorum / caelestis', 'ut / ne / quia'],
 }
 GREEK_NAMES = {
     'uk': 'Ἰησοῦς "Ісус", Πέτρος "Петро", Ἰωάννης "Іван", Ἰερουσαλήμ "Єрусалим", κύριος "Господь", θεός "Бог"',
@@ -181,6 +192,7 @@ GREEK_NAMES = {
     'ru': 'Ἰησοῦς "Иисус", Πέτρος "Пётр", Ἰωάννης "Иоанн", Ἰερουσαλήμ "Иерусалим", κύριος "Господь", θεός "Бог"',
     'de': 'Ἰησοῦς "Jesus", Πέτρος "Petrus", Ἰωάννης "Johannes", Ἰερουσαλήμ "Jerusalem", κύριος "Herr", θεός "Gott"',
     'es': 'Ἰησοῦς "Jesús", Πέτρος "Pedro", Ἰωάννης "Juan", Ἰερουσαλήμ "Jerusalén", κύριος "Señor", θεός "Dios"',
+    'la': 'Ἰησοῦς "Iesus", Πέτρος "Petrus", Ἰωάννης "Ioannes", Ἰερουσαλήμ "Ierusalem", κύριος "Dominus", θεός "Deus"',
 }
 
 
@@ -221,8 +233,8 @@ Numbered lines: number. Greek form | grammar | English gloss | Strong number.
 Answer with the JSON only: one item per numbered line, in order."""
 
 
-def spent_all():
-    labels = {r['label'] for r in claude_api.ledger_rows() if r['label'].startswith('haiku-')}
+def spent_all(prefix='haiku-'):
+    labels = {r['label'] for r in claude_api.ledger_rows() if r['label'].startswith(prefix)}
     return sum(claude_api.spent(label) for label in labels)
 
 
@@ -234,6 +246,8 @@ def main():
     ap.add_argument('--label', default='', help='the ledger label of this run (default haiku-lex-<langs>)')
     ap.add_argument('--source', choices=('hebrew', 'greek'), default='hebrew',
                     help='greek: Nestle forms from prepare.py --testament nt, into greek-<lang>.json')
+    ap.add_argument('--cap', type=float, default=CAP_USD, help='USD the labels under --cap-prefix may spend together')
+    ap.add_argument('--cap-prefix', default='haiku-')
     a = ap.parse_args()
     greek = a.source == 'greek'
     forms = json.loads((a.work / 'forms.json').read_text(encoding='utf-8'))
@@ -272,7 +286,7 @@ def main():
         return
     # one batch for every language: a batch waits minutes in the queue whatever its size
     label = a.label or 'haiku-lex-' + ('greek-' if greek else '') + '-'.join(a.lang)
-    left = CAP_USD - spent_all()
+    left = a.cap - spent_all(a.cap_prefix)
     print(f'{len(requests)} requests in one batch, label {label}; ${left:.2f} left under the cap')
     answers, failures = claude_api.run_batch(requests, label=label, cap_usd=claude_api.spent(label) + left)
     got, foreign = dict.fromkeys(a.lang, 0), dict.fromkeys(a.lang, 0)
