@@ -1,10 +1,10 @@
 """
-Verse packets for the Haiku mapping pilot (TSK-2059), read from the hand-review export of a text.
+Verse packets for the Haiku mapping pilot (TSK-2059), read from a text's export (export.py, exports/<TEXT>/export).
 
 Every Old Testament verse of the text whose frame is one Hebrew verse becomes one packet: the Hebrew words
 (BHSA position, form, Strong, BHSA gloss, Macula's contextual English gloss and its morphology in words),
 the translation's words, and, where Codex reviewed the verse as ok or fixed, the gold link pairs: the
-export's links minus Codex's refusals plus its accepts.
+export's links minus Codex's refusals plus its accepts (the retired hand review's results, common.TextFolder).
 
 Read-only. Writes <work>/verses.jsonl and <work>/forms.json (every distinct Hebrew form with its morphology,
 the lexicon's keys).
@@ -21,10 +21,9 @@ import unicodedata
 from pathlib import Path
 
 CORE = Path(__file__).resolve().parents[2]
-HAND = CORE / 'Resources' / 'Essenthos' / 'hand-review'
-sys.path.insert(0, str(HAND))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from export import Corpus  # noqa: E402
-from common import read_result  # noqa: E402
+from common import TextFolder, read_result  # noqa: E402
 
 MACULA = CORE / 'Resources' / 'MaculaHebrew' / 'tsv' / 'macula-hebrew.tsv'
 MACULA_GREEK = CORE / 'Resources' / 'Macula' / 'tsv' / 'macula-greek-Nestle1904.tsv'
@@ -176,7 +175,7 @@ def greek_stem(s):
 def export_grc(slug, folder):
     """The text's verses, words, links to BHSA and verse frame against BHSA, from the live database, read-only."""
     import types
-    from export import psql, queries  # noqa: E402  (hand-review/export.py, already on the path)
+    from export import psql, queries  # noqa: E402
     folder.mkdir(parents=True, exist_ok=True)
     for name, sql in queries(types.SimpleNamespace(slug=slug, targets=['BHSA'])).items():
         psql("SET statement_timeout = '600s';\n" + sql, out=folder / f'{name}.tsv')
@@ -404,13 +403,13 @@ def main():
     supplied = {int(x) for x in Path(args.supplied).read_text().split()} if args.supplied else set()
     work = Path(args.work)
     work.mkdir(parents=True, exist_ok=True)
-    folder = HAND / args.text
-    corpus = Corpus(folder / 'run' / 'export', args.text)
+    text = TextFolder(args.text)
+    corpus = Corpus(text.export, args.text)
     macula = greek_by_verse() if nt else macula_by_verse()
 
     addr_word = {corpus.word_address(wid): wid for wid in corpus.word}
     verdict, refused, accepted = {}, set(), set()
-    for path in sorted((folder / 'results').glob('*.tsv')):
+    for path in sorted(text.results.glob('*.tsv')):
         for kind, frm, to, relation, reason in (r[:5] for r in read_result(path)):
             if kind in ('ok', 'fixed', 'unsure'):
                 verdict[frm] = kind
