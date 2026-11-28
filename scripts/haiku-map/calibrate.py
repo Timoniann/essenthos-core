@@ -267,6 +267,7 @@ def fold(vid):
 
 
 def main():
+    global ACCEPT
     ap = argparse.ArgumentParser()
     ap.add_argument('--text', required=True)
     ap.add_argument('--testament', choices=('ot', 'nt'), required=True)
@@ -281,7 +282,6 @@ def main():
                     help='the calibrated probability a pair needs to be accepted; raise it for a pair whose merge '
                          'stays under the precision bar at 0.5')
     a = ap.parse_args()
-    global ACCEPT
     ACCEPT = a.accept
     hm.NT = a.testament == 'nt'
     verses = [hm.with_lamed(v) if v.get('gold') is not None and not hm.NT else v for v in hm.load(a.work)]
