@@ -321,7 +321,7 @@ EXAMPLE_GOLD_EN = {
     'Exod.14.1': [[1, 1], [2, 3], [3, 3], [4, 2], [5, 4], [6, 5], [7, 6], [7, 7]],
 }
 
-# The New Testament: Ohienko against Nestle 1904 (prepare.py --testament nt), the Greek rules of the hand-review prompt.
+# The New Testament: Ohienko against Nestle 1904 (prepare.py --testament nt), the Greek rules of the Codex review's prompt.
 NT = False
 EXAMPLES_NT = ['Matt.1.2', 'Matt.4.4', 'John.11.35', 'John.3.16', 'Mark.1.4', 'Luke.1.13']
 # Codex left a few right links out of these verses; an example must be exact, so its gold is completed by hand.
@@ -386,7 +386,7 @@ EXAMPLE_GOLD_EN_NT = {
                   [22, 21], [23, 21], [24, 23], [25, 24], [26, 24], [27, 24], [28, 27], [29, 26], [30, 28]],
 }
 
-# Russian: the Synodal against BHSA and Nestle 1904 (--lang ru; guide linking-conventions, hand-review/RUSV/text.json).
+# Russian: the Synodal against BHSA and Nestle 1904 (--lang ru; guide linking-conventions, texts/RUSV/text.json).
 # The edition prints words of its own or from the Septuagint in square brackets; prepare.py --supplied marks them.
 GOLD = None
 RULES_RU = """<rules>
@@ -677,7 +677,7 @@ def profile_verses(verses, examples):
 
 
 # Latin: the Clementine Vulgate against BHSA and Nestle 1904 (--lang la; guide linking-conventions,
-# hand-review/VULGCLEM/text.json). Latin has no article, absorbs prepositions into its cases, writes -que and -ne on
+# texts/VULGCLEM/text.json). Latin has no article, absorbs prepositions into its cases, writes -que and -ne on
 # the word they join, and Jerome renders sense for sense in places.
 RULES_LA = """<rules>
 A link says which Hebrew word(s) a Latin word renders, in this verse, at this occurrence.
