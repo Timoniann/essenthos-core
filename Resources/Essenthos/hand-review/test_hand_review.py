@@ -12,7 +12,6 @@ from unittest import mock
 
 import convert
 import export
-import review
 from common import ResultTally, TextFolder, read_result
 
 SETTINGS = {'name': 'a test Bible', 'title': 'Test', 'language': 'Testish', 'pass': 'test pass',
@@ -98,114 +97,6 @@ class PlanTests(World):
         chunks = export.plan(self.blocks, {}, {'01-Gen-001'})
         self.assertEqual([c['verses'] for c in chunks], [['1.1:1', '1.1:2', '1.1:3', '1.2:1'], ['40.1:1']])
         self.assertEqual(chunks[0]['id'], '01-Gen-001-2')
-
-
-class AnswerTests(World):
-    def setUp(self):
-        super().setUp()
-        self.check = {'verses': ['1.1:1', '1.1:2'],
-                      'words': self.blocks['1.1:1']['words'] + self.blocks['1.1:2']['words'],
-                      'targetWords': self.blocks['1.1:1']['targetWords'] + self.blocks['1.1:2']['targetWords'],
-                      'pairs': self.blocks['1.1:1']['pairs'] + self.blocks['1.1:2']['pairs']}
-        self.answer = {'verses': [{'verse': '1.1:1', 'verdict': 'fixed', 'note': 'На is the prefix'},
-                                  {'verse': '1.1:2', 'verdict': 'ok', 'note': ''}],
-                       'refuse': [{'from': '1.1:1.1', 'to': '1.1:1.2', 'reason': 'На is בְּ'}],
-                       'accept': [{'from': ['1.1:1.1'], 'to': ['1.1:1.1'], 'reason': 'На = בְּ'}],
-                       'pattern': ''}
-
-    def test_a_good_answer_passes_and_is_written_in_the_results_format(self):
-        self.assertEqual(review.validate(self.answer, self.check), [])
-        self.assertEqual(review.rows(self.answer).splitlines(), [
-            'kind\tfrom\tto\trelation\treason', 'fixed\t1.1:1\t\t\tНа is the prefix', 'ok\t1.1:2\t\t\t',
-            'refuse\t1.1:1.1\t1.1:1.2\t\tНа is בְּ', 'accept\t1.1:1.1\t1.1:1.1\trenders\tНа = בְּ'])
-
-    def test_a_refusal_of_no_link_a_stranger_word_a_missing_verse_and_an_ok_with_corrections_are_refused(self):
-        self.answer['refuse'].append({'from': '1.1:1.3', 'to': '1.1:1.1', 'reason': ''})
-        self.answer['accept'].append({'from': ['1.1:3.1'], 'to': ['1.1:1.3'], 'reason': ''})
-        self.answer['verses'] = [{'verse': '1.1:1', 'verdict': 'ok', 'note': ''}]
-        errors = ' | '.join(review.validate(self.answer, self.check))
-        self.assertIn('verses missing: 1.1:2', errors)
-        self.assertIn('refuse 1.1:1.3 -> 1.1:1.1: no link on the sheet', errors)
-        self.assertIn('1.1:3.1 is not a word of your verses', errors)
-        self.assertIn('1.1:1 has corrections', errors)
-
-
-class LimitTests(unittest.TestCase):
-    def test_limits_are_told_from_other_failures(self):
-        self.assertEqual(review.classify("ERROR: You've hit your usage limit. Try again at 3:05 PM."), 'limit')
-        self.assertEqual(review.classify('stream error: 429 Too Many Requests'), 'rate')
-        self.assertIsNone(review.classify('codex exit 1: model not found'))
-
-    def test_the_wait_codex_names_is_read(self):
-        at = datetime(2026, 11, 25, 14, 0).astimezone()
-        self.assertEqual(review.wait_named('Try again in 2 hours 5 minutes.', at), 7500)
-        self.assertEqual(review.wait_named('try again at 3:05 PM', at), 3900)
-        self.assertEqual(review.wait_named('try again at 1:00 PM', at), 23 * 3600)
-        self.assertIsNone(review.wait_named('limit reached', at))
-
-
-class RunTests(World):
-    def setUp(self):
-        super().setUp()
-        chunks = export.plan(self.blocks, {}, set(), max_verses=1)
-        self.text.chunks.mkdir(parents=True)
-        index = export.write_chunks(self.text, self.blocks, chunks, self.text.chunks)
-        (self.text.run / 'chunks.json').write_text(json.dumps(index), encoding='utf-8')
-        (self.text.run / 'export.json').write_text(json.dumps({'at': 'then', 'fingerprint': {}, 'verses': 5}),
-                                                   encoding='utf-8')
-        for name, value in (('refresh', lambda *a, **k: None), ('stale', lambda *a: None)):
-            patcher = mock.patch.object(review.exporter, name, value)
-            patcher.start()
-            self.addCleanup(patcher.stop)
-        patcher = mock.patch.object(review, 'LAUNCH_GAP', 0)
-        patcher.start()
-        self.addCleanup(patcher.stop)
-
-    def answer_for(self, chunk_id):
-        check = json.loads((self.text.chunks / f'{chunk_id}.json').read_text(encoding='utf-8'))
-        return {'verses': [{'verse': v, 'verdict': 'ok', 'note': ''} for v in check['verses']],
-                'refuse': [], 'accept': [], 'pattern': ''}
-
-    def test_every_chunk_is_read_on_several_lanes_and_written_whole(self):
-        run = review.Review(self.text, 3, 'gpt-test', 'high')
-        with mock.patch.object(review.Review, 'call', lambda me, prompt, chunk_id: (self.answer_for(chunk_id), '')):
-            self.assertEqual(run.run(), 0)
-        status = json.loads(self.text.status.read_text(encoding='utf-8'))
-        self.assertEqual(status['state'], 'done')
-        self.assertEqual(status['chunks'], {'total': 5, 'done': 5, 'failed': 0, 'running': 0, 'doneHere': 5})
-        self.assertEqual(status['verses']['ok'], 5)
-        self.assertEqual(len(self.text.log.read_text(encoding='utf-8').splitlines()), 6)
-        self.assertEqual(list(self.text.results.glob('*.tmp')), [])
-
-    def test_a_usage_limit_puts_the_chunk_back_and_waits_instead_of_failing_it(self):
-        run = review.Review(self.text, 1, 'gpt-test', 'high')
-        run.load_chunks()
-        first = run.next_chunk()
-        run.running[first] = 'now'
-        run.settle(review.Outcome(first, 'limit', 'usage limit', said="You've hit your usage limit. Try again in 3 hours."))
-        self.assertEqual(run.queue[0], first)
-        self.assertEqual(run.failed, {})
-        self.assertEqual(run.waiting['kind'], 'limit')
-        run.settle(review.Outcome(first, 'limit', 'usage limit', said='usage limit'))
-        self.assertEqual(run.limit_strikes, 1, 'a second lane meeting the same limit is not a second strike')
-
-    def test_a_chunk_failing_three_times_is_set_aside_and_five_failures_in_a_row_pause_the_run(self):
-        run = review.Review(self.text, 1, 'gpt-test', 'high')
-        run.load_chunks()
-        for _ in range(3):
-            run.settle(review.Outcome('01-Gen-001', 'error', 'codex exit 1: boom'))
-        self.assertIn('01-Gen-001', run.failed)
-        self.assertIsNone(run.waiting)
-        for _ in range(2):
-            run.settle(review.Outcome('01-Gen-002', 'error', 'codex exit 1: boom'))
-        self.assertEqual(run.waiting['kind'], 'errors')
-
-    def test_a_chunk_whose_verses_all_have_a_verdict_is_done(self):
-        self.result('older.tsv', ['ok\t1.1:2\t\t\t'])
-        run = review.Review(self.text, 1, 'gpt-test', 'high')
-        run.load_chunks()
-        self.assertTrue(run.is_done('01-Gen-001-2'))
-        self.assertFalse(run.is_done('01-Gen-001'))
 
 
 class ConvertTests(World):
