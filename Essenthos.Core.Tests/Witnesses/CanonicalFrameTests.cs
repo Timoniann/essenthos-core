@@ -620,3 +620,74 @@ public class ElizabethKingsFrameTests(VersificationFrames frames) : IClassFixtur
         ];
     }
 }
+
+/// <summary>
+/// The Elizabeth Bible numbers four passages as the Septuagint's Slavonic does and no scheme of the data reads it (PRB-2091):
+/// Joshua 5:16 is the Hebrew's 6:1 and its chapter 6 one verse behind, Ecclesiastes 7 starts at the Hebrew's 6:12, Haggai 2:1
+/// is only the Hebrew's 1:15, and Leviticus 14:56 holds the Hebrew's 14:56 and 14:57. Its readings place them, and only for an
+/// edition its Esther tells apart.
+/// </summary>
+[Trait(TestCategory.Name, TestCategory.Corpus)]
+public class ElizabethSlavonicFrameTests(VersificationFrames frames) : IClassFixture<VersificationFrames>
+{
+    private const int Leviticus = 3;
+    private const int Joshua = 6;
+    private const int Esther = 17;
+    private const int Ecclesiastes = 21;
+    private const int Haggai = 37;
+
+    [Theory]
+    [InlineData(Joshua, 5, 16, new[] { "6.6.1*" })]
+    [InlineData(Joshua, 6, 1, new[] { "6.6.2*" })]
+    [InlineData(Joshua, 6, 17, new[] { "6.6.18*" })]
+    [InlineData(Joshua, 6, 26, new[] { "6.6.27*" })]
+    [InlineData(Ecclesiastes, 6, 11, new[] { "21.6.11*" })]
+    [InlineData(Ecclesiastes, 7, 1, new[] { "21.6.12*", "21.6.11" })]
+    [InlineData(Ecclesiastes, 7, 2, new[] { "21.7.1*" })]
+    [InlineData(Ecclesiastes, 7, 28, new[] { "21.7.27*", "21.7.28" })]
+    [InlineData(Ecclesiastes, 7, 29, new[] { "21.7.29*", "21.7.28", "21.8.1" })]
+    [InlineData(Haggai, 2, 1, new[] { "37.1.15*" })]
+    [InlineData(Haggai, 2, 13, new[] { "37.2.12*" })]
+    [InlineData(Haggai, 2, 23, new[] { "37.2.22*", "37.2.23" })]
+    [InlineData(Leviticus, 14, 56, new[] { "3.14.57*", "3.14.56" })]
+    public void TheElizabethsSlavonicNumberingStandsAtTheVersesItHolds(int book, int chapter, int verse, string[] expected) =>
+        Placed([.. Elizabeth(), .. Esther8(pieces: 23)], book, chapter, verse).Should().Equal(expected);
+
+    /// <summary>An edition of the same shape that its Esther does not tell apart is placed by the data's schemes as before.</summary>
+    [Theory]
+    [InlineData(Joshua, 6, 17, new[] { "6.6.17*" })]
+    [InlineData(Haggai, 2, 1, new[] { "37.1.15*", "37.2.1" })]
+    public void AnotherEditionOfTheSameShapeKeepsTheDatasPlaces(int book, int chapter, int verse, string[] expected) =>
+        Placed([.. Elizabeth(), .. Esther8(pieces: 1)], book, chapter, verse).Should().Equal(expected);
+
+    private static IEnumerable<(int Book, int Chapter, int Verse, string Label)> Elizabeth() =>
+    [
+        .. Chapter(Leviticus, 14, 56), .. Chapter(Joshua, 5, 16), .. Chapter(Joshua, 6, 26), .. Chapter(Ecclesiastes, 6, 11),
+        .. Chapter(Ecclesiastes, 7, 29), .. Chapter(Ecclesiastes, 8, 17), .. Chapter(Haggai, 1, 14), .. Chapter(Haggai, 2, 23),
+        .. Chapter(Esther, 1, 22),
+    ];
+
+    /// <summary>Esther 8 with the king's letter printed as lettered pieces of 8:12, as the Elizabeth's corrections divide it.</summary>
+    private static IEnumerable<(int Book, int Chapter, int Verse, string Label)> Esther8(int pieces) =>
+    [
+        .. Chapter(Esther, 8, 17).Where(verse => verse.Verse != 12),
+        .. Enumerable.Range(0, pieces).Select(piece => (Esther, 8, 12, piece == 0 ? string.Empty : ((char)('a' + piece - 1)).ToString())),
+    ];
+
+    private static IEnumerable<(int Book, int Chapter, int Verse, string Label)> Chapter(int book, int chapter, int last) =>
+        Enumerable.Range(1, last).Select(verse => (book, chapter, verse, string.Empty));
+
+    private List<string> Placed(IReadOnlyList<(int Book, int Chapter, int Verse, string Label)> printed, int book, int chapter, int verse)
+    {
+        var verses = printed
+            .Select((one, index) => new Essenthos.Core.Loading.PlacedVerse(index + 1, one.Book, one.Chapter, one.Verse, one.Label, 60))
+            .ToList();
+        var id = verses.Single(v => v.Book == book && v.Chapter == chapter && v.Number == verse && v.Label.Length == 0).Id;
+        return
+        [
+            .. Essenthos.Core.Loading.CanonicalFrameLoader.Expected(frames.Rules, Versification.Septuagint, verses)
+                .Where(reference => reference.VerseId == id)
+                .Select(reference => $"{reference.Book}.{reference.Chapter}.{reference.Verse}{(reference.IsPrimary ? "*" : string.Empty)}"),
+        ];
+    }
+}

@@ -15,6 +15,10 @@
 # dream, at the standard's 11:2), so what is written down here is only which verse of which addition
 # each lettered verse prints.
 #
+# The Elizabeth Bible's Greek books are read here too where it numbers as the Slavonic does and no scheme the data
+# names for its tradition reads it: Leviticus 14:56, Joshua 5:16-6:26 (the data's Slavonic column, which schemes.tsv
+# does not read), Ecclesiastes 7 and Haggai 2 (PRB-2091).
+#
 # Columns, tab-separated:
 #   edition   the edition the rows describe
 #   source    the edition's verse, in the data's notation with the edition's letter after the verse
@@ -567,3 +571,13 @@ Elizabeth, Greek books	Est.10:3h	Est.F:8	Est.1:1.2=NotExist & Est.8:12.22=Exist
 Elizabeth, Greek books	Est.10:3i	Est.F:9	Est.1:1.2=NotExist & Est.8:12.22=Exist	
 Elizabeth, Greek books	Est.10:3k	Est.F:10	Est.1:1.2=NotExist & Est.8:12.22=Exist	
 Elizabeth, Greek books	Est.10:3l	Est.F:11	Est.1:1.2=NotExist & Est.8:12.22=Exist	
+Elizabeth, Greek books	Lev.14:56	Lev.14:57;Lev.14:56	Est.1:1.2=NotExist & Est.8:12.22=Exist	the Elizabeth Bible ends Leviticus 14 at 14:56, which holds the Hebrew's 14:56 («и струпа и знамения и блещащагося») and 14:57 («и поведати в оньже день нечисто ... сей закон прокажения»); the versification data's Slavonic column runs 14:55 and 14:56 together instead, against these words; read against the Synodal and Swete (PRB-2091)
+Elizabeth, Greek books	Jos.5:16	Jos.6:1	Est.1:1.2=NotExist & Est.8:12.22=Exist	the Elizabeth Bible numbers Joshua 5:16-6:27 as the versification data's Slavonic column does, which no scheme of schemes.tsv reads: its 5:16 is the Hebrew's 6:1 («Иерихон же заключен и огражден бысть»), its 6:1 the Hebrew's 6:2 («И рече Господь ко Иисусу: се Аз предаю тебе в руце Иерихон»), and its chapter 6 has 26 verses, the last («И бяше Господь со Иисусом») the Hebrew's 6:27; read against the Synodal (PRB-2091)
+Elizabeth, Greek books	Jos.6:1-26	Jos.6:2-27	Est.1:1.2=NotExist & Est.8:12.22=Exist	
+Elizabeth, Greek books	Ecc.7:1	Ecc.6:12;Ecc.6:11	Est.1:1.2=NotExist & Est.8:12.22=Exist	the Elizabeth Bible ends Ecclesiastes 6 at 11 as Swete does, its 7:1 («Что излишше человеку ...») holding the end of the Hebrew's 6:11 and all of 6:12, and its 7:2-27 are the Hebrew's 7:1-26 («Благо имя паче елеа блага» is its 7:2); it runs the Hebrew's 7:27-29 into two verses, 7:28 ending with the Hebrew's 7:28a («еже взыска душа моя и не обретох») and 7:29 carrying the opening question of the Hebrew's 8:1 («Кто уведе мудрость»), so the Latin rule Swete answers, which tests for a thirtieth verse, does not hold for it and the Hebrew's numbers stood; read against the Synodal and Swete (PRB-2091)
+Elizabeth, Greek books	Ecc.7:2-27	Ecc.7:1-26	Est.1:1.2=NotExist & Est.8:12.22=Exist	
+Elizabeth, Greek books	Ecc.7:28	Ecc.7:27;Ecc.7:28	Est.1:1.2=NotExist & Est.8:12.22=Exist	
+Elizabeth, Greek books	Ecc.7:29	Ecc.7:29;Ecc.7:28;Ecc.8:1	Est.1:1.2=NotExist & Est.8:12.22=Exist	
+Elizabeth, Greek books	Hag.2:1	Hag.1:15	Est.1:1.2=NotExist & Est.8:12.22=Exist	the Elizabeth Bible's Haggai 2:1 is only the Hebrew's 1:15, the date («В двадесять четвертый день месяца шестаго во второе лето при Дарии цари»), and its 2:n is the Hebrew's 2:n-1 (its 2:13 the holy meat in the skirt of a garment, the Hebrew's 2:12), its 2:23 holding the Hebrew's 2:22 and 2:23; Swete, of the same shape, runs 1:15 and 2:1 together in its 2:1 as the Greek2 rule describes; read against the Synodal and Swete (PRB-2091)
+Elizabeth, Greek books	Hag.2:2-22	Hag.2:1-21	Est.1:1.2=NotExist & Est.8:12.22=Exist	
+Elizabeth, Greek books	Hag.2:23	Hag.2:22;Hag.2:23	Est.1:1.2=NotExist & Est.8:12.22=Exist	
