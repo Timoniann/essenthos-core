@@ -250,6 +250,28 @@ public sealed class VerseSearchTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task ANearSpellingThatFindsNothingIsNotOffered()
+    {
+        var found = await Search(_ohienko, "воскресіння хліб");
+
+        found.Total.Should().Be(0);
+        found.Suggestion.Should().BeNull("no verse holds воскресення beside хліб either");
+        found.Terms.Should().OnlyContain(term => term.Instead == null);
+    }
+
+    [Fact]
+    public void AWordHoldingALetterTheTextScarcelyPrintsIsForeignToIt()
+    {
+        var letters = "пеньвр".ToDictionary(letter => letter, _ => VerseSearch.FewestHoldingALetter);
+        letters['ъ'] = VerseSearch.FewestHoldingALetter - 1;
+
+        VerseSearch.Foreign("півень", letters).Should().BeTrue("the text prints no і");
+        VerseSearch.Foreign("пенъ", letters).Should().BeTrue("a letter in a handful of spellings is a slip, not the text's");
+        VerseSearch.Foreign("пень", letters).Should().BeFalse();
+        VerseSearch.Foreign("п'ять", "п'ять".Where(char.IsLetter).ToDictionary(letter => letter, _ => 10)).Should().BeFalse();
+    }
+
+    [Fact]
     public async Task AWordPrintedOftenEnoughIsNotSecondGuessed() =>
         (await Search(_ohienko, "воскресення")).Suggestion.Should().BeNull();
 

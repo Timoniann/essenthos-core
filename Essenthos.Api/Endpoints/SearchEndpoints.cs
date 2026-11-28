@@ -45,6 +45,24 @@ internal static class SearchEndpoints
     /// </summary>
     private static readonly HashSet<string> Unspaced = new(["zho"], StringComparer.Ordinal);
 
+    /// <summary>Whether the language is printed without spaces between words (<see cref="Unspaced"/>).</summary>
+    internal static bool IsUnspaced(string language) => Unspaced.Contains(language);
+
+    /// <summary>The verses of a text printed without spaces whose line holds every term, within the scope.</summary>
+    internal static IQueryable<int> UnspacedVerses(
+        AppDbContext db, int textId, string language, IReadOnlyList<string> terms, SearchScope scope)
+    {
+        IQueryable<int>? verses = null;
+        foreach (var term in terms)
+        {
+            var words = Within(db.Words.Where(w => w.TextId == textId && w.NormalisedText != null), scope);
+            var these = VersesPrinting(words, WordFolding.Fold(term, language));
+            verses = verses is null ? these : verses.Intersect(these);
+        }
+
+        return verses ?? db.Verses.Where(_ => false).Select(v => v.Id);
+    }
+
     /// <summary>What stands in the line for a mark of punctuation, which no typed term holds.</summary>
     private const char PunctuationBreak = '\n';
 
@@ -141,10 +159,11 @@ internal static class SearchEndpoints
 
             if (!Unspaced.Contains(language))
             {
-                var paradigm = language is "rus" or "ukr" ? await forms.Of(text.Id, cancellationToken) : null;
+                var spellings = await forms.Of(text.Id, cancellationToken);
                 return Results.Ok(await VerseSearch.Search(
                     db, text.Id, text.Slug, language, TypedQuery.Parse(q), scope, widening,
-                    Math.Max(0, skip ?? 0), Math.Clamp(take ?? 20, 1, MostPerPage), cancellationToken, paradigm));
+                    Math.Max(0, skip ?? 0), Math.Clamp(take ?? 20, 1, MostPerPage), cancellationToken,
+                    language is "rus" or "ukr" ? spellings : null, spellings.Letters));
             }
 
             // Every term narrows the set of verses. Each is resolved on its own so that the
@@ -272,6 +291,62 @@ internal static class SearchEndpoints
                 ],
                 SearchTerms.Matching(matched),
                 [.. matched.Select(term => new SearchTermResponse(term.Text, SearchTerms.Name(term.Matching)))]));
+        }).RequireRateLimiting(RateLimits.Expensive);
+
+        // The texts other than corpus that find the query, for a page that found nothing in corpus. Its
+        // own request, so that a search answering nothing is answered at once, and so that Go To, which
+        // searches on every pause in typing, never pays for it.
+        routes.MapGet("/search/elsewhere", async (
+            [FromQuery] string? q,
+            [FromQuery] string? corpus,
+            [FromQuery] string? book,
+            [FromQuery] string? fromBook,
+            [FromQuery] string? toBook,
+            [FromQuery] string? testament,
+            [FromQuery] string? match,
+            [FromQuery] string? language,
+            AppDbContext db,
+            ICanonIndex index,
+            WordForms forms,
+            IServiceScopeFactory scopes,
+            CancellationToken cancellationToken) =>
+        {
+            if (string.IsNullOrWhiteSpace(q))
+            {
+                return Results.BadRequest(new ProblemResponse(SearchTerms.FormatHint()));
+            }
+
+            var (scope, hint) = SearchScope.Resolve(book, fromBook, toBook, testament);
+            if (scope is null)
+            {
+                return ApiResults.NotFound(hint!);
+            }
+
+            var (widening, widenHint) = SearchScope.ResolveWidening(match);
+            if (widenHint is not null)
+            {
+                return Results.BadRequest(new ProblemResponse(widenHint));
+            }
+
+            var except = corpus is { Length: > 0 } ? await index.Text(corpus, cancellationToken) : null;
+            var entries = (await index.Texts(cancellationToken)).Where(entry => entry.Id != except?.Id)
+                .Where(entry => scope.Books is not { Count: > 0 } named || named.Any(entry.Covers))
+                .Select(entry => entry.Id)
+                .ToHashSet();
+            var texts = (await db.Texts.Select(t => new { t.Id, t.Slug, t.Language }).ToListAsync(cancellationToken))
+                .Where(t => entries.Contains(t.Id))
+                .Select(t => (t.Id, t.Slug, t.Language))
+                .ToList();
+
+            var typed = TypedQuery.Parse(q);
+            // Part of a word is refused under three letters, as the search refuses it.
+            if (widening == SearchWidening.PartOfAWord && typed.Any(term => term.Text.Length < SearchTerms.ShortestPart))
+            {
+                return Results.Ok(new SearchElsewhereResponse([]));
+            }
+
+            return Results.Ok(new SearchElsewhereResponse(await SearchElsewhere.Find(
+                db, scopes, forms, texts, typed, scope, widening, language, cancellationToken)));
         }).RequireRateLimiting(RateLimits.Expensive);
     }
 

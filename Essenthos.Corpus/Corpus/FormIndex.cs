@@ -23,6 +23,11 @@ internal sealed class FormIndex
     {
         Language = language;
         var forms = spellings.ToList();
+        Letters = forms
+            .SelectMany(form => form.Text.Distinct())
+            .Where(char.IsLetter)
+            .GroupBy(letter => letter)
+            .ToDictionary(group => group.Key, group => group.Count());
         if (language is "rus" or "ru" or "ukr" or "uk")
         {
             Stems = true;
@@ -49,6 +54,12 @@ internal sealed class FormIndex
 
     /// <summary>Whether this text's forms are gathered by a stem at all, or matched as spelled.</summary>
     public bool Stems { get; }
+
+    /// <summary>
+    /// Every letter the text prints, with how many of its spellings hold it: the Synodal prints no
+    /// <em>і</em>, the King James no <em>ä</em>, so a word holding one is no word of theirs.
+    /// </summary>
+    public IReadOnlyDictionary<char, int> Letters { get; }
 
     /// <summary>
     /// The forms of the word a reader typed, commonest first: every spelling sharing its stem, or

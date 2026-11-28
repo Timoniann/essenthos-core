@@ -158,7 +158,9 @@ internal sealed record NearSpelling(string Term, string Instead);
 /// or more, the verses holding most of them are offered instead, each marked as only like the query.
 /// Nothing is matched loosely without saying so: a word the text does not print, or prints rarely
 /// beside a near spelling it prints often, is answered with that spelling as a suggestion, and the
-/// verses are what was typed.
+/// verses are what was typed. A suggestion is made only where it finds more verses than the query
+/// did, and never for a word holding a letter the text does not print: «півень» is a Ukrainian word,
+/// and the Synodal's «пень» is no misspelling of it.
 /// </para>
 /// </summary>
 internal static class VerseSearch
@@ -185,6 +187,12 @@ internal static class VerseSearch
     /// <summary>The trigram neighbours of a word read before their distances are measured.</summary>
     private const int Neighbours = 30;
 
+    /// <summary>
+    /// The fewest of a text's spellings a letter must stand in to be a letter of the text: the Kulish
+    /// prints <em>ъ</em> in five, as a slip, and the Synodal <em>і</em> in none.
+    /// </summary>
+    internal const int FewestHoldingALetter = 10;
+
     public static async Task<SearchResultsResponse> Search(
         AppDbContext db,
         int textId,
@@ -196,7 +204,8 @@ internal static class VerseSearch
         int skip,
         int take,
         CancellationToken cancellationToken,
-        FormIndex? paradigm = null)
+        FormIndex? paradigm = null,
+        IReadOnlyDictionary<char, int>? letters = null)
     {
         if (typed.Count == 0)
         {
@@ -230,7 +239,18 @@ internal static class VerseSearch
             partial = total > 0;
         }
 
-        var near = counted ? await NearSpellings(connection, textId, terms, cancellationToken) : [];
+        var near = counted ? await NearSpellings(connection, textId, terms, cancellationToken, letters) : [];
+        if (near.Count > 0)
+        {
+            var instead = await Instead(db, connection, textId, language, terms, near, widening, paradigm, cancellationToken);
+            var (better, _) = await Find(
+                connection, textId, instead, scope, instead.Count(term => !term.Joint), 0, 1, cancellationToken);
+            if (better == 0 || (!partial && better <= total))
+            {
+                near = [];
+            }
+        }
+
         var verses = await Verses(db, page.Select(hit => hit.Verse).ToList(), cancellationToken);
         var marked = terms.Where(term => term.Forms.Count > 0).ToList();
 
@@ -268,6 +288,70 @@ internal static class VerseSearch
             Partial = partial,
             Suggestion = near.Count > 0 ? Rewritten(typed, near) : null,
         };
+    }
+
+    /// <summary>
+    /// How many verses of the text hold every required word of the query, as <see cref="Search"/> finds
+    /// them, without reading the verses: what another text would answer the same query.
+    /// </summary>
+    public static async Task<int> Count(
+        AppDbContext db,
+        int textId,
+        string language,
+        IReadOnlyList<TypedTerm> typed,
+        SearchScope scope,
+        SearchWidening widening,
+        CancellationToken cancellationToken,
+        FormIndex? paradigm = null)
+    {
+        if (typed.Count == 0)
+        {
+            return 0;
+        }
+
+        await db.Database.OpenConnectionAsync(cancellationToken);
+        var connection = (NpgsqlConnection)db.Database.GetDbConnection();
+        var counted = await Scalar<bool>(
+            connection, "SELECT EXISTS (SELECT 1 FROM text_form WHERE text_id = @text)", cancellationToken, ("text", textId));
+        var terms = new List<ResolvedTerm>(typed.Count);
+        foreach (var term in typed)
+        {
+            terms.Add(await Resolve(db, connection, textId, language, term, widening, counted, paradigm, cancellationToken));
+        }
+
+        if (terms.All(term => term.Joint))
+        {
+            terms = [.. terms.Select(term => term with { Joint = false })];
+        }
+
+        var (total, _) = await Find(
+            connection, textId, terms, scope, terms.Count(term => !term.Joint), 0, 1, cancellationToken);
+        return total;
+    }
+
+    /// <summary>The query's terms with each near spelling resolved in place of the word it stands for.</summary>
+    private static async Task<List<ResolvedTerm>> Instead(
+        AppDbContext db,
+        NpgsqlConnection connection,
+        int textId,
+        string language,
+        IReadOnlyList<ResolvedTerm> terms,
+        IReadOnlyList<NearSpelling> near,
+        SearchWidening widening,
+        FormIndex? paradigm,
+        CancellationToken cancellationToken)
+    {
+        var instead = new List<ResolvedTerm>(terms.Count);
+        foreach (var term in terms)
+        {
+            instead.Add(near.FirstOrDefault(n => n.Term == term.Typed.Text) is { } spelling
+                ? await Resolve(
+                    db, connection, textId, language, term.Typed with { Text = spelling.Instead }, widening, true, paradigm,
+                    cancellationToken)
+                : term);
+        }
+
+        return instead;
     }
 
     /// <summary>The words one typed term matches in the text, and how.</summary>
@@ -692,18 +776,22 @@ internal static class VerseSearch
     /// For each word typed outside quotation marks that the text prints rarely or not at all, a spelling it
     /// prints within one or two letters of it — not merely another ending, and only in its vowels where
     /// what was typed is printed at all — with another stem, printed at least
-    /// <see cref="NearOutweighs"/> times as often, or at all where what was typed is not printed.
+    /// <see cref="NearOutweighs"/> times as often, or at all where what was typed is not printed. A word
+    /// the text does not print that holds a letter the text does not print (<paramref name="letters"/>) is
+    /// a word of another language, and has no near spelling here.
     /// </summary>
     internal static async Task<List<NearSpelling>> NearSpellings(
         NpgsqlConnection connection,
         int textId,
         IReadOnlyList<ResolvedTerm> terms,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        IReadOnlyDictionary<char, int>? letters = null)
     {
         var near = new List<NearSpelling>();
         foreach (var term in terms.Where(t => !t.Joint && t.Typed.Phrase is null && t.Column == Normalised))
         {
-            if (term.Folded.Length < SearchTerms.ShortestPart || near.Any(n => n.Term == term.Typed.Text))
+            if (term.Folded.Length < SearchTerms.ShortestPart || near.Any(n => n.Term == term.Typed.Text)
+                || (term.Count == 0 && letters is not null && Foreign(term.Folded, letters)))
             {
                 continue;
             }
@@ -773,6 +861,10 @@ internal static class VerseSearch
 
         return near;
     }
+
+    /// <summary>Whether a word holds a letter the text does not print, or prints in too few of its spellings to be its own.</summary>
+    internal static bool Foreign(string folded, IReadOnlyDictionary<char, int> letters) =>
+        folded.Any(letter => char.IsLetter(letter) && letters.GetValueOrDefault(letter) < FewestHoldingALetter);
 
     /// <summary>The query again with each near spelling in place of the word it stands for, quotation marks kept.</summary>
     internal static string Rewritten(IReadOnlyList<TypedTerm> typed, IReadOnlyList<NearSpelling> near)
