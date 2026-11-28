@@ -6,6 +6,9 @@
     "description": "Lea la Biblia junto al texto hebreo y griego del que se tradujo, palabra por palabra, con el Diccionario Strong, una enciclopedia de personas y lugares, una cronología y un mapa.",
     "about": {
       "heading": "Qué es Essenthos",
+      "statement": "Essenthos es un proyecto gratuito para estudiar la Biblia.",
+      "statementMore": "Las traducciones están junto a los originales, y sus palabras llevan al texto hebreo y griego.",
+      "moreHeading": "Más sobre Essenthos",
       "intro": "Essenthos es un proyecto gratuito y sin fines comerciales para estudiar e investigar la Biblia. Pone las traducciones junto a los textos hebreos y griegos de los que se hicieron, enlaza sus palabras y describe las personas, los lugares y las cosas que nombra el texto.",
       "groups": {
         "read": {
