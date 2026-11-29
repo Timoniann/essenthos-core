@@ -6547,6 +6547,86 @@ namespace Essenthos.Core.Migrations
                     b.ToTable("verse", (string)null);
                 });
 
+            modelBuilder.Entity("Essenthos.Core.Database.Entities.VerseDate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CanonicalBook")
+                        .HasColumnType("integer")
+                        .HasColumnName("canonical_book");
+
+                    b.Property<int>("CanonicalChapter")
+                        .HasColumnType("integer")
+                        .HasColumnName("canonical_chapter");
+
+                    b.Property<int>("CanonicalVerse")
+                        .HasColumnType("integer")
+                        .HasColumnName("canonical_verse");
+
+                    b.Property<string>("CountedFrom")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("counted_from");
+
+                    b.Property<int?>("EndVerse")
+                        .HasColumnType("integer")
+                        .HasColumnName("end_verse");
+
+                    b.Property<int?>("EventId")
+                        .HasColumnType("integer")
+                        .HasColumnName("event_id");
+
+                    b.Property<int?>("RulerEntityId")
+                        .HasColumnType("integer")
+                        .HasColumnName("ruler_entity_id");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("source");
+
+                    b.Property<string>("Stands")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("stands");
+
+                    b.Property<int?>("Year")
+                        .HasColumnType("integer")
+                        .HasColumnName("year");
+
+                    b.HasKey("Id")
+                        .HasName("pk_verse_date");
+
+                    b.HasIndex("EventId")
+                        .HasDatabaseName("ix_verse_date_event_id");
+
+                    b.HasIndex("RulerEntityId")
+                        .HasDatabaseName("ix_verse_date_ruler_entity_id");
+
+                    b.HasIndex("CanonicalBook", "CanonicalChapter")
+                        .HasDatabaseName("ix_verse_date_canonical_book_canonical_chapter");
+
+                    b.ToTable("verse_date", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_verse_date_counted_from", "counted_from IN ('reign', 'accession', 'captivity', 'death', 'days', 'event', 'after')");
+
+                            t.HasCheckConstraint("ck_verse_date_end_verse", "end_verse IS NULL OR end_verse > canonical_verse");
+
+                            t.HasCheckConstraint("ck_verse_date_source_not_empty", "length(btrim(source)) > 0");
+
+                            t.HasCheckConstraint("ck_verse_date_stands", "stands IN ('date', 'from', 'until')");
+
+                            t.HasCheckConstraint("ck_verse_date_whose", "ruler_entity_id IS NOT NULL OR event_id IS NOT NULL");
+
+                            t.HasCheckConstraint("ck_verse_date_year", "year IS NULL OR year >= 1");
+                        });
+                });
+
             modelBuilder.Entity("Essenthos.Core.Database.Entities.VerseLink", b =>
                 {
                     b.Property<int>("Id")
@@ -8780,6 +8860,25 @@ namespace Essenthos.Core.Migrations
                     b.Navigation("Chapter");
 
                     b.Navigation("Text");
+                });
+
+            modelBuilder.Entity("Essenthos.Core.Database.Entities.VerseDate", b =>
+                {
+                    b.HasOne("Essenthos.Core.Database.Entities.Event", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_verse_date_event_event_id");
+
+                    b.HasOne("Essenthos.Core.Database.Entities.Entity", "Ruler")
+                        .WithMany()
+                        .HasForeignKey("RulerEntityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_verse_date_entity_ruler_entity_id");
+
+                    b.Navigation("Event");
+
+                    b.Navigation("Ruler");
                 });
 
             modelBuilder.Entity("Essenthos.Core.Database.Entities.VerseLink", b =>

@@ -57,6 +57,22 @@ internal static partial class RecordFiles
             ORDER BY s.slug, s.ref, s.ruler, s.year, s.end_verse, s.kind, s.realm, s.position, s.event, s.by
             """,
             []),
+        new("records/facts/verse-dates", ProductKind.Hand,
+            "ref:ref end_verse:int? ruler? year:int? counted_from event? stands by",
+            $"""
+            SELECT {Ref("x")}, x.end_verse, e.slug, x.year, x.counted_from, v.slug, x.stands, x.source
+            FROM verse_date x LEFT JOIN entity e ON e.id = x.ruler_entity_id LEFT JOIN event v ON v.id = x.event_id ORDER BY 1, 3, 4, 5, 6
+            """,
+            """
+            INSERT INTO verse_date (canonical_book, canonical_chapter, canonical_verse, end_verse, ruler_entity_id, year, counted_from, event_id, stands, source)
+            SELECT s.ref[1], s.ref[2], s.ref[3], s.end_verse, e.id, s.year, s.counted_from, v.id, s.stands, s.by
+            FROM s LEFT JOIN entity e ON e.slug = s.ruler LEFT JOIN event v ON v.slug = s.event
+            WHERE (s.ruler IS NULL OR e.id IS NOT NULL) AND (s.event IS NULL OR v.id IS NOT NULL)
+            ORDER BY s.ref, s.end_verse, s.ruler, s.year, s.counted_from, s.event, s.stands, s.by
+            """,
+            ["verse_date"],
+            About: "The verses that date themselves by a ruler's year or an event, as they say it; the years are worked out in " +
+                   "each reckoning when they are served."),
         new("records/facts/prophet-fields", ProductKind.Hand,
             "prophet realm kind position:int place? ref:ref end_verse:int? by",
             $"""
