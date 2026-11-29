@@ -70,7 +70,9 @@
 # its own and joins the flood and the grass; Isaiah 3 lists the ornaments in fewer verses and divides
 # the last; Esther 1 and Revelation 20 divide a verse where the English does not. Sng.1:16*2<Sng.1:15
 # is its last verse of Song of Songs 1, 'the rafters of fir', printed apart from 'the beams of our house
-# are cedar', which no other edition here does.
+# are cedar', which no other edition here does. Its Hosea 11 opens with the last words of the Hebrew's
+# 10:15, 'at dawn the king of Israel shall perish', as the Greek and the Latin divide the verse too;
+# Hos.10:15<Hos.11:1 is that 11:1, longer than the verse before it as the Hebrew's is not.
 #
 # Ohienko's Bible, as bible4u publishes it, is renumbered to the English everywhere but Psalm 65, where
 # it keeps its own edition's numbering: the title is verse 1, printed with the opening words of Psalm
@@ -89,6 +91,18 @@
 # Greek numbers it as the Hebrew, and like the Greek it has no verse 6. The data measures that very
 # verse to tell its schemes apart, so none of them answers and the edition fell back to the Greek
 # scheme, a chapter's worth of verses six places out.
+#
+# The Elberfelder of 1905, as eBible publishes it, numbers the New Testament to the English count, but
+# a hundred-odd of its verse numbers stand where the German sentence breaks rather than where the
+# Greek's verse begins. A speech's opening words stay with the verse before: Matthew 4:3 ends 'Er
+# aber antwortete und sprach:', with which the Greek and the English 4:4 begin, and the 'und sprach' of
+# Matthew 23:1 is the Greek's 23:2 λέγων. Elsewhere a verse opens with the last clause of the Greek's
+# verse before (Luke 9:44, Acts 8:19, 1 Timothy 5:12). Each such verse stands at both verses; read verse
+# against verse against Nestle 1904 and the King James. Where the King James divides as the Elberfelder
+# does and only Nestle divides elsewhere (Acts 3:19, 1 John 2:13), the verse is left where it stands:
+# that is Nestle's division, not this edition's. 1Ti.5:11<1Ti.5:12 is its 1 Timothy 5:11, whose 'so
+# wollen sie heiraten' stands in 5:12, and Luk.1:46*2<Luk.1:47 the Magnificat's first line printed in
+# 1:47; no other edition here answers both.
 passage	scheme	tradition	joins	source	standard	tests	why
 Jer.30:17-21	Brenton	septuagint	Jer.49:1	Jer.30:17-21	Jer.49:1-5	Jer.30:33=Last & Jer.25:20=Last	Brenton's Jeremiah 30 runs Edom (30:1-16), Ammon (30:17-21), Kedar (30:23-28) and Damascus (30:29-33), and ends Elam at 25:20 with the date the Hebrew puts first
 Jer.30:17-21	Brenton	septuagint	Jer.49:1	Jer.30:1-16	Jer.49:7-22	Jer.30:33=Last & Jer.25:20=Last	
@@ -225,6 +239,7 @@ Isa.3:19	Synodal1876	english	-	Isa.3:20-24	Isa.3:21-25	Sng.1:16*2<Sng.1:15 & Isa
 Isa.3:19	Synodal1876	english	-	Isa.3:25-26	Isa.3:26	Sng.1:16*2<Sng.1:15 & Isa.3:20*2<Isa.3:19	
 Rev.20:7	Synodal1876	english	-	Rev.20:7	Rev.20:7-8	Sng.1:16*2<Sng.1:15 & Rev.20:8*2<Rev.20:7	the Synodal's Revelation 20 divides a verse where the English does not
 Rev.20:7	Synodal1876	english	-	Rev.20:8-9	Rev.20:9	Sng.1:16*2<Sng.1:15 & Rev.20:8*2<Rev.20:7	
+Hos.11:1	Synodal1876	english	-	Hos.11:1	Hos.10:15-11:1	Sng.1:16*2<Sng.1:15 & Hos.10:15<Hos.11:1	the Synodal's Hosea 11:1 opens with 'на заре погибнет царь Израилев', the Hebrew's 10:15b, and its 10:15 ends at 'за крайнее нечестие ваше'
 Psa.65:1	Ohienko1962	english	Psa.65:1	Psa.65:1	Psa.65:Title	Psa.65:12*2<Psa.65:13	Ohienko keeps his edition's own numbering in Psalm 65: the title is verse 1, printed with the opening words of Psalm 66 as Ukrainian Wikisource's transcription of the same edition prints them too, and the psalm runs one verse behind the English until its last verse holds the English 65:12 and 65:13
 Psa.65:1	Ohienko1962	english	Psa.65:1	Psa.65:2-12	Psa.65:1-11	Psa.65:12*2<Psa.65:13	
 Psa.65:1	Ohienko1962	english	Psa.65:1	Psa.65:13	Psa.65:12-13	Psa.65:12*2<Psa.65:13	
@@ -240,3 +255,118 @@ Ecc.12:1-2	Segond1910	original	-	Ecc.12:3-16	Ecc.12:1-14	Ecc.11:8=Last & Ecc.12:
 Neh.3:32	BrentonEnglish	septuagint	Neh.4:1	Neh.3:32	Neh.3:32	Neh.3:32=Last & Neh.4:23=Last & Neh.4:6=NotExist	Brenton's English numbers Nehemiah 4 as the English Bibles do where his Greek numbers it as the Hebrew, and like the Greek it has no verse 6, the verse the data measures to tell its schemes apart
 Neh.3:32	BrentonEnglish	septuagint	Neh.4:1	Neh.4:1-5	Neh.4:1-5	Neh.3:32=Last & Neh.4:23=Last & Neh.4:6=NotExist	
 Neh.3:32	BrentonEnglish	septuagint	Neh.4:1	Neh.4:7-23	Neh.4:7-23	Neh.3:32=Last & Neh.4:23=Last & Neh.4:6=NotExist	
+Mat.2:1	Elberfelder1905	english	-	Mat.2:1	Mat.2:1-2	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	the Elberfelder's verse holds the opening words of the Greek's next verse, or its verse opens with the last words of the Greek's verse before, where the King James divides as the Greek does: Matt 4:3 ends 'Er aber antwortete und sprach', Acts 8:19 opens 'bot er ihnen Geld an'
+Mat.2:1	Elberfelder1905	english	-	Mat.2:19	Mat.2:19-20	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.3:1	Mat.3:1-2	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.4:3	Mat.4:3-4	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.4:8	Mat.4:8-9	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.6:9	Mat.6:9-10	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.8:5	Mat.8:5-6	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.11:16	Mat.11:16-17	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.14:1	Mat.14:1-2	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.14:31	Mat.14:30-31	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.15:5	Mat.15:5-6	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.18:2	Mat.18:2-3	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.19:4	Mat.19:4-5	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.20:11	Mat.20:11-12	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.21:2	Mat.21:1-2	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.22:16	Mat.22:16-17	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.22:41	Mat.22:41-42	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.23:1	Mat.23:1-2	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.23:29	Mat.23:29-30	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.25:14	Mat.25:14-15	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.26:14	Mat.26:14-15	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.26:23	Mat.26:22-23	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.26:67	Mat.26:66-67	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.27:3	Mat.27:3-4	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.27:39	Mat.27:39-40	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mat.27:62	Mat.27:62-63	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.1:14	Mrk.1:14-15	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.1:43	Mrk.1:43-44	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.7:22	Mrk.7:21-22	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.9:27	Mrk.9:26-27	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.10:10	Mrk.10:10-11	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.10:37	Mrk.10:36-37	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.11:1	Mrk.11:1-2	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.11:12	Mrk.11:12-13	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.11:28	Mrk.11:27-28	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.13:7	Mrk.13:6-7	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.14:1	Mrk.14:1-2	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Mrk.14:69	Mrk.14:69-70	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Luk.1:47	Luk.1:46-47	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Luk.4:1	Luk.4:1-2	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Luk.8:2	Luk.8:1-2	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Luk.9:44	Luk.9:43-44	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Luk.10:8	Luk.10:8-9	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Luk.19:29	Luk.19:29-30	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Luk.20:27	Luk.20:27-28	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Luk.23:37	Luk.23:36-37	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Luk.24:6	Luk.24:6-7	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.1:10	Act.1:10-11	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.2:10	Act.2:10-11	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.2:38	Act.2:37-38	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.4:15	Act.4:15-16	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.5:22	Act.5:22-23	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.5:27	Act.5:27-28	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.7:10	Act.7:9-10	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.8:19	Act.8:18-19	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.10:47	Act.10:46-47	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.11:25	Act.11:25-26	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.14:9	Act.14:9-10	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.14:14	Act.14:14-15	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.15:19	Act.15:19-20	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.18:12	Act.18:12-13	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.21:27	Act.21:27-28	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.21:37	Act.21:36-37	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.22:3	Act.22:2-3	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.22:17	Act.22:17-18	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.24:3	Act.24:2-3	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.27:9	Act.27:9-10	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.27:23	Act.27:23-24	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Act.28:25	Act.28:25-26	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rom.2:18	Rom.2:17-18	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rom.3:9	Rom.3:9-10	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rom.3:23	Rom.3:22-23	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rom.3:30	Rom.3:29-30	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rom.4:16	Rom.4:16-17	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rom.8:16	Rom.8:15-16	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rom.8:21	Rom.8:20-21	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rom.9:31	Rom.9:31-32	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rom.11:7	Rom.11:7-8	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rom.15:23	Rom.15:23-24	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	1Co.2:8	1Co.2:8-9	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	1Co.3:2	1Co.3:2-3	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	1Co.3:23	1Co.3:22-23	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	1Co.10:5	1Co.10:4-5	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	1Co.11:24	1Co.11:23-24	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	1Co.12:31	1Co.12:30-31	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	1Co.13:6	1Co.13:6-7	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	2Co.2:7	2Co.2:6-7	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	2Co.8:14	2Co.8:14-15	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Gal.2:15	Gal.2:15-16	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Gal.5:22	Gal.5:22-23	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Eph.3:10	Eph.3:10-11	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Eph.6:1	Eph.6:1-2	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Php.3:14	Php.3:13-14	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Col.2:12	Col.2:11-12	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Col.3:9	Col.3:9-10	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	1Ti.5:12	1Ti.5:11-12	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Heb.1:1	Heb.1:1-2	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Heb.1:7	Heb.1:7-8	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Heb.2:3	Heb.2:3-4	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Heb.2:11	Heb.2:11-12	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Heb.5:8	Heb.5:8-9	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Heb.9:19	Heb.9:19-20	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Heb.9:27	Heb.9:27-28	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Heb.11:33	Heb.11:32-33	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	2Pe.3:3	2Pe.3:3-4	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Jud.1:24	Jud.1:24-25	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rev.1:10	Rev.1:10-11	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rev.7:2	Rev.7:2-3	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rev.7:11	Rev.7:11-12	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rev.10:5	Rev.10:5-6	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rev.11:16	Rev.11:16-17	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rev.13:17	Rev.13:17-18	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rev.18:16	Rev.18:16-17	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rev.18:17	Rev.18:17-18	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	
+Mat.2:1	Elberfelder1905	english	-	Rev.22:10	Rev.22:9-10	1Ti.5:11<1Ti.5:12 & Luk.1:46*2<Luk.1:47	

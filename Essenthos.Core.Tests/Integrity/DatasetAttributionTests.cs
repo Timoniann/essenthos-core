@@ -189,6 +189,7 @@ public sealed class DatasetAttributionTests
         ["Ohienko1962"] = "Ohienko",
         ["Segond1910"] = "Segond",
         ["BrentonEnglish"] = "Brenton's English",
+        ["Elberfelder1905"] = "Elberfelder",
     };
 
     [Fact]

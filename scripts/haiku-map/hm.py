@@ -882,8 +882,13 @@ def short(gloss):
 def hebrew_block(v, lexicon, grammar):
     if LANG == 'grc':
         return grc_hebrew_block(v, lexicon)
-    lines = []
+    lines, verse = [], None
+    # a translation verse the frame puts at two original verses (respan.py) shows where the second begins
+    many = len({h.get('v') for h in v['heb']}) > 1
     for h in v['heb']:
+        if many and h.get('v') != verse:
+            verse = h['v']
+            lines.append(f'({"Nestle" if NT else "BHSA"} {verse.split(".", 1)[1]})')
         if h['el']:
             article = FOREIGN.get(LANG, {}).get('article')
             lines.append(f'{h["p"]} [article] — the' if LANG == 'en' else

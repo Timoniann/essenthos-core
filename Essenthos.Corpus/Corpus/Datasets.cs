@@ -1016,11 +1016,13 @@ public static class Datasets
                 "The Reina-Valera of 1909 as eBible publishes it: the Spanish division inside the English "
                 + "verse count, with the empty verses that leaves. Added.",
                 "Kulish's Bible of 1903, which divides some forty chapters in its own way. Added.",
-                "The Synodal as bible4u publishes it: Song of Songs 1, Psalm 90, Isaiah 3, Esther 1 and "
-                + "Revelation 20. Added.",
+                "The Synodal as bible4u publishes it: Song of Songs 1, Psalm 90, Isaiah 3, Esther 1, "
+                + "Revelation 20 and Hosea 11:1. Added.",
                 "Ohienko's Psalm 65 as bible4u publishes it, numbered from the title. Added.",
                 "The Segond of 1910 at the end of Job and in Ecclesiastes 11-12. Added.",
                 "Brenton's English Nehemiah 4, numbered as the English Bibles number it. Added.",
+                "The Elberfelder of 1905 as eBible publishes it: 115 New Testament verses whose number stands "
+                + "where the German sentence breaks, not where the Greek verse begins. Added.",
             ]),
 
         // The second answer to what the Hebrew of a verse says, beside the Open Hebrew Bible's, and the
