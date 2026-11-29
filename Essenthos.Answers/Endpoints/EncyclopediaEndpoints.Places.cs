@@ -345,7 +345,7 @@ internal static partial class EncyclopediaEndpoints
         var english = EntityNames.Local(words) is null;
         var rendered = english
             ? null
-            : await TextTranslations.Of(db, said.SelectMany(e => new[] { e.Line, e.Today }), words, cancellationToken);
+            : await TextTranslations.Of(db, said.Select(e => e.Today), words, cancellationToken);
         var written = english
             ? []
             : await EntityDistinguishers.Of(db, [.. said.Select(e => e.Id)], words, cancellationToken);
@@ -356,9 +356,7 @@ internal static partial class EncyclopediaEndpoints
             var clause = lines.GetValueOrDefault(entity.Slug) is { } line ? FirstClause(line) : null;
             var sourced = rendered is null
                 ? entity.Line ?? entity.Today
-                : written.GetValueOrDefault(entity.Id)
-                  ?? TextTranslations.In(rendered, entity.Line)
-                  ?? TextTranslations.In(rendered, entity.Today);
+                : written.GetValueOrDefault(entity.Id) ?? TextTranslations.In(rendered, entity.Today);
             if ((clause ?? sourced) is { Length: > 0 } text)
             {
                 told[entity.Slug] = text;

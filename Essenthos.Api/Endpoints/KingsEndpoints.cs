@@ -340,7 +340,7 @@ internal static class KingsEndpoints
         }
 
         var ids = bare.Select(p => p.Id).ToList();
-        var rendered = await EntityDistinguishers.Of(db, ids, words, cancellationToken);
+        var rendered = await EntityDistinguishers.Own(db, ids, words, cancellationToken);
         var english = EntityNames.Local(words) is null
             ? await db.EntityDistinguishers
                 .Where(d => ids.Contains(d.EntityId) && d.English == d.Entity!.Distinguisher)

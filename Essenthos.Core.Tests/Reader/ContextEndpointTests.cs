@@ -357,7 +357,7 @@ public sealed class ContextEndpointTests : IDisposable
 
     /// <summary>
     /// A record's English line is our own where it has been rendered from the English it still holds:
-    /// the reader's card on an English page shows it then, and a dataset's line, never rendered, and a
+    /// the reader's card on an English page shows it then, and a dataset's line, never rendered as ours, and a
     /// line changed since its rendering are not counted ours (PRB-1708).
     /// </summary>
     [Fact]
@@ -378,6 +378,48 @@ public sealed class ContextEndpointTests : IDisposable
         (await EntityDistinguishers.IsOwn(_db, ours.Id, default)).Should().BeTrue();
         (await EntityDistinguishers.IsOwn(_db, dataset.Id, default)).Should().BeFalse();
         (await EntityDistinguishers.IsOwn(_db, altered.Id, default)).Should().BeFalse();
+    }
+
+    /// <summary>
+    /// A dataset's line, rendered as a text the dataset gave, is given in the reader's language where the
+    /// record has no rendering of its own, and stays the dataset's: it is not counted ours, and a
+    /// rendering of the line as it was before a change is not given.
+    /// </summary>
+    [Fact]
+    public async Task ADatasetsLineIsGivenInTheReadersLanguageAndStaysTheDatasets()
+    {
+        var john = Record("john", EntityKind.Person);
+        var ours = Record("ours", EntityKind.Person);
+        var changed = Record("changed", EntityKind.Person);
+        john.Distinguisher = "the baptist (MAT 3:1)";
+        ours.Distinguisher = "a line of our own (GEN 10:1)";
+        changed.Distinguisher = "a dataset's line changed since (GEN 10:2)";
+        await _db.SaveChangesAsync();
+        Rendered(ours, ours.Distinguisher, "наш власний рядок (GEN 10:1)");
+        Translated(john.Distinguisher, "Хреститель (MAT 3:1)");
+        Translated(ours.Distinguisher, "той самий рядок, перекладений як текст (GEN 10:1)");
+        Translated("a dataset's line as it was (GEN 10:2)", "рядок, яким він був (GEN 10:2)");
+        NamedAt(john, 10, 1);
+        NamedAt(ours, 10, 1);
+        NamedAt(changed, 10, 1);
+        await _db.SaveChangesAsync();
+        _db.ChangeTracker.Clear();
+
+        var expected = new Dictionary<string, string>
+        {
+            ["john"] = "Хреститель (MAT 3:1)",
+            ["ours"] = "наш власний рядок (GEN 10:1)",
+        };
+        (await EntityDistinguishers.Of(_db, [john.Id, ours.Id, changed.Id], "ukr", default)).Should().BeEquivalentTo(
+            new Dictionary<int, string> { [john.Id] = expected["john"], [ours.Id] = expected["ours"] });
+        (await EntityDistinguishers.OfSlugs(_db, ["john", "ours", "changed"], "ukr", default)).Should().BeEquivalentTo(expected);
+        (await EntityDistinguishers.Own(_db, [john.Id, ours.Id], "ukr", default)).Keys.Should().Equal(ours.Id);
+        (await EntityDistinguishers.Of(_db, [john.Id], "eng", default)).Should().BeEmpty();
+        (await EntityDistinguishers.IsOwn(_db, john.Id, default)).Should().BeFalse();
+
+        var context = await ContextEndpoints.Context(_db, Genesis, 10, "ukr", default);
+        context.Entities.Where(e => e.LocalDistinguisher != null).ToDictionary(e => e.Slug, e => e.LocalDistinguisher)
+            .Should().BeEquivalentTo(expected);
     }
 
     /// <summary>
@@ -634,6 +676,12 @@ public sealed class ContextEndpointTests : IDisposable
         _db.EntityDistinguishers.Add(new EntityDistinguisher
         {
             Entity = entity, Language = "ukr", Text = ukrainian, English = english, Source = "Essenthos, a test",
+        });
+
+    private void Translated(string english, string ukrainian) =>
+        _db.TextTranslations.Add(new TextTranslation
+        {
+            Language = "ukr", EnglishSha256 = EnglishNotes.Digest(english), Text = ukrainian, Source = "Essenthos, a test",
         });
 
     private void NamedAt(Entity entity, int chapter, int verse, bool disputed = false) =>
