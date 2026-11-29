@@ -67,6 +67,19 @@ internal sealed class ComposedSource : IPairSource
         new("NPU2022", English, "NESTLE1904"),
         new("ELB1905", English, "BHSA"),
         new("ELB1905", ["KJV", "BSB", "LUTH1912"], "NESTLE1904", Added: true),
+
+        // The Schlachter through the two German texts whose links a calibrated model reading states (TSK-2086, TSK-2088): its
+        // own Strong numbers reach under half of BHSA. Read on blind gold (TSK-2102), what both German texts carry to the same
+        // word reads 95-100% right, and what one of them alone carries without the direct alignment 67-83%, which is refused.
+        new("SCH1951", ["ELB1905", "LUTH1912"], "BHSA"),
+        new("SCH1951", ["ELB1905", "LUTH1912"], "NESTLE1904"),
+
+        // The Douay-Rheims through the Vulgate it was translated from, whose links a calibrated model reading states (TSK-2087),
+        // and the King James. Not a daughter: the Vulgate alone carried 89% right on blind gold, and with the King James and the
+        // direct alignment agreeing 98-100% (TSK-2102). The route beat those through the Vulgate and the Berean and through the
+        // two English texts on precision.
+        new("DRA", ["VULGCLEM", "KJV"], "BHSA"),
+        new("DRA", ["VULGCLEM", "KJV"], "NESTLE1904"),
         new("BBE", English, "BHSA"),
         new("BBE", English, "NESTLE1904"),
         new("NPU2022", English, "BHSA"),

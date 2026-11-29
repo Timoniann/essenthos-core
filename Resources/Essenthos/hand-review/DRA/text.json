@@ -1,0 +1,18 @@
+{
+ "name": "the Douay-Rheims Bible (Challoner revision)",
+ "title": "Douay-Rheims (DRA) against BHSA and Nestle 1904",
+ "language": "English",
+ "targets": {"ot": "BHSA", "nt": "NESTLE1904"},
+ "pass": "Douay-Rheims pass",
+ "notes": [
+  "The Douay-Rheims was translated from the Latin Vulgate, not from the Hebrew or Greek. It is linked to the original word its English renders through the Vulgate: where the Vulgate and the original say the same thing, the English word links to the original word; where the Vulgate has a word, a reading or a phrase the original shown does not have, the English word stays unlinked and is never put on another original word.",
+  "The Old Testament Psalms follow the Vulgate's Gallican Psalter, translated from the Septuagint: its readings often differ from the Hebrew. Link only where the English renders the Hebrew word's meaning; a different reading stays unlinked.",
+  "The New Testament follows the Vulgate's Greek, which is not Nestle 1904: an English word with no Nestle 1904 counterpart stays unlinked.",
+  "It writes «the Lord» for יְהוָה and «God» for אֱלֹהִים, «Lord God» for אֲדֹנָי יְהוִה word for word; Latinised names («Josue», «Isaias», «Noe») link to the name they render.",
+  "English articles: «the» links to הַ or ὁ where the original writes one; the «the» and «of» of a Hebrew construct chain go on the construct noun («the word of the Lord»: «the word of» → דְּבַר, «the Lord» → יְהוָה); «a/an» goes with its noun.",
+  "Possessives and object pronouns link to the word carrying the suffix; a subject pronoun of a verb ending links to the verb; a pronoun the original writes as a word links to that word.",
+  "Auxiliaries («shall», «hath», «was», «let») and the «it» of «it came to pass» go on the one original verb. «And it came to pass» for וַיְהִי: «And» → וַ, the rest → יְהִי. «saying» for לֵאמֹר goes on לֵ + אמֹר.",
+  "«and» links to וְ/καί only where it renders it; a supplied «and» stays unlinked.",
+  "The corpus numbers this text by the Vulgate's versification (Psalms after the Septuagint); the frame shows which original verse each verse maps to."
+ ]
+}

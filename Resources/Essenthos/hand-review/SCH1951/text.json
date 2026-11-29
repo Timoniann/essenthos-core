@@ -1,0 +1,19 @@
+{
+ "name": "the Schlachter Bible (1951)",
+ "title": "Schlachter 1951 (SCH1951) against BHSA and Nestle 1904",
+ "language": "German",
+ "targets": {"ot": "BHSA", "nt": "NESTLE1904"},
+ "pass": "Schlachter pass",
+ "notes": [
+  "The Schlachter is a fairly close translation, freer than the Elberfelder in word order and idiom; it writes «HERR» for יְהוָה and «Gott» for אֱלֹהִים.",
+  "A German preposition goes on the prefix or preposition it renders, the noun on the noun; a dative that renders לְ with no «zu» of its own links to both לְ and the noun.",
+  "The German definite article goes on the Hebrew article הַ (or the elided article in בַּ/לַ) where the Hebrew writes one, and on the Greek article where the Greek writes one. An article before a construct noun made definite by its genitive goes with that noun; an indefinite «ein» goes with its noun; an article the German adds before a Greek noun with no article stays unlinked.",
+  "«und», «aber», «da», «so» link to וְ/καί/δέ when they render them; a supplied «und» stays unlinked. «Und es geschah» for וַיְהִי: «Und» → וַ, «es geschah» → יְהִי.",
+  "Possessives and object pronouns link to the word carrying the suffix: «sein Weib» → אִשְׁתּוֹ (Gen 4:1). Subject pronouns of a verb ending link to the verb; a pronoun the original writes as a word links to that word.",
+  "Auxiliaries, a reflexive «sich» and the separated particle of a separable verb go on the one original verb. «zu» before an infinitive renders לְ; the infinitive goes on לְ and the infinitive (owner 2026-11-26).",
+  "A compound noun that renders two original words links to both; a compound for one word links to that word.",
+  "Where the Schlachter renders freely (a paraphrase, an explanatory word, a different construction), a German word that renders no original word stays unlinked; a free rendering of the same meaning is linked to the word it renders.",
+  "A German word with no Nestle 1904 counterpart stays unlinked and is not linked to another Nestle word.",
+  "The corpus numbers this text's chapters as the German and English Bibles do; psalm titles are part of verse 1 here while the Hebrew numbers the title as a verse of its own."
+ ]
+}
