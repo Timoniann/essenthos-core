@@ -32,6 +32,8 @@
         <EmbeddedResource Include="Endpoints\StrongSpellings.tsv" LogicalName="StrongSpellings.tsv" />
         <EmbeddedResource Include="Pages\MovedChapters.tsv" LogicalName="MovedChapters.tsv" />
         <EmbeddedResource Include="Pages\NumberingTraditions.tsv" LogicalName="NumberingTraditions.tsv" />
+        <!-- The River of eras' own layer: eras, landmarks, periods, dominions, the New Testament's dates (PLN-2023). -->
+        <EmbeddedResource Include="Endpoints\River\River.json" LogicalName="River.json" />
     </ItemGroup>
 
     <ItemGroup>
