@@ -27,9 +27,9 @@ public sealed class DeletedRulingFileTests
 
         rulings.Should().HaveCount(1371);
         rulings.Select(r => r.File).Distinct().Should().HaveCount(60);
-        rulings.Count(r => r.Status == DeletedRuling.Holds).Should().Be(1301);
+        rulings.Count(r => r.Status == DeletedRuling.Holds).Should().Be(1300);
         rulings.Count(r => r.Status == DeletedRuling.Restored).Should().Be(41);
-        rulings.Count(r => r.Status == DeletedRuling.Superseded).Should().Be(29);
+        rulings.Count(r => r.Status == DeletedRuling.Superseded).Should().Be(30);
         rulings.Should().OnlyContain(r => r.Names.Count > 0 && r.Names.All(name => name.Length > 0) && !r.Names.Contains(r.Refuses));
         rulings.Where(r => r.Status != DeletedRuling.Holds).Should().OnlyContain(r => r.Why != null);
         rulings.Where(r => r.Status == DeletedRuling.Superseded).Should().OnlyContain(r => NameProducts.IsReference(r.Text));

@@ -2,7 +2,7 @@
 # inputs     
 # producer   forge records-export   (Essenthos.Forge 1.0.0+2e96249ef632-dirty)
 # exported   from essenthos_core
-# owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-11-15
+# owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-11-29
 slug	n	reason
 abimelech	1	Both accounts name him alike, Abimelech king of Gerar with Phicol the commander of his army, and neither says a new king has come. Against it, Isaac's dealings with him fall after Abraham's death (GEN 26:18), most of a lifetime after Abraham's, and the same two names recurring is as well explained by titles as by one very long reign.
 abimelech	2	A king named after his father would give the text as it stands, the Abimelech of Genesis 26 another man than the Abimelech of Genesis 20-21. Nothing in the text tells a name repeated in a line of kings from a title.
@@ -28,8 +28,12 @@ berechiah-6	1	Matthew 23:35 names Barachias the father of the Zacharias slain be
 bethsaida	1	The Bethsaida the disciples crossed to (MRK 6:45; 8:22) may be this one; the text does not say.
 bethsaida-2	1	Bethsaida of Galilee, the city of Philip, Andrew and Peter (JHN 1:44; 12:21), may be this one; the text does not say.
 eliam-2	1	In 1 Chronicles 11:36 Hepher the Mecherathite stands where Eliphelet the Maachathite stands in 2SA 23:34, and Ahijah the Pelonite where Eliam stands. Nobody has shown that the two are not one man, only that he does not fit that verse.
+ethan	1	The Ethan of the title of Psalm 89 may be the Levite singer Ethan, whom Chronicles sets beside the singers Heman and Asaph (1CH 15:17, 19).
+ethan-3	1	The title of Psalm 89 gives the psalm to Ethan the Ezrahite; he may be this singer, whom Chronicles sets beside Heman and Asaph (1CH 15:17, 19).
 hazazontamar	1	The Hazazon-tamar of 2 Chronicles, which is En-gedi (2CH 20:2), may be this one; Genesis does not say.
 hazazontamar-2	1	The Hazazon-tamar where the Amorites dwelt (GEN 14:7) may be this one; the text does not say.
+heman	1	The title of Psalm 88, a psalm of the sons of Korah, calls its Heman “the Ezrahite”, of Zerah, whose son this Heman is (1CH 2:6). The singer Heman of that psalm may be this same man.
+heman-2	1	The title of Psalm 88 calls this Heman “the Ezrahite”, of Zerah, as the wise man Heman was: a son of Zerah (1CH 2:6), named beside Ethan the Ezrahite (1KI 4:31). The singer and the wise man may be one man.
 hepher-the-mecherathite	1	In 2SA 23:34 Eliam stands where Ahijah the Pelonite, the next name here, stands, and Hepher where Eliphelet the Maachathite stands. Nobody has shown that the two are not one man, only that he does not fit this verse.
 hilkiah-3	1	A Hilkiah stood at Ezra's right hand when he read the law (NEH 8:4), some ninety years after this Hilkiah came up with Zerubbabel. The text does not say whether the two are one man.
 hilkiah-at-ezras-right-hand	1	A Hilkiah was among the chiefs of the priests who came up with Zerubbabel (NEH 12:7), some ninety years before Ezra read the law. The text does not say whether the two are one man.
