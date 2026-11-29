@@ -520,6 +520,11 @@
       "title": "Your drafts",
       "description": "Your own studies, sermons and notes, with the verses they use."
     },
+    "sharedDraft": {
+      "untitled": "Untitled draft",
+      "by": "By {{author}}",
+      "description": "A draft by {{author}}, shared from Essenthos."
+    },
     "admin": {
       "title": "Admin",
       "description": "Suggestions, readers and activity."

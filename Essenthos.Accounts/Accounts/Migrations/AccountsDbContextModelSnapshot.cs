@@ -823,6 +823,15 @@ namespace Essenthos.Core.Accounts.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("revision");
 
+                    b.Property<string>("ShareSlug")
+                        .HasMaxLength(22)
+                        .HasColumnType("character varying(22)")
+                        .HasColumnName("share_slug");
+
+                    b.Property<DateTimeOffset?>("SharedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("shared_at");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -838,6 +847,11 @@ namespace Essenthos.Core.Accounts.Migrations
 
                     b.HasIndex("Revision")
                         .HasDatabaseName("ix_draft_revision");
+
+                    b.HasIndex("ShareSlug")
+                        .IsUnique()
+                        .HasDatabaseName("ix_draft_share_slug")
+                        .HasFilter("share_slug IS NOT NULL");
 
                     b.HasIndex("AccountId", "UpdatedAt")
                         .HasDatabaseName("ix_draft_account_id_updated_at");

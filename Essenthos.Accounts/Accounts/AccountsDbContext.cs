@@ -201,6 +201,8 @@ public class AccountsDbContext(DbContextOptions<AccountsDbContext> options) : Db
             draft.Property(d => d.Body).HasMaxLength(Limits.DraftBody);
             draft.HasIndex(d => new { d.AccountId, d.UpdatedAt });
             draft.HasIndex(d => d.Revision);
+            draft.Property(d => d.ShareSlug).HasMaxLength(Limits.DraftShareSlug);
+            draft.HasIndex(d => d.ShareSlug).IsUnique().HasFilter("share_slug IS NOT NULL");
             draft.HasQueryFilter(d => d.DeletedAt == null);
             draft.HasOne<Account>().WithMany().HasForeignKey(d => d.AccountId).OnDelete(DeleteBehavior.Cascade);
             draft.HasMany(d => d.Verses).WithOne().HasForeignKey(v => v.DraftId).OnDelete(DeleteBehavior.Cascade);
@@ -536,6 +538,12 @@ public static class Limits
 
     /// <summary>How long a draft's newest version takes the saves made to it before a save starts another.</summary>
     public const int DraftVersionMinutes = 10;
+
+    /// <summary>
+    /// The length of a shared draft's slug: 128 random bits in URL-safe base64, which no one finds by
+    /// trying addresses.
+    /// </summary>
+    public const int DraftShareSlug = 22;
 
     /// <summary>A suggestion's main text: a long letter, not a manuscript.</summary>
     public const int SuggestionBody = 10_000;

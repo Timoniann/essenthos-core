@@ -96,6 +96,8 @@ namespace Essenthos.Core;
 [JsonSerializable(typeof(DraftVersionSummaryResponse))]
 [JsonSerializable(typeof(DraftVersionsResponse))]
 [JsonSerializable(typeof(DraftVersionResponse))]
+[JsonSerializable(typeof(DraftShareResponse))]
+[JsonSerializable(typeof(SharedDraftResponse))]
 [JsonSerializable(typeof(SuggestionCreate))]
 [JsonSerializable(typeof(SuggestionMessageCreate))]
 [JsonSerializable(typeof(SuggestionSummaryResponse))]

@@ -45,6 +45,16 @@ public class Draft : ISoftDeleted
     /// <summary>When the author removed it; null while it is one of theirs.</summary>
     public DateTimeOffset? DeletedAt { get; set; }
 
+    /// <summary>
+    /// The unguessable part of the address a friend reads the draft at while the author has made it
+    /// public; null while it is private. Made private again it loses the slug, and made public once
+    /// more it is given a new one, so whoever held the old link cannot read it again.
+    /// </summary>
+    public string? ShareSlug { get; set; }
+
+    /// <summary>When the author last made it public; null while it is private.</summary>
+    public DateTimeOffset? SharedAt { get; set; }
+
     /// <summary>The verses gathered for it, in no particular order: <see cref="DraftVerse.Position"/> orders them.</summary>
     public List<DraftVerse> Verses { get; set; } = [];
 
@@ -57,6 +67,8 @@ public class Draft : ISoftDeleted
         Note = null;
         Body = string.Empty;
         BodyLength = 0;
+        ShareSlug = null;
+        SharedAt = null;
     }
 
     public override string ToString() => $"Draft({Id}, \"{Title}\", {BodyLength} characters)";

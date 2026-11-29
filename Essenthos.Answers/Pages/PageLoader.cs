@@ -96,11 +96,13 @@ internal sealed partial class PageLoader
     private readonly DownloadsCatalogue downloads;
     private readonly PlacePictures? places;
     private readonly PeriodLists? periods;
+    private readonly ISharedDrafts? drafts;
 
     public PageLoader(
         AppDbContext db, ICanonIndex canon, SiteSettingsFile settings, PageCache cache, DownloadsCatalogue downloads,
-        PlacePictures? places = null, PeriodLists? periods = null)
+        PlacePictures? places = null, PeriodLists? periods = null, ISharedDrafts? drafts = null)
     {
+        this.drafts = drafts;
         this.db = db;
         this.canon = canon;
         this.settings = settings;
@@ -142,6 +144,9 @@ internal sealed partial class PageLoader
             PageKind.Text => await Text(address, wording, cancellationToken),
             PageKind.Search => PageViews.Search(wording, address.Query!),
             PageKind.Help => PageViews.Help(language, wording, address),
+            PageKind.SharedDraft => drafts is not null && await drafts.Find(address.Slug!, cancellationToken) is { } shared
+                ? PageViews.SharedDraft(language, wording, address, shared)
+                : null,
             PageKind.Section when address.Section?.Key == "downloads" =>
                 PageViews.Downloads(language, wording, address, downloads.Current()),
             PageKind.Section => PageViews.Section(language, wording, address),

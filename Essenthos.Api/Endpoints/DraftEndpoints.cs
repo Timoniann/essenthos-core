@@ -1,4 +1,6 @@
+using System.Buffers.Text;
 using System.Linq.Expressions;
+using System.Security.Cryptography;
 using Essenthos.Core.Accounts;
 using Essenthos.Core.Corpus;
 using Essenthos.Core.Database;
@@ -21,6 +23,16 @@ namespace Essenthos.Core.Endpoints;
 ///     GET    /v1/me/drafts/{id}/versions                      the versions kept, newest first, without the bodies
 ///     GET    /v1/me/drafts/{id}/versions/{versionId}
 ///     POST   /v1/me/drafts/{id}/versions/{versionId}/restore  makes that version the draft's text again
+///     POST   /v1/me/drafts/{id}/share                         makes it public by an unguessable link, or keeps the link it has
+///     DELETE /v1/me/drafts/{id}/share                         makes it private again: the link stops working
+///     GET    /v1/shared/drafts/{slug}                         a public draft as a friend reads it, signed in or not
+///
+/// **Sharing.** Until there is a page of published articles, a draft is shared by link: public, it is
+/// read at its slug, 128 random bits, never by its id, and only read: nothing the author can do is
+/// reachable from the slug. Made private, it loses the slug; made public again, it gets a new one, so
+/// a link once withdrawn never works again, whoever still holds it. The public answer carries the
+/// author's display name and nothing else of the account. It draws on the reading allowance every
+/// request does.
 ///
 /// A save names the <c>contentRevision</c> it was made on, and one made on an older revision is refused
 /// with 409 and the current revision, so a second window cannot quietly write over the first.
@@ -42,6 +54,15 @@ internal static class DraftEndpoints
     public static void MapDrafts(this IEndpointRouteBuilder routes)
     {
         var drafts = routes.MapGroup("/me/drafts").RequireAuthorization();
+
+        routes.MapGet("/shared/drafts/{slug}", async (string slug, HttpContext context, AccountsDbContext db) =>
+        {
+            context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+            context.Response.Headers.CacheControl = "no-cache";
+            return await Shared(db, slug, context.RequestAborted) is { } shared
+                ? Results.Ok(shared)
+                : Results.NotFound(new ProblemResponse("There is no public draft at this address."));
+        });
 
         drafts.MapGet("", async (HttpContext context, AccountsDbContext db) =>
         {
@@ -313,6 +334,46 @@ internal static class DraftEndpoints
             return Results.Ok(new DraftVersesResponse(reordered.Select(Describe).ToList()));
         });
 
+        drafts.MapPost("/{id:guid}/share", async (Guid id, HttpContext context, AccountsDbContext db) =>
+        {
+            var account = context.User.AccountId();
+            await using var transaction = await db.Database.BeginTransactionAsync(context.RequestAborted);
+            if (await Locked(db, account, id, context.RequestAborted) is not { } draft)
+            {
+                return NoDraft();
+            }
+
+            if (draft.ShareSlug is null)
+            {
+                draft.ShareSlug = NewShareSlug();
+                draft.SharedAt = DateTimeOffset.UtcNow;
+                await db.SaveChangesAsync(context.RequestAborted);
+            }
+
+            await transaction.CommitAsync(context.RequestAborted);
+            return Results.Ok(new DraftShareResponse(draft.ShareSlug, draft.SharedAt));
+        });
+
+        drafts.MapDelete("/{id:guid}/share", async (Guid id, HttpContext context, AccountsDbContext db) =>
+        {
+            var account = context.User.AccountId();
+            await using var transaction = await db.Database.BeginTransactionAsync(context.RequestAborted);
+            if (await Locked(db, account, id, context.RequestAborted) is not { } draft)
+            {
+                return NoDraft();
+            }
+
+            if (draft.ShareSlug is not null)
+            {
+                draft.ShareSlug = null;
+                draft.SharedAt = null;
+                await db.SaveChangesAsync(context.RequestAborted);
+            }
+
+            await transaction.CommitAsync(context.RequestAborted);
+            return Results.Ok(new DraftShareResponse(null, null));
+        });
+
         drafts.MapGet("/{id:guid}/versions", async (Guid id, HttpContext context, AccountsDbContext db) =>
         {
             var account = context.User.AccountId();
@@ -396,6 +457,28 @@ internal static class DraftEndpoints
     internal static readonly string WrittenRule =
         $"A title is at most {Limits.DraftTitle} characters, a note at most {Limits.DraftNote:N0} and a body at most " +
         $"{Limits.DraftBody:N0}, and none of them holds a null character.";
+
+    /// <summary>A new slug for a draft's public link: 128 random bits, URL-safe.</summary>
+    internal static string NewShareSlug() => Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(16));
+
+    /// <summary>Whether a slug could be one <see cref="NewShareSlug"/> made, so a wrong one costs no query.</summary>
+    internal static bool IsShareSlug(string slug) =>
+        slug.Length == Limits.DraftShareSlug && slug.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_');
+
+    /// <summary>The public draft at a slug as a friend reads it, or null where none is public there.</summary>
+    internal static async Task<SharedDraftResponse?> Shared(AccountsDbContext db, string slug, CancellationToken cancellationToken)
+    {
+        if (!IsShareSlug(slug))
+        {
+            return null;
+        }
+
+        return await db.Drafts.AsNoTracking()
+            .Where(d => d.ShareSlug == slug)
+            .Join(db.Accounts, d => d.AccountId, a => a.Id, (d, a) =>
+                new SharedDraftResponse(d.Title, d.Body, a.DisplayName, d.SharedAt!.Value, d.UpdatedAt))
+            .FirstOrDefaultAsync(cancellationToken);
+    }
 
     private const string RevisionRule =
         "Name the contentRevision the change was made on: the one the draft was read or last saved with.";
@@ -586,11 +669,12 @@ internal static class DraftEndpoints
     }
 
     internal static readonly Expression<Func<Draft, DraftSummaryResponse>> Summary = d => new DraftSummaryResponse(
-        d.Id, d.Title, d.Note, d.BodyLength, d.ContentRevision, d.Verses.Count, d.CreatedAt, d.UpdatedAt);
+        d.Id, d.Title, d.Note, d.BodyLength, d.ContentRevision, d.Verses.Count, d.CreatedAt, d.UpdatedAt, d.ShareSlug, d.SharedAt);
 
     private static async Task<DraftSummaryResponse> Summarise(AccountsDbContext db, Draft draft, CancellationToken cancellationToken) =>
         new(draft.Id, draft.Title, draft.Note, draft.BodyLength, draft.ContentRevision,
-            await db.DraftVerses.CountAsync(v => v.DraftId == draft.Id, cancellationToken), draft.CreatedAt, draft.UpdatedAt);
+            await db.DraftVerses.CountAsync(v => v.DraftId == draft.Id, cancellationToken), draft.CreatedAt, draft.UpdatedAt,
+            draft.ShareSlug, draft.SharedAt);
 
     private static IResult NoDraft() => Results.NotFound(new ProblemResponse("There is no such draft."));
 
@@ -615,7 +699,9 @@ internal static class DraftEndpoints
         draft.ContentRevision,
         verses,
         draft.CreatedAt,
-        draft.UpdatedAt);
+        draft.UpdatedAt,
+        draft.ShareSlug,
+        draft.SharedAt);
 
     private static DraftVerseResponse Describe(DraftVerse verse) => new(
         verse.Id,
@@ -648,6 +734,7 @@ internal record DraftVerseOrder(IReadOnlyList<Guid>? Items);
 
 internal record DraftRestore(long? ContentRevision);
 
+/// <param name="ShareSlug">The slug of its public link while it is public; null while it is private.</param>
 internal record DraftSummaryResponse(
     Guid Id,
     string Title,
@@ -656,7 +743,9 @@ internal record DraftSummaryResponse(
     long ContentRevision,
     int VerseCount,
     DateTimeOffset CreatedAt,
-    DateTimeOffset UpdatedAt);
+    DateTimeOffset UpdatedAt,
+    string? ShareSlug,
+    DateTimeOffset? SharedAt);
 
 internal record DraftsResponse(IReadOnlyList<DraftSummaryResponse> Items);
 
@@ -682,7 +771,9 @@ internal record DraftResponse(
     long ContentRevision,
     IReadOnlyList<DraftVerseResponse> Verses,
     DateTimeOffset CreatedAt,
-    DateTimeOffset UpdatedAt);
+    DateTimeOffset UpdatedAt,
+    string? ShareSlug,
+    DateTimeOffset? SharedAt);
 
 /// <param name="ContentRevision">The draft's revision now: read the draft again and save on it.</param>
 internal record DraftConflictResponse(string Message, long ContentRevision, DateTimeOffset UpdatedAt);
@@ -694,3 +785,12 @@ internal record DraftVersionSummaryResponse(Guid Id, string Title, int BodyLengt
 internal record DraftVersionsResponse(IReadOnlyList<DraftVersionSummaryResponse> Items);
 
 internal record DraftVersionResponse(Guid Id, string Title, string Body, int BodyLength, DateTimeOffset StartedAt, DateTimeOffset At);
+
+/// <summary>Whether a draft is public: the slug of its link and when it was made public, both null while it is private.</summary>
+internal record DraftShareResponse(string? ShareSlug, DateTimeOffset? SharedAt);
+
+/// <summary>
+/// A public draft as a friend reads it: what the author wrote and the name they go by, nothing else of
+/// the draft or the account: no id, no note, no verses.
+/// </summary>
+internal record SharedDraftResponse(string Title, string Body, string Author, DateTimeOffset SharedAt, DateTimeOffset UpdatedAt);
