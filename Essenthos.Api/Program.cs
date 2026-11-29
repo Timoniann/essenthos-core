@@ -93,6 +93,7 @@ builder.Services.AddScoped<Sitemaps>();
 // Accounts: the database the API owns and writes, and sign-in with whichever providers are
 // configured. Reading needs none of it.
 var providers = builder.Services.AddAccounts(builder.Configuration);
+builder.Services.AddScoped<ISharedDrafts, SharedDrafts>();
 
 // The AI search: a language model over the site's own read endpoints, paid from a balance the admins set.
 var aiKeyPresent = builder.Services.AddAiSearch(builder.Configuration, builder.Environment.ContentRootPath);

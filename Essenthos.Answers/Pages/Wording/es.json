@@ -523,6 +523,11 @@
       "title": "Tus borradores",
       "description": "Tus propios estudios, sermones y notas, con los versículos en que se apoyan."
     },
+    "sharedDraft": {
+      "untitled": "Borrador sin título",
+      "by": "Por {{author}}",
+      "description": "Un borrador de {{author}}, compartido desde Essenthos."
+    },
     "admin": {
       "title": "Administración",
       "description": "Sugerencias, lectores y actividad."

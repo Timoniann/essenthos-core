@@ -25,6 +25,7 @@ internal enum PageKind
     Search,
     Section,
     Help,
+    SharedDraft,
     NotFound,
 }
 
@@ -366,6 +367,10 @@ internal sealed record PageAddress(SiteLanguage Language, PageKind Kind, string 
 
             case ["suggestions", var id] when id != "new":
                 return InSection(language, rest, PageSections.Named("suggestions"));
+
+            // A draft its author made public, read by its link's slug: answered with a preview, never indexed.
+            case ["drafts", "shared", var shared]:
+                return new PageAddress(language, PageKind.SharedDraft, rest) { Slug = shared, Private = true };
 
             // A draft is its author's alone (FTR-2045): the page server answers its address, never indexes it.
             case ["drafts", _]:

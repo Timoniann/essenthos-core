@@ -84,7 +84,7 @@ internal static class ChangeFeedEndpoints
             .OrderBy(d => d.Revision).Take(take + 1)
             .Select(d => new
             {
-                d.Id, d.Revision, d.DeletedAt, d.Title, d.Note, d.BodyLength, d.ContentRevision, Verses = d.Verses.Count,
+                d.Id, d.Revision, d.DeletedAt, d.Title, d.Note, d.BodyLength, d.ContentRevision, Verses = d.Verses.Count, d.ShareSlug, d.SharedAt,
                 d.CreatedAt, d.UpdatedAt,
             })
             .ToListAsync(cancellationToken);
@@ -108,7 +108,8 @@ internal static class ChangeFeedEndpoints
             d.Revision,
             d.DeletedAt,
             d.DeletedAt is null
-                ? new DraftSummaryResponse(d.Id, d.Title, d.Note, d.BodyLength, d.ContentRevision, d.Verses, d.CreatedAt, d.UpdatedAt)
+                ? new DraftSummaryResponse(d.Id, d.Title, d.Note, d.BodyLength, d.ContentRevision, d.Verses, d.CreatedAt, d.UpdatedAt,
+                    d.ShareSlug, d.SharedAt)
                 : null))));
 
         var page = all.OrderBy(c => c.Revision).Take(take).ToList();

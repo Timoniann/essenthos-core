@@ -8,6 +8,7 @@ using Essenthos.Core.Corpus;
 using Essenthos.Core.Database;
 using Essenthos.Core.Database.Entities.Enums;
 using Essenthos.Core.Endpoints;
+using Essenthos.Core.Pages;
 using Essenthos.Core.Publishing;
 using FluentAssertions;
 using Microsoft.AspNetCore.Authentication;
@@ -59,6 +60,57 @@ public sealed class DraftsTests
 
         ordered.Select(v => v.Verse).Should().Equal(4, 1, 2, 3, 5);
         ordered.Select(v => v.Position).Should().Equal(0, 1, 2, 3, 4);
+    }
+
+    [Fact]
+    public void AShareSlugIsAHundredAndTwentyEightRandomBitsThatOnlyItsOwnShapeIsAskedFor()
+    {
+        var slugs = Enumerable.Range(0, 200).Select(_ => DraftEndpoints.NewShareSlug()).ToList();
+        slugs.Should().OnlyHaveUniqueItems();
+        slugs.Should().AllSatisfy(slug =>
+        {
+            slug.Should().HaveLength(Limits.DraftShareSlug).And.MatchRegex("^[A-Za-z0-9_-]+$");
+            DraftEndpoints.IsShareSlug(slug).Should().BeTrue();
+        });
+
+        DraftEndpoints.IsShareSlug("short").Should().BeFalse();
+        DraftEndpoints.IsShareSlug(new string('a', Limits.DraftShareSlug - 1) + "/").Should().BeFalse();
+        DraftEndpoints.IsShareSlug(Guid.CreateVersion7().ToString()).Should().BeFalse("a draft's id is never its link");
+    }
+
+    [Fact]
+    public void ADraftsPreviewIsItsWordsWithoutTheMarkdown()
+    {
+        PageViews.MarkdownPlain(
+                "# Repentance\n\n> Repent ye, for the **kingdom** of heaven is at hand.\n> — Мт 3:2 (KJV)\n\n" +
+                "- [ ] read [Matthew 3](/read/matthew/3?v=2)\n- <u>pray</u> and ~~fast~~\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n" +
+                "[Ark](/objects/ark-of-the-covenant?embed=model)\n\n---\n\n> [!NOTE]\n> mind the \\*stars\\*")
+            .Should().Be("Repentance Repent ye, for the kingdom of heaven is at hand. — Мт 3:2 (KJV) read Matthew 3 pray and fast a b 1 2 Ark mind the *stars*");
+    }
+
+    [Fact]
+    public void ASharedDraftsPageIsAPreviewNobodyIndexes()
+    {
+        var address = PageAddress.Parse("/uk/drafts/shared/AbCdEfGhIjKlMnOpQrStUv");
+        address.Kind.Should().Be(PageKind.SharedDraft);
+        address.Slug.Should().Be("AbCdEfGhIjKlMnOpQrStUv", "a slug keeps its letters' case");
+        address.Indexed.Should().BeFalse();
+        PageAddress.Parse("/drafts/0190a3c4-0000-7000-8000-000000000000").Kind.Should().Be(PageKind.Section, "the author's own draft is still private");
+        PageEndpoints.Robots("https://essenthos.org").Should().Contain("Disallow: /uk/drafts\n").And.Contain("Disallow: /drafts\n");
+
+        var page = PageViews.SharedDraft(SiteLanguage.Ukrainian, PageWording.Compiled("uk"), address,
+            new SharedDraftPreview("Покаяння", "# Покаяння\n\nПокайтеся, бо наблизилось **Царство** Небесне.", "Рут"));
+        var html = PageHtml.Render(
+            "<!doctype html><html lang=\"en\"><head><title>Essenthos</title></head><body><div id=\"root\"></div></body></html>",
+            page, SiteLanguage.Ukrainian, "https://essenthos.org");
+        html.Should().Contain("<meta name=\"robots\" content=\"noindex")
+            .And.Contain("<meta property=\"og:title\" content=\"Покаяння\"")
+            .And.Contain("og:description\" content=\"Покаяння Покайтеся, бо наблизилось Царство Небесне.\"")
+            .And.Contain("Автор: Рут")
+            .And.NotContain("rel=\"canonical\"");
+
+        PageViews.SharedDraft(SiteLanguage.English, PageWording.Compiled("en"), address, new SharedDraftPreview(" ", "", "Ruth"))
+            .Should().Match<PageContent>(p => p.Heading == "Untitled draft" && p.Description == "A draft by Ruth, shared from Essenthos.");
     }
 
     [Fact]
@@ -417,6 +469,96 @@ public sealed class DraftsStoreTests(WitnessDatabase corpus) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task APublicDraftIsReadByItsLinkAloneAndNothingCanBeChangedThere()
+    {
+        var reader = await NewAccount("Ruth");
+        var other = await NewAccount("Another");
+        await using var server = await Start();
+        server.SignInAs(reader);
+        var draft = await server.Create(new DraftCreate("Repentance", "only for me", "Repent ye"));
+        draft.ShareSlug.Should().BeNull("a draft starts private");
+
+        server.SignInAs(other);
+        (await server.Http.PostAsync($"/v1/me/drafts/{draft.Id}/share", null)).StatusCode.Should().Be(HttpStatusCode.NotFound);
+
+        server.SignInAs(reader);
+        var shared = await server.Share(draft.Id);
+        var slug = shared.ShareSlug!;
+        slug.Should().HaveLength(Limits.DraftShareSlug);
+        shared.SharedAt.Should().NotBeNull();
+        (await server.Share(draft.Id)).ShareSlug.Should().Be(slug, "sharing a public draft keeps its link");
+        (await server.Read(draft.Id)).ShareSlug.Should().Be(slug);
+        (await server.Http.GetFromJsonAsync<DraftsResponse>("/v1/me/drafts"))!.Items.Single().ShareSlug.Should().Be(slug);
+
+        server.SignOut();
+        var read = await server.Http.GetAsync($"/v1/shared/drafts/{slug}");
+        read.StatusCode.Should().Be(HttpStatusCode.OK);
+        read.Headers.GetValues("X-Robots-Tag").Single().Should().Contain("noindex");
+        var raw = await read.Content.ReadAsStringAsync();
+        raw.Should().NotContain(draft.Id.ToString()).And.NotContain(reader.ToString()).And.NotContain("only for me");
+        var friend = (await read.Content.ReadFromJsonAsync<SharedDraftResponse>())!;
+        (friend.Title, friend.Body, friend.Author).Should().Be(("Repentance", "Repent ye", "Ruth"));
+
+        foreach (var method in new[] { HttpMethod.Post, HttpMethod.Put, HttpMethod.Patch, HttpMethod.Delete })
+        {
+            var change = await server.Http.SendAsync(new HttpRequestMessage(method, $"/v1/shared/drafts/{slug}")
+            {
+                Content = JsonContent.Create(new DraftUpdate(1, "taken", null, "changed")),
+            });
+            change.IsSuccessStatusCode.Should().BeFalse($"{method} changes nothing through a link");
+        }
+
+        (await server.Http.GetAsync($"/v1/shared/drafts/{slug}/versions")).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        (await server.Http.PatchAsJsonAsync($"/v1/me/drafts/{draft.Id}", new DraftUpdate(1, null, null, "x")))
+            .StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+        (await server.Http.GetAsync($"/v1/shared/drafts/{DraftEndpoints.NewShareSlug()}")).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        (await server.Http.GetAsync($"/v1/shared/drafts/{draft.Id}")).StatusCode.Should().Be(HttpStatusCode.NotFound, "the id is not a link");
+
+        server.SignInAs(other);
+        (await server.Http.GetAsync($"/v1/shared/drafts/{slug}")).StatusCode.Should().Be(HttpStatusCode.OK, "a friend signed in reads it too");
+        (await server.Http.GetAsync($"/v1/me/drafts/{draft.Id}")).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        (await server.Http.DeleteAsync($"/v1/me/drafts/{draft.Id}/share")).StatusCode.Should().Be(HttpStatusCode.NotFound);
+
+        server.SignInAs(reader);
+        await server.Save(draft.Id, new DraftUpdate(1, null, null, "Repent ye, for the kingdom"));
+        (await server.Http.GetFromJsonAsync<SharedDraftResponse>($"/v1/shared/drafts/{slug}"))!.Body
+            .Should().Be("Repent ye, for the kingdom", "the link shows the draft as it is now");
+
+        var withdrawn = await server.Http.DeleteAsync($"/v1/me/drafts/{draft.Id}/share");
+        withdrawn.StatusCode.Should().Be(HttpStatusCode.OK);
+        (await withdrawn.Content.ReadFromJsonAsync<DraftShareResponse>())!.ShareSlug.Should().BeNull();
+        (await server.Http.GetAsync($"/v1/shared/drafts/{slug}")).StatusCode.Should().Be(HttpStatusCode.NotFound, "a private draft's link is dead");
+
+        var again = (await server.Share(draft.Id)).ShareSlug!;
+        again.Should().NotBe(slug, "a draft made public again gets a new link");
+        (await server.Http.GetAsync($"/v1/shared/drafts/{slug}")).StatusCode.Should().Be(HttpStatusCode.NotFound, "the withdrawn link stays dead");
+        (await server.Http.GetAsync($"/v1/shared/drafts/{again}")).StatusCode.Should().Be(HttpStatusCode.OK);
+
+        var cursor = (await server.Changes(0)).Drafts.Single().Revision;
+        (await server.Http.DeleteAsync($"/v1/me/drafts/{draft.Id}")).StatusCode.Should().Be(HttpStatusCode.NoContent);
+        (await server.Http.GetAsync($"/v1/shared/drafts/{again}")).StatusCode.Should().Be(HttpStatusCode.NotFound, "a removed draft has no link");
+        (await server.Changes(cursor - 1)).Drafts.Single().Draft.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task SharingIsCarriedByTheChangeFeedToTheAuthorsOtherDevices()
+    {
+        var reader = await NewAccount();
+        await using var server = await Start();
+        server.SignInAs(reader);
+        var draft = await server.Create(new DraftCreate("Repentance", null, "Repent ye"));
+        var cursor = (await server.Changes(0)).Revision;
+
+        var slug = (await server.Share(draft.Id)).ShareSlug;
+        var shared = await server.Changes(cursor);
+        shared.Drafts.Single().Draft!.ShareSlug.Should().Be(slug);
+        shared.Drafts.Single().Draft!.ContentRevision.Should().Be(1, "sharing is not a save of the text");
+
+        (await server.Http.DeleteAsync($"/v1/me/drafts/{draft.Id}/share")).EnsureSuccessStatusCode();
+        (await server.Changes(shared.Revision)).Drafts.Single().Draft!.ShareSlug.Should().BeNull();
+    }
+
+    [Fact]
     public async Task TheChangeFeedCarriesADraftsSummaryAndItsRemovalWithoutWhatWasWritten()
     {
         var reader = await NewAccount();
@@ -498,6 +640,15 @@ public sealed class DraftsStoreTests(WitnessDatabase corpus) : IAsyncLifetime
         {
             Http.DefaultRequestHeaders.Remove(TestAuthentication.Header);
             Http.DefaultRequestHeaders.Add(TestAuthentication.Header, account.ToString());
+        }
+
+        public void SignOut() => Http.DefaultRequestHeaders.Remove(TestAuthentication.Header);
+
+        public async Task<DraftShareResponse> Share(Guid id)
+        {
+            var response = await Http.PostAsync($"/v1/me/drafts/{id}/share", null);
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
+            return (await response.Content.ReadFromJsonAsync<DraftShareResponse>())!;
         }
 
         public async Task<DraftResponse> Create(DraftCreate create)
