@@ -137,6 +137,16 @@ internal static partial class RecordFiles
             ORDER BY s.person, s.kind, s.position
             """,
             []),
+        new("records/facts/prophet-books", ProductKind.Hand,
+            "prophet ref:ref by",
+            $"SELECT e.slug, {Ref("x")}, x.source FROM prophet_book x JOIN entity e ON e.id = x.entity_id ORDER BY 1",
+            """
+            INSERT INTO prophet_book (entity_id, canonical_book, canonical_chapter, canonical_verse, source)
+            SELECT e.id, s.ref[1], s.ref[2], s.ref[3], s.by FROM s JOIN entity e ON e.slug = s.prophet ORDER BY s.prophet
+            """,
+            ["prophet_book"],
+            About: "The prophets the books are named for, each with the verse that opens his book in his name; when he spoke is " +
+                   "the reign statements', and a prophet with a book and none of those is one the text leaves undated."),
     ];
 
     private static RecordFile[] Derived =>
