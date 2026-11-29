@@ -327,6 +327,9 @@ public class AppDbContext : DbContext
     /// <summary>Where each prophet spoke, came from and was sent, with the verse.</summary>
     public DbSet<ProphetField> ProphetFields { get; set; } = null!;
 
+    /// <summary>The prophets the books are named for, each with the verse that opens his book.</summary>
+    public DbSet<ProphetBook> ProphetBooks { get; set; } = null!;
+
     /// <summary>The names kings reigned under where their records are headed by another.</summary>
     public DbSet<ThroneName> ThroneNames { get; set; } = null!;
 
@@ -1012,6 +1015,17 @@ public class AppDbContext : DbContext
                     "ck_prophet_field_end_verse", "end_verse IS NULL OR end_verse > canonical_verse");
                 t.HasCheckConstraint("ck_prophet_field_source_not_empty", "length(btrim(source)) > 0");
             });
+        });
+
+        modelBuilder.Entity<ProphetBook>(entity =>
+        {
+            entity.HasOne(b => b.Entity)
+                .WithMany()
+                .HasForeignKey(b => b.EntityId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.ToTable("prophet_book", t =>
+                t.HasCheckConstraint("ck_prophet_book_source_not_empty", "length(btrim(source)) > 0"));
         });
 
         modelBuilder.Entity<RulerVerdict>(entity =>

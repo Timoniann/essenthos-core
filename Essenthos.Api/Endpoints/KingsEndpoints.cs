@@ -2,6 +2,7 @@ using Essenthos.Core.Configuration;
 using Essenthos.Core.Corpus;
 using Essenthos.Core.Database;
 using Essenthos.Core.Database.Entities;
+using Essenthos.Core.Descriptions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -53,10 +54,11 @@ internal static class KingsEndpoints
     {
         routes.MapGet("/timeline/kings", async (
             [FromQuery] string? language,
+            [FromQuery] string? prose,
             AppDbContext db,
             SiteSettingsFile settings,
             CancellationToken cancellationToken) =>
-            Results.Ok(await Kings(db, language, settings.Is(SiteSettings.GeneratedImages), cancellationToken)))
+            Results.Ok(await Kings(db, language, settings.Is(SiteSettings.GeneratedImages), cancellationToken, prose)))
             .KeptUntilRelease();
     }
 
@@ -64,7 +66,8 @@ internal static class KingsEndpoints
         AppDbContext db,
         string? language,
         bool generatedImages,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string? prose = null)
     {
         var reigns = await db.RulerReigns
             .OrderBy(r => r.Position).ThenBy(r => r.Id)
@@ -165,6 +168,20 @@ internal static class KingsEndpoints
             })
             .ToListAsync(cancellationToken);
 
+        var books = await db.ProphetBooks
+            .OrderBy(b => b.CanonicalBook)
+            .Select(b => new
+            {
+                b.EntityId,
+                b.Entity!.Slug,
+                b.Entity.Name,
+                b.Entity.Sex,
+                b.CanonicalBook,
+                b.CanonicalChapter,
+                b.CanonicalVerse,
+            })
+            .ToListAsync(cancellationToken);
+
         var rulers = reigns.GroupBy(r => r.EntityId).Select(g => g.First()).ToList();
         var ruling = rulers.Select(r => r.EntityId).ToHashSet();
         var people = statements
@@ -173,6 +190,7 @@ internal static class KingsEndpoints
             .Concat(statements
                 .Where(s => s.ThroughEntityId is not null)
                 .Select(s => (Id: s.ThroughEntityId!.Value, Slug: s.Through!, Name: s.ThroughName!, Sex: s.ThroughSex)))
+            .Concat(books.Select(b => (Id: b.EntityId, Slug: b.Slug, Name: b.Name, Sex: b.Sex)))
             .Where(p => !ruling.Contains(p.Id))
             .DistinctBy(p => p.Id)
             .ToList();
@@ -182,6 +200,11 @@ internal static class KingsEndpoints
             db, [.. ruling, .. people.Select(p => p.Id), .. places], language, cancellationToken);
         var pictures = await ImageEndpoints.Leading(
             db, [.. rulers.Select(r => r.Slug), .. people.Select(p => p.Slug)], cancellationToken, generatedImages);
+        var prophets = statements.Where(s => s.Role == ReignRoles.Prophet).Select(s => s.EntityId)
+            .Concat(books.Select(b => b.EntityId))
+            .ToHashSet();
+        var qualifiers = await Qualifiers(
+            db, [.. people.Where(p => prophets.Contains(p.Id)).Select(p => (p.Id, p.Slug))], language, prose, cancellationToken);
         var (periodYears, eventYears) = await Years(
             db,
             [.. reigns.Where(r => r.Period is not null).Select(r => r.Period!).Distinct()],
@@ -238,7 +261,10 @@ internal static class KingsEndpoints
                     ],
                     [.. ages[p.Id].Select(Age)],
                     p.Sex,
-                    pictures.GetValueOrDefault(p.Slug))),
+                    pictures.GetValueOrDefault(p.Slug))
+                {
+                    Qualifier = qualifiers.GetValueOrDefault(p.Slug),
+                }),
             ],
             [
                 .. statements.Select(s => new ReignStatementResponse(
@@ -267,7 +293,123 @@ internal static class KingsEndpoints
                             BookReferences.At(e.CanonicalBook, e.CanonicalChapter, e.CanonicalVerse)!,
                             e.EndVerse)),
                     ])),
-            ]);
+            ])
+        {
+            Books =
+            [
+                .. books.Select(b => new ProphetBookResponse(
+                    b.Slug, BookReferences.At(b.CanonicalBook, b.CanonicalChapter, b.CanonicalVerse)!)),
+            ],
+        };
+    }
+
+    /// <summary>
+    /// What tells each prophet from another of his name, in the reader's languages: the first clause of his
+    /// line that is not whose prophet he was, <em>son of Imlah</em> for Micaiah beside Micah <em>of the
+    /// Morashthites</em>. The line is the one his page leads with, so the names in it are the text's and
+    /// the other words the interface's. A prophet whose line says nothing else takes the first clause of
+    /// our own line under his name where it is rendered (<em>Uzziah's mentor</em>), and none otherwise.
+    /// </summary>
+    private static async Task<Dictionary<string, string>> Qualifiers(
+        AppDbContext db,
+        IReadOnlyList<(int Id, string Slug)> prophets,
+        string? language,
+        string? prose,
+        CancellationToken cancellationToken)
+    {
+        var qualifiers = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (prophets.Count == 0)
+        {
+            return qualifiers;
+        }
+
+        var words = ReaderLanguages.Prose(prose, language);
+        var lines = await RecordDescriptors.Of(db, prophets.Select(p => p.Slug), words, cancellationToken, language);
+        foreach (var (slug, line) in lines)
+        {
+            if (Qualifier(line) is { } qualifier)
+            {
+                qualifiers[slug] = qualifier;
+            }
+        }
+
+        var bare = prophets.Where(p => !qualifiers.ContainsKey(p.Slug)).ToList();
+        if (bare.Count == 0)
+        {
+            return qualifiers;
+        }
+
+        var ids = bare.Select(p => p.Id).ToList();
+        var rendered = await EntityDistinguishers.Of(db, ids, words, cancellationToken);
+        var english = EntityNames.Local(words) is null
+            ? await db.EntityDistinguishers
+                .Where(d => ids.Contains(d.EntityId) && d.English == d.Entity!.Distinguisher)
+                .Select(d => new { d.EntityId, d.English })
+                .Distinct()
+                .ToDictionaryAsync(d => d.EntityId, d => d.English, cancellationToken)
+            : [];
+        foreach (var (id, slug) in bare)
+        {
+            var line = rendered.GetValueOrDefault(id) ?? english.GetValueOrDefault(id);
+            if (line is not null && FirstClause(line) is { } clause)
+            {
+                qualifiers[slug] = clause;
+            }
+        }
+
+        return qualifiers;
+    }
+
+    private const string ClauseSeparator = ", ";
+
+    private const string ProphetTo = "prophet-to";
+
+    /// <summary>
+    /// The first clause of a line that is not <c>prophet-to</c>. The parts hold the clauses in order, a run
+    /// of one relation said once, each joined to the next by a part holding only the separator. Null when
+    /// the parts cannot be matched to the clauses.
+    /// </summary>
+    internal static string? Qualifier(EntityDescriptorResponse line)
+    {
+        var relations = new List<string>();
+        foreach (var claim in line.Claims)
+        {
+            if (relations.Count == 0 || relations[^1] != claim.Relation)
+            {
+                relations.Add(claim.Relation);
+            }
+        }
+
+        var clauses = new List<string>();
+        var clause = new System.Text.StringBuilder();
+        foreach (var part in line.Parts)
+        {
+            if (part.Entity is null && part.Text == ClauseSeparator)
+            {
+                clauses.Add(clause.ToString());
+                clause.Clear();
+                continue;
+            }
+
+            clause.Append(part.Text);
+        }
+
+        clauses.Add(clause.ToString());
+        if (line.Counted is { Count: > 0 } || clauses.Count != relations.Count)
+        {
+            return null;
+        }
+
+        var at = relations.FindIndex(relation => relation != ProphetTo);
+        return at >= 0 && clauses[at].Trim() is { Length: > 0 } text ? text : null;
+    }
+
+    /// <summary>A line's words up to its first comma or verse, which is what a short label can hold.</summary>
+    private static string? FirstClause(string line)
+    {
+        var end = line.IndexOfAny([',', '(', ';']);
+        var clause = (end < 0 ? line : line[..end]).Trim();
+        return clause.Length > 0 ? clause : null;
     }
 
     /// <summary>
@@ -398,7 +540,18 @@ internal record KingsTimelineResponse(
     IList<ReignPersonResponse> People,
     IList<ReignStatementResponse> Statements,
     IList<ReignLandResponse> Lands,
-    IList<ReignEventResponse> Events);
+    IList<ReignEventResponse> Events)
+{
+    /// <summary>
+    /// The prophets the books are named for, in the order of the books, each with the verse that opens
+    /// his book. One with no statement here is a prophet whose book names no king and no year.
+    /// </summary>
+    public IList<ProphetBookResponse>? Books { get; init; }
+}
+
+/// <param name="Prophet">The prophet's slug, among the people.</param>
+/// <param name="Verse">The verse that opens the book in his name.</param>
+internal record ProphetBookResponse(string Prophet, VerseRefResponse Verse);
 
 /// <param name="LocalName">The name in the language asked for, where the corpus has one.</param>
 /// <param name="Realm">The kingdom he ruled: <c>united</c>, <c>israel</c>, <c>judah</c>, or a nation.</param>
@@ -502,7 +655,14 @@ internal record ReignPersonResponse(
     IList<ProphetFieldResponse> Fields,
     IList<StatedAgeResponse> Ages,
     string? Sex,
-    EntityThumbnailResponse? Picture);
+    EntityThumbnailResponse? Picture)
+{
+    /// <summary>
+    /// For a prophet, the words that tell him from another of his name, in the reader's languages:
+    /// <em>son of Imlah</em>. Null where his lines say nothing but whose prophet he was.
+    /// </summary>
+    public string? Qualifier { get; init; }
+}
 
 /// <param name="Realm">
 /// <c>united</c>, <c>israel</c>, <c>judah</c>, <c>exile</c>, <c>return</c>, or the nation he was sent to.

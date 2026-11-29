@@ -318,6 +318,39 @@ public class ProphetField
 }
 
 /// <summary>
+/// A prophet a book of the Bible is named for, and the verse that opens it in his name: Joel (JOL 1:1),
+/// Ezekiel (EZK 1:3), Daniel (DAN 1:6).
+///
+/// <para>
+/// It says nothing of when he spoke. A book whose heading names a king or a year has those as
+/// <see cref="ReignStatement"/> rows; a prophet with a book and no such row — Joel, Obadiah, Nahum,
+/// Habakkuk, Malachi — is one the text leaves undated, and the chart of the kings lists him apart
+/// rather than placing him by a guess.
+/// </para>
+/// </summary>
+[Index(nameof(EntityId), IsUnique = true)]
+public class ProphetBook
+{
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public int Id { get; set; }
+
+    public int EntityId { get; set; }
+
+    public Entity? Entity { get; set; }
+
+    public int CanonicalBook { get; set; }
+
+    public int CanonicalChapter { get; set; }
+
+    public int CanonicalVerse { get; set; }
+
+    public required string Source { get; set; }
+
+    public override string ToString() => $"ProphetBook({EntityId} {CanonicalBook})";
+}
+
+/// <summary>
 /// The name a king reigned under where it is not the one his record is headed by: Eliakim, whose
 /// name Pharaoh-nechoh turned to Jehoiakim (2KI 23:34), Mattaniah made Zedekiah (2KI 24:17), and
 /// Azariah, whom the Chronicler calls Uzziah (2CH 26:1). The chart of the kings writes the throne
