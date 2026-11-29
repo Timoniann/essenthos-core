@@ -52,6 +52,9 @@ internal sealed record RiverEraResponse(
     public IList<RiverEraMarkResponse>? Marks { get; init; }
 
     public RiverSplitResponse? Split { get; init; }
+
+    /// <summary>The books whose chapters stand in this era where no year places them, by canonical ordinal.</summary>
+    public IList<int>? Books { get; init; }
 }
 
 internal sealed record RiverVariantResponse(int Years, string Why);
@@ -96,6 +99,9 @@ internal sealed record RiverPointResponse(
 
     /// <summary>For a New Testament date, each school's year, signed, with its source.</summary>
     public IDictionary<string, RiverColumnResponse>? Columns { get; init; }
+
+    /// <summary>For a New Testament date, the chapters that narrate it, as [book, chapter].</summary>
+    public IList<int[]>? Tells { get; init; }
 }
 
 internal sealed record RiverColumnResponse(int Year, RiverSourceResponse? Source, int[]? Range);
@@ -122,6 +128,9 @@ internal sealed record RiverSpanResponse(
     public string? Entity { get; init; }
 
     public IDictionary<string, string>? By { get; init; }
+
+    /// <summary>For a New Testament span, the chapters that narrate it, as [book, chapter].</summary>
+    public IList<int[]>? Tells { get; init; }
 }
 
 /// <summary>

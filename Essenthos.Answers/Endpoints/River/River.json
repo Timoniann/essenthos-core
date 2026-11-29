@@ -1,5 +1,5 @@
 {
- "about": "The River of eras: its eras, landmarks, periods, foreign dominions, the New Testament's dates and the lives the corpus lacks, each value with its source (r: verses, w: the work as its English note names it, e: the site's event it was read from, whose live year wins). Years are signed historical years (-586 = 586 BC, no year zero). Built 2026-11-29 from the PLN-2023 round-3 tables; edit here.",
+ "about": "The River of eras: its eras, landmarks, periods, foreign dominions, the New Testament's dates and the lives the corpus lacks, each value with its source (r: verses, w: the work as its English note names it, said in each language through works, sentences or notes, e: the site's event it was read from, whose live year wins). Years are signed historical years (-586 = 586 BC, no year zero). A New Testament date's tells are the chapters that narrate it, which it dates in Chapter Context; an era's books are the books whose chapters stand in it where no year places them. Built 2026-11-29 from the PLN-2023 round-3 tables; edit here.",
  "eusebius": {
   "slug": "eusebius",
   "last": 5199,
@@ -353,6 +353,323 @@
     "ukr": "навернення + 3 (Галатів 1:18; при включному ліку 2)",
     "deu": "Bekehrung + 3 (Galater 1,18; inklusiv gezählt 2)",
     "spa": "conversión + 3 (Gálatas 1:18; contando inclusive, 2)"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "en": "Arrian, Anabasis 2.25-27; Ussher, Annals 1815",
+   "name": {
+    "eng": "Arrian, Anabasis 2.25-27; Ussher, Annals 1815",
+    "ukr": "Арріан, «Анабасис» 2.25-27; Ашшер, «Аннали» 1815",
+    "deu": "Arrian, Anabasis 2.25-27; Ussher, Annalen 1815",
+    "spa": "Arriano, Anábasis 2.25-27; Ussher, Anales 1815"
+   }
+  },
+  {
+   "en": "Josephus, Jewish War 7.252-406; Ussher, Annals 6992 (AD 72)",
+   "name": {
+    "eng": "Josephus, Jewish War 7.252-406; Ussher, Annals 6992 (AD 72)",
+    "ukr": "Йосип Флавій, «Юдейська війна» 7.252-406; Ашшер, «Аннали» 6992 (72 р. н. е.)",
+    "deu": "Josephus, Jüdischer Krieg 7.252-406; Ussher, Annalen 6992 (72 n. Chr.)",
+    "spa": "Josefo, Guerra de los judíos 7.252-406; Ussher, Anales 6992 (72 d. C.)"
+   }
+  },
+  {
+   "en": "E. Schürer, History of the Jewish People (rev. Vermes-Millar 1973) i.326-328",
+   "name": {
+    "eng": "E. Schürer, History of the Jewish People (rev. Vermes and Millar, 1973) I, 326–328",
+    "ukr": "E. Schürer, History of the Jewish People (ред. Vermes і Millar, 1973) I, 326–328",
+    "deu": "E. Schürer, History of the Jewish People (bearb. von Vermes und Millar, 1973) I, 326–328",
+    "spa": "E. Schürer, History of the Jewish People (rev. por Vermes y Millar, 1973) I, 326–328"
+   }
+  },
+  {
+   "en": "H. W. Hoehner, Chronological Aspects of the Life of Christ (1977)",
+   "name": {
+    "eng": "H. W. Hoehner, Chronological Aspects of the Life of Christ (1977)",
+    "ukr": "H. W. Hoehner, Chronological Aspects of the Life of Christ (1977)",
+    "deu": "H. W. Hoehner, Chronological Aspects of the Life of Christ (1977)",
+    "spa": "H. W. Hoehner, Chronological Aspects of the Life of Christ (1977)"
+   }
+  },
+  {
+   "en": "J. P. Meier, A Marginal Jew I (1991)",
+   "name": {
+    "eng": "J. P. Meier, A Marginal Jew I (1991)",
+    "ukr": "J. P. Meier, A Marginal Jew I (1991)",
+    "deu": "J. P. Meier, A Marginal Jew I (1991)",
+    "spa": "J. P. Meier, A Marginal Jew I (1991)"
+   }
+  },
+  {
+   "en": "Hoehner 1977",
+   "name": {
+    "eng": "Hoehner 1977",
+    "ukr": "Hoehner 1977",
+    "deu": "Hoehner 1977",
+    "spa": "Hoehner 1977"
+   }
+  },
+  {
+   "en": "Meier 1991",
+   "name": {
+    "eng": "Meier 1991",
+    "ukr": "Meier 1991",
+    "deu": "Meier 1991",
+    "spa": "Meier 1991"
+   }
+  },
+  {
+   "en": "Riesner 1998",
+   "name": {
+    "eng": "Riesner 1998",
+    "ukr": "Riesner 1998",
+    "deu": "Riesner 1998",
+    "spa": "Riesner 1998"
+   }
+  },
+  {
+   "en": "Riesner 1998; Hemer 1989",
+   "name": {
+    "eng": "Riesner 1998; Hemer 1989",
+    "ukr": "Riesner 1998; Hemer 1989",
+    "deu": "Riesner 1998; Hemer 1989",
+    "spa": "Riesner 1998; Hemer 1989"
+   }
+  },
+  {
+   "en": "Riesner 1998; Hemer, The Book of Acts in the Setting of Hellenistic History (1989)",
+   "name": {
+    "eng": "Riesner 1998; Hemer, The Book of Acts in the Setting of Hellenistic History (1989)",
+    "ukr": "Riesner 1998; Hemer, The Book of Acts in the Setting of Hellenistic History (1989)",
+    "deu": "Riesner 1998; Hemer, The Book of Acts in the Setting of Hellenistic History (1989)",
+    "spa": "Riesner 1998; Hemer, The Book of Acts in the Setting of Hellenistic History (1989)"
+   }
+  },
+  {
+   "en": "Meier 1991 and R. Riesner, Paul's Early Period (1998)",
+   "name": {
+    "eng": "Meier 1991 and R. Riesner, Paul's Early Period (1998)",
+    "ukr": "Meier 1991 і R. Riesner, Paul's Early Period (1998)",
+    "deu": "Meier 1991 und R. Riesner, Paul's Early Period (1998)",
+    "spa": "Meier 1991 y R. Riesner, Paul's Early Period (1998)"
+   }
+  },
+  {
+   "en": "Hoehner 1977; Humphreys and Waddington 1983",
+   "name": {
+    "eng": "Hoehner 1977; Humphreys and Waddington 1983",
+    "ukr": "Hoehner 1977; Humphreys і Waddington 1983",
+    "deu": "Hoehner 1977; Humphreys und Waddington 1983",
+    "spa": "Hoehner 1977; Humphreys y Waddington 1983"
+   }
+  },
+  {
+   "en": "Josephus, Antiquities 19.343-352; all chronologies agree",
+   "name": {
+    "eng": "Josephus, Antiquities 19.343-352; all chronologies agree",
+    "ukr": "Йосип Флавій, «Юдейські старожитності» 19.343-352; усі хронології згодні",
+    "deu": "Josephus, Jüdische Altertümer 19.343-352; alle Chronologien stimmen überein",
+    "spa": "Josefo, Antigüedades 19.343-352; todas las cronologías coinciden"
+   }
+  },
+  {
+   "en": "Josephus, Ant. 20.101; Riesner 1998",
+   "name": {
+    "eng": "Josephus, Antiquities 20.101; Riesner 1998",
+    "ukr": "Йосип Флавій, «Юдейські старожитності» 20.101; Riesner 1998",
+    "deu": "Josephus, Jüdische Altertümer 20.101; Riesner 1998",
+    "spa": "Josefo, Antigüedades 20.101; Riesner 1998"
+   }
+  },
+  {
+   "en": "most handbooks AD 48/49 (Riesner 1998",
+   "name": {
+    "eng": "most handbooks AD 48/49 (Riesner 1998: 48); Jewett 1979: AD 51",
+    "ukr": "більшість довідників: 48/49 р. н. е. (Riesner 1998: 48); Jewett 1979: 51 р. н. е.",
+    "deu": "die meisten Handbücher 48/49 n. Chr. (Riesner 1998: 48); Jewett 1979: 51 n. Chr.",
+    "spa": "la mayoría de los manuales, 48/49 d. C. (Riesner 1998: 48); Jewett 1979: 51 d. C."
+   }
+  },
+  {
+   "en": "Orosius 7.6.15",
+   "name": {
+    "eng": "Orosius 7.6.15",
+    "ukr": "Орозій 7.6.15",
+    "deu": "Orosius 7.6.15",
+    "spa": "Orosio 7.6.15"
+   }
+  },
+  {
+   "en": "the Gallio inscription; the fixed point of Pauline chronology",
+   "name": {
+    "eng": "the Gallio inscription; the fixed point of Pauline chronology",
+    "ukr": "напис Галліона; опорна точка хронології Павла",
+    "deu": "die Gallio-Inschrift; der Fixpunkt der paulinischen Chronologie",
+    "spa": "la inscripción de Galión; el punto fijo de la cronología paulina"
+   }
+  },
+  {
+   "en": "Pentecost AD 57 (Riesner 1998; Hemer 1989)",
+   "name": {
+    "eng": "Pentecost AD 57 (Riesner 1998; Hemer 1989)",
+    "ukr": "П'ятидесятниця 57 р. н. е. (Riesner 1998; Hemer 1989)",
+    "deu": "Pfingsten 57 n. Chr. (Riesner 1998; Hemer 1989)",
+    "spa": "Pentecostés del 57 d. C. (Riesner 1998; Hemer 1989)"
+   }
+  },
+  {
+   "en": "Tacitus, Annals 15.38-44",
+   "name": {
+    "eng": "Tacitus, Annals 15.38-44",
+    "ukr": "Тацит, «Аннали» 15.38-44",
+    "deu": "Tacitus, Annalen 15.38-44",
+    "spa": "Tácito, Anales 15.38-44"
+   }
+  },
+  {
+   "en": "Irenaeus 5.30.3; the majority view",
+   "name": {
+    "eng": "Irenaeus, Against Heresies 5.30.3; the majority view",
+    "ukr": "Іриней, «Проти єресей» 5.30.3; погляд більшості",
+    "deu": "Irenäus, Gegen die Häresien 5.30.3; die Mehrheitsmeinung",
+    "spa": "Ireneo, Contra las herejías 5.30.3; la opinión mayoritaria"
+   }
+  },
+  {
+   "en": "the early-date view, under Nero or just after (J. A. T. Robinson, Redating the New Testament, 1976)",
+   "name": {
+    "eng": "the early-date view, under Nero or just after (J. A. T. Robinson, Redating the New Testament, 1976)",
+    "ukr": "раннє датування: за Нерона або невдовзі після нього (J. A. T. Robinson, Redating the New Testament, 1976)",
+    "deu": "die Frühdatierung, unter Nero oder kurz danach (J. A. T. Robinson, Redating the New Testament, 1976)",
+    "spa": "la datación temprana, bajo Nerón o poco después (J. A. T. Robinson, Redating the New Testament, 1976)"
+   }
+  },
+  {
+   "en": "arrival in Jerusalem at Pentecost (Acts 20",
+   "name": {
+    "eng": "arrival in Jerusalem at Pentecost (Acts 20:16)",
+    "ukr": "прибуття до Єрусалима на П'ятидесятницю (Дії 20:16)",
+    "deu": "Ankunft in Jerusalem zu Pfingsten (Apostelgeschichte 20,16)",
+    "spa": "llegada a Jerusalén en Pentecostés (Hechos 20:16)"
+   }
+  },
+  {
+   "en": "two whole years (Acts 28",
+   "name": {
+    "eng": "two whole years (Acts 28:30)",
+    "ukr": "цілі два роки (Дії 28:30)",
+    "deu": "zwei volle Jahre (Apostelgeschichte 28,30)",
+    "spa": "dos años enteros (Hechos 28:30)"
+   }
+  },
+  {
+   "en": "in Nero's persecution, AD 64-65, or later under Nero (to June 68)",
+   "name": {
+    "eng": "in Nero's persecution, AD 64–65, or later under Nero (to June 68)",
+    "ukr": "під час Неронового гоніння, 64–65 р. н. е., або пізніше за Нерона (до червня 68)",
+    "deu": "in der Verfolgung unter Nero, 64–65 n. Chr., oder später unter Nero (bis Juni 68)",
+    "spa": "en la persecución de Nerón, 64–65 d. C., o más tarde bajo Nerón (hasta junio del 68)"
+   }
+  },
+  {
+   "en": "Neronian, AD 64-68; many put him in 64/65, those who accept a release from the first imprisonment in 67",
+   "name": {
+    "eng": "under Nero, AD 64–68; many put it in 64/65, those who accept a release from the first imprisonment in 67",
+    "ukr": "за Нерона, 64–68 р. н. е.; багато хто ставить 64/65, а ті, хто приймає звільнення з першого ув'язнення, — 67",
+    "deu": "unter Nero, 64–68 n. Chr.; viele setzen 64/65 an, wer eine Freilassung aus der ersten Haft annimmt, 67",
+    "spa": "bajo Nerón, 64–68 d. C.; muchos lo sitúan en 64/65, y quienes aceptan una liberación de la primera prisión, en 67"
+   }
+  },
+  {
+   "en": "Ezra 6",
+   "name": {
+    "eng": "Ezra 6:15 (3 Adar, the 6th year of Darius I) = March 515 BC",
+    "ukr": "Ездра 6:15 (3 адара, 6-й рік Дарія I) = березень 515 р. до н. е.",
+    "deu": "Esra 6,15 (3. Adar, 6. Jahr Darius' I.) = März 515 v. Chr.",
+    "spa": "Esdras 6:15 (3 de adar, año 6 de Darío I) = marzo de 515 a. C."
+   }
+  },
+  {
+   "en": "\"In the hundred and seventieth year the yoke of the heathen was taken away from Israel\"",
+   "name": {
+    "eng": "1 Maccabees 13:41: in the 170th year the yoke of the heathen was taken away from Israel; Seleucid year 170 = 142 BC",
+    "ukr": "1 Макавеїв 13:41: у 170-му році з Ізраїлю знято ярмо поган; 170 рік Селевкідів = 142 р. до н. е.",
+    "deu": "1. Makkabäer 13,41: im 170. Jahr wurde das Joch der Heiden von Israel genommen; Seleukidenjahr 170 = 142 v. Chr.",
+    "spa": "1 Macabeos 13:41: en el año 170 fue quitado de Israel el yugo de los gentiles; año seléucida 170 = 142 a. C."
+   }
+  },
+  {
+   "en": "Seder Olam Rabbah via Shulman p.107 (BibleData note)",
+   "name": {
+    "eng": "Seder Olam Rabbah, after Shulman p. 107 (a BibleData note)",
+    "ukr": "Седер Олам Рабба, за Шульманом, с. 107 (примітка BibleData)",
+    "deu": "Seder Olam Rabba, nach Shulman S. 107 (Anmerkung in BibleData)",
+    "spa": "Seder Olam Rabá, según Shulman, p. 107 (nota de BibleData)"
+   }
+  },
+  {
+   "en": "Seder Olam Rabbah 12 via Shulman p.107 (BibleData note)",
+   "name": {
+    "eng": "Seder Olam Rabbah 12, after Shulman p. 107 (a BibleData note)",
+    "ukr": "Седер Олам Рабба 12, за Шульманом, с. 107 (примітка BibleData)",
+    "deu": "Seder Olam Rabba 12, nach Shulman S. 107 (Anmerkung in BibleData)",
+    "spa": "Seder Olam Rabá 12, según Shulman, p. 107 (nota de BibleData)"
+   }
+  },
+  {
+   "en": "Ussher, Annals 366, 387 (AM 2888)",
+   "name": {
+    "eng": "Ussher, Annals 366, 387 (year of the world 2888)",
+    "ukr": "Ашшер, «Аннали» 366, 387 (2888 рік від створення світу)",
+    "deu": "Ussher, Annalen 366, 387 (Weltjahr 2888)",
+    "spa": "Ussher, Anales 366, 387 (año del mundo 2888)"
+   }
+  },
+  {
+   "en": "Seder Olam Rabbah 13 (Samuel died 4 months before Saul) with the Talmud's 52 years",
+   "name": {
+    "eng": "Seder Olam Rabbah 13 (Samuel died 4 months before Saul) with the Talmud's 52 years",
+    "ukr": "Седер Олам Рабба 13 (Самуїл помер за 4 місяці до Саула) і 52 роки за Талмудом",
+    "deu": "Seder Olam Rabba 13 (Samuel starb 4 Monate vor Saul) mit den 52 Jahren des Talmud",
+    "spa": "Seder Olam Rabá 13 (Samuel murió 4 meses antes que Saúl) con los 52 años del Talmud"
+   }
+  },
+  {
+   "en": "Babylonian Talmud, Moed Katan 28a and Taanit 5b",
+   "name": {
+    "eng": "Babylonian Talmud, Moed Katan 28a and Taanit 5b",
+    "ukr": "Вавилонський Талмуд, Моед Катан 28а і Таанит 5б",
+    "deu": "Babylonischer Talmud, Moed Katan 28a und Taanit 5b",
+    "spa": "Talmud de Babilonia, Moed Katán 28a y Taanit 5b"
+   }
+  },
+  {
+   "en": "Ussher, Annals 347 (deliverance), 350 (Jabin \"after the death of Ehud\")",
+   "name": {
+    "eng": "Ussher, Annals 347 (the deliverance), 350 (Jabin, after the death of Ehud)",
+    "ukr": "Ашшер, «Аннали» 347 (визволення), 350 (Явін, після смерті Егуда)",
+    "deu": "Ussher, Annalen 347 (die Befreiung), 350 (Jabin, nach dem Tod Ehuds)",
+    "spa": "Ussher, Anales 347 (la liberación), 350 (Jabín, tras la muerte de Aod)"
+   }
+  },
+  {
+   "en": "Ussher, Annals 383 (began at 22), 385",
+   "name": {
+    "eng": "Ussher, Annals 383 (began to judge at 22), 385",
+    "ukr": "Ашшер, «Аннали» 383 (почав судити у 22 роки), 385",
+    "deu": "Ussher, Annalen 383 (Richter mit 22 Jahren), 385",
+    "spa": "Ussher, Anales 383 (empezó a juzgar a los 22 años), 385"
+   }
+  },
+  {
+   "en": "Ussher, Annals 387 (Eli dies), 392 (Saul made king); Ussher gives Samuel no years of his own",
+   "name": {
+    "eng": "Ussher, Annals 387 (Eli dies), 392 (Saul made king); Ussher gives Samuel no years of his own",
+    "ukr": "Ашшер, «Аннали» 387 (смерть Ілія), 392 (Саула поставлено царем); власних років Самуїлові Ашшер не дає",
+    "deu": "Ussher, Annalen 387 (Elis Tod), 392 (Saul wird König); eigene Jahre gibt Ussher Samuel nicht",
+    "spa": "Ussher, Anales 387 (muere Eli), 392 (Saúl es hecho rey); Ussher no da a Samuel años propios"
    }
   }
  ],
@@ -1393,6 +1710,12 @@
     ],
     "eusebius": 30
    },
+   "books": [
+    40,
+    41,
+    42,
+    43
+   ],
    "fixed": true,
    "inner": [
     {
@@ -1461,6 +1784,31 @@
     ],
     "eusebius": 100
    },
+   "books": [
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66
+   ],
    "fixed": true,
    "marks": [
     {
@@ -3884,6 +4232,12 @@
      2,
      22
     ]
+   ],
+   "tells": [
+    [
+     40,
+     2
+    ]
    ]
   },
   {
@@ -3948,6 +4302,20 @@
      2,
      7
     ]
+   ],
+   "tells": [
+    [
+     40,
+     1
+    ],
+    [
+     40,
+     2
+    ],
+    [
+     42,
+     2
+    ]
    ]
   },
   {
@@ -3986,6 +4354,12 @@
      41,
      2,
      52
+    ]
+   ],
+   "tells": [
+    [
+     42,
+     2
     ]
    ]
   },
@@ -4036,6 +4410,20 @@
      3,
      1,
      3,
+     3
+    ]
+   ],
+   "tells": [
+    [
+     40,
+     3
+    ],
+    [
+     41,
+     1
+    ],
+    [
+     42,
      3
     ]
    ]
@@ -4096,6 +4484,20 @@
      21,
      3,
      23
+    ]
+   ],
+   "tells": [
+    [
+     40,
+     3
+    ],
+    [
+     41,
+     1
+    ],
+    [
+     42,
+     3
     ]
    ]
   },
@@ -4176,6 +4578,40 @@
      19,
      31
     ]
+   ],
+   "tells": [
+    [
+     40,
+     27
+    ],
+    [
+     40,
+     28
+    ],
+    [
+     41,
+     15
+    ],
+    [
+     41,
+     16
+    ],
+    [
+     42,
+     23
+    ],
+    [
+     42,
+     24
+    ],
+    [
+     43,
+     19
+    ],
+    [
+     43,
+     20
+    ]
    ]
   },
   {
@@ -4214,6 +4650,12 @@
      44,
      2,
      1
+    ]
+   ],
+   "tells": [
+    [
+     44,
+     2
     ]
    ]
   },
@@ -4254,6 +4696,12 @@
      54,
      7,
      60
+    ]
+   ],
+   "tells": [
+    [
+     44,
+     7
     ]
    ]
   },
@@ -4302,6 +4750,12 @@
      1,
      17
     ]
+   ],
+   "tells": [
+    [
+     44,
+     9
+    ]
    ]
   },
   {
@@ -4345,6 +4799,12 @@
      48,
      1,
      18
+    ]
+   ],
+   "tells": [
+    [
+     44,
+     9
     ]
    ]
   },
@@ -4392,6 +4852,12 @@
      12,
      20
     ]
+   ],
+   "tells": [
+    [
+     44,
+     12
+    ]
    ]
   },
   {
@@ -4430,6 +4896,12 @@
      27,
      11,
      30
+    ]
+   ],
+   "tells": [
+    [
+     44,
+     11
     ]
    ]
   },
@@ -4477,6 +4949,12 @@
      2,
      10
     ]
+   ],
+   "tells": [
+    [
+     44,
+     15
+    ]
    ]
   },
   {
@@ -4502,6 +4980,12 @@
      44,
      18,
      2
+    ]
+   ],
+   "tells": [
+    [
+     44,
+     18
     ]
    ]
   },
@@ -4541,6 +5025,12 @@
      12,
      18,
      17
+    ]
+   ],
+   "tells": [
+    [
+     44,
+     18
     ]
    ]
   },
@@ -4584,6 +5074,12 @@
      44,
      24,
      27
+    ]
+   ],
+   "tells": [
+    [
+     44,
+     21
     ]
    ]
   },
@@ -4693,6 +5189,12 @@
      1,
      9
     ]
+   ],
+   "tells": [
+    [
+     66,
+     1
+    ]
    ]
   }
  ],
@@ -4745,6 +5247,16 @@
      14,
      0
     ]
+   ],
+   "tells": [
+    [
+     44,
+     13
+    ],
+    [
+     44,
+     14
+    ]
    ]
   },
   {
@@ -4794,6 +5306,24 @@
      36,
      18,
      22
+    ]
+   ],
+   "tells": [
+    [
+     44,
+     15
+    ],
+    [
+     44,
+     16
+    ],
+    [
+     44,
+     17
+    ],
+    [
+     44,
+     18
     ]
    ]
   },
@@ -4855,6 +5385,24 @@
      20,
      31
     ]
+   ],
+   "tells": [
+    [
+     44,
+     18
+    ],
+    [
+     44,
+     19
+    ],
+    [
+     44,
+     20
+    ],
+    [
+     44,
+     21
+    ]
    ]
   },
   {
@@ -4909,6 +5457,12 @@
      44,
      28,
      30
+    ]
+   ],
+   "tells": [
+    [
+     44,
+     28
     ]
    ]
   }
@@ -10889,7 +11443,7 @@
   },
   {
    "period": "period-deborahjudge",
-   "entity": "deborah",
+   "entity": "deborah-2",
    "years": {
     "ussher": {
      "from": {
@@ -11221,7 +11775,8 @@
   },
   {
    "period": "period-abimelechrule",
-   "entity": "abimelech",
+   "entity": "abimelech-2",
+   "kind": "rule",
    "years": {
     "ussher": {
      "from": {
@@ -11376,13 +11931,18 @@
     [
      7,
      9,
+     6
+    ],
+    [
+     7,
+     9,
      22
     ]
    ]
   },
   {
    "period": "period-tolajudge",
-   "entity": "tola",
+   "entity": "tola-2",
    "years": {
     "ussher": {
      "from": {
@@ -11543,7 +12103,7 @@
   },
   {
    "period": "period-jairjudge",
-   "entity": "jair",
+   "entity": "jair-2",
    "years": {
     "ussher": {
      "from": {
@@ -12026,7 +12586,7 @@
   },
   {
    "period": "period-elonjudge",
-   "entity": "elon",
+   "entity": "elon-3",
    "years": {
     "ussher": {
      "from": {

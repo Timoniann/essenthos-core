@@ -13,6 +13,7 @@ internal sealed record RiverFile(
     Dictionary<string, string> Scholars,
     List<RiverWork> Works,
     List<RiverWork> Sentences,
+    List<RiverWork> Notes,
     List<RiverType> Types,
     Dictionary<string, string> ByKind,
     Dictionary<string, string> BySlug,
@@ -49,7 +50,7 @@ internal sealed record RiverFile(
 internal sealed record RiverEusebius(
     string Slug, int Last, Dictionary<string, string> Name, Dictionary<string, string> Note, Dictionary<string, string> Basis);
 
-/// <summary>A work a source note names, by the English its note opens with.</summary>
+/// <summary>A work a source note names, by the English its note opens with; or, among the notes, a whole note.</summary>
 internal sealed record RiverWork(string En, Dictionary<string, string> Name);
 
 internal sealed record RiverType(string Id, Dictionary<string, string> Name, int Base);
@@ -88,7 +89,8 @@ internal sealed record FileEra(
     FileVariant? Variant,
     List<FileInner>? Inner,
     List<FileEraMark>? Marks,
-    FileSplit? Split);
+    FileSplit? Split,
+    List<int>? Books);
 
 internal sealed record FileMark(
     string Id,
@@ -101,8 +103,16 @@ internal sealed record FileMark(
     List<int[]>? Text,
     int? Hist);
 
+/// <summary>A New Testament date; <c>Tells</c> are the chapters, [book, chapter], that narrate it.</summary>
 internal sealed record FileNt(
-    string Id, Dictionary<string, string> Name, string Type, int Weight, Dictionary<string, FileValue> Years, string? Event, List<int[]>? Text);
+    string Id,
+    Dictionary<string, string> Name,
+    string Type,
+    int Weight,
+    Dictionary<string, FileValue> Years,
+    string? Event,
+    List<int[]>? Text,
+    List<int[]>? Tells);
 
 internal sealed record FileSpan(
     string Id,
@@ -115,7 +125,8 @@ internal sealed record FileSpan(
     Dictionary<string, FileSpanValue>? Years,
     Dictionary<string, FileSpanValue>? Columns,
     FileHistorical? Hist,
-    List<int[]>? Text);
+    List<int[]>? Text,
+    List<int[]>? Tells);
 
 internal sealed record FileAge(int Value, FileSource? S);
 
@@ -134,5 +145,14 @@ internal sealed record FileNtAct(string Kind, Dictionary<string, FileValue> From
 
 internal sealed record FileNtFigure(string Entity, Dictionary<string, string> Name, FileNtEdges? Life, List<FileNtAct> Acts);
 
+/// <summary>
+/// One of the people's leaders between Joshua and the kings: a judgeship, or a <c>rule</c> the text never calls judging
+/// (Abimelech, made king in Shechem). The name is the person's own unless the period names more than one.
+/// </summary>
 internal sealed record FileJudge(
-    string Period, string Entity, Dictionary<string, string>? Name, Dictionary<string, FileSpanValue> Years, List<int[]>? Text);
+    string Period,
+    string Entity,
+    string? Kind,
+    Dictionary<string, string>? Name,
+    Dictionary<string, FileSpanValue> Years,
+    List<int[]>? Text);

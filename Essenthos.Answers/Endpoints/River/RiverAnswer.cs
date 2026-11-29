@@ -33,8 +33,22 @@ internal static class RiverAnswer
             EntityNames.Local(language) ?? English,
             zero,
             events.ToDictionary(e => e.Slug, e => years.GetValueOrDefault(e.Id) ?? [], StringComparer.Ordinal),
-            periods.ToDictionary(p => p.Slug, p => p.Years, StringComparer.Ordinal));
+            periods.ToDictionary(p => p.Slug, p => p.Years, StringComparer.Ordinal),
+            await Leaders(db, file, language, cancellationToken));
         return context.Answer(events, years);
+    }
+
+    /// <summary>The judges' names in the reader's language, the record's own where the corpus has no form in it.</summary>
+    private static async Task<Dictionary<string, string>> Leaders(
+        AppDbContext db, RiverFile file, string? language, CancellationToken cancellationToken)
+    {
+        var slugs = file.Judges.Select(j => j.Entity).ToList();
+        var people = await db.Entities
+            .Where(e => slugs.Contains(e.Slug))
+            .Select(e => new { e.Id, e.Slug, e.Name })
+            .ToListAsync(cancellationToken);
+        var local = await EntityNames.Of(db, [.. people.Select(p => p.Id)], language, cancellationToken);
+        return people.ToDictionary(p => p.Slug, p => local.GetValueOrDefault(p.Id) ?? p.Name, StringComparer.Ordinal);
     }
 
     private sealed record Row(
@@ -45,7 +59,8 @@ internal static class RiverAnswer
         string language,
         Dictionary<string, int> zero,
         Dictionary<string, Dictionary<string, int>> eventYears,
-        Dictionary<string, IDictionary<string, int[]>> periodYears)
+        Dictionary<string, IDictionary<string, int[]>> periodYears,
+        Dictionary<string, string> leaders)
     {
         private readonly string _eusebius = file.Eusebius.Slug;
 
@@ -86,12 +101,20 @@ internal static class RiverAnswer
         private RiverSourceResponse? Source(FileSource? source) =>
             source is null ? null : new RiverSourceResponse(source.R, Work(source.W), source.E);
 
-        /// <summary>The work a note names, in the reader's language where the file knows it; the rest of the note as written.</summary>
+        /// <summary>
+        /// A note in the reader's language: the whole note where the file says it, else the work it opens with and the
+        /// rest as written (a paragraph or page), else the sentence it opens with.
+        /// </summary>
         private string? Work(string? note)
         {
             if (note is null)
             {
                 return null;
+            }
+
+            if (file.Notes.FirstOrDefault(n => n.En == note) is { } whole)
+            {
+                return Say(whole.Name);
             }
 
             if (file.Works.Where(w => note.StartsWith(w.En, StringComparison.Ordinal)).MaxBy(w => w.En.Length) is { } work)
@@ -168,6 +191,7 @@ internal static class RiverAnswer
                 Inner = era.Inner?.Select(i => new RiverInnerResponse(Say(i.Name), i.From, i.To, i.ToLate, Say(i.Why))).ToList(),
                 Marks = era.Marks?.Select(m => new RiverEraMarkResponse(Say(m.Name), Placed(m.At))).ToList(),
                 Split = era.Split is { } split ? new RiverSplitResponse(split.At, Say(split.First), Say(split.Second)) : null,
+                Books = era.Books,
             };
         }
 
@@ -369,6 +393,7 @@ internal static class RiverAnswer
                 By = by,
                 Range = nt.Years.GetValueOrDefault(Mainstream)?.Range,
                 Columns = nt.Years.ToDictionary(c => c.Key, c => new RiverColumnResponse(c.Value.Y, Source(c.Value.S), c.Value.Range)),
+                Tells = nt.Tells,
             };
         }
 
@@ -431,13 +456,21 @@ internal static class RiverAnswer
             {
                 Nt = true,
                 By = by,
+                Tells = span.Tells,
             };
         }
 
         private RiverSpanResponse Judge(FileJudge judge)
         {
             var (years, sources) = Spans(judge.Years);
-            return new RiverSpanResponse(judge.Period, SayOrNull(judge.Name) ?? "", null, "judgeship", years, sources, judge.Text ?? [])
+            return new RiverSpanResponse(
+                judge.Period,
+                SayOrNull(judge.Name) ?? leaders.GetValueOrDefault(judge.Entity) ?? judge.Entity,
+                null,
+                judge.Kind ?? "judgeship",
+                years,
+                sources,
+                judge.Text ?? [])
             {
                 Entity = judge.Entity,
             };
