@@ -2,7 +2,7 @@
 # inputs     
 # producer   forge records-export   (Essenthos.Forge 1.0.0+2e96249ef632-dirty)
 # exported   from essenthos_core
-# owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-11-15
+# owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-11-29
 # Who else a record may be. The reason, in English, is in i18n/eng/alternatives.
 slug	n	alternative	describes	back	by
 abimelech	1	\N	one king of Gerar whose own name was Abimelech, who dealt with Abraham (GEN 20-21) and again with Isaac (GEN 26)	f	Essenthos, on the project owner's decision of 2026-09-13 that Abimelech of Gerar, Phicol and Ahuzzath are not established as single persons and are held as titles
@@ -29,8 +29,12 @@ berechiah-6	1	barachias	\N	t	Essenthos, on the report of records holding several
 bethsaida	1	bethsaida-2	\N	t	Essenthos, places of one name read against their verses by claude-opus-5-5 on the project owner's word of 2026-11-01
 bethsaida-2	1	bethsaida	\N	f	Essenthos, places of one name read against their verses by claude-opus-5-5 on the project owner's word of 2026-11-01
 eliam-2	1	hepher-the-mecherathite	\N	t	Essenthos, on the review of the sense readings, 2026-09-06 — the adjudication of the readings the encyclopedia contradicts and the audit of the ones it agrees with, both by claude-opus-5, with every adjudicated case escalated to claude-fable-5-1
+ethan	1	ethan-3	\N	f	Essenthos: the project owner's word of 2026-11-29, each title read in the Hebrew, the Septuagint, the Vulgate and the Ge'ez by claude-opus-5-5 on 2026-11-29
+ethan-3	1	ethan	\N	t	Essenthos: the project owner's word of 2026-11-29, each title read in the Hebrew, the Septuagint, the Vulgate and the Ge'ez by claude-opus-5-5 on 2026-11-29
 hazazontamar	1	hazazontamar-2	\N	f	Essenthos, places of one name read against their verses by claude-opus-5-5 on the project owner's word of 2026-11-01
 hazazontamar-2	1	hazazontamar	\N	t	Essenthos, places of one name read against their verses by claude-opus-5-5 on the project owner's word of 2026-11-01
+heman	1	heman-2	\N	t	Essenthos: the project owner's word of 2026-11-29, each title read in the Hebrew, the Septuagint, the Vulgate and the Ge'ez by claude-opus-5-5 on 2026-11-29
+heman-2	1	heman	\N	f	Essenthos: the project owner's word of 2026-11-29, each title read in the Hebrew, the Septuagint, the Vulgate and the Ge'ez by claude-opus-5-5 on 2026-11-29
 hepher-the-mecherathite	1	eliam-2	\N	f	Essenthos, on the review of the sense readings, 2026-09-06 — the adjudication of the readings the encyclopedia contradicts and the audit of the ones it agrees with, both by claude-opus-5, with every adjudicated case escalated to claude-fable-5-1
 hilkiah-3	1	hilkiah-at-ezras-right-hand	\N	t	Essenthos, on the review of the sense readings, 2026-09-06 — the adjudication of the readings the encyclopedia contradicts and the audit of the ones it agrees with, both by claude-opus-5, with every adjudicated case escalated to claude-fable-5-1
 hilkiah-at-ezras-right-hand	1	hilkiah-3	\N	f	Essenthos, on the review of the sense readings, 2026-09-06 — the adjudication of the readings the encyclopedia contradicts and the audit of the ones it agrees with, both by claude-opus-5, with every adjudicated case escalated to claude-fable-5-1
