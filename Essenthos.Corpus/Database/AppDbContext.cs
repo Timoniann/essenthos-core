@@ -345,6 +345,8 @@ public class AppDbContext : DbContext
     /// <summary>The carryings away and the return, each verse dating one by a ruler's year.</summary>
     public DbSet<ReignEvent> ReignEvents { get; set; } = null!;
 
+    public DbSet<VerseDate> VerseDates { get; set; } = null!;
+
     /// <summary>
     /// The ordered clauses this corpus says an entity is, out of which its description is rendered
     /// in whatever language a reader asks for.
@@ -1077,6 +1079,34 @@ public class AppDbContext : DbContext
                     $"kind IN ({string.Join(", ", StatedAgeKinds.All.Select(kind => $"'{kind}'"))})");
                 t.HasCheckConstraint("ck_stated_age_years", "years >= 1");
                 t.HasCheckConstraint("ck_stated_age_source_not_empty", "length(btrim(source)) > 0");
+            });
+        });
+
+        // The ruler or the event going away takes the statement with it: it is about them.
+        modelBuilder.Entity<VerseDate>(entity =>
+        {
+            entity.HasOne(d => d.Ruler)
+                .WithMany()
+                .HasForeignKey(d => d.RulerEntityId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(d => d.Event)
+                .WithMany()
+                .HasForeignKey(d => d.EventId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.ToTable("verse_date", t =>
+            {
+                t.HasCheckConstraint(
+                    "ck_verse_date_counted_from",
+                    $"counted_from IN ({string.Join(", ", VerseDateCounts.All.Select(count => $"'{count}'"))})");
+                t.HasCheckConstraint(
+                    "ck_verse_date_stands",
+                    $"stands IN ({string.Join(", ", VerseDateStands.All.Select(stands => $"'{stands}'"))})");
+                t.HasCheckConstraint("ck_verse_date_year", "year IS NULL OR year >= 1");
+                t.HasCheckConstraint("ck_verse_date_whose", "ruler_entity_id IS NOT NULL OR event_id IS NOT NULL");
+                t.HasCheckConstraint("ck_verse_date_end_verse", "end_verse IS NULL OR end_verse > canonical_verse");
+                t.HasCheckConstraint("ck_verse_date_source_not_empty", "length(btrim(source)) > 0");
             });
         });
 

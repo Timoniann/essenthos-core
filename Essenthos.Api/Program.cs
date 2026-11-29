@@ -182,6 +182,7 @@ v1.MapSearch();
 v1.MapEncyclopedia();
 v1.MapLandPeriods();
 v1.MapKings();
+v1.MapChapterTimes();
 v1.MapContext();
 v1.MapBookAbout();
 v1.MapImages(app.Services.GetRequiredService<PictureCopies>(), app.Services.GetRequiredService<PictureCrops>());

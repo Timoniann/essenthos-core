@@ -331,6 +331,8 @@ namespace Essenthos.Core;
 [JsonSerializable(typeof(TimelineResponse))]
 [JsonSerializable(typeof(TimelineLandsResponse))]
 [JsonSerializable(typeof(KingsTimelineResponse))]
+[JsonSerializable(typeof(ChapterTimesResponse))]
+[JsonSerializable(typeof(BookTimeResponse))]
 [JsonSerializable(typeof(RulerResponse))]
 [JsonSerializable(typeof(RulerPeriodResponse))]
 [JsonSerializable(typeof(ReignPersonResponse))]
