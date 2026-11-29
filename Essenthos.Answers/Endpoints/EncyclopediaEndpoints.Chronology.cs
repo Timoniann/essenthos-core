@@ -38,6 +38,14 @@ internal static partial class EncyclopediaEndpoints
                 [FromQuery] string? language, AppDbContext db, [FromServices] PeriodLists? lists, CancellationToken cancellationToken) =>
             Results.Ok(lists is null ? await PeriodList(db, language, cancellationToken) : await lists.Get(language, cancellationToken)));
 
+        // The River of eras' own layer: its eras resolved in every reckoning, the landmarks, the periods the text measures,
+        // the foreign dominions, the New Testament's dates and the lives the corpus does not date, each year with its source,
+        // and the timeline's scripture events typed and weighed. The page lays it over /timeline.
+        routes.MapGet("/timeline/river", async (
+                [FromQuery] string? language, AppDbContext db, [FromServices] River.RiverLists? rivers, CancellationToken cancellationToken) =>
+            Results.Ok(rivers is null ? await River.RiverAnswer.Make(db, language, cancellationToken) : await rivers.Get(language, cancellationToken)))
+            .KeptUntilRelease();
+
         // Every event at once, trimmed to what a timeline draws with.
         //
         // The paged endpoint caps at a hundred, so a timeline would make six round trips for the
