@@ -2,7 +2,7 @@
 # inputs     
 # producer   forge records-export   (Essenthos.Forge 1.0.0+2e96249ef632-dirty)
 # exported   from essenthos_core
-# owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-11-23
+# owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-11-29
 # A record's line under the name, its notes and what the place is today, in English.
 slug	line	notes	modern
 aaron	brother of Moses (EXO 4:14) and Levitical priest (EXO 28:1)	\N	\N
@@ -2415,7 +2415,7 @@ johanan-7	commander of 280,000 under Jehoshaphat (2CH 17:15)	\N	\N
 johanan-9	father of Azariah, who aided defeated Judaites (2CH 28:12)	\N	\N
 johanan-firstborn-of-josiah	the firstborn of Josiah, who never reigned (1CH 3:15)	Jehoahaz is Shallum, listed fourth in this same verse and identified as such by Jeremiah 22:11. The firstborn Johanan is named here and nowhere else.	\N
 john	the baptist (MAT 3:1)	as son of Zacharias the priest (Luke 1), he would have been a Levite	\N
-john-2	son of Zebedee (MAT 4:21)	A fisherman, mending nets with his father Zebedee and his brother James when he was called (Matthew 4:21), and one of the Twelve (Matthew 10:2).	\N
+john-2	son of Zebedee (MAT 4:21)	A fisherman, mending nets with his father Zebedee and his brother James when he was called (Matthew 4:21), and one of the Twelve (Matthew 10:2). Tradition takes him for the unnamed disciple of John the Baptist who followed Jesus with Andrew (JHN 1:35-40); the text does not name him there.	\N
 john-4	a man of high-priestly descent (ACT 4:6)	possibly Johanan be Zaccai (Ellicott and Lightfoot) the son of Annas (Poole)	\N
 john-5	also called Mark (ACT 12:12) a companion of Barnabas and Saul (ACT 12:25)	likely author of the book of Mark	\N
 john-who-saw-the-revelation	servant of Jesus Christ, who saw the Revelation in the isle of Patmos (REV 1:1, 1:9)	He writes to the seven churches in Asia (Revelation 1:4), calls himself their brother and companion in tribulation, in Patmos 'for the word of God, and for the testimony of Jesus Christ' (1:9), and 'I John saw these things, and heard them' (22:8).	\N
@@ -2511,7 +2511,7 @@ judah-3	second in command of Jerusalem (NEH 11:9)	Lived in Jerusalem (NEH 11:4)	
 judah-4	among the Levites who came up with Zerubabbel (NEH 12:8)	\N	\N
 judah-7	A priest in Nehemiah's time named among leaders in the dedication procession	\N	\N
 judahites	the tribe descended from Judah, Jacob's fourth son, and the people of the kingdom that kept his name	Strong's entry runs the tribe and the post-exilic Jews together — a Jehudite, i.e. Judaite or Jew, or descendant of Jehudah — and nothing in the Hebrew word separates them. The kingdom and the territory of Judah are a polity and a land, not a people.	\N
-judas	disciple of the Messiah (MAT 10:4) who betrayed Him (MAT 10:4)	one of the Twelve (MAT 10:2), from Kerioth (MAT 10:4)	\N
+judas	disciple of the Messiah (MAT 10:4) who betrayed Him (MAT 10:4)	One of the Twelve (MAT 10:2). Iscariot is usually read as the Hebrew ish Qeriyyot, “man of Kerioth”, and Codex Sinaiticus writes “from Kerioth” (JHN 6:71), so he was probably from Kerioth-hezron in the south of Judah (JOS 15:25). Others read Iscariot as sicarius, “dagger-man”, or as “the false one”.	\N
 judas-2	brother of Jesus (MAT 13:55, MRK 6:3)	"brother" in the sense that they were born of the same womb	\N
 judas-4	the man at whose house in Damascus Saul/Paul was staying (ACT 9:11)	\N	\N
 judas-5	called Barsabbas, a leading man among the brethren (ACT 15:22)	\N	\N
@@ -2843,6 +2843,7 @@ mattenai-2	descendant of Bani who had married a foreign wife (EZR 10:37)	\N	\N
 mattenai-3	son of Joiarib (NEH 12:19)	As "priests" (NEH 12:12), descendants of Aaron	\N
 matthat	in the lineage of Messiah (LUK 3:24)	\N	\N
 matthat-2	in the lineage of Messiah (LUK 3:29)	\N	\N
+matthew	\N	Jesus called him from the receipt of custom as he went on from his own city (MAT 9:1, 9:9), which was Capernaum (MAT 4:13; MRK 2:1); so Matthew probably lived there.	\N
 mattithiah	firstborn of Shallum (1CH 9:31)	\N	\N
 mattithiah-2	second rank Levite, gatekeeper (1CH 15:18)	\N	\N
 mattithiah-3	son of Jeduthun (1CH 25:3), chosen fourteenth by lot (1CH 25:21)	set apart to prophesy with lyres, harps, and cymbals (1CH 25:1), fourteenth chosen of the singers (1CH 25:21)	\N

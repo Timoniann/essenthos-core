@@ -1,0 +1,5 @@
+# product    Essenthos/names/overrides/JPS1917.tsv
+# producer   by hand
+# edited     by hand from here on: add, suppress or differs on one word of this text
+own	record	action	base_record	role	source	note
+6.15:25.2	hazorhadattah	add	\N	name	Essenthos, each word read against its verse by claude-opus-5-5 on the project owner's word of 2026-11-29	'Hazor' renders the word that names Hazor-hadattah in JOS 15:25 (Hazor-hadattah, Kerioth-hezron, which is Hazor); the link did not carry it
