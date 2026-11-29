@@ -152,6 +152,8 @@ services:
       # over plain http from the proxy, and builds its links and its sign-in callbacks accordingly.
       ForwardedHeaders__KnownProxies: 10.89.0.2
       Images__Path: /images
+      # The AI search's model key (FTR-2100). Empty: the API runs and /ask says the service is not available.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       # The texts that may be passed on, listed at /v1/downloads from the manifest in this folder, each with
       # a link on this origin: the proxy serves the same folder at /downloads.
       Downloads__Folder: /downloads
