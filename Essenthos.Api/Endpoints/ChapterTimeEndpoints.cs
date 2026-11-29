@@ -2,6 +2,7 @@ using Essenthos.Core.Corpus;
 using Essenthos.Core.Database;
 using Essenthos.Core.Database.Entities;
 using Essenthos.Core.Descriptions;
+using Essenthos.Core.Endpoints.River;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,7 +15,8 @@ namespace Essenthos.Core.Endpoints;
 /// <c>/v1/timeline/chapters</c> gives every chapter a reckoning can place, with what placed it: the verses of the
 /// chapter that date themselves (<see cref="VerseDate"/>), else the events the sources set in it. A chapter neither
 /// places is left out, never filled in from its neighbours; the eras ride along, so a reader's position against the
-/// whole story is drawn from this answer alone. <c>/v1/timeline/books/{book}</c> gives one book as it tells its story:
+/// whole story is drawn from this answer alone. The eras are the River of eras' own (<c>/v1/timeline/river</c>), so
+/// the reader and the timeline name the same eras. <c>/v1/timeline/books/{book}</c> gives one book as it tells its story:
 /// its self-dating verses and its dated events in the book's own order, which is where it steps back in time.
 /// </para>
 ///
@@ -25,9 +27,6 @@ namespace Essenthos.Core.Endpoints;
 /// </summary>
 internal static class ChapterTimeEndpoints
 {
-    /// <summary>The top level of the story's periods, which the chapters are counted against.</summary>
-    private const string EraKind = "era";
-
     /// <summary>The chapter is placed by verses of its own that date themselves by a year.</summary>
     public const string FromTheText = "text";
 
@@ -37,11 +36,18 @@ internal static class ChapterTimeEndpoints
     /// <summary>It is placed by the events the sources set in it.</summary>
     public const string FromItsEvents = "events";
 
+    /// <summary>It narrates a New Testament date the River of eras holds, with that date's source.</summary>
+    public const string FromTheRiver = "river";
+
     public static void MapChapterTimes(this IEndpointRouteBuilder routes)
     {
         routes.MapGet("/timeline/chapters", async (
-                [FromQuery] string? language, AppDbContext db, CancellationToken cancellationToken) =>
-            Results.Ok(await Chapters(db, language, cancellationToken)))
+                [FromQuery] string? language,
+                [FromQuery] string? prose,
+                AppDbContext db,
+                [FromServices] RiverLists? rivers,
+                CancellationToken cancellationToken) =>
+            Results.Ok(await Chapters(db, language, cancellationToken, rivers, prose)))
             .KeptUntilRelease();
 
         routes.MapGet("/timeline/books/{book}", async (
@@ -49,14 +55,16 @@ internal static class ChapterTimeEndpoints
                 [FromQuery] string? language,
                 [FromQuery] string? prose,
                 AppDbContext db,
+                [FromServices] RiverLists? rivers,
                 CancellationToken cancellationToken) =>
             BookReferences.ResolveOrdinal(book) is { } ordinal
-                ? Results.Ok(await Book(db, ordinal, language, prose, cancellationToken))
+                ? Results.Ok(await Book(db, ordinal, language, prose, cancellationToken, rivers))
                 : Results.NotFound())
             .KeptUntilRelease();
     }
 
-    internal static async Task<ChapterTimesResponse> Chapters(AppDbContext db, string? language, CancellationToken cancellationToken)
+    internal static async Task<ChapterTimesResponse> Chapters(
+        AppDbContext db, string? language, CancellationToken cancellationToken, RiverLists? rivers = null, string? prose = null)
     {
         var stated = await Stated(db, null, cancellationToken);
         var events = await db.Events
@@ -72,24 +80,40 @@ internal static class ChapterTimeEndpoints
             .GroupBy(e => (e.Book, e.Chapter))
             .ToDictionary(g => g.Key, g => g.Select(e => years[e.Id]).ToList());
 
-        var chapters = new List<ChapterTimeResponse>();
-        foreach (var key in stated.Select(s => (s.Book, s.Chapter)).Concat(byChapter.Keys).Distinct().Order())
+        var chapters = new SortedDictionary<(int Book, int Chapter), ChapterTimeResponse>();
+        foreach (var key in stated.Select(s => (s.Book, s.Chapter)).Concat(byChapter.Keys).Distinct())
         {
             if (Placed(stated.Where(s => (s.Book, s.Chapter) == key).ToList(), byChapter.GetValueOrDefault(key)) is { } placed)
             {
-                chapters.Add(new ChapterTimeResponse(BookReferences.Slug(key.Book), key.Chapter, placed.From, placed.Years, placed.At));
+                chapters[key] = new ChapterTimeResponse(BookReferences.Slug(key.Book), key.Chapter, placed.From, placed.Years, placed.At);
+            }
+        }
+
+        var river = await RiverIn(db, ReaderLanguages.Prose(prose, language), rivers, cancellationToken);
+        var reckonings = (await db.Chronologies.Select(c => c.Slug).ToListAsync(cancellationToken)).ToHashSet(StringComparer.Ordinal);
+        foreach (var (key, told) in Told(river, reckonings))
+        {
+            // The River's date, sourced in every reckoning, goes before what events alone place in one or two.
+            if (told.Years.Count > 0 && (!chapters.TryGetValue(key, out var held) || held.From == FromItsEvents))
+            {
+                chapters[key] = new ChapterTimeResponse(
+                    BookReferences.Slug(key.Book), key.Chapter, FromTheRiver, told.Years,
+                    told.Years.ToDictionary(y => y.Key, y => (y.Value[0] + y.Value[1]) / 2))
+                {
+                    Rests = told.Rests,
+                };
             }
         }
 
         return new ChapterTimesResponse(
             EncyclopediaEndpoints.LastYearBeforeChrist,
             await EncyclopediaEndpoints.Chronologies(db, cancellationToken),
-            await Eras(db, language, cancellationToken),
-            chapters);
+            await Eras(db, river, rivers, reckonings, cancellationToken),
+            [.. chapters.Values]);
     }
 
     internal static async Task<BookTimeResponse> Book(
-        AppDbContext db, int book, string? language, string? prose, CancellationToken cancellationToken)
+        AppDbContext db, int book, string? language, string? prose, CancellationToken cancellationToken, RiverLists? rivers = null)
     {
         var stated = await Stated(db, book, cancellationToken);
         var events = await db.Events
@@ -112,12 +136,7 @@ internal static class ChapterTimeEndpoints
         var ids = events.Select(e => e.Id).ToList();
         var dated = ids.Concat(turns.Where(t => t.TimelineEventId is not null).Select(t => t.TimelineEventId!.Value)).Distinct().ToList();
         var years = await EncyclopediaEndpoints.EventYears(db, db.EventDates.Where(d => dated.Contains(d.EventId)), cancellationToken);
-        var opens = await db.Periods
-            .Where(p => p.Kind == EraKind && p.Level == 0 && p.Realm == Realms.Scripture && p.StartEventId != null
-                        && ids.Contains(p.StartEventId.Value))
-            .Select(p => new { Event = p.StartEventId!.Value, p.Slug })
-            .ToListAsync(cancellationToken);
-        var opened = opens.GroupBy(o => o.Event).ToDictionary(g => g.Key, g => g.First().Slug);
+        var opened = await Openings(db, await RiverIn(db, language, rivers, cancellationToken), cancellationToken);
         var titles = await TextTranslations.Of(
             db, [.. events.Select(e => e.Name), .. stated.Select(s => s.EventName), .. turns.Select(t => t.EventName)],
             ReaderLanguages.Prose(prose, language),
@@ -151,7 +170,7 @@ internal static class ChapterTimeEndpoints
                     e.Chapter,
                     e.Verse,
                     years.GetValueOrDefault(e.Id) ?? [],
-                    opened.GetValueOrDefault(e.Id))),
+                    opened.GetValueOrDefault(e.Slug))),
             ],
             [
                 .. turns.Select(t => new BookTurnResponse(
@@ -303,32 +322,155 @@ internal static class ChapterTimeEndpoints
         ];
     }
 
-    private static async Task<IList<ChapterEraResponse>> Eras(AppDbContext db, string? language, CancellationToken cancellationToken)
+    private static Task<RiverResponse> RiverIn(AppDbContext db, string? language, RiverLists? rivers, CancellationToken cancellationToken) =>
+        rivers is null ? RiverAnswer.Make(db, language, cancellationToken) : rivers.Get(language, cancellationToken);
+
+    /// <summary>
+    /// The chapters that narrate the River's New Testament dates (its points and the spans such as Paul's journeys), each
+    /// with the years those dates take in every reckoning the corpus holds and what each rests on. A chapter told by
+    /// several runs from the earliest to the latest; only the chapters the River names are placed.
+    /// </summary>
+    internal static Dictionary<(int Book, int Chapter), (Dictionary<string, int[]> Years, List<ChapterRestResponse> Rests)> Told(
+        RiverResponse river, IReadOnlySet<string> reckonings)
     {
-        var eras = await db.Periods
-            .Where(p => p.Kind == EraKind && p.Level == 0 && p.ParentId == null && p.Realm == Realms.Scripture)
-            .OrderBy(p => p.StartYear).ThenBy(p => p.Slug)
-            .Select(p => new
+        var told = new Dictionary<(int Book, int Chapter), (Dictionary<string, int[]> Years, List<ChapterRestResponse> Rests)>();
+
+        void Tell(IList<int[]>? tells, string name, Dictionary<string, int[]> years, IDictionary<string, string>? by, Dictionary<string, string> works)
+        {
+            years = years.Where(y => reckonings.Contains(y.Key)).ToDictionary(y => y.Key, y => y.Value, StringComparer.Ordinal);
+            if (tells is null || years.Count == 0)
             {
-                p.Slug, p.Name, p.Kind, p.StartEventId, p.EndEventId, p.StartYear, p.EndYear,
-                Person = p.Entity == null ? null : p.Entity.Slug,
-            })
-            .ToListAsync(cancellationToken);
-        var anchors = eras.SelectMany(e => new[] { e.StartEventId, e.EndEventId }).OfType<int>().Distinct().ToList();
-        var years = await EncyclopediaEndpoints.EventYears(db, db.EventDates.Where(d => anchors.Contains(d.EventId)), cancellationToken);
-        var names = await PeriodNames.Of(db, [.. eras.Select(e => (e.Slug, e.Name, e.Kind, e.Person))], language, cancellationToken);
+                return;
+            }
+
+            var rest = new ChapterRestResponse(
+                name,
+                (by ?? new Dictionary<string, string>()).Where(b => years.ContainsKey(b.Key)).ToDictionary(b => b.Key, b => b.Value, StringComparer.Ordinal),
+                works.Where(w => years.ContainsKey(w.Key)).ToDictionary(w => w.Key, w => w.Value, StringComparer.Ordinal));
+            foreach (var chapter in tells.Where(t => t.Length >= 2).Select(t => (t[0], t[1])).Distinct())
+            {
+                var held = told.TryGetValue(chapter, out var found) ? found : told[chapter] = (new Dictionary<string, int[]>(StringComparer.Ordinal), []);
+                foreach (var (reckoning, span) in years)
+                {
+                    held.Years[reckoning] = held.Years.TryGetValue(reckoning, out var wider)
+                        ? [Math.Min(wider[0], span[0]), Math.Max(wider[1], span[1])]
+                        : [span[0], span[1]];
+                }
+
+                held.Rests.Add(rest);
+            }
+        }
+
+        foreach (var point in river.Nt)
+        {
+            Tell(
+                point.Tells,
+                point.Name,
+                point.Years.ToDictionary(y => y.Key, y => new[] { y.Value, y.Value }),
+                point.By,
+                point.Sources.Where(s => s.Value.Work is not null).ToDictionary(s => s.Key, s => s.Value.Work!));
+        }
+
+        foreach (var span in river.Periods.Where(p => p.Nt))
+        {
+            Tell(
+                span.Tells,
+                span.Name,
+                span.Years.ToDictionary(y => y.Key, y => y.Value),
+                span.By,
+                span.Sources.ToDictionary(
+                    s => s.Key,
+                    s => string.Join("; ", s.Value.Select(v => v?.Work).OfType<string>().Distinct())));
+        }
+
+        return told;
+    }
+
+    /// <summary>
+    /// The River's eras in every reckoning the corpus holds, each from where it opens to where the next opens, so that
+    /// a year between two eras whose meeting is in doubt (the crucifixion, AD 30 or 33) still falls in one. An era
+    /// opens at the earliest year its boundary allows; the last runs to its own latest end. The books an era holds
+    /// place their chapters in it where no year does.
+    /// </summary>
+    private static async Task<IList<ChapterEraResponse>> Eras(
+        AppDbContext db, RiverResponse local, RiverLists? rivers, IReadOnlySet<string> reckonings, CancellationToken cancellationToken)
+    {
+        var english = await RiverIn(db, null, rivers, cancellationToken);
+        var englishNames = english.Eras.ToDictionary(e => e.Id, e => e.Name, StringComparer.Ordinal);
+        var spans = local.Eras.Select(_ => new Dictionary<string, int[]>(StringComparer.Ordinal)).ToList();
+        foreach (var reckoning in reckonings)
+        {
+            var dated = local.Eras
+                .Select((era, index) => (Era: era, Index: index))
+                .Where(e => e.Era.Years.ContainsKey(reckoning))
+                .ToList();
+            for (var i = 0; i < dated.Count; i++)
+            {
+                var (era, index) = dated[i];
+                spans[index][reckoning] =
+                [
+                    Opening(era, reckoning),
+                    i + 1 < dated.Count ? Opening(dated[i + 1].Era, reckoning) : Closing(era, reckoning),
+                ];
+            }
+        }
+
         return
         [
-            .. eras.Select(e => new ChapterEraResponse(
-                e.Slug,
-                e.Name,
-                names.GetValueOrDefault(e.Slug),
-                EncyclopediaEndpoints.Span(years, e.StartEventId, e.EndEventId, e.StartYear, e.EndYear))),
+            .. local.Eras.Select((era, index) => new ChapterEraResponse(
+                era.Id,
+                englishNames.GetValueOrDefault(era.Id) ?? era.Name,
+                era.Name,
+                spans[index])
+            {
+                Books = era.Books?.Select(BookReferences.Slug).ToList(),
+            }),
         ];
+    }
+
+    private static int Opening(RiverEraResponse era, string reckoning) =>
+        era.Late.TryGetValue(reckoning, out var late) ? Math.Min(late[0], era.Years[reckoning][0]) : era.Years[reckoning][0];
+
+    private static int Closing(RiverEraResponse era, string reckoning) =>
+        era.Late.TryGetValue(reckoning, out var late) ? Math.Max(late[1], era.Years[reckoning][1]) : era.Years[reckoning][1];
+
+    /// <summary>
+    /// The events that open an era, by slug: the event an era's start stands on in some reckoning, or the event that
+    /// opens or closes the period it stands on.
+    /// </summary>
+    private static async Task<Dictionary<string, string>> Openings(AppDbContext db, RiverResponse river, CancellationToken cancellationToken)
+    {
+        var starts = river.Eras
+            .SelectMany(era => era.How.Values.Select(how => (Era: era.Id, Anchor: how[0])))
+            .Where(s => s.Anchor is { Kind: "event" or "period", Slug: not null })
+            .ToList();
+        var periods = starts.Where(s => s.Anchor.Kind == "period").Select(s => s.Anchor.Slug!).Distinct().ToList();
+        var edges = await db.Periods
+            .Where(p => periods.Contains(p.Slug))
+            .Select(p => new
+            {
+                p.Slug,
+                Start = p.StartEvent == null ? null : p.StartEvent.Slug,
+                End = p.EndEvent == null ? null : p.EndEvent.Slug,
+            })
+            .ToDictionaryAsync(p => p.Slug, cancellationToken);
+        var opened = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (era, anchor) in starts)
+        {
+            var slug = anchor.Kind == "event"
+                ? anchor.Slug
+                : edges.GetValueOrDefault(anchor.Slug!) is { } edge ? (anchor.Edge == "end" ? edge.End : edge.Start) : null;
+            if (slug is not null)
+            {
+                opened.TryAdd(slug, era);
+            }
+        }
+
+        return opened;
     }
 }
 
-/// <param name="Eras">The top-level periods of the story in order, each with its span in every reckoning that dates it.</param>
+/// <param name="Eras">The River's eras in order, each with its span in every reckoning that dates it.</param>
 /// <param name="Chapters">Every chapter a reckoning can place, in canonical order.</param>
 internal record ChapterTimesResponse(
     int LastAnnoMundiBeforeTheCommonEra,
@@ -336,14 +478,29 @@ internal record ChapterTimesResponse(
     IList<ChapterEraResponse> Eras,
     IList<ChapterTimeResponse> Chapters);
 
-/// <param name="LocalName">The name in the language asked for, where it can be said.</param>
+/// <param name="Slug">The River's id for the era.</param>
+/// <param name="LocalName">The name in the language asked for.</param>
 /// <param name="Years">Years from creation by reckoning: where it opens and where the next era opens.</param>
-internal record ChapterEraResponse(string Slug, string Name, string? LocalName, Dictionary<string, int[]> Years);
+internal record ChapterEraResponse(string Slug, string Name, string? LocalName, Dictionary<string, int[]> Years)
+{
+    /// <summary>The books whose chapters stand in this era where no year places them.</summary>
+    public IList<string>? Books { get; init; }
+}
 
-/// <param name="From"><c>text</c>, <c>reign</c> or <c>events</c>: what placed the chapter.</param>
+/// <param name="From"><c>text</c>, <c>reign</c>, <c>events</c> or <c>river</c>: what placed the chapter.</param>
 /// <param name="Years">The earliest and latest year it speaks of, from creation, by reckoning.</param>
 /// <param name="At">The one year it is drawn at, by reckoning.</param>
-internal record ChapterTimeResponse(string Book, int Chapter, string From, Dictionary<string, int[]> Years, Dictionary<string, int> At);
+internal record ChapterTimeResponse(string Book, int Chapter, string From, Dictionary<string, int[]> Years, Dictionary<string, int> At)
+{
+    /// <summary>For a chapter the River places, the dates it narrates and their sources.</summary>
+    public IList<ChapterRestResponse>? Rests { get; init; }
+}
+
+/// <summary>
+/// A New Testament date a chapter narrates: its name in the reader's language, whose year each reckoning shows
+/// (<c>ussher</c>, <c>eusebius</c> or <c>mainstream</c>), and the work that year comes from.
+/// </summary>
+internal record ChapterRestResponse(string Name, Dictionary<string, string> By, Dictionary<string, string> Work);
 
 /// <param name="Stated">The verses of the book that date themselves, in the book's order.</param>
 /// <param name="Events">The book's dated events, in the book's order.</param>

@@ -2,6 +2,7 @@ using Essenthos.Core.Database;
 using Essenthos.Core.Database.Entities;
 using Essenthos.Core.Database.Entities.Enums;
 using Essenthos.Core.Endpoints;
+using Essenthos.Core.Endpoints.River;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore.Storage;
 using Xunit;
@@ -16,6 +17,8 @@ namespace Essenthos.Core.Tests.Records;
 [Collection(WitnessDatabaseCollection.Name)]
 public sealed class ChapterTimeTests : IDisposable
 {
+    private const int Exodus = 2;
+    private const int Joshua = 6;
     private const int TwoKings = 12;
     private const int Ezekiel = 26;
 
@@ -102,7 +105,7 @@ public sealed class ChapterTimeTests : IDisposable
         chapter.From.Should().Be(ChapterTimeEndpoints.FromItsEvents);
         chapter.Years["ussher"].Should().Equal(3291, 3306);
         chapter.At["ussher"].Should().Be(3292);
-        response.Chapters.Should().NotContain(c => c.Chapter == 19);
+        response.Chapters.Should().NotContain(c => c.Book == "2-kings" && c.Chapter == 19);
     }
 
     /// <summary>
@@ -122,6 +125,46 @@ public sealed class ChapterTimeTests : IDisposable
         book.Book.Should().Be("ezekiel");
         book.Stated.Select(s => (s.Chapter, s.Verse, s.Years["ussher"][0])).Should().Equal((1, 2, 3409), (40, 1, 3429));
         book.Stated.Should().OnlyContain(s => s.Ruler!.Slug == "jehoiachin" && !s.Years.ContainsKey("bibledata"));
+    }
+
+    /// <summary>
+    /// The chapters are counted against the River's fourteen eras, named in the reader's language, and the event an
+    /// era's start stands on opens that era where its book tells it (the Exodus, Exodus 12:41, opens the wilderness).
+    /// </summary>
+    [Fact]
+    public async Task TheErasAreTheRiversAndAnEraOpensAtTheEventItStandsOn()
+    {
+        Event("theexodus", Exodus, 12, 41, ussher: 2513);
+        Event("israelenteredtheland", Joshua, 4, 19, ussher: 2553);
+
+        var times = await ChapterTimeEndpoints.Chapters(_db, "ukr", default);
+        var book = await ChapterTimeEndpoints.Book(_db, Exodus, "ukr", null, default);
+
+        times.Eras.Select(e => e.Slug).Should().Equal(RiverFile.Read().Eras.Select(e => e.Id));
+        times.Eras.Single(e => e.Slug == "divided").LocalName.Should().Be("Два царства");
+        times.Eras.Single(e => e.Slug == "divided").Name.Should().Be("Two Kingdoms");
+        times.Eras.Single(e => e.Slug == "wilderness").Years["ussher"][0].Should().Be(2513);
+        book.Events.Single(e => e.Slug == "theexodus").Opens.Should().Be("wilderness");
+    }
+
+    /// <summary>
+    /// The New Testament is placed by the River's dates: a chapter that narrates one (Acts 13, the first journey) takes
+    /// its years in every reckoning with what they rest on; one that narrates none (Acts 22) gets no year, and stands
+    /// in its era by its book.
+    /// </summary>
+    [Fact]
+    public async Task ANewTestamentChapterTakesTheRiversDateOrOnlyItsBooksEra()
+    {
+        var times = await ChapterTimeEndpoints.Chapters(_db, "ukr", default);
+
+        var journey = times.Chapters.Single(c => c.Book == "acts" && c.Chapter == 13);
+        journey.From.Should().Be(ChapterTimeEndpoints.FromTheRiver);
+        journey.Years.Keys.Should().BeEquivalentTo("ussher", "bibledata");
+        journey.Rests!.Select(r => r.Name).Should().Equal("Перша подорож Павла");
+        journey.Rests![0].Work["bibledata"].Should().Contain("Riesner 1998");
+        times.Chapters.Should().NotContain(c => c.Book == "acts" && c.Chapter == 22);
+        times.Eras.Single(e => e.Slug == "apostles").Books.Should().Contain("acts").And.Contain("revelation");
+        times.Eras.Single(e => e.Slug == "christ").Books.Should().Equal("matthew", "mark", "luke", "john");
     }
 
     private Entity Ruler(string slug, (int First, int Last) ussher, (int First, int Last) bibleData)
