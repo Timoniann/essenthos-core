@@ -1,0 +1,10 @@
+# product    Essenthos/names/overrides/KRV.tsv
+# producer   by hand
+# edited     by hand from here on: add, suppress or differs on one word of this text
+own	record	action	base_record	role	source	note
+6.15:25.1	hazorhadattah	add	\N	name	Essenthos, each word read against its verse by claude-opus-5-5 on the project owner's word of 2026-11-29	'하솔' renders the word that names Hazor-hadattah in JOS 15:25 (Hazor-hadattah, Kerioth-hezron, which is Hazor); the link did not carry it
+6.15:25.2	hazorhadattah	add	\N	name	Essenthos, each word read against its verse by claude-opus-5-5 on the project owner's word of 2026-11-29	'하닷다와' renders the word that names Hazor-hadattah in JOS 15:25 (Hazor-hadattah, Kerioth-hezron, which is Hazor); the link did not carry it
+6.15:25.3	keriothhezron	add	\N	name	Essenthos, each word read against its verse by claude-opus-5-5 on the project owner's word of 2026-11-29	'그리욧' renders the word that names Kerioth-hezron in JOS 15:25 (Hazor-hadattah, Kerioth-hezron, which is Hazor); the link did not carry it
+6.15:25.4	keriothhezron	add	\N	name	Essenthos, each word read against its verse by claude-opus-5-5 on the project owner's word of 2026-11-29	'헤스론' renders the word that names Kerioth-hezron in JOS 15:25 (Hazor-hadattah, Kerioth-hezron, which is Hazor); the link did not carry it
+6.15:25.6	hazor-3	add	\N	name	Essenthos, each word read against its verse by claude-opus-5-5 on the project owner's word of 2026-11-29	'하솔과' renders the word that names Hazor, which is Kerioth-hezron in JOS 15:25 (Hazor-hadattah, Kerioth-hezron, which is Hazor); the link did not carry it
+8.4:19.1	hezron-2	add	\N	name	Essenthos, each word read against its verse by claude-opus-5-5 on the project owner's word of 2026-11-29	'헤스론은' renders חֶצְרוֹן, Hezron son of Perez, in RUT 4:19; the link carried it until 헤스론 at JOS 15:25 was named Kerioth-hezron
