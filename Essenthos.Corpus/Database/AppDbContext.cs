@@ -734,7 +734,7 @@ public class AppDbContext : DbContext
 
             entity.ToTable("entity_wikipedia", t =>
             {
-                t.HasCheckConstraint("ck_entity_wikipedia_language", "language IN ('en', 'uk', 'de', 'es')");
+                t.HasCheckConstraint("ck_entity_wikipedia_language", "language IN ('en', 'uk', 'de', 'es', 'pt')");
                 t.HasCheckConstraint(
                     "ck_entity_wikipedia_matched_by",
                     "matched_by IN ('owner', 'verse', 'kin', 'chapter', 'name', 'identification')");
@@ -887,7 +887,7 @@ public class AppDbContext : DbContext
 
             entity.ToTable("event_wikipedia", t =>
             {
-                t.HasCheckConstraint("ck_event_wikipedia_language", "language IN ('en', 'uk', 'de', 'es')");
+                t.HasCheckConstraint("ck_event_wikipedia_language", "language IN ('en', 'uk', 'de', 'es', 'pt')");
                 t.HasCheckConstraint("ck_event_wikipedia_title", "length(title) > 0");
                 t.HasCheckConstraint("ck_event_wikipedia_qid", "qid ~ '^Q[0-9]+$'");
             });

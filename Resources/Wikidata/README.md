@@ -40,7 +40,7 @@ answered under it; `redirectedFrom` names them, and all 46 come from OpenBible. 
 - `seeds` — which of the four above found it.
 - `labels`, `descriptions`, `aliases` in en, uk, de, es, he, el, ru and `mul` (Wikidata's
   language-neutral label, which many names now carry instead of an English one).
-- `sitelinks` — article titles on enwiki, ukwiki, dewiki, eswiki, ruwiki, hewiki.
+- `sitelinks` — article titles on enwiki, ukwiki, dewiki, eswiki, ptwiki, ruwiki, hewiki.
 - `claims` — non-deprecated statements, with qualifiers, for the properties the script lists in
   `$KeptProperties`: family (P22 father, P25 mother, P3373 sibling, P26 spouse, P40 child, P1038
   relative), sex (P21), class (P31, P279), names (P1449, P735, P1559, P1705, P2561, P4970),
@@ -114,7 +114,7 @@ item only where nothing else could be the item, and leaves the rest for the owne
 
 Items counted as candidates include those without any article, because the dangerous case is the minor
 man of the famous man's name, and the minor namesakes are mostly items with none. A record is given a row
-for each of English, Ukrainian, German and Spanish in which the item has an article, and none for a
+for each of English, Ukrainian, German, Spanish and Portuguese in which the item has an article, and none for a
 language it has not.
 
 ## Items chosen by hand for a record
@@ -135,3 +135,7 @@ The Query Service answers in seconds. The API is read fifty items a request and 
 minute, the most Wikimedia allows a client whose User-Agent gives no contact address, so a full run
 takes about thirty minutes. A run stopped part-way keeps the batches it read (for a day, in the
 system temporary folder) and resumes after them.
+
+## Portuguese sitelinks (added 2 December 2026)
+
+`scripts/fetch-wikidata-biblical.ps1 -AddSitelinks` read the sitelinks of every item `items.jsonl` holds and put the `ptwiki` title (1,991 items) into each line that has one; it also filled the few other sitelinks (hewiki 15, eswiki 9, dewiki 6, enwiki 6, ukwiki 4, ruwiki 3) that Wikidata had gained since the fetch of 16 November. Nothing else on a line changed. `summary.json` says so under `sitelinksAdded`.

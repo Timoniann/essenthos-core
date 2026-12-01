@@ -37,7 +37,7 @@ public sealed class WikipediaLinkLoaderTests : IDisposable
         [
             Item("Q1", "Habakkuk", "prophet", """{"enwiki":"Habakkuk","ukwiki":"Авакум","dewiki":"Habakuk"}"""),
             Item("Q2", "Zechariah", "King of Israel", """{"enwiki":"Zechariah of Israel"}"""),
-            Item("Q3", "Zechariah", "prophet", """{"enwiki":"Zechariah (prophet)","eswiki":"Zacarías"}"""),
+            Item("Q3", "Zechariah", "prophet", """{"enwiki":"Zechariah (prophet)","eswiki":"Zacarías","ptwiki":"Zacarias (profeta)"}"""),
             Item("Q4", "Zechariah", "priest", "{}"),
         ]);
     }
@@ -174,7 +174,7 @@ public sealed class WikipediaLinkLoaderTests : IDisposable
         File.WriteAllLines(Path.Combine(_resources, WikidataItems.Folder, WikidataItems.ItemsFile),
         [
             Item("Q5", "Zechariah", "male human biblical figure in 2 Kings 14:29, King of Israel", """{"enwiki":"Zechariah of Israel"}"""),
-            Item("Q3", "Zechariah", "prophet", """{"enwiki":"Zechariah (prophet)","eswiki":"Zacarías"}"""),
+            Item("Q3", "Zechariah", "prophet", """{"enwiki":"Zechariah (prophet)","eswiki":"Zacarías","ptwiki":"Zacarias (profeta)"}"""),
         ]);
 
     [Fact]
@@ -205,7 +205,7 @@ public sealed class WikipediaLinkLoaderTests : IDisposable
         await Loader().Load(_resources);
         var again = await Loader().Load(_resources);
 
-        (await Held()).Should().Equal("zechariah en Zechariah (prophet) Q3 owner", "zechariah es Zacarías Q3 owner");
+        (await Held()).Should().Equal("zechariah en Zechariah (prophet) Q3 owner", "zechariah es Zacarías Q3 owner", "zechariah pt Zacarias (profeta) Q3 owner");
         var entry = ((JsonArray)Review()["entries"]!).OfType<JsonObject>().Single();
         ((string)entry["decision"]!["answer"]!).Should().Be("Q3");
         ((string)entry["tied"]!["qid"]!).Should().Be("Q5");
@@ -397,7 +397,7 @@ public sealed class WikipediaLinkLoaderTests : IDisposable
             var outcome = await Loader("essenthos_owner").Load(_resources);
 
             outcome.Decided.Should().Be(1);
-            (await Held()).Should().Equal("zechariah en Zechariah (prophet) Q3 owner", "zechariah es Zacarías Q3 owner");
+            (await Held()).Should().Equal("zechariah en Zechariah (prophet) Q3 owner", "zechariah es Zacarías Q3 owner", "zechariah pt Zacarias (profeta) Q3 owner");
             File.ReadAllText(_review).Should().Be(his);
             File.Exists(elsewhere).Should().BeTrue();
             elsewhere.Should().NotStartWith(_resources);

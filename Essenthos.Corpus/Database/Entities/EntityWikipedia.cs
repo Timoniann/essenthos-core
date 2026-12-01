@@ -32,7 +32,7 @@ public class EntityWikipedia
 
     public Entity? Entity { get; set; }
 
-    /// <summary>The two-letter code of the Wikipedia, as an interface locale spells it: <c>en</c>, <c>uk</c>, <c>de</c>, <c>es</c>.</summary>
+    /// <summary>The two-letter code of the Wikipedia, as an interface locale spells it: <c>en</c>, <c>uk</c>, <c>de</c>, <c>es</c>, <c>pt</c>.</summary>
     public required string Language { get; set; }
 
     /// <summary>The article's title as Wikidata names it, with spaces, not yet escaped for an address.</summary>
@@ -74,5 +74,5 @@ public class EntityWikipedia
     }
 
     /// <summary>The Wikipedias a link is kept for: the interface's own languages.</summary>
-    public static readonly string[] Languages = ["en", "uk", "de", "es"];
+    public static readonly string[] Languages = ["en", "uk", "de", "es", "pt"];
 }

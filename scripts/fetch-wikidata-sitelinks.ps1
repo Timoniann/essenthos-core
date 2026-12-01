@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Fetches the Wikipedia articles, in English, Ukrainian, German and Spanish, of every Wikidata item
+    Fetches the Wikipedia articles, in English, Ukrainian, German, Spanish and Portuguese, of every Wikidata item
     the world history layer was drawn from.
 
 .DESCRIPTION
@@ -10,10 +10,10 @@
 
     Every item those files name is read from the Wikibase API (wbgetentities, props=info|sitelinks),
     fifty at a time and ten requests a minute (the most Wikimedia allows a client that gives no
-    contact address), and its article titles on enwiki, ukwiki, dewiki and eswiki are written to
+    contact address), and its article titles on enwiki, ukwiki, dewiki, eswiki and ptwiki are written to
     Resources/WorldHistory/wikidata-sitelinks.tsv, one line per item asked for, sorted by its number:
 
-        item  lastrevid  enwiki  ukwiki  dewiki  eswiki
+        item  lastrevid  enwiki  ukwiki  dewiki  eswiki  ptwiki
 
     An empty title is a Wikipedia with no article on the item. lastrevid is the revision read:
     Special:EntityData/<item>.json?revision=<lastrevid> returns exactly that item however Wikidata
@@ -41,7 +41,7 @@ $Target = Join-Path $Folder 'wikidata-sitelinks.tsv'
 $Api = 'https://www.wikidata.org/w/api.php'
 # Wikimedia's User-Agent policy asks every client to name itself.
 $Agent = 'Essenthos/1.0 (non-commercial Bible research project)'
-$Wikis = @('enwiki', 'ukwiki', 'dewiki', 'eswiki')
+$Wikis = @('enwiki', 'ukwiki', 'dewiki', 'eswiki', 'ptwiki')
 $BatchSize = 50
 # Wikimedia allows a client whose User-Agent carries no contact address ten API requests a minute.
 $ApiPauseMilliseconds = 6500

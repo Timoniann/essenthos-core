@@ -30,7 +30,8 @@ public sealed class WikipediaLinkEndpointTests : IDisposable
         _db.EntityWikipedia.AddRange(
             Row("en", "Moses"),
             Row("uk", "Мойсей"),
-            Row("de", "Mose (Bibel)"));
+            Row("de", "Mose (Bibel)"),
+            Row("pt", "Moisés"));
         _db.SaveChanges();
     }
 
@@ -51,6 +52,8 @@ public sealed class WikipediaLinkEndpointTests : IDisposable
     [InlineData("ukr", "uk", "Мойсей")]
     [InlineData("uk", "uk", "Мойсей")]
     [InlineData("deu", "de", "Mose (Bibel)")]
+    [InlineData("por", "pt", "Moisés")]
+    [InlineData("pt", "pt", "Moisés")]
     public async Task AReaderIsSentToTheArticleOfTheirOwnLanguage(string asked, string wikipedia, string title)
     {
         var link = await WikipediaLinks.Of(_db, _moses.Id, asked, default);
@@ -81,6 +84,7 @@ public sealed class WikipediaLinkEndpointTests : IDisposable
     [Theory]
     [InlineData("ukr")]
     [InlineData("spa")]
+    [InlineData("por")]
     [InlineData("eng")]
     public async Task ARecordWithOnlyAnEnglishArticleSendsEveryReaderToIt(string asked)
     {
