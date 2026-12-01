@@ -81,7 +81,7 @@ public sealed class OccupationPageTests : IDisposable
             if (language == SiteLanguage.Ukrainian) detail.Body.Should().Contain("Лука");
             var html = PageHtml.Render(shell, detail, language, "https://essenthos.org");
             html.Should().Contain($"rel=\"canonical\" href=\"https://essenthos.org{language.Path("/occupations/physician")}\"")
-                .And.Contain("hreflang=\"uk\"").And.Contain("hreflang=\"en\"").And.Contain("hreflang=\"de\"").And.Contain("hreflang=\"es\"")
+                .And.Contain("hreflang=\"uk\"").And.Contain("hreflang=\"en\"").And.Contain("hreflang=\"de\"").And.Contain("hreflang=\"es\"").And.Contain("hreflang=\"pt\"").And.Contain("hreflang=\"x-default\"")
                 .And.NotContain("occupation.description").And.NotContain("page.occupations");
         }
     }
@@ -156,7 +156,7 @@ public sealed class OccupationPageTests : IDisposable
         bytes.Position = 0;
         var xml = XDocument.Load(bytes);
         XNamespace ns = "http://www.sitemaps.org/schemas/sitemap/0.9";
-        xml.Root!.Elements(ns + "url").Should().HaveCount(5);
+        xml.Root!.Elements(ns + "url").Should().HaveCount(SiteLanguage.All.Count);
         xml.Descendants(ns + "loc").Select(e => e.Value).Should()
             .BeEquivalentTo(SiteLanguage.All.Select(language => "https://essenthos.org" + language.Path("/occupations/physician")));
     }

@@ -11,10 +11,10 @@ namespace Essenthos.Core.Pages;
 /// The site's sitemaps: an index, and beneath it one list per kind of page — the site's own pages,
 /// the chapters, each book's verses, each kind of record, the events, the periods and the lexicon.
 ///
-/// Every address is listed once per language with all four languages as its alternates, which is
+/// Every address is listed once per language with every interface language and x-default as its alternates, which is
 /// how a search engine learns that <c>/uk/read/mark/3</c> is the Ukrainian of <c>/read/mark/3</c>.
 /// No list comes near the protocol's 50,000 addresses: the largest, Psalms' verses or the Hebrew
-/// lexicon, is about 35,000 once multiplied by four.
+/// lexicon, is about 44,000 once multiplied by five.
 ///
 /// The addresses are what is kept, not the XML: written out, the verses alone are tens of megabytes,
 /// and writing them again for a crawler that asks once a day costs less than holding them.
@@ -147,7 +147,8 @@ internal sealed class Sitemaps(AppDbContext db, ICanonIndex canon, PageCache cac
     {
         if (name == Pages)
         {
-            var texts = await db.Texts.OrderBy(t => t.Slug).Select(t => t.Slug).ToListAsync(cancellationToken);
+            var texts = (await db.Texts.OrderBy(t => t.Slug).Select(t => t.Slug).ToListAsync(cancellationToken))
+                .Where(slug => !WithdrawnTexts.IsWithdrawn(slug)).ToList();
             // The help pages are the reader's own words, which come with its shell.
             var help = shell is not null && await shell.Get(cancellationToken) is { } reading
                 ? reading.WordingFor(SiteLanguage.English).Keys("help.pages")
