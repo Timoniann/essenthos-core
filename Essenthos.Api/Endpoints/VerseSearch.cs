@@ -541,16 +541,21 @@ internal static class VerseSearch
             command.Parameters.AddWithValue("form", folded);
             var sql = new StringBuilder("SELECT form, occurrences, ");
 
-            // A reader of Spanish, Portuguese or French types without the accents: the forms that differ from
-            // the word only by them are the word, and the other forms of their stems are its forms.
-            var accents = SearchWords.Accented(language);
-            var unaccented = accents is not null && SearchWords.Unaccented(folded, language) == folded;
-            const string Accented = "translate(form, @from, @to)";
-            const string AccentedStem = "stem IN (SELECT stem FROM text_form WHERE text_id = @text AND translate(form, @from, @to) = @form)";
+            // A reader of Spanish, Portuguese, French or German types without the accents: the forms that differ
+            // from the word only by them are the word, and the other forms of their stems are its forms. German is
+            // folded either way (über is uber and ueber), whatever was typed.
+            var key = SearchWords.Unaccented(folded, language);
+            var unaccented = SearchWords.Folds(language) && (language == "deu" || key == folded);
+            var accented = SearchWords.FoldMatches(language, "form");
+            var accentedStem = $"stem IN (SELECT stem FROM text_form WHERE text_id = @text AND {accented})";
             if (unaccented)
             {
-                command.Parameters.AddWithValue("from", accents!.Value.From);
-                command.Parameters.AddWithValue("to", accents.Value.To);
+                command.Parameters.AddWithValue("fold", key);
+                if (SearchWords.Accented(language) is { } accents)
+                {
+                    command.Parameters.AddWithValue("from", accents.From);
+                    command.Parameters.AddWithValue("to", accents.To);
+                }
             }
 
             if (stem is null)
@@ -561,13 +566,13 @@ internal static class VerseSearch
             {
                 command.Parameters.AddWithValue("stem", stem);
                 sql.Append(unaccented
-                    ? $"(stem = @stem OR {AccentedStem}) AS stemmed FROM text_form WHERE text_id = @text AND (form = @form OR stem = @stem OR {AccentedStem}"
+                    ? $"(stem = @stem OR {accentedStem}) AS stemmed FROM text_form WHERE text_id = @text AND (form = @form OR stem = @stem OR {accentedStem}"
                     : "stem = @stem AS stemmed FROM text_form WHERE text_id = @text AND (form = @form OR stem = @stem");
             }
 
             if (unaccented && stem is null)
             {
-                sql.Append($" OR {Accented} = @form");
+                sql.Append($" OR {accented}");
             }
 
             if (widen)
@@ -582,7 +587,7 @@ internal static class VerseSearch
             {
                 var form = reader.GetString(0);
                 var stemmed = reader.GetBoolean(2);
-                var tier = form == folded || (accents is not null && SearchWords.Unaccented(form, language) == folded) ? FormTier.Typed
+                var tier = form == folded || (unaccented && SearchWords.Spells(form, key, language)) ? FormTier.Typed
                     : stemmed && paradigm is null ? FormTier.SameWord
                     : stemmed || form.StartsWith(folded, StringComparison.Ordinal) ? FormTier.Begins
                     : FormTier.Inside;

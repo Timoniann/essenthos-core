@@ -40,6 +40,16 @@ internal sealed class FormIndex
                 .Concat(SlavicParadigm.Stems(folded, russian).SelectMany(stem => byParadigm[stem]))
                 .Distinct();
         }
+        else if (language is "deu" or "de")
+        {
+            // A German word is searchable under its umlauts as a vowel (über, uber) and written out (ueber), as
+            // the verse search reads it; the typed word is folded the first way only.
+            Stems = true;
+            var byStem = forms
+                .SelectMany(form => GermanKeys(form.Text).Select(key => (key, form)))
+                .ToLookup(pair => pair.key, pair => pair.form, StringComparer.Ordinal);
+            _formsOf = folded => byStem[GermanTyped(folded)].Distinct();
+        }
         else
         {
             var stemmer = Stemmer(language);
@@ -125,8 +135,23 @@ internal sealed class FormIndex
             return false;
         }
 
+        if (language is "deu" or "de")
+        {
+            var read = spellings.Select(Bare).Distinct(StringComparer.Ordinal).ToList();
+            return read.Count < spellings.Count
+                || read.Any(one => read.Any(other => one != other && GermanKeys(other).Contains(GermanTyped(one), StringComparer.Ordinal)));
+        }
+
         var stemmer = Stemmer(language) ?? (word => word);
         return spellings.Select(spelling => stemmer(Bare(spelling))).Distinct(StringComparer.Ordinal).Count() < spellings.Count;
+    }
+
+    private static string GermanTyped(string typed) => GermanStemmer.Stem(SearchWords.Unaccented(Bare(typed), "deu"));
+
+    private static IEnumerable<string> GermanKeys(string spelling)
+    {
+        var bare = Bare(spelling);
+        return new[] { GermanStemmer.Stem(bare), GermanStemmer.Stem(SearchWords.SpelledOut(bare)) }.Distinct(StringComparer.Ordinal);
     }
 
     private static string Bare(string spelling) =>
