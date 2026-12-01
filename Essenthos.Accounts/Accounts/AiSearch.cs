@@ -69,6 +69,21 @@ public class AiQuestion
 
     /// <summary>What went wrong, for the admins, when the provider failed; never shown to a reader.</summary>
     public string? Error { get; set; }
+
+    /// <summary>
+    /// The conversation this question belongs to: the id of its first question, which is its own for a
+    /// first question. Null for questions kept before the chat, each of which stands alone.
+    /// </summary>
+    public Guid? ConversationId { get; set; }
+
+    /// <summary>The question's place in its conversation, from 1; refused questions count too.</summary>
+    public int Turn { get; set; } = 1;
+
+    /// <summary>
+    /// The prompt the model's last call read, in tokens: what the conversation weighs so far. A
+    /// conversation past the configured most takes no further questions.
+    /// </summary>
+    public long ContextTokens { get; set; }
 }
 
 /// <summary>
@@ -179,4 +194,7 @@ public static class AiStates
 
     /// <summary>The AI search is switched off, or no key is configured.</summary>
     public const string Off = "off";
+
+    /// <summary>The conversation has grown past what one may hold: a new one has to be started.</summary>
+    public const string Closed = "closed";
 }

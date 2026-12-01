@@ -42,13 +42,22 @@ public sealed partial class AiSearch(
     /// <summary>The most verses left out a chosen step names; more are only counted.</summary>
     private const int MostApartNamed = 3;
 
-    public async Task<AiSearchResponse> Search(string query, string language, AiCaller caller, CancellationToken cancellationToken)
+    /// <summary>A first question, which opens a conversation of its own.</summary>
+    public async Task<AiSearchResponse> Search(string query, string language, AiCaller caller, CancellationToken cancellationToken) =>
+        (await Run(query, language, caller, null, cancellationToken))!;
+
+    /// <summary>A follow-up in a conversation, named by the id of its first question; null when it is not one of this reader's.</summary>
+    public Task<AiSearchResponse?> Continue(Guid conversation, string query, string language, AiCaller caller, CancellationToken cancellationToken) =>
+        Run(query, language, caller, conversation, cancellationToken);
+
+    private async Task<AiSearchResponse?> Run(string query, string language, AiCaller caller, Guid? conversation, CancellationToken cancellationToken)
     {
         var clock = Stopwatch.StartNew();
         var normalised = Normalise(query);
+        var id = Guid.CreateVersion7();
         var question = new AiQuestion
         {
-            Id = Guid.CreateVersion7(),
+            Id = id,
             At = time.GetUtcNow(),
             Tier = caller.Tier,
             AccountId = caller.AccountId,
@@ -60,7 +69,20 @@ public sealed partial class AiSearch(
             State = AiStates.Off,
             Cards = "[]",
             Trace = "[]",
+            ConversationId = conversation ?? id,
         };
+
+        IReadOnlyList<AiQuestion> earlier = [];
+        if (conversation is { } continued)
+        {
+            earlier = await Turns(continued, caller, cancellationToken);
+            if (earlier.Count == 0)
+            {
+                return null;
+            }
+
+            question.Turn = earlier.Max(t => t.Turn) + 1;
+        }
 
         if (!options.Enabled || !model.Configured)
         {
@@ -71,15 +93,23 @@ public sealed partial class AiSearch(
         var modelId = caller.Tier == AiTiers.SignedIn ? settings.SignedInModel : settings.AnonymousModel;
         question.Model = modelId;
 
-        if (await Cached(normalised, language, settings.CacheDays, cancellationToken) is { } earlier)
+        if (earlier.Count > 0 && earlier.Max(t => t.ContextTokens) >= options.ChatMostContextTokens)
         {
-            question.State = earlier.State;
-            question.Answer = earlier.Answer;
-            question.Cards = earlier.Cards;
-            question.Trace = earlier.Trace;
-            question.Model = earlier.Model;
+            question.State = AiStates.Closed;
+            return await Kept(question, clock, null, cancellationToken);
+        }
+
+        // A follow-up means what it means after the turns before it, so only a first question is cached.
+        if (conversation is null && await Cached(normalised, language, settings.CacheDays, cancellationToken) is { } same)
+        {
+            question.State = same.State;
+            question.Answer = same.Answer;
+            question.Cards = same.Cards;
+            question.Trace = same.Trace;
+            question.Model = same.Model;
+            question.ContextTokens = same.ContextTokens;
             question.Cached = true;
-            question.CachedFrom = earlier.CachedFrom ?? earlier.Id;
+            question.CachedFrom = same.CachedFrom ?? same.Id;
             return await Kept(question, clock, null, cancellationToken);
         }
 
@@ -99,7 +129,7 @@ public sealed partial class AiSearch(
         Asked asked;
         try
         {
-            asked = await Ask(query.Trim(), language, modelId, cancellationToken);
+            asked = await Ask(query.Trim(), language, modelId, cancellationToken, earlier);
         }
         catch (LanguageModelException e)
         {
@@ -134,8 +164,9 @@ public sealed partial class AiSearch(
         question.OutputTokens = asked.Usage.Output;
         question.Rounds = asked.Rounds;
         question.CostUsd = asked.Cost;
+        question.ContextTokens = asked.ContextTokens;
 
-        if (asked.State == AiStates.Answered && settings.CacheDays > 0)
+        if (asked.State == AiStates.Answered && settings.CacheDays > 0 && conversation is null)
         {
             await Remember(question, cancellationToken);
         }
@@ -166,15 +197,22 @@ public sealed partial class AiSearch(
     /// <c>answer</c>. The round before the last tells it so; a loop that has cost
     /// <see cref="AiOptions.MostPerQuestionUsd"/> stops where it is.
     /// </summary>
-    internal async Task<Asked> Ask(string query, string language, string modelId, CancellationToken cancellationToken)
+    internal async Task<Asked> Ask(
+        string query,
+        string language,
+        string modelId,
+        CancellationToken cancellationToken,
+        IReadOnlyList<AiQuestion>? earlier = null)
     {
-        var messages = new List<ModelMessage> { ModelMessage.User($"Reader's language: {language}\nQuery: {query}") };
-        var trace = new List<AiTraceStep>();
         var urls = new HashSet<string>(StringComparer.Ordinal);
-        var found = new List<ToolFound>();
         var results = new StringBuilder();
+        var messages = History(earlier ?? [], urls, results);
+        messages.Add(ModelMessage.User(messages.Count == 0 ? FirstPrompt(language, query) : FollowUpPrompt(language, query)));
+        var trace = new List<AiTraceStep>();
+        var found = new List<ToolFound>();
         var usage = ModelUsage.None;
         var cost = 0m;
+        var context = 0L;
 
         for (var round = 1; round <= options.MaxRounds; round++)
         {
@@ -182,12 +220,13 @@ public sealed partial class AiSearch(
                 new ModelRequest(modelId, SystemPrompt, tools.Definitions, messages.ToArray(), options.MaxTokens, CacheStablePrefix: true, options.Effort),
                 cancellationToken);
             usage += reply.Usage;
+            context = reply.Usage.Prompt;
             cost += prices.Cost(prices.Knows(reply.Model) ? reply.Model : modelId, reply.Usage);
             messages.Add(new ModelMessage(ModelRole.Assistant, reply.Parts));
 
             if (reply.Calls.FirstOrDefault(c => c.Name == SearchTools.Answer) is { } answer)
             {
-                return Answered(answer.Input, urls, found, results.ToString(), trace, usage, cost, round);
+                return Answered(answer.Input, urls, found, results.ToString(), trace, usage, cost, round) with { ContextTokens = context };
             }
 
             var calls = reply.Calls.ToList();
@@ -196,7 +235,7 @@ public sealed partial class AiSearch(
                 // A model that writes its answer as text rather than calling answer has still answered.
                 var text = reply.Text.Trim();
                 return new Asked(text.Length > 0 ? AiStates.Answered : AiStates.NoAnswer, text.Length > 0 ? text : null, null, [],
-                    trace, usage, cost, round, Unsupported(text, results.ToString()));
+                    trace, usage, cost, round, Unsupported(text, results.ToString())) { ContextTokens = context };
             }
 
             var outcomes = await Task.WhenAll(calls.Select(c => tools.Call(c.Name, c.Input, language, cancellationToken)));
@@ -224,7 +263,72 @@ public sealed partial class AiSearch(
             messages.Add(new ModelMessage(ModelRole.User, parts));
         }
 
-        return new Asked(AiStates.NoAnswer, null, null, [], trace, usage, cost, trace.Count == 0 ? 0 : trace.Max(t => t.Round), []);
+        return new Asked(AiStates.NoAnswer, null, null, [], trace, usage, cost, trace.Count == 0 ? 0 : trace.Max(t => t.Round), [])
+        {
+            ContextTokens = context,
+        };
+    }
+
+    internal static string FirstPrompt(string language, string query) => $"Reader's language: {language}\nQuery: {query}";
+
+    internal static string FollowUpPrompt(string language, string query) =>
+        $"Reader's language: {language}\nFollow-up in the same conversation. The earlier questions and answers are above; each answer was " +
+        "drawn from the tools' full results, which are summed up there in a line each, so treat what it said as looked up and do not " +
+        "correct or doubt it unless a tool now shows otherwise. Look up with the tools only what this follow-up asks anew, then call " +
+        $"answer: {query}";
+
+    /// <summary>
+    /// The earlier turns of a conversation as the model saw them, each step a tool call and the line its
+    /// result was summed up in, and each answer as text with the pages it gave. The same turns give the
+    /// same bytes, so the provider reads them from its cache on the next turn. The pages the answers gave
+    /// may be given again, and the figures they and the steps held count as the tools' own.
+    /// </summary>
+    internal static List<ModelMessage> History(IReadOnlyList<AiQuestion> earlier, HashSet<string> urls, StringBuilder results)
+    {
+        var messages = new List<ModelMessage>();
+        foreach (var turn in earlier.Where(t => t.State is AiStates.Answered or AiStates.NoAnswer).OrderBy(t => t.Turn))
+        {
+            messages.Add(ModelMessage.User(messages.Count == 0 ? FirstPrompt(turn.Language, turn.Query) : FollowUpPrompt(turn.Language, turn.Query)));
+            var steps = JsonSerializer.Deserialize(turn.Trace, AppJsonSerializerContext.Default.IReadOnlyListAiTraceStep) ?? [];
+            foreach (var round in steps.Where(s => s.Tool != SearchTools.Answer).GroupBy(s => s.Round).OrderBy(g => g.Key))
+            {
+                var calls = new List<ModelPart>();
+                var outcomes = new List<ModelPart>();
+                foreach (var (step, i) in round.Select((s, i) => (s, i)))
+                {
+                    var callId = $"turn{turn.Turn}_round{round.Key}_{i}";
+                    calls.Add(new ToolCallPart(callId, step.Tool, step.Arguments));
+                    outcomes.Add(new ToolResultPart(callId, step.Summary, step.Error));
+                    results.Append(step.Summary).Append('\n');
+                }
+
+                messages.Add(new ModelMessage(ModelRole.Assistant, calls));
+                messages.Add(new ModelMessage(ModelRole.User, outcomes));
+            }
+
+            var cards = JsonSerializer.Deserialize(turn.Cards, AppJsonSerializerContext.Default.IReadOnlyListAiCard) ?? [];
+            urls.UnionWith(cards.Select(c => c.Url));
+            var said = new StringBuilder(turn.Answer ?? (turn.State == AiStates.NoAnswer ? "(no answer was found)" : "(the pages below are the answer)"));
+            if (cards.Count > 0)
+            {
+                said.Append("\nPages given: ").AppendJoin("; ", cards.Select(c => $"{c.Title} ({c.Type}, {c.Url})"));
+            }
+
+            results.Append(turn.Answer).Append('\n');
+            messages.Add(new ModelMessage(ModelRole.Assistant, [new TextPart(said.ToString())]));
+        }
+
+        return messages;
+    }
+
+    /// <summary>The questions of a conversation this reader asked, by the id of its first one; none when it is someone else's.</summary>
+    private async Task<IReadOnlyList<AiQuestion>> Turns(Guid conversation, AiCaller caller, CancellationToken cancellationToken)
+    {
+        var turns = db.AiQuestions.AsNoTracking().Where(q => q.ConversationId == conversation || q.Id == conversation);
+        turns = caller.AccountId is { } account
+            ? turns.Where(q => q.AccountId == account)
+            : turns.Where(q => q.AccountId == null && q.ClientHash == caller.ClientHash);
+        return await turns.OrderBy(q => q.Turn).ThenBy(q => q.At).ToListAsync(cancellationToken);
     }
 
     private static Asked Answered(
@@ -457,7 +561,7 @@ public sealed partial class AiSearch(
         return Respond(question, cards, trace, limit, found, unsupported);
     }
 
-    private static AiSearchResponse Respond(
+    private AiSearchResponse Respond(
         AiQuestion question,
         IReadOnlyList<AiCard> cards,
         IReadOnlyList<AiTraceStep> trace,
@@ -476,7 +580,11 @@ public sealed partial class AiSearch(
         question.Model.Length > 0 ? question.Model : null,
         question.DurationMs,
         limit,
-        unsupported is { Count: > 0 } ? unsupported : null);
+        unsupported is { Count: > 0 } ? unsupported : null,
+        question.State == AiStates.Off || question.ConversationId is not { } conversation
+            ? null
+            : new AiConversationResponse(conversation, question.Turn,
+                question.State == AiStates.Closed || question.ContextTokens >= options.ChatMostContextTokens));
 
     private static string? Field(JsonElement json, string name) =>
         json.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String && value.GetString()!.Trim() is { Length: > 0 } text
@@ -500,7 +608,11 @@ public sealed partial class AiSearch(
         ModelUsage Usage,
         decimal Cost,
         int Rounds,
-        IReadOnlyList<string> Unsupported);
+        IReadOnlyList<string> Unsupported)
+    {
+        /// <summary>The prompt the last call read: what the conversation weighs after this turn.</summary>
+        public long ContextTokens { get; init; }
+    }
 
     /// <summary>
     /// What the model is told. The same bytes for every question, so the provider reads it, with the
@@ -534,7 +646,8 @@ public sealed partial class AiSearch(
 /// <param name="Spent">What the questions since then cost.</param>
 public sealed record AiBalance(decimal Available, decimal Amount, decimal Spent, DateTimeOffset? Since, string? Kind, string? Note);
 
-public sealed record AiSearchRequest(string? Query, string? Language);
+/// <param name="Conversation">The conversation a follow-up continues, by the id of its first question; absent for a first question.</param>
+public sealed record AiSearchRequest(string? Query, string? Language, Guid? Conversation = null);
 
 /// <param name="Url">A page of the site, without the interface language's prefix: <c>/strong/G26?corpus=UBIO</c>.</param>
 public sealed record AiCard(string Type, string Title, string Url, string Why);
@@ -654,6 +767,7 @@ public sealed record AiLimitResponse(string Tier, decimal DailyLimit, decimal Sp
 /// <param name="Cost">What this question cost in US dollars; zero for a cached answer or a refusal.</param>
 /// <param name="Limit">The reader's day, when the state is <c>limit</c>.</param>
 /// <param name="UnsupportedNumbers">Numbers in the answer that no tool result holds, for the admins; null when there are none.</param>
+/// <param name="Conversation">The conversation this question opened or continued; null when the AI search is off.</param>
 public sealed record AiSearchResponse(
     Guid? Id,
     string State,
@@ -667,7 +781,13 @@ public sealed record AiSearchResponse(
     string? Model,
     int DurationMs,
     AiLimitResponse? Limit,
-    IReadOnlyList<string>? UnsupportedNumbers);
+    IReadOnlyList<string>? UnsupportedNumbers,
+    AiConversationResponse? Conversation = null);
+
+/// <param name="Id">The conversation, by the id of its first question: what a follow-up names to continue it.</param>
+/// <param name="Turn">This question's place in it, from 1.</param>
+/// <param name="Closed">The conversation is full and takes no further questions: a new one has to be started.</param>
+public sealed record AiConversationResponse(Guid Id, int Turn, bool Closed);
 
 /// <param name="State">ready, limit, exhausted or off.</param>
 public sealed record AiStatusResponse(string State, string Tier, AiLimitResponse? Limit);

@@ -297,6 +297,8 @@ public class AccountsDbContext(DbContextOptions<AccountsDbContext> options) : Db
             question.HasIndex(q => q.At);
             question.HasIndex(q => new { q.AccountId, q.At });
             question.HasIndex(q => new { q.ClientHash, q.At });
+            // The earlier turns of a conversation, read before each new one.
+            question.HasIndex(q => new { q.ConversationId, q.Turn });
             // A question outlives its asker's account: what it cost is still spent.
             question.HasOne<Account>().WithMany().HasForeignKey(q => q.AccountId).OnDelete(DeleteBehavior.SetNull);
         });

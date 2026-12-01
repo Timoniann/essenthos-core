@@ -8,7 +8,7 @@ namespace Essenthos.Core.Endpoints;
 /// <summary>
 /// The AI search, and what its admins see and set.
 ///
-///     POST /v1/ai/search                       a question: the answer, the cards, how it was found, what it cost
+///     POST /v1/ai/search                       a question, or a follow-up in a conversation: the answer, the cards, how it was found, what it cost
 ///     GET  /v1/ai/status                       what this reader may do now: ready, limit, exhausted or off
 ///     GET  /v1/admin/ai/balance                the money left, and since when
 ///     PUT  /v1/admin/ai/balance                "available $X from now", with a note
@@ -50,7 +50,14 @@ internal static class AiSearchEndpoints
             }
 
             var caller = await Caller(context, search);
-            return Results.Ok(await search.Search(query, language, caller, context.RequestAborted));
+            if (request.Conversation is not { } conversation)
+            {
+                return Results.Ok(await search.Search(query, language, caller, context.RequestAborted));
+            }
+
+            return await search.Continue(conversation, query, language, caller, context.RequestAborted) is { } response
+                ? Results.Ok(response)
+                : Results.NotFound(new ProblemResponse("There is no such conversation of yours: start a new one."));
         }).RequireRateLimiting(RateLimits.Ai);
 
         routes.MapGet("/ai/status", async (HttpContext context, AiSearch search) =>
@@ -134,7 +141,7 @@ internal static class AiSearchEndpoints
                        count(*)::int AS questions,
                        count(*) FILTER (WHERE state = 'answered' AND NOT cached)::int AS answered,
                        count(*) FILTER (WHERE cached)::int AS cached,
-                       count(*) FILTER (WHERE state IN ('limit', 'exhausted', 'unavailable'))::int AS refused,
+                       count(*) FILTER (WHERE state IN ('limit', 'exhausted', 'unavailable', 'closed'))::int AS refused,
                        coalesce(sum(cost_usd), 0) AS cost_usd,
                        coalesce(sum(input_tokens), 0)::bigint AS input_tokens,
                        coalesce(sum(cache_read_tokens), 0)::bigint AS cache_read_tokens,
@@ -234,6 +241,11 @@ internal static class AiSearchEndpoints
                 query = query.Where(q => q.Cached == cached);
             }
 
+            if (search.Conversation is { } conversation)
+            {
+                query = query.Where(q => q.ConversationId == conversation || q.Id == conversation);
+            }
+
             if (search.Account is { } account)
             {
                 query = query.Where(q => q.AccountId == account);
@@ -255,7 +267,7 @@ internal static class AiSearchEndpoints
                     db.Accounts.Where(a => a.Id == q.AccountId).Select(a => a.DisplayName).FirstOrDefault(),
                     q.Query, q.Language, q.State,
                     q.Answer != null && q.Answer.Length > 200 ? q.Answer.Substring(0, 200) : q.Answer,
-                    q.Model, q.CostUsd, q.Cached, q.Rounds, q.DurationMs))
+                    q.Model, q.CostUsd, q.Cached, q.Rounds, q.DurationMs, q.ConversationId, q.Turn))
                 .ToListAsync(context.RequestAborted);
             return Results.Ok(new AiQuestionsResponse(page, total));
         });
@@ -277,7 +289,8 @@ internal static class AiSearchEndpoints
                 System.Text.Json.JsonSerializer.Deserialize(question.Trace, AppJsonSerializerContext.Default.IReadOnlyListAiTraceStep) ?? [],
                 question.Model,
                 new AiUsageResponse(question.InputTokens, question.CacheReadTokens, question.CacheWriteTokens, question.OutputTokens, question.Rounds),
-                question.CostUsd, question.Cached, question.CachedFrom, question.DurationMs, question.Error));
+                question.CostUsd, question.Cached, question.CachedFrom, question.DurationMs, question.Error,
+                question.ConversationId, question.Turn, question.ContextTokens));
         });
     }
 
@@ -364,7 +377,9 @@ internal record AiSettingsResponse(
 /// <param name="From">The first day, inclusive, in UTC.</param>
 /// <param name="To">The last day, inclusive, in UTC.</param>
 /// <param name="Q">Words in the question or the answer.</param>
-internal record AiQuestionQuery(DateOnly? From, DateOnly? To, string? Tier, string? State, bool? Cached, Guid? Account, string? Q, int? Skip);
+/// <param name="Conversation">Every question of one conversation, by the id of its first.</param>
+internal record AiQuestionQuery(
+    DateOnly? From, DateOnly? To, string? Tier, string? State, bool? Cached, Guid? Account, string? Q, int? Skip, Guid? Conversation = null);
 
 internal record AiQuestionSummaryResponse(
     Guid Id,
@@ -380,7 +395,9 @@ internal record AiQuestionSummaryResponse(
     decimal Cost,
     bool Cached,
     int Rounds,
-    int DurationMs);
+    int DurationMs,
+    Guid? ConversationId,
+    int Turn);
 
 internal record AiQuestionsResponse(IReadOnlyList<AiQuestionSummaryResponse> Items, int Total);
 
@@ -403,4 +420,7 @@ internal record AiQuestionResponse(
     bool Cached,
     Guid? CachedFrom,
     int DurationMs,
-    string? Error);
+    string? Error,
+    Guid? ConversationId,
+    int Turn,
+    long ContextTokens);
