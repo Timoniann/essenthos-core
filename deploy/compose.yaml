@@ -53,7 +53,7 @@ x-web: &web
   # The reader is nginx serving files; any answer to GET / — even a 404 — means it is serving. The
   # alpine image has busybox's wget, not curl.
   healthcheck:
-    test: ["CMD-SHELL", "wget -q -T 3 -O /dev/null http://localhost:8080/ || exit 1"]
+    test: ["CMD-SHELL", "wget -q -T 3 -O /dev/null http://127.0.0.1:8080/ || exit 1"]
     interval: 30s
     timeout: 5s
     retries: 3

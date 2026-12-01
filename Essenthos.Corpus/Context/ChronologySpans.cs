@@ -58,7 +58,7 @@ internal static class ChronologySpans
             > 0 => zero + statedYear.Value,
             // The integrity check refuses a stated year of 0 at build; a row that reaches this arm
             // anyway names itself rather than failing on a nullable nobody set.
-            0 => throw new InvalidOperationException(
+            0 when year is null => throw new InvalidOperationException(
                 "an event date states its year of the common era as 0 and gives no year from creation: "
                 + "a year of 0 exists in no reckoning"),
             _ => year!.Value,

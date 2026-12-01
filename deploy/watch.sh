@@ -108,9 +108,9 @@ full=$(df -P / "$DATA" | awk 'NR > 1 { sub("%", "", $5); if ($5 + 0 >= 85) { key
 [ -z "$full" ] || problems="$problems$full
 "
 
-# The nightly dump of readers' accounts. Plain dumps count too: where unencrypted dumps were asked
-# for, that is what is written, and a fresh one is as fresh as an encrypted one.
-if [ -z "$(find "$DATA/backups" \( -name 'essenthos_app-*.dump.gpg' -o -name 'essenthos_app-*.dump' \) -mmin -1560 2>/dev/null | head -n 1)" ]; then
+# The nightly dump of readers' accounts, encrypted: only a .dump.gpg goes offsite (backup-offsite.sh),
+# so a plain dump does not count as a fresh backup here (PRB-2152).
+if [ -z "$(find "$DATA/backups" -name 'essenthos_app-*.dump.gpg' -mmin -1560 2>/dev/null | head -n 1)" ]; then
   newest=$(ls -t "$DATA/backups" 2>/dev/null | grep '^essenthos_app-' | head -n 1)
   problem backup "Нічний бекап акаунтів не з'явився за 26 годин. Останній: ${newest:-немає}."
 fi
