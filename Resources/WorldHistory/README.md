@@ -20,7 +20,7 @@ Fetched **25 September 2026** from (first fetched 2 September 2026) `https://que
 
 `wikidata-sitelinks.tsv` is not a query result: `scripts/fetch-wikidata-sitelinks.ps1` reads every item the
 three files name (2,063 on 15 November 2026) from the Wikibase API and writes each item's article title on
-enwiki, ukwiki, dewiki and eswiki (empty where that Wikipedia has none) with the revision read
+enwiki, ukwiki, dewiki, eswiki and ptwiki (empty where that Wikipedia has none) with the revision read
 (`lastrevid`). `forge records-derive` joins it to each world event's item to make
 `records/facts/event-wikipedia`, the link an event's page and row give to its article. Of the 726 world
 events all have an English article, 617 a Ukrainian, 648 a German and 715 a Spanish one.

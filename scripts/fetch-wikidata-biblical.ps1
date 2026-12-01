@@ -55,7 +55,12 @@ param(
     [string] $ResourcesPath = (Join-Path $PSScriptRoot '..' 'Resources'),
 
     # Read only the hand-chosen items record-items.tsv names that items.jsonl lacks, and append them.
-    [switch] $Add
+    [switch] $Add,
+
+    # Read only the sitelinks of the items items.jsonl holds, and put the ones it lacks into each line (a
+    # Wikipedia added to $Wikis since the last full fetch). Nothing else on a line changes, so no match
+    # moves; a Wikipedia the item has no article on adds nothing.
+    [switch] $AddSitelinks
 )
 
 $ErrorActionPreference = 'Stop'
@@ -68,7 +73,7 @@ $Api = 'https://www.wikidata.org/w/api.php'
 $Agent = 'Essenthos/1.0 (non-commercial Bible research project)'
 
 $Languages = @('en', 'uk', 'de', 'es', 'he', 'el', 'ru', 'mul')
-$Wikis = @('enwiki', 'ukwiki', 'dewiki', 'eswiki', 'ruwiki', 'hewiki')
+$Wikis = @('enwiki', 'ukwiki', 'dewiki', 'eswiki', 'ptwiki', 'ruwiki', 'hewiki')
 
 # Statements kept on each item besides its external identifiers.
 $KeptProperties = [ordered]@{
@@ -363,6 +368,50 @@ function Get-PlaceClasses {
     return $placeClasses
 }
 
+function Add-Sitelinks {
+    param([string] $Root, [string] $Staging, [string] $Fetched)
+
+    $itemsPath = Join-Path $Root 'items.jsonl'
+    if (-not (Test-Path $itemsPath)) { throw "$itemsPath is missing; run the script without -AddSitelinks first." }
+    $lines = [IO.File]::ReadAllLines($itemsPath)
+    $ids = @(foreach ($line in $lines) { if ($line -match '^\{"id":"(Q\d+)"') { $Matches[1] } })
+    Write-Host "Reading the sitelinks of $($ids.Count) items on $($Wikis -join ', ')"
+    $entities = Get-Entities $ids 'sitelinks'
+
+    # A sitelinks object is rewritten in place, keys sorted as a full fetch writes them; the pattern
+    # steps over quoted titles, which may hold braces.
+    $pattern = [regex]'"sitelinks":(\{(?:[^"{}]|"(?:[^"\\]|\\.)*")*\})'
+    $added = [ordered]@{}
+    $out = [System.Collections.Generic.List[string]]::new()
+    foreach ($line in $lines) {
+        if ($line -notmatch '^\{"id":"(Q\d+)"' -or -not $entities.Contains($Matches[1])) { $out.Add($line); continue }
+        $found = $entities[$Matches[1]].sitelinks
+        $match = $pattern.Match($line)
+        if (-not $match.Success) { throw "$($Matches[1]) has no sitelinks object to put the new ones into." }
+        $held = $match.Groups[1].Value | ConvertFrom-Json -AsHashtable
+        $changed = $false
+        foreach ($wiki in $Wikis) {
+            if (-not $held.Contains($wiki) -and $found -is [System.Collections.IDictionary] -and $found.Contains($wiki)) {
+                $held[$wiki] = $found[$wiki].title
+                $added[$wiki] = 1 + [int]$added[$wiki]
+                $changed = $true
+            }
+        }
+        if (-not $changed) { $out.Add($line); continue }
+        $sorted = [ordered]@{}
+        foreach ($key in $held.Keys | Sort-Object) { $sorted[$key] = $held[$key] }
+        $rewritten = $sorted | ConvertTo-Json -Compress
+        $group = $match.Groups[1]
+        $out.Add($line.Substring(0, $group.Index) + $rewritten + $line.Substring($group.Index + $group.Length))
+    }
+    [IO.File]::WriteAllLines((Join-Path $Staging 'items.jsonl'), [string[]]$out, [Text.UTF8Encoding]::new($false))
+
+    $summary = Get-Content (Join-Path $Root 'summary.json') -Raw | ConvertFrom-Json -AsHashtable
+    $summary.sitelinksAdded = [ordered]@{ fetched = $Fetched; added = $added }
+    $summary | ConvertTo-Json -Depth 6 | Set-Content -Path (Join-Path $Staging 'summary.json') -Encoding utf8
+    Write-Host "Sitelinks added: $(($added.Keys | ForEach-Object { "$_ $($added[$_])" }) -join ', ')"
+}
+
 function Add-RecordItems {
     param([string] $Root, [string] $Staging, [string] $Fetched)
 
@@ -439,7 +488,10 @@ if ((Test-Path $Cache) -and (Get-Item $Cache).CreationTime -lt (Get-Date).AddDay
 New-Item -ItemType Directory -Force -Path $Cache | Out-Null
 
 try {
-  if ($Add) {
+  if ($AddSitelinks) {
+    Add-Sitelinks $root $staging $fetched
+  }
+  elseif ($Add) {
     Add-RecordItems $root $staging $fetched
   }
   else {
@@ -554,4 +606,4 @@ finally {
     Remove-Item -Recurse -Force -Path $staging -ErrorAction SilentlyContinue
 }
 
-if (-not $Add) { Write-Host "Saved $($items.Count) items ($($summary.kinds.person) persons, $($summary.kinds.place) places, $($summary.kinds.other) other) and $($summary.referenced) referenced labels to $root" }
+if (-not $Add -and -not $AddSitelinks) { Write-Host "Saved $($items.Count) items ($($summary.kinds.person) persons, $($summary.kinds.place) places, $($summary.kinds.other) other) and $($summary.referenced) referenced labels to $root" }

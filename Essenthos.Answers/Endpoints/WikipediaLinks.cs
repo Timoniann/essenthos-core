@@ -30,6 +30,7 @@ internal static class WikipediaLinks
         "ukr" => "uk",
         "deu" => "de",
         "spa" => "es",
+        "por" => "pt",
         _ => null,
     };
 

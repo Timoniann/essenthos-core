@@ -1,3 +1,5 @@
+using Essenthos.Core.Corpus;
+
 namespace Essenthos.Core.Loading.Links;
 
 /// <summary>
@@ -87,6 +89,13 @@ internal static class SpanishStemmer
 
         return word;
     }
+
+    /// <summary>
+    /// The stem a reader's search compares: the stem without its accents, so that <em>corazón</em> and
+    /// the <em>corazon</em> a reader types without the mark come to the same string. Kept apart from
+    /// <see cref="Stem"/>, which the aligner's counts depend on. <em>ñ</em> is a letter and stays.
+    /// </summary>
+    public static string Search(string word) => SearchWords.Unaccented(Stem(word), "spa");
 
     private static string Fold(string stem) =>
         stem.Replace('á', 'a').Replace('é', 'e').Replace('í', 'i').Replace('ó', 'o').Replace('ú', 'u');

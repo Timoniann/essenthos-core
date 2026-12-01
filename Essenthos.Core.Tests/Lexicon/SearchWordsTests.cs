@@ -1,3 +1,4 @@
+using Essenthos.Core.Loading.Links;
 using Essenthos.Core.Corpus;
 using Essenthos.Core.Endpoints;
 using FluentAssertions;
@@ -45,4 +46,33 @@ public class SearchWordsTests
     [Fact]
     public void AWordHeldWholeInALongerOneIsOneLetterAway() =>
         VerseSearch.Apart("всевишнього", "вишнього").Should().Be(1);
+
+    [Theory]
+    [InlineData("spa", "corazón", "corazon")]
+    [InlineData("spa", "pingüino", "pinguino")]
+    [InlineData("spa", "año", "año")]
+    [InlineData("spa", "cañón", "cañon")]
+    [InlineData("por", "coração", "coracao")]
+    [InlineData("fra", "église", "eglise")]
+    [InlineData("fra", "où", "ou")]
+    [InlineData("deu", "über", "über")]
+    [InlineData("eng", "café", "café")]
+    public void ALanguagesAccentsAreFoldedAndItsOtherLettersAreNot(string language, string printed, string folded) =>
+        SearchWords.Unaccented(printed, language).Should().Be(folded);
+
+    [Theory]
+    [InlineData("corazón", "corazon")]
+    [InlineData("corazones", "corazon")]
+    [InlineData("canción", "cancion")]
+    public void ASpanishWordAndItsSpellingWithoutAccentsComeToOneSearchStem(string printed, string typed) =>
+        SpanishStemmer.Search(printed).Should().Be(SpanishStemmer.Search(typed));
+
+    [Fact]
+    public void ASpanishFormIndexGathersTheFormsASearchWithoutAccentsMeans()
+    {
+        var index = new FormIndex("spa", [new("corazón", 40), new("corazones", 3), new("coro", 7), new("año", 5), new("ano", 1)]);
+
+        index.Matching("corazon", exact: false).Select(form => form.Text).Should().BeEquivalentTo("corazón", "corazones");
+        index.Matching("año", exact: false).Select(form => form.Text).Should().BeEquivalentTo("año");
+    }
 }

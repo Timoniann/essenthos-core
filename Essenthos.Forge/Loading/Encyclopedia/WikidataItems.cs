@@ -19,7 +19,7 @@ internal readonly record struct CitedSpan(int Book, int Chapter, int First, int 
 /// One Wikidata item as the matching reads it. Only what a match is decided on is kept: the names
 /// folded the way the corpus folds its own, the family statements, the verses the description cites
 /// and the chapters the item is said to be present in, and the title of its article in each of the
-/// four languages the interface speaks.
+/// five languages the interface speaks.
 /// </summary>
 internal sealed class WikidataItem
 {
@@ -137,7 +137,7 @@ internal sealed partial class WikidataItems
 
     /// <summary>The Wikipedias a link is kept for, by the site name Wikidata uses for each.</summary>
     private static readonly (string Site, string Language)[] Sites =
-        [("enwiki", "en"), ("ukwiki", "uk"), ("dewiki", "de"), ("eswiki", "es")];
+        [("enwiki", "en"), ("ukwiki", "uk"), ("dewiki", "de"), ("eswiki", "es"), ("ptwiki", "pt")];
 
     private static readonly Dictionary<string, string> Maleness = new(StringComparer.Ordinal)
     {

@@ -541,11 +541,18 @@ internal static class VerseSearch
             command.Parameters.AddWithValue("form", folded);
             var sql = new StringBuilder("SELECT form, occurrences, ");
 
-            // A Portuguese reader types without the accents: the forms that differ from the word only by
-            // them are the word, and the other forms of their stems are its forms.
-            var unaccented = language == "por" && PortugueseStemmer.Unaccented(folded) == folded;
-            const string Accented = "translate(form, 'áàâãçéêíóôõú', 'aaaaceeiooou')";
-            const string AccentedStem = "stem IN (SELECT stem FROM text_form WHERE text_id = @text AND translate(form, 'áàâãçéêíóôõú', 'aaaaceeiooou') = @form)";
+            // A reader of Spanish, Portuguese or French types without the accents: the forms that differ from
+            // the word only by them are the word, and the other forms of their stems are its forms.
+            var accents = SearchWords.Accented(language);
+            var unaccented = accents is not null && SearchWords.Unaccented(folded, language) == folded;
+            const string Accented = "translate(form, @from, @to)";
+            const string AccentedStem = "stem IN (SELECT stem FROM text_form WHERE text_id = @text AND translate(form, @from, @to) = @form)";
+            if (unaccented)
+            {
+                command.Parameters.AddWithValue("from", accents!.Value.From);
+                command.Parameters.AddWithValue("to", accents.Value.To);
+            }
+
             if (stem is null)
             {
                 sql.Append("false AS stemmed FROM text_form WHERE text_id = @text AND (form = @form");
@@ -575,7 +582,7 @@ internal static class VerseSearch
             {
                 var form = reader.GetString(0);
                 var stemmed = reader.GetBoolean(2);
-                var tier = form == folded || (language == "por" && PortugueseStemmer.Unaccented(form) == folded) ? FormTier.Typed
+                var tier = form == folded || (accents is not null && SearchWords.Unaccented(form, language) == folded) ? FormTier.Typed
                     : stemmed && paradigm is null ? FormTier.SameWord
                     : stemmed || form.StartsWith(folded, StringComparison.Ordinal) ? FormTier.Begins
                     : FormTier.Inside;

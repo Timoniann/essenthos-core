@@ -2012,7 +2012,7 @@ namespace Essenthos.Core.Migrations
                         {
                             t.HasCheckConstraint("ck_entity_wikipedia_confidence", "confidence BETWEEN 0 AND 1");
 
-                            t.HasCheckConstraint("ck_entity_wikipedia_language", "language IN ('en', 'uk', 'de', 'es')");
+                            t.HasCheckConstraint("ck_entity_wikipedia_language", "language IN ('en', 'uk', 'de', 'es', 'pt')");
 
                             t.HasCheckConstraint("ck_entity_wikipedia_matched_by", "matched_by IN ('owner', 'verse', 'kin', 'chapter', 'name', 'identification')");
 
@@ -2258,7 +2258,7 @@ namespace Essenthos.Core.Migrations
 
                     b.ToTable("event_wikipedia", null, t =>
                         {
-                            t.HasCheckConstraint("ck_event_wikipedia_language", "language IN ('en', 'uk', 'de', 'es')");
+                            t.HasCheckConstraint("ck_event_wikipedia_language", "language IN ('en', 'uk', 'de', 'es', 'pt')");
 
                             t.HasCheckConstraint("ck_event_wikipedia_qid", "qid ~ '^Q[0-9]+$'");
 

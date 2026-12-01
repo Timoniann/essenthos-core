@@ -190,7 +190,7 @@ internal static class RecordProducers
     /// <summary>
     /// Each world event's Wikipedia articles: the event's own Wikidata item (its <c>uri</c> in
     /// <c>external/wikidata/events</c>) and the titles <c>WorldHistory/wikidata-sitelinks.tsv</c> gives that item on
-    /// enwiki, ukwiki, dewiki and eswiki. Nothing is matched: the event was drawn from the item. A language the item
+    /// enwiki, ukwiki, dewiki, eswiki and ptwiki. Nothing is matched: the event was drawn from the item. A language the item
     /// has no article in has no row.
     /// </summary>
     public static (string Product, long Rows) EventWikipedia(ProductStore from, ProductStore into)

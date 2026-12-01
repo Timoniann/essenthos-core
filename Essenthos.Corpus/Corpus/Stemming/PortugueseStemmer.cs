@@ -89,9 +89,6 @@ internal static class PortugueseStemmer
     /// </summary>
     public static string Search(string word) => Fold(Stem(word));
 
-    /// <summary>The letters of a word without the accents Portuguese writes: <em>não</em> is <em>nao</em>.</summary>
-    public static string Unaccented(string word) => Fold(word.ToLowerInvariant());
-
     private static string Fold(string stem) =>
         stem.Replace('á', 'a').Replace('à', 'a').Replace('â', 'a').Replace('ã', 'a').Replace('é', 'e')
             .Replace('ê', 'e').Replace('í', 'i').Replace('ó', 'o').Replace('ô', 'o').Replace('õ', 'o')
