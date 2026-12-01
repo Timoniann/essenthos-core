@@ -144,16 +144,36 @@ internal static partial class EncyclopediaEndpoints
         }
 
         var read = (await InTheReadersLanguage(db, [one], language, prose, cancellationToken))[0];
-        var periods = read.YearFromCreation is { } year
-            ? [.. (lists is null ? await PeriodList(db, language, cancellationToken) : await lists.Get(language, cancellationToken))
-                .Items.Where(p => p.Years.Values.Any(
-                span => span.Length == 2 && Math.Min(span[0], span[1]) <= year && year <= Math.Max(span[0], span[1])))]
-            : new List<TimelinePeriodResponse>();
+        var periods = (lists is null ? await PeriodList(db, language, cancellationToken) : await lists.Get(language, cancellationToken))
+            .Items.Where(p => Frames(p.Years, read)).ToList();
         return read with
         {
             Credits = DatasetCredits.Of([read.SourceId], settings),
             Periods = periods,
         };
+    }
+
+    /// <summary>
+    /// Whether a period's span holds the event in the same reckoning: each reckoning's span against the event's year in that
+    /// reckoning, and the base reckoning's span and a period's own years against the event's year from creation, which is
+    /// on the base reckoning's count. Never one reckoning's year against another's span: their creations lie up to 1,400
+    /// years apart, and an AD 26 annal of Ussher's fell inside Moses' life by the Septuagint's count (PRB-2110).
+    /// </summary>
+    internal static bool Frames(IDictionary<string, int[]> years, EventResponse e)
+    {
+        foreach (var (reckoning, span) in years)
+        {
+            var at = reckoning.Length == 0
+                ? e.YearFromCreation
+                : e.Dates.FirstOrDefault(d => d.Chronology == reckoning)?.Position
+                    ?? (reckoning == BibleDataReckoning ? e.YearFromCreation : null);
+            if (span.Length == 2 && at is { } year && Math.Min(span[0], span[1]) <= year && year <= Math.Max(span[0], span[1]))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>How many events around one the step answers when the page does not say.</summary>

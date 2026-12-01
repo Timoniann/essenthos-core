@@ -115,8 +115,9 @@ internal record EventResponse(
     public IList<DatasetCreditResponse>? Credits { get; init; }
 
     /// <summary>
-    /// Every period whose span in some reckoning reaches <see cref="YearFromCreation"/>, as <c>/v1/periods</c> gives it:
-    /// the page keeps the ones its own reckoning places the year in, so it needs no list of every period. On one
+    /// Every period whose span in some reckoning holds the event's year in that same reckoning, as <c>/v1/periods</c>
+    /// gives it; a period's own years and the base reckoning's span are held against <see cref="YearFromCreation"/>.
+    /// The page keeps the ones its own reckoning places the year in, so it needs no list of every period. On one
     /// event's answer alone.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
