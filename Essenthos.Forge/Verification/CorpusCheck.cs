@@ -64,6 +64,16 @@ internal sealed class CorpusCheck(AppDbContext db, ILogger<CorpusCheck> logger, 
 
     public const string FamilyDocumentsBreak = "families without their document in a pair of languages, or whose document is not the family";
 
+    public const string EventDatesStatingYearZero = "event dates stating a year of the common era as 0 with no year from creation";
+
+    public const string PeriodsWithOneAnchor = "periods anchored to one event and nothing else";
+
+    public const string PeriodsEndBeforeTheyBegin = "periods whose span ends before it begins";
+
+    public const string EventsNoChronologyDates = "events no chronology dates";
+
+    public const string EventLayerEmptied = "the event layer below its floor: event, event_date, chronology or period short of a floor";
+
     private static readonly string FamilyRelationTypes = string.Join(", ", ChapterFamily.Types.Select(t => $"'{t}'"));
 
     private static readonly string FamilyDeities = string.Join(", ", ChapterFamily.Deities.Select(t => $"'{t}'"));
@@ -94,6 +104,46 @@ internal sealed class CorpusCheck(AppDbContext db, ILogger<CorpusCheck> logger, 
                 WHERE json_array_length(c.body::json -> 'ties') <> (SELECT count(*) FROM family_tie t WHERE t.component = c.component)
                    OR json_array_length(c.body::json -> 'people') <> (SELECT count(*) FROM family_member m WHERE m.component = c.component))
              + (SELECT count(*) FROM family_component c WHERE NOT EXISTS (SELECT 1 FROM family_member m WHERE m.component = c.component))
+        """;
+
+    // A stated year of the common era has no zero: a date that states 0 names a year that exists in no
+    // reckoning, and Placed cannot put it on an axis. The year from creation beside it saves the row.
+    private static readonly string EventDatesStatingYearZeroSql =
+        "SELECT count(*) FROM event_date WHERE stated_year = 0 AND year IS NULL";
+
+    // A period is anchored to the two events that open and close it, or it carries its own years. One
+    // anchor alone draws nothing — indistinguishable from a period nobody asks about; what to draw for
+    // one is a drawing policy, which is the owner's decision, and this makes the data problem visible.
+    private static readonly string PeriodsWithOneAnchorSql =
+        "SELECT count(*) FROM period WHERE (start_event_id IS NULL) <> (end_event_id IS NULL)";
+
+    // A band that ends before it begins is a duration nobody computed: the period's own years inverted,
+    // or two anchored events whose years from creation run backwards.
+    private static readonly string PeriodsEndBeforeTheyBeginSql =
+        """
+        SELECT count(*) FROM (
+            SELECT 1 FROM period
+            WHERE start_year IS NOT NULL AND end_year IS NOT NULL AND start_year > end_year
+            UNION ALL
+            SELECT 1 FROM period
+                JOIN event s ON s.id = period.start_event_id AND s.year_from_creation IS NOT NULL
+                JOIN event e ON e.id = period.end_event_id AND e.year_from_creation IS NOT NULL
+            WHERE s.year_from_creation > e.year_from_creation
+        ) inversions
+        """;
+
+    private static readonly string EventsNoChronologyDatesSql =
+        "SELECT count(*) FROM event e WHERE NOT EXISTS (SELECT 1 FROM event_date d WHERE d.event_id = e.id)";
+
+    // A floor, not a shape: zero rows in any of the four tables is a restore or a load that dropped
+    // the layer whole. The floors demand only that each table exists — a constant above that would
+    // fail a rehearsal corpus or a partial copy, and the shapes above catch what a thin layer hides.
+    private static readonly string EventLayerEmptiedSql =
+        """
+        SELECT count(*) FROM (SELECT 1 WHERE (SELECT count(*) FROM event) = 0
+                                   OR (SELECT count(*) FROM event_date) = 0
+                                   OR (SELECT count(*) FROM chronology) = 0
+                                   OR (SELECT count(*) FROM period) = 0) gone
         """;
 
     public const string RenderingsTheLinksDoNotGive = "word renderings counted at build that the links do not give";
@@ -893,6 +943,13 @@ internal sealed class CorpusCheck(AppDbContext db, ILogger<CorpusCheck> logger, 
         // Every family has its document in every pair of languages the build made, and a document's people and ties are its
         // family's.
         (FamilyDocumentsBreak, FamilyDocumentsSql),
+        // The events layer: the shapes no correct load produces, and a floor far under what the corpus holds, which
+        // catches a restore that dropped a whole layer where a count of zero would pass every other measure.
+        (EventDatesStatingYearZero, EventDatesStatingYearZeroSql),
+        (PeriodsWithOneAnchor, PeriodsWithOneAnchorSql),
+        (PeriodsEndBeforeTheyBegin, PeriodsEndBeforeTheyBeginSql),
+        (EventsNoChronologyDates, EventsNoChronologyDatesSql),
+        (EventLayerEmptied, EventLayerEmptiedSql),
         // Every relationship is read from the text by this project. A row a dataset states is one a
         // loader brought in from somebody's edge list, which none is meant to.
         ("relationships a dataset states, where every one is read from the text by this project",

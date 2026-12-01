@@ -42,7 +42,10 @@ internal sealed class PageValidator(IServiceScopeFactory scopes, SiteSettingsFil
         var tag = Tag('p', picture is null ? state : [.. state, picture.Tag]);
         var modified = new[]
         {
-            Started, Seconds(shell.ReadAt), Seconds(settingsAt), Seconds(downloadsAt), Seconds(picture?.WrittenAt ?? DateTime.MinValue),
+            Started, Seconds(shell.ReadAt), Seconds(settingsAt), Seconds(downloadsAt),
+            // An unreadable picture would otherwise drag Last-Modified below the process's start,
+            // which the invariant forbids: the floor stands for it until the picture reads again.
+            picture?.WrittenAt is { } written && written != default ? Seconds(written) : Started,
         }.Max();
         return new PageValidity(tag, modified);
     }

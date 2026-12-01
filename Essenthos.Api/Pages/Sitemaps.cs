@@ -111,7 +111,8 @@ internal sealed class Sitemaps(AppDbContext db, ICanonIndex canon, PageCache cac
         }
 
         return await cache.Remember($"sitemap:{name}", PageCache.Corpus, () => Listed(name, cancellationToken),
-            addresses => addresses.Sum(address => (long)address.Length) * sizeof(char));
+            addresses => addresses.Sum(address => (long)address.Length) * sizeof(char),
+            cancellationToken: cancellationToken);
     }
 
     public static async Task Write(Stream output, string origin, IReadOnlyList<string> addresses)

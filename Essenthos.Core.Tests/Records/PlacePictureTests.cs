@@ -116,6 +116,17 @@ public sealed class PlacePictureTests : IDisposable
         (shown.Width, shown.Height).Should().Be((20, 30));
     }
 
+    [Fact]
+    public void ACorruptPictureIsUnreadableRatherThanAFailedRequest()
+    {
+        var path = Path.Combine(_images, "places", "eng", "dibon.webp");
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllBytes(path, [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0xFF, 0xFF]);
+
+        new PlacePictures(_images).For("dibon", "eng").Should().BeNull(
+            "a picture that will not decode is a picture without a page, not a failed request");
+    }
+
     private void Draw(string language, string slug, SKColor colour, int width = 20)
     {
         using var surface = SKSurface.Create(new SKImageInfo(width, 30));

@@ -46,6 +46,20 @@ public sealed class CorpusCheckTests : IDisposable
         _db.WordAt(_hebrew, 1, 1, 1).StrongNumber = "H9003";
         _db.WordAt(_hebrew, 1, 1, 2).StrongNumber = "H7225";
         _db.WordAt(_hebrew, 1, 1, 3).StrongNumber = "H1254";
+
+        // The events layer, the least the integrity checks' floor asks of a corpus: one of each
+        // table, sound under every event shape — the events dated, the period anchored at both
+        // ends to events whose years run forwards.
+        var chronology = new Chronology { Slug = "floor", Name = "The floor reckoning", LastYearBeforeTheCommonEra = 4000, IsDefault = true, Position = 1 };
+        var openedBy = new Event { Slug = "floor-opened", Name = "The floor period opened", YearFromCreation = 100, Source = "a test" };
+        var closedBy = new Event { Slug = "floor-closed", Name = "The floor period closed", YearFromCreation = 150, Source = "a test" };
+        _db.Chronologies.Add(chronology);
+        _db.Events.AddRange(openedBy, closedBy);
+        _db.EventDates.AddRange(
+            new EventDate { Event = openedBy, Chronology = chronology, Year = 100 },
+            new EventDate { Event = closedBy, Chronology = chronology, Year = 150 });
+        _db.Periods.Add(new Period { Slug = "floor-period", Name = "The floor period", StartEvent = openedBy, EndEvent = closedBy, Source = "a test" });
+
         _db.SaveChanges();
     }
 

@@ -180,5 +180,6 @@ internal sealed partial class PageLoader
 
     /// <summary>The reckonings, in their order, which change only with the corpus.</summary>
     private Task<IList<ChronologyResponse>> Reckonings(CancellationToken cancellationToken) =>
-        cache.Remember("reckonings", PageCache.Corpus, () => EncyclopediaEndpoints.Chronologies(db, cancellationToken));
+        cache.Remember("reckonings", PageCache.Corpus, () => EncyclopediaEndpoints.Chronologies(db, cancellationToken),
+            cancellationToken: cancellationToken);
 }

@@ -132,7 +132,8 @@ internal static class EventOrder
         var deaths = events
             .Where(e => e.Kind == "Death" && e.EntityId is not null && verses[e.Slug] is not null)
             .GroupBy(e => (e.EntityId, e.YearFromCreation))
-            .ToDictionary(g => g.Key, g => verses[g.First().Slug]);
+            // Two deaths of one person in one year: the earliest slug wins, so the rank does not depend on the order the rows were read in.
+            .ToDictionary(g => g.Key, g => verses[g.Select(e => e.Slug).Min(StringComparer.Ordinal)]);
         foreach (var e in events.Where(e => e.Kind == "End" && e.EntityId is not null && !EndedElsewhere.ContainsKey(e.Slug)))
         {
             if (deaths.TryGetValue((e.EntityId, e.YearFromCreation), out var died))
