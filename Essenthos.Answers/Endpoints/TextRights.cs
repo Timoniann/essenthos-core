@@ -81,7 +81,11 @@ internal static class TextRights
         ["IRVTAM"] = new(HolderUrl: Bridgeconn),
         ["IRVTEL"] = new(HolderUrl: Bridgeconn),
         ["IRVURD"] = new(HolderUrl: Bridgeconn),
-        ["JND2024"] = new(HolderUrl: "https://www.editeurbpc.com/telechargements/JND"),
+        ["JND2024"] = new(HolderUrl: "https://open.bible/bibles/bible-jn-darby", Note: Say(
+            "Bibles et Publications Chrétiennes, who revised it in 2024, publish it themselves as free of rights, under the Public Domain mark.",
+            "Bibles et Publications Chrétiennes, що переглянули його 2024 року, самі поширюють його як вільний від прав, зі знаком суспільного надбання.",
+            "Bibles et Publications Chrétiennes, die sie 2024 überarbeitet haben, veröffentlichen sie selbst als rechtefrei, mit dem Zeichen für Gemeinfreiheit.",
+            "Bibles et Publications Chrétiennes, que la revisaron en 2024, la publican ellos mismos como libre de derechos, con la marca de dominio público.")),
         ["NPU2022"] = new(HolderUrl: OpenBible),
         ["NPK2023"] = new(HolderUrl: OpenBible),
         ["NBV2007"] = new(HolderUrl: "https://open.bible/bibles/biblica-open-nova-b%C3%ADblia-viva-2007"),

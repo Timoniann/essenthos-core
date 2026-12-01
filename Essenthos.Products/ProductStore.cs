@@ -30,6 +30,9 @@ public sealed class ProductStore
     private readonly Lazy<InputHasher> _hasher;
     private readonly Lazy<BuildManifest> _manifest;
 
+    /// <summary>Where an <see cref="Unwritten"/> store puts what it is asked to write; null for a store that writes its own.</summary>
+    private readonly string? _setAside;
+
     /// <param name="resourcesPath">The <c>Resources/</c> folder.</param>
     /// <param name="machineFormat">What machine products are written in: the binary ESSX unless a caller says otherwise.</param>
     public ProductStore(string resourcesPath, IProductFormat? machineFormat = null, bool rehash = false)
@@ -38,6 +41,18 @@ public sealed class ProductStore
         MachineFormat = machineFormat ?? EssxFormat.Instance;
         _hasher = new Lazy<InputHasher>(() => new InputHasher(ResourcesPath) { Rehash = rehash });
         _manifest = new Lazy<BuildManifest>(() => BuildManifest.Load(ResourcesPath));
+    }
+
+    /// <summary>
+    /// A store that reads this one's products and writes nothing into it: a product a producer makes through it goes to a file
+    /// under <paramref name="setAside"/>, recorded in no manifest, and <see cref="Save"/> does nothing. What reads the
+    /// database a product would be loaded into, and must not change the store the corpus is built from, makes it through this.
+    /// </summary>
+    public ProductStore Unwritten(string setAside) => new(ResourcesPath, MachineFormat, setAside);
+
+    private ProductStore(string resourcesPath, IProductFormat machineFormat, string setAside) : this(resourcesPath, machineFormat)
+    {
+        _setAside = Path.GetFullPath(setAside);
     }
 
     public string ResourcesPath { get; }
@@ -115,6 +130,13 @@ public sealed class ProductStore
         var relative = RelativePath(product, kind);
         var header = new ProductHeader(relative, inputs, producer);
         annotate?.Invoke(header);
+        if (_setAside is not null)
+        {
+            var aside = Path.Combine(_setAside, relative.Replace('/', Path.DirectorySeparatorChar));
+            Directory.CreateDirectory(Path.GetDirectoryName(aside)!);
+            return new RecordingWriter<T>(Format(kind).Create(aside, header, schema), () => { });
+        }
+
         var writer = Format(kind).Create(FullPath(relative), header, schema);
         return new RecordingWriter<T>(writer, () => Manifest.Record(header, Hasher.Refresh(relative), DateTimeOffset.UtcNow));
     }
@@ -139,7 +161,7 @@ public sealed class ProductStore
     /// <summary>Writes the memory of hashes out; once at the end of a build.</summary>
     public void Save()
     {
-        if (_hasher.IsValueCreated)
+        if (_hasher.IsValueCreated && _setAside is null)
         {
             Hasher.Save();
         }

@@ -32,7 +32,14 @@ internal sealed record TextAbout(
     string? Citation,
     string Redistribution,
     string? TextualFamily,
-    IReadOnlyList<string> Aliases);
+    IReadOnlyList<string> Aliases)
+{
+    /// <summary>Why the text is kept here but never published (<see cref="WithdrawnTexts"/>), or null for a published text.</summary>
+    public TextWithdrawal? Withdrawn { get; init; }
+}
+
+/// <summary>A text's withdrawal from publication as the console shows it: the work, the day, and why.</summary>
+internal sealed record TextWithdrawal(string Ticket, string Since, string Why);
 
 /// <param name="Count">What the last census counted of it, or null where it was not counted — a text loaded since, or no census yet.</param>
 internal sealed record TextEntry(TextAbout About, TextCount? Count);
@@ -240,7 +247,12 @@ internal sealed class TextBoard(IServiceScopeFactory scopes, DeskPaths paths, IL
         text.Citation,
         EnumSpelling.Of(text.Redistribution),
         text.TextualFamily,
-        TextAliases.Of(text.Slug));
+        TextAliases.Of(text.Slug))
+    {
+        Withdrawn = WithdrawnTexts.Of(text.Slug) is { } withdrawn
+            ? new TextWithdrawal(withdrawn.Ticket, withdrawn.Since.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), withdrawn.Why)
+            : null,
+    };
 
     public static string Stamp(DateTimeOffset at) => at.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ssZ");
 

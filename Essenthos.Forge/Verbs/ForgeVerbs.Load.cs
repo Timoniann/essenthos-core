@@ -32,7 +32,7 @@ internal static partial class ForgeVerbs
         using var releaseScope = forge.Scope();
         return await releaseScope.ServiceProvider.GetRequiredService<Publisher>()
             .Release(args.Contains("--allow-dirty"), CancellationToken.None, dryRun: args.Contains("--dry-run"),
-                allowUnrecorded: args.Contains("--allow-unrecorded"));
+                allowUnrecorded: args.Contains("--allow-unrecorded"), keepCopy: args.Contains("--keep-copy"));
     }
 
     private static async Task<int> Export(ForgeRun forge, string[] args)
