@@ -156,6 +156,12 @@ internal record CorpusResponse(
     /// nobody has described.
     /// </summary>
     public IReadOnlyDictionary<string, string>? Tagline { get; init; }
+
+    /// <summary>
+    /// The work that withdrew this text from publication (<see cref="WithdrawnTexts"/>): it is read here and never published,
+    /// and a client marks it so. Null for a published text, which is every text a published corpus holds.
+    /// </summary>
+    public string? Withdrawn { get; init; }
 }
 
 /// <summary>

@@ -8,6 +8,7 @@ using Essenthos.Core.Database.Entities;
 using Essenthos.Core.Database.Entities.Enums;
 using Essenthos.Core.Loading.Encyclopedia;
 using Essenthos.Core.Loading.Links.Evidentia;
+using Essenthos.Core.Products;
 using Essenthos.Core.Verification;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -108,7 +109,9 @@ internal sealed class Publisher(
     /// </summary>
     /// <param name="dryRun">Check what can be checked without measuring or dumping, say what would follow, and change nothing.</param>
     /// <param name="allowUnrecorded">Release although some of the owner's decisions are not yet committed, applied or in the ledger.</param>
-    public async Task<int> Release(bool allowDirty, CancellationToken cancellationToken, bool dryRun = false, bool allowUnrecorded = false)
+    /// <param name="keepCopy">Keep the published copy a release with withdrawn texts is made from, for reading, rather than drop it.</param>
+    public async Task<int> Release(
+        bool allowDirty, CancellationToken cancellationToken, bool dryRun = false, bool allowUnrecorded = false, bool keepCopy = false)
     {
         var version = ForgeVersion();
         if (version.EndsWith("-dirty", StringComparison.Ordinal) && !allowDirty)
@@ -128,7 +131,7 @@ internal sealed class Publisher(
             return 1;
         }
 
-        if (await Unreleasable(db, cancellationToken) is { Count: > 0 } withheld)
+        if ((await Unreleasable(db, cancellationToken)).Except(WithdrawnTexts.Slugs).ToList() is { Count: > 0 } withheld)
         {
             logger.LogError(
                 "The corpus holds {Texts}, which may not be redistributed or say nothing about it, and a release " +
@@ -151,18 +154,75 @@ internal sealed class Publisher(
             logger.LogWarning("Released although the owner's decisions are not all recorded: {Unrecorded}", string.Join("; ", unrecorded));
         }
 
+        var withdrawn = await Withdrawn(db, cancellationToken);
+        var source = new NpgsqlConnectionStringBuilder(db.Database.GetConnectionString()).Database!;
         if (dryRun)
         {
+            if (withdrawn.Count > 0)
+            {
+                logger.LogInformation(
+                    "Dry run: the corpus holds {Withdrawn}, withdrawn from publication, so the release would be made from {Copy}: {Source} copied " +
+                    "into it, those texts removed with everything that names them, the records' spellings, cards, context, the release's facts " +
+                    "and every page document made again without them, and every table read for their slugs",
+                    string.Join(", ", withdrawn), PublishedCopy.NameFor(source), source);
+            }
+
             logger.LogInformation(
                 "Dry run: would measure the corpus against the gate (about two minutes), then dump {Database} as release " +
                 "{Name} into {Folder} with the label of {Version}. Nothing was measured, labelled or dumped",
-                new NpgsqlConnectionStringBuilder(db.Database.GetConnectionString()).Database,
+                withdrawn.Count > 0 ? PublishedCopy.NameFor(source) : source,
                 Directory.Exists(Releases) ? NextName() : $"{DateTimeOffset.UtcNow:yyyyMMdd}a", Releases, version);
             return 0;
         }
 
-        logger.LogInformation("Measuring the corpus before anything is dumped");
-        var measures = await check.Measure(cancellationToken);
+        if (withdrawn.Count == 0)
+        {
+            return await Released(db, check, version, cancellationToken);
+        }
+
+        await using var copy = new PublishedCopy(db.Database.GetConnectionString()!, SourceContainer, configuration, environment, loggers);
+        try
+        {
+            await copy.Make(cancellationToken);
+            logger.LogInformation("{Withdrawal}", await copy.Withdraw(withdrawn, cancellationToken));
+            await copy.Recount(new ProductStore(Resources), cancellationToken);
+            using var scope = copy.Services.CreateScope();
+            return await Released(
+                scope.ServiceProvider.GetRequiredService<AppDbContext>(), scope.ServiceProvider.GetRequiredService<CorpusCheck>(), version,
+                cancellationToken, () => copy.Survivors(WithdrawnTexts.Slugs, cancellationToken));
+        }
+        finally
+        {
+            if (keepCopy)
+            {
+                logger.LogWarning("{Copy} is kept for reading (--keep-copy); drop it when done", copy.Name);
+            }
+            else
+            {
+                await copy.Drop(CancellationToken.None);
+            }
+        }
+    }
+
+    /// <summary>The texts this corpus holds that are withdrawn from publication (<see cref="WithdrawnTexts"/>), in order.</summary>
+    internal static async Task<List<string>> Withdrawn(AppDbContext db, CancellationToken cancellationToken)
+    {
+        var slugs = WithdrawnTexts.Slugs.ToArray();
+        return await db.Texts.Where(t => slugs.Contains(t.Slug)).OrderBy(t => t.Slug).Select(t => t.Slug).ToListAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// The release itself, of the corpus <paramref name="released"/> reads: measured against the gate, the measurement stored,
+    /// labelled, dumped, the label taken out again. <paramref name="clean"/>, where given, says where the corpus still names
+    /// a withdrawn text, and anything it names stops the release before the dump.
+    /// </summary>
+    private async Task<int> Released(
+        AppDbContext released, CorpusCheck measuring, string version, CancellationToken cancellationToken,
+        Func<Task<IReadOnlyList<string>>>? clean = null)
+    {
+        var connection = new NpgsqlConnectionStringBuilder(released.Database.GetConnectionString());
+        logger.LogInformation("Measuring {Database} before anything is dumped", connection.Database);
+        var measures = await measuring.Measure(cancellationToken);
         if (!CorpusGate.Pass(measures, CorpusCheck.RenderedFloor, logger))
         {
             logger.LogError("Nothing was released: a corpus that fails the gate here fails it everywhere");
@@ -171,32 +231,37 @@ internal sealed class Publisher(
 
         // Stored, so the dump carries the measurement it was released on and the server's /v1/health
         // reports it without measuring anything.
-        await check.Record(measures, cancellationToken);
+        await measuring.Record(measures, cancellationToken);
+
+        if (clean is not null && await clean() is { Count: > 0 } survivors)
+        {
+            logger.LogError("Nothing was released: {Database} still names a withdrawn text in {Survivors}", connection.Database, string.Join("; ", survivors));
+            return 1;
+        }
 
         Directory.CreateDirectory(Releases);
         var name = NextName();
-        var connection = new NpgsqlConnectionStringBuilder(db.Database.GetConnectionString());
 
         var release = new CorpusRelease
         {
             Name = name,
             BuiltAt = DateTimeOffset.UtcNow,
             ManifestSha = ManifestSha(),
-            MigrationHead = (await db.Database.GetAppliedMigrationsAsync(cancellationToken)).Last(),
+            MigrationHead = (await released.Database.GetAppliedMigrationsAsync(cancellationToken)).Last(),
             ForgeVersion = version,
-            OriginalWords = await db.Words.CountAsync(w => w.Text!.Kind != TextKind.Translation, cancellationToken),
-            Translations = await db.Texts.CountAsync(t => t.Kind == TextKind.Translation, cancellationToken),
-            StrongEntries = await db.StrongEntries.CountAsync(cancellationToken),
-            People = await db.Entities.CountAsync(e => e.Kind == EntityKind.Person, cancellationToken),
-            Places = await db.Entities.CountAsync(e => e.Kind == EntityKind.Place, cancellationToken),
-            Peoples = await db.Entities.CountAsync(e => e.Kind == EntityKind.People, cancellationToken),
+            OriginalWords = await released.Words.CountAsync(w => w.Text!.Kind != TextKind.Translation, cancellationToken),
+            Translations = await released.Texts.CountAsync(t => t.Kind == TextKind.Translation, cancellationToken),
+            StrongEntries = await released.StrongEntries.CountAsync(cancellationToken),
+            People = await released.Entities.CountAsync(e => e.Kind == EntityKind.Person, cancellationToken),
+            Places = await released.Entities.CountAsync(e => e.Kind == EntityKind.Place, cancellationToken),
+            Peoples = await released.Entities.CountAsync(e => e.Kind == EntityKind.People, cancellationToken),
         };
 
         var dump = Path.Combine(Releases, $"{name}.dump");
         var dumped = $"{dump}.whole";
         var inContainer = $"/tmp/{name}.dump";
-        db.CorpusReleases.Add(release);
-        await db.SaveChangesAsync(cancellationToken);
+        released.CorpusReleases.Add(release);
+        await released.SaveChangesAsync(cancellationToken);
         try
         {
             logger.LogInformation("Dumping {Database} as release {Name}", connection.Database, name);
@@ -211,7 +276,7 @@ internal sealed class Publisher(
         }
         finally
         {
-            await db.CorpusReleases.Where(r => r.Id == release.Id).ExecuteDeleteAsync(CancellationToken.None);
+            await released.CorpusReleases.Where(r => r.Id == release.Id).ExecuteDeleteAsync(CancellationToken.None);
             await Shell.Run("docker", ["exec", SourceContainer, "rm", "-f", inContainer], CancellationToken.None);
         }
 
@@ -865,6 +930,13 @@ internal sealed class Publisher(
         {
             logger.LogError("{Incoming} says it is release \"{Restored}\", not {Name}. It was not put in place",
                 target.Incoming, restored, record.Name);
+            return false;
+        }
+
+        if (WithdrawnTexts.Slugs.Count > 0
+            && await host.Sql(target.Incoming, PublishedCopy.SurvivorsQuery(WithdrawnTexts.Slugs), cancellationToken) is { Length: > 0 } survivors)
+        {
+            logger.LogError("{Incoming} holds texts withdrawn from publication ({Survivors}); it was not put in place", target.Incoming, survivors);
             return false;
         }
 

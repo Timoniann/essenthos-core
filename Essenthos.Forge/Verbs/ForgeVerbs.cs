@@ -88,8 +88,9 @@ internal static partial class ForgeVerbs
             "Measure the corpus and fail on anything broken: all (the default) records what it finds for /v1/health; essentials holds the tables "
             + "to the build's row counts and keys and coverage to the floor; --only measures those named, --texts keeps those texts; "
             + "--served gates a restored release as a publication does, recording nothing.", VerifyVerb),
-        new("release", "[--allow-dirty] [--allow-unrecorded] [--dry-run]",
-            "Verify this machine's corpus and dump it into .releases/ as the next release.", Release),
+        new("release", "[--allow-dirty] [--allow-unrecorded] [--dry-run] [--keep-copy]",
+            "Verify this machine's corpus and dump it into .releases/ as the next release; while texts are withdrawn, from a copy without them "
+            + "(<db>_published, dropped afterwards unless --keep-copy).", Release),
         new("export", "[--to <folder>] [--dry-run] | <text> --as tsv|csv|jsonl [--to <file>]",
             "Write the texts that may be passed on, one file each with its licence and attribution, and a manifest of checksums; "
             + "with a text and --as, write that text's converted words in a common shape.",

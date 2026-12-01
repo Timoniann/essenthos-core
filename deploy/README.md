@@ -198,6 +198,20 @@ A corpus reaches production only after the **rehearsal** on the workstation has 
     forge publish --to rehearsal     # the rehearsal stack below; look at it
     forge publish --to prod          # two copies: restored beside the served one, then swapped in
 
+**Withdrawn texts.** A text whose rights holder grants no licence is withdrawn
+(`Essenthos.Corpus/Corpus/WithdrawnTexts.tsv`, today CSP2009 and SCH1951, TSK-2136): it stays in this machine's
+corpus, read and mapped, marked "not published" in the reader, the texts list and the console, and no release carries
+it. While the corpus holds one, `forge release` makes the release from a copy, `<db>_published` on the same server:
+the corpus is copied (`pg_dump -Fd | pg_restore`, both in parallel), the withdrawn texts are deleted with every row that
+stands on them by a key or names one of their words, verses or texts without one, the records' spellings, cards and
+family documents, the chapter context, the release's facts and every page document are made again from the copy (the
+store is read, never written), every table the release carries is read for the slugs, and only then is the copy
+measured, labelled and dumped. The copy is dropped afterwards (`--keep-copy` keeps it to look at). The working
+database is not touched. Every publication's checks also refuse a restored release that holds a withdrawn text, a
+fact or a measurement naming one. The first release after the withdrawal goes out whole if the difference is over half
+the dump; the publication after it goes by difference as before. A text leaves the list on the day its rights holder
+grants it.
+
 What `forge publish --to prod` does, in order:
 
 1. checks the dump's SHA-256 against its record and uploads it into `/srv/essenthos/releases`, unless a
