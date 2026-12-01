@@ -24,6 +24,9 @@ public sealed class VerseSearchTests : IAsyncLifetime
     private readonly Text _ohienko;
     private readonly Text _english;
     private readonly Text _modern;
+    private readonly Text _spanish;
+    private readonly Text _portuguese;
+    private readonly Text _french;
 
     public VerseSearchTests(WitnessDatabase database)
     {
@@ -61,6 +64,20 @@ public sealed class VerseSearchTests : IAsyncLifetime
             (1, 5, ["lightning", "came"]),
             (1, 6, ["lights", "in", "the", "firmament"]),
             (1, 7, ["the", "light", "shineth"]));
+        _spanish = Corpus.Add(_db, "RVR", TextKind.Translation, "spa",
+            (1, 1, ["Con", "todo", "tu", "corazón"]),
+            (1, 2, ["los", "corazones", "de", "los", "hijos"]),
+            (1, 3, ["el", "año", "nuevo"]),
+            (1, 4, ["un", "ano", "cansado"]),
+            (1, 5, ["la", "canción", "del", "pastor"]));
+        _portuguese = Corpus.Add(_db, "ARC", TextKind.Translation, "por",
+            (1, 1, ["O", "meu", "coração", "se", "alegra"]),
+            (1, 2, ["os", "corações", "dos", "filhos"]),
+            (1, 3, ["a", "coroa", "do", "rei"]));
+        _french = Corpus.Add(_db, "LSG", TextKind.Translation, "fra",
+            (1, 1, ["Dans", "église", "du", "Seigneur"]),
+            (1, 2, ["les", "églises", "de", "Judée"]),
+            (1, 3, ["la", "mer", "est", "grande"]));
         _db.SaveChanges();
 
         foreach (var word in _db.Words.ToList())
@@ -317,4 +334,32 @@ public sealed class VerseSearchTests : IAsyncLifetime
     public void TheRewrittenQueryKeepsItsQuotationMarks() =>
         VerseSearch.Rewritten(TypedQuery.Parse("«воскресіння і» життя"), [new NearSpelling("воскресіння", "воскресення")])
             .Should().Be("\"воскресення і\" життя");
+
+    /// <summary>
+    /// A reader of Spanish, Portuguese or French types the word without its accents, and the verses that print it
+    /// with them are found, with the other forms of the word.
+    /// </summary>
+    [Theory]
+    [InlineData("spa", "corazon", new[] { 1, 2 })]
+    [InlineData("spa", "corazón", new[] { 1, 2 })]
+    [InlineData("spa", "cancion", new[] { 5 })]
+    [InlineData("por", "coracao", new[] { 1 })]
+    [InlineData("por", "coração", new[] { 1 })]
+    [InlineData("fra", "eglise", new[] { 1, 2 })]
+    [InlineData("fra", "église", new[] { 1, 2 })]
+    [InlineData("fra", "judee", new[] { 2 })]
+    public async Task AWordTypedWithoutItsAccentsFindsTheVersesPrintingThem(string language, string typed, int[] verses)
+    {
+        var text = language switch { "spa" => _spanish, "por" => _portuguese, _ => _french };
+
+        Verses(await Search(text, typed)).Should().BeEquivalentTo(verses);
+    }
+
+    /// <summary>The Spanish <em>ñ</em> is a letter, not an <em>n</em> with a mark: <em>ano</em> is not <em>año</em>.</summary>
+    [Fact]
+    public async Task SpanishNWithATildeIsNotPlainN()
+    {
+        Verses(await Search(_spanish, "ano", widening: SearchWidening.WholeWordOnly)).Should().Equal(4);
+        Verses(await Search(_spanish, "año", widening: SearchWidening.WholeWordOnly)).Should().Equal(3);
+    }
 }

@@ -33,6 +33,42 @@ internal static class SearchWords
 
     private const string Ukrainian = "ukr";
 
+    /// <summary>
+    /// The accents a reader of the language leaves off when typing, and the letters they stand on.
+    /// Only marks that never make a different word of their own right: Spanish <em>ñ</em> is no
+    /// <em>n</em> with a mark but a letter (<em>año</em> is not <em>ano</em>) and stays out, and
+    /// German <em>ä ö ü ß</em>, which a reader writes as <em>ae oe ue ss</em> or plain, are not one
+    /// letter for one letter and are not here.
+    /// </summary>
+    private static readonly IReadOnlyDictionary<string, (string From, string To)> Accents = new Dictionary<string, (string, string)>
+    {
+        ["spa"] = ("áéíóúü", "aeiouu"),
+        ["por"] = ("áàâãçéêíóôõú", "aaaaceeiooou"),
+        ["fra"] = ("àâäçéèêëîïôöùûüÿ", "aaaceeeeiioouuuy"),
+    };
+
+    /// <summary>The letters a search in this language reads as their unaccented kind, as the arguments of SQL's <c>translate</c>; null where none are.</summary>
+    public static (string From, string To)? Accented(string? language) =>
+        language is not null && Accents.TryGetValue(language, out var accents) ? accents : null;
+
+    /// <summary>A lower-case word without the accents a reader of its language does not type: <em>corazón</em> is <em>corazon</em>.</summary>
+    public static string Unaccented(string word, string? language)
+    {
+        if (Accented(language) is not { } accents)
+        {
+            return word;
+        }
+
+        return string.Create(word.Length, (word, accents), static (kept, state) =>
+        {
+            for (var at = 0; at < kept.Length; at++)
+            {
+                var found = state.accents.From.IndexOf(state.word[at]);
+                kept[at] = found < 0 ? state.word[at] : state.accents.To[found];
+            }
+        });
+    }
+
     /// <summary>The Postgres dictionary that stems this language, or null where none does.</summary>
     public static string? Dictionary(string? language) =>
         language is not null ? Dictionaries.GetValueOrDefault(language) : null;
