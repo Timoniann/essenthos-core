@@ -184,6 +184,34 @@ public sealed class DeadAddressTests : IDisposable
         PageHtml.Alternates("https://essenthos.org", "/events/león").Should().OnlyContain(link => link.Url.EndsWith("/events/le%C3%B3n"));
     }
 
+    /// <summary>
+    /// A text's page is listed in every interface language, Portuguese included, each with all five languages and
+    /// x-default as its alternates, and a withdrawn text is listed in none.
+    /// </summary>
+    [Fact]
+    public async Task TheTextPagesAreListedInEveryLanguageWithTheSameAlternatesAndNeverAWithdrawnText()
+    {
+        Corpus.Add(_db, "CSP2009", TextKind.Translation, "ces", (1, 1, ["Na", "počátku"]));
+        var addresses = await new Sitemaps(_db, Canon(), new PageCache()).Addresses("pages.xml", default);
+        addresses.Should().Contain("/texts/test-english").And.NotContain(address => address.Contains("CSP2009", StringComparison.OrdinalIgnoreCase));
+
+        using var output = new MemoryStream();
+        await Sitemaps.Write(output, "https://essenthos.org", ["/texts/test-english"]);
+        var xml = System.Xml.Linq.XDocument.Load(new MemoryStream(output.ToArray()));
+        System.Xml.Linq.XNamespace sitemap = "http://www.sitemaps.org/schemas/sitemap/0.9";
+        System.Xml.Linq.XNamespace xhtml = "http://www.w3.org/1999/xhtml";
+        var urls = xml.Root!.Elements(sitemap + "url").ToList();
+        urls.Select(url => url.Element(sitemap + "loc")!.Value).Should().Equal(
+            "https://essenthos.org/texts/test-english", "https://essenthos.org/uk/texts/test-english",
+            "https://essenthos.org/de/texts/test-english", "https://essenthos.org/es/texts/test-english",
+            "https://essenthos.org/pt/texts/test-english");
+        foreach (var url in urls)
+        {
+            url.Elements(xhtml + "link").Select(link => (string?)link.Attribute("hreflang")).Should()
+                .Equal("en", "uk", "de", "es", "pt", "x-default");
+        }
+    }
+
     /// <summary>Every address the sitemaps of verses and records list opens a page.</summary>
     [Fact]
     public async Task EveryAddressTheSitemapsListOpens()
