@@ -38,7 +38,7 @@ internal static class SearchWords
     /// Only marks that never make a different word of their own right: Spanish <em>ñ</em> is no
     /// <em>n</em> with a mark but a letter (<em>año</em> is not <em>ano</em>) and stays out, and
     /// German <em>ä ö ü ß</em>, which a reader writes as <em>ae oe ue ss</em> or plain, are not one
-    /// letter for one letter and are not here.
+    /// letter for one letter and are folded apart, by <see cref="Unaccented"/> and <see cref="SpelledOut"/>.
     /// </summary>
     private static readonly IReadOnlyDictionary<string, (string From, string To)> Accents = new Dictionary<string, (string, string)>
     {
@@ -51,9 +51,23 @@ internal static class SearchWords
     public static (string From, string To)? Accented(string? language) =>
         language is not null && Accents.TryGetValue(language, out var accents) ? accents : null;
 
-    /// <summary>A lower-case word without the accents a reader of its language does not type: <em>corazón</em> is <em>corazon</em>.</summary>
+    private const string German = "deu";
+
+    /// <summary>Whether a search in this language reads a word without the marks or the spellings its text prints.</summary>
+    public static bool Folds(string? language) => language == German || Accented(language) is not null;
+
+    /// <summary>
+    /// A lower-case word without the accents a reader of its language does not type: <em>corazón</em> is
+    /// <em>corazon</em>. German is read the way a reader types it: <em>ä ö ü</em> as <em>a o u</em> and
+    /// <em>ß</em> (or capital <em>ẞ</em>) as <em>ss</em>, so <em>über</em> is <em>uber</em>; <em>ae oe ue</em> stay.
+    /// </summary>
     public static string Unaccented(string word, string? language)
     {
+        if (language == German)
+        {
+            return word.ToLowerInvariant().Replace('ä', 'a').Replace('ö', 'o').Replace('ü', 'u').Replace("ß", "ss", StringComparison.Ordinal);
+        }
+
         if (Accented(language) is not { } accents)
         {
             return word;
@@ -68,6 +82,29 @@ internal static class SearchWords
             }
         });
     }
+
+    /// <summary>
+    /// A lower-case German word with its umlauts written out as a writer without them does:
+    /// <em>über</em> is <em>ueber</em>, <em>Straße</em> is <em>strasse</em>. The other spelling a word of the text
+    /// is searchable under; a typed <em>ue</em> is never folded the other way, so <em>Feuer</em> stays.
+    /// </summary>
+    public static string SpelledOut(string word) =>
+        word.ToLowerInvariant().Replace("ä", "ae", StringComparison.Ordinal).Replace("ö", "oe", StringComparison.Ordinal)
+            .Replace("ü", "ue", StringComparison.Ordinal).Replace("ß", "ss", StringComparison.Ordinal);
+
+    /// <summary>Whether a form the text prints is the word a reader typed, <paramref name="key"/> being <see cref="Unaccented"/> of it, under any spelling the language reads it by.</summary>
+    public static bool Spells(string form, string key, string? language) =>
+        Unaccented(form, language) == key || (language == German && SpelledOut(form) == key);
+
+    /// <summary>
+    /// The SQL condition that a column's value is the typed word under a folding of this language, the word
+    /// being <c>@fold</c> (<see cref="Unaccented"/> of what was typed). Spanish, Portuguese and French fold with
+    /// <c>translate</c> (parameters <c>@from</c>, <c>@to</c>); German matches the column read either way.
+    /// </summary>
+    public static string FoldMatches(string? language, string column) =>
+        language == German
+            ? $"(replace(translate({column}, 'äöü', 'aou'), 'ß', 'ss') = @fold OR replace(replace(replace(replace({column}, 'ä', 'ae'), 'ö', 'oe'), 'ü', 'ue'), 'ß', 'ss') = @fold)"
+            : $"translate({column}, @from, @to) = @fold";
 
     /// <summary>The Postgres dictionary that stems this language, or null where none does.</summary>
     public static string? Dictionary(string? language) =>

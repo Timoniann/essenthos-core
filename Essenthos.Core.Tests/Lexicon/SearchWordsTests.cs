@@ -55,7 +55,10 @@ public class SearchWordsTests
     [InlineData("por", "coração", "coracao")]
     [InlineData("fra", "église", "eglise")]
     [InlineData("fra", "où", "ou")]
-    [InlineData("deu", "über", "über")]
+    [InlineData("deu", "über", "uber")]
+    [InlineData("deu", "Straße", "strasse")]
+    [InlineData("deu", "STRAẞE", "strasse")]
+    [InlineData("deu", "Feuer", "feuer")]
     [InlineData("eng", "café", "café")]
     public void ALanguagesAccentsAreFoldedAndItsOtherLettersAreNot(string language, string printed, string folded) =>
         SearchWords.Unaccented(printed, language).Should().Be(folded);
@@ -74,5 +77,23 @@ public class SearchWordsTests
 
         index.Matching("corazon", exact: false).Select(form => form.Text).Should().BeEquivalentTo("corazón", "corazones");
         index.Matching("año", exact: false).Select(form => form.Text).Should().BeEquivalentTo("año");
+    }
+
+    [Theory]
+    [InlineData("über", "ueber")]
+    [InlineData("Straße", "strasse")]
+    [InlineData("Müller", "mueller")]
+    [InlineData("Feuer", "feuer")]
+    public void AGermanWordCanBeSpelledOutAsAWriterWithoutUmlautsDoes(string printed, string spelledOut) =>
+        SearchWords.SpelledOut(printed).Should().Be(spelledOut);
+
+    [Fact]
+    public void AGermanFormIndexGathersTheFormsASearchWithOrWithoutUmlautsMeans()
+    {
+        var index = new FormIndex("deu", [new("über", 40), new("ueber", 3), new("feuer", 7), new("fer", 1), new("neue", 5), new("neu", 2)]);
+
+        index.Matching("uber", exact: false).Select(form => form.Text).Should().BeEquivalentTo("über");
+        index.Matching("ueber", exact: false).Select(form => form.Text).Should().BeEquivalentTo("über", "ueber");
+        index.Matching("feuer", exact: false).Select(form => form.Text).Should().BeEquivalentTo("feuer");
     }
 }

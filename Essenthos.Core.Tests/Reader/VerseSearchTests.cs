@@ -27,6 +27,7 @@ public sealed class VerseSearchTests : IAsyncLifetime
     private readonly Text _spanish;
     private readonly Text _portuguese;
     private readonly Text _french;
+    private readonly Text _german;
 
     public VerseSearchTests(WitnessDatabase database)
     {
@@ -78,6 +79,12 @@ public sealed class VerseSearchTests : IAsyncLifetime
             (1, 1, ["Dans", "église", "du", "Seigneur"]),
             (1, 2, ["les", "églises", "de", "Judée"]),
             (1, 3, ["la", "mer", "est", "grande"]));
+        _german = Corpus.Add(_db, "LUT", TextKind.Translation, "deu",
+            (1, 1, ["Über", "allem", "Himmel"]),
+            (1, 2, ["Die", "Straße", "ist", "lang"]),
+            (1, 3, ["Das", "Feuer", "brennt"]),
+            (1, 4, ["Die", "neue", "Mauer"]),
+            (1, 5, ["Er", "fuhr", "Ueber", "das", "Meer"]));
         _db.SaveChanges();
 
         foreach (var word in _db.Words.ToList())
@@ -361,5 +368,32 @@ public sealed class VerseSearchTests : IAsyncLifetime
     {
         Verses(await Search(_spanish, "ano", widening: SearchWidening.WholeWordOnly)).Should().Equal(4);
         Verses(await Search(_spanish, "año", widening: SearchWidening.WholeWordOnly)).Should().Equal(3);
+    }
+
+    /// <summary>
+    /// A German word is searchable as typed without its umlauts or ß (<em>uber</em>, <em>strasse</em>) and as a writer
+    /// without them spells it out (<em>ueber</em>); what was typed as ae, oe or ue is never folded, so <em>Feuer</em> is no <em>Fer</em>.
+    /// </summary>
+    [Theory]
+    [InlineData("uber", new[] { 1, 5 })]
+    [InlineData("über", new[] { 1 })]
+    [InlineData("ueber", new[] { 1, 5 })]
+    [InlineData("strasse", new[] { 2 })]
+    [InlineData("straße", new[] { 2 })]
+    [InlineData("STRAẞE", new[] { 2 })]
+    [InlineData("feuer", new[] { 3 })]
+    [InlineData("fer", new int[0])]
+    [InlineData("neue", new[] { 4 })]
+    public async Task AGermanWordIsFoundWithOrWithoutItsUmlauts(string typed, int[] verses) =>
+        Verses(await Search(_german, typed, widening: SearchWidening.WholeWordOnly)).Should().BeEquivalentTo(verses);
+
+    /// <summary>The folding never joins <em>neue</em> to <em>neu</em>; only the stem does (a word family, not a spelling).</summary>
+    [Fact]
+    public void AGermanFoldingAloneDoesNotMakeNeueOfNeu()
+    {
+        SearchWords.Spells("neue", "neu", "deu").Should().BeFalse();
+        SearchWords.Spells("feuer", "fer", "deu").Should().BeFalse();
+        SearchWords.Spells("ueber", "uber", "deu").Should().BeFalse();
+        SearchWords.Spells("über", "ueber", "deu").Should().BeTrue();
     }
 }
