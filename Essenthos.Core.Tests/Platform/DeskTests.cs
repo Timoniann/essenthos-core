@@ -399,6 +399,7 @@ public sealed class DeskTests : IAsyncLifetime
         KnownForFile(store, "records/facts/known-for-references", ["sodom", "0", "0", "1.19:24", "19", "25"]);
         KnownForFile(store, "records/i18n/eng/known-for", ["sodom", "0", "was overthrown, as an agent corrected it in the file"]);
         KnownForFile(store, "records/i18n/ukr/known-for", ["sodom", "0", "був зруйнований"]);
+        KnownForFile(store, "records/i18n/por/known-for", ["sodom", "0", "YaHWeH destruiu aquelas cidades"]);
         string Files() => string.Join("\n", Directory.GetFiles(Path.Combine(resources, "Essenthos", "records"), "*", SearchOption.AllDirectories)
             .Order(StringComparer.Ordinal).Select(f => f + "\n" + File.ReadAllText(f)));
         var files = Files();
@@ -409,7 +410,8 @@ public sealed class DeskTests : IAsyncLifetime
         var sodom = read.Entries.Single(e => e.Slug == "sodom");
         sodom.Shown.Should().BeTrue();
         var clause = sodom.Clauses.Single();
-        (clause.English, clause.Ukr, clause.Deu).Should().Be(("was overthrown, as an agent corrected it in the file", "був зруйнований", null),
+        (clause.English, clause.Ukr, clause.Deu, clause.Por).Should().Be(
+            ("was overthrown, as an agent corrected it in the file", "був зруйнований", null, "YaHWeH destruiu aquelas cidades"),
             "what is shown is what the files hold, not the list's proposal");
         clause.References.Should().Equal("Gen 19:24-25");
         clause.Addresses.Should().Equal("genesis:19:24");

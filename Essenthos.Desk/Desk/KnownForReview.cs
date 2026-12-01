@@ -15,6 +15,7 @@ internal sealed record KnownForClauseView(
     string? Ukr,
     string? Deu,
     string? Spa,
+    string? Por,
     IReadOnlyList<string> References,
     IReadOnlyList<string?> Addresses,
     string? Changed);
@@ -117,7 +118,7 @@ internal sealed class KnownForReview(DeskPaths paths, ChangeLog log, BuildFiles 
         }
 
         var texts = new Dictionary<(string Language, string Slug, string Ordinal), string>();
-        foreach (var language in new[] { "eng", "ukr", "deu", "spa" })
+        foreach (var language in new[] { "eng", "ukr", "deu", "spa", "por" })
         {
             if (build.Read($"records/i18n/{language}/known-for") is not { } table)
             {
@@ -151,7 +152,7 @@ internal sealed class KnownForReview(DeskPaths paths, ChangeLog log, BuildFiles 
             }
 
             list.Add(new KnownForClauseView(
-                Text("eng") ?? string.Empty, Text("ukr"), Text("deu"), Text("spa"),
+                Text("eng") ?? string.Empty, Text("ukr"), Text("deu"), Text("spa"), Text("por"),
                 [.. spans.Select(s => s.Written)], [.. spans.Select(s => s.Address)], null));
         }
 
@@ -266,6 +267,7 @@ internal sealed class KnownForReview(DeskPaths paths, ChangeLog log, BuildFiles 
             clause["ukr"]?.GetValue<string>(),
             clause["deu"]?.GetValue<string>(),
             clause["spa"]?.GetValue<string>(),
+            clause["por"]?.GetValue<string>(),
             references,
             [.. references.Select(reference => Desk.Addresses.Of(reference.Split('-')[0]))],
             clause["renderingsChanged"]?.GetValue<string>());

@@ -59,6 +59,7 @@ public sealed class OwnerDecisionsTests : IDisposable
         }, options => options.WithStrictOrdering());
         Rows("records/i18n/eng/known-for").Select(r => r[2]).Should().Equal("gilgal's clause", "noah's clause", "was overthrown", "was wicked");
         Rows("records/i18n/ukr/known-for").Select(r => (r[0], r[2])).Should().Equal(("sodom", "був зруйнований"));
+        Rows("records/i18n/por/known-for").Select(r => (r[0], r[2])).Should().Equal(("sodom", "YaHWeH destruiu aquelas cidades"));
         Rows("records/i18n/deu/known-for").Should().BeEmpty("no clause is rendered into German");
         var lines = File.ReadAllLines(Log);
         var applied = JsonNode.Parse(lines[^1])!;
@@ -141,7 +142,7 @@ public sealed class OwnerDecisionsTests : IDisposable
               "source": "written by a model",
               "records": [
                 { "slug": "sodom", "clauses": [
-                    { "english": "was overthrown", "ukr": "був зруйнований", "references": ["GEN 19:24-25"] },
+                    { "english": "was overthrown", "ukr": "був зруйнований", "por": "YaHWeH destruiu aquelas cidades", "references": ["GEN 19:24-25"] },
                     { "english": "was wicked", "references": ["GEN 13:13", "GEN 18:20-21"] } ] },
                 { "slug": "bethel", "clauses": [ { "english": "bethel's clause", "references": ["GEN 28:19"] } ] },
                 { "slug": "noah", "clauses": [ { "english": "a list's clause", "references": ["GEN 6:9"] } ] }

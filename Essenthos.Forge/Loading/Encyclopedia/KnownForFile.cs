@@ -36,10 +36,11 @@ internal sealed record KnownForClause(
     string? Ukr,
     string? Deu,
     string? Spa,
-    IReadOnlyList<string> References)
+    IReadOnlyList<string> References,
+    string? Por = null)
 {
     public IEnumerable<(string Language, string Text)> Languages() =>
-        new (string Language, string? Text)[] { ("ukr", Ukr), ("deu", Deu), ("spa", Spa) }
+        new (string Language, string? Text)[] { ("ukr", Ukr), ("deu", Deu), ("spa", Spa), ("por", Por) }
             .Where(one => !string.IsNullOrWhiteSpace(one.Text))
             .Select(one => (one.Language, one.Text!));
 }

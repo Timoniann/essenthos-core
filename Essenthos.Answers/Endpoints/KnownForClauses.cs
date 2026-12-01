@@ -9,7 +9,7 @@ namespace Essenthos.Core.Endpoints;
 /// that say it.
 /// </summary>
 /// <param name="Text">The clause in the language asked for, or in English where it has not been rendered into it.</param>
-/// <param name="Language">The language <paramref name="Text"/> is in, as the texts are tagged: <c>eng</c>, <c>ukr</c>, <c>deu</c>, <c>spa</c>.</param>
+/// <param name="Language">The language <paramref name="Text"/> is in, as the texts are tagged: <c>eng</c>, <c>ukr</c>, <c>deu</c>, <c>spa</c>, <c>por</c>.</param>
 /// <param name="References">The runs of verses it rests on, in the order they are cited; a run of one verse begins and ends at it.</param>
 internal sealed record KnownForResponse(string Text, string Language, IList<VerseRangeResponse> References);
 
