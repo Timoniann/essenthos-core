@@ -29,6 +29,7 @@ internal static class StoredEventOrder
                CASE WHEN canonical_book IS NULL AND realm = 'scripture' THEN description END,
                sequence_in_year, year_from_creation, entity_id
         FROM event
+        ORDER BY slug
         """;
 
     private const string Ranks = """

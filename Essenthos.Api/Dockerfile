@@ -38,6 +38,13 @@ ARG TARGETARCH
 RUN dotnet publish "Essenthos.Api.csproj" -c $BUILD_CONFIGURATION -a $TARGETARCH --self-contained false -o /app/publish /p:UseAppHost=false ${SOURCE_COMMIT:+/p:SourceRevisionId=$SOURCE_COMMIT}
 
 FROM base AS final
+# The healthcheck's probe: the runtime image ships neither curl nor wget, and the readiness
+# endpoint is what compose's healthcheck asks for.
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+USER $APP_UID
 WORKDIR /app
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "Essenthos.Api.dll"]

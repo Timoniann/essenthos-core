@@ -100,7 +100,7 @@ internal static class PageEndpoints
             var wording = reading.WordingFor(address.Language);
             var page = address.Indexed && address.Texts.Count == 0
                 ? await cache.Remember($"page:{address.Language.Code}:{address.Kind}:{address.English}:{picture?.Tag}", PageCache.Page,
-                    () => loader.Load(address, wording, cancellationToken), made => made.Bytes, CacheItemPriority.Normal)
+                    () => loader.Load(address, wording, cancellationToken), made => made.Bytes, CacheItemPriority.Normal, cancellationToken)
                 : await loader.Load(address, wording, cancellationToken);
             if (page.MovedTo is { } moved)
             {

@@ -47,11 +47,12 @@ internal sealed class PageCache : IDisposable
     /// <summary>
     /// What is kept under <paramref name="key"/>, made where nothing is. Callers that miss together wait for the one making it,
     /// so a crawl that asks for one page many times at once composes it once. A making whose caller stopped waiting is made
-    /// again by the next caller; one that failed fails its waiters too and is forgotten.
+    /// again by the next caller; one that failed fails its waiters too and is forgotten. A waiter whose own request is
+    /// cancelled stops with it rather than waiting out the making and starting another nobody reads.
     /// </summary>
     public async Task<T> Remember<T>(
         string key, TimeSpan lifetime, Func<Task<T>> make, Func<T, long>? size = null,
-        CacheItemPriority priority = CacheItemPriority.High)
+        CacheItemPriority priority = CacheItemPriority.High, CancellationToken cancellationToken = default)
     {
         if (_cache.TryGetValue(key, out T? kept) && kept is not null)
         {
@@ -68,7 +69,8 @@ internal sealed class PageCache : IDisposable
             }
             catch (OperationCanceledException)
             {
-                return await Remember(key, lifetime, make, size, priority);
+                cancellationToken.ThrowIfCancellationRequested();
+                return await Remember(key, lifetime, make, size, priority, cancellationToken);
             }
         }
 

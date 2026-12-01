@@ -96,6 +96,25 @@ public sealed class EventOrderTests
     }
 
     [Fact]
+    public void TwoDeathsOfOnePersonInOneYearTakeTheEarliestSlug()
+    {
+        // An end filed in the year its person dies stands at that person's death. Two death rows in
+        // the same year settle it by the earliest slug, whatever order the rows were read in.
+        Ordered(
+                Told("deathahazlater", "Death", 12, 15, 30) with { EntityId = 9 },
+                Told("endahazreign", "End", 12, 15, 5) with { EntityId = 9 },
+                Told("deathahazearlier", "Death", 12, 15, 20) with { EntityId = 9 })
+            .Should().Equal("deathahazearlier", "endahazreign", "deathahazlater");
+
+        Ordered(
+                Told("endahazreign", "End", 12, 15, 5) with { EntityId = 9 },
+                Told("deathahazearlier", "Death", 12, 15, 20) with { EntityId = 9 },
+                Told("deathahazlater", "Death", 12, 15, 30) with { EntityId = 9 })
+            .Should().Equal(new[] { "deathahazearlier", "endahazreign", "deathahazlater" },
+                because: "the surviving death is the slug minimum, not the first row read");
+    }
+
+    [Fact]
     public void ABirthComesBeforeADeathAtOneVerse() =>
         Ordered(Told("deathrachel1", "Death", 1, 35, 18), Told("birthbenjamin1", "Birth", 1, 35, 18))
             .Should().Equal("birthbenjamin1", "deathrachel1");
