@@ -54,5 +54,6 @@ internal static class Texts
         PartSources = TextPartSources.Of(text) is { Count: > 0 } parts
             ? [.. parts.Select(p => new PartSourceResponse(p.Name, p.Author, p.Licence, p.LicenceUrl, p.Url, p.Covers))]
             : null,
+        Withdrawn = WithdrawnTexts.Of(text.Slug)?.Ticket,
     };
 }

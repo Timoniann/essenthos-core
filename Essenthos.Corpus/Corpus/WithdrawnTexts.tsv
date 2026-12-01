@@ -1,0 +1,7 @@
+# The texts withdrawn from publication: the rights holder grants no licence we can read from him (RUL-0207), so the text stays
+#   in this machine's corpus, mapped and readable, marked as not published, and no release carries it or anything made from it.
+#   A text leaves this list on the day its rights holder grants it; its sources, mapping files and names stay meanwhile.
+# text: the slug. ticket: the work that withdrew it. since: the day it was withdrawn. why: in one sentence, for the console.
+text	ticket	since	why
+CSP2009	TSK-2136	2026-12-01	Nakladatelství KMS states no licence for the Czech Study Translation; only CrossWire's module claims one (PRB-2135).
+SCH1951	TSK-2136	2026-12-01	The Genfer Bibelgesellschaft states nothing about its 1951 revision, and eBible and CrossWire disagree on its terms (PRB-2135).

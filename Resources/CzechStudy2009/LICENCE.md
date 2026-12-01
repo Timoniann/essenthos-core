@@ -41,3 +41,14 @@ here and there (`Bůh` with G3588, the article) and are not a tagging of the tex
 
 None exists. The text reaches the originals only through the project's own composition (KJV and BSB as middle
 texts), held to the hand floors of its pairs.
+
+## Withdrawn from publication, 2026-12-01 (PRB-2135, TSK-2136)
+
+The licence above is CrossWire's statement in `czecsp.conf`, not the rights holder's. Under RUL-0207 a copyrighted
+text's terms are read from its rights holder, and Nakladatelství KMS states none: biblecsp.cz, read again on
+2026-12-01 (home, ke-stazeni, csp-v-biblickych-softwarech, pro-ctecky, ruzne), says only "Copyright © 2026 Český
+studijní překlad Bible", and the owner was told the translation is restricted. So the owner withdrew it: the text
+stays in this machine's corpus, loaded and mapped, marked as withdrawn wherever it is shown, and no release carries it
+or anything made from it (`Essenthos.Corpus/Corpus/WithdrawnTexts.tsv`; `forge release` makes the release from a copy
+without it). It comes back on the day KMS grants it in writing (office@biblecsp.cz). The source, the mapping floors and
+the tests stay meanwhile. Czech readers open the Kralice Bible (BKR1613) until a replacement is loaded (TSK-2137).

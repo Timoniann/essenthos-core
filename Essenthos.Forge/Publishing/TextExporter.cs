@@ -70,7 +70,11 @@ internal sealed partial class TextExporter(
         foreach (var text in await db.Texts.AsNoTracking().OrderBy(t => t.Slug).ToListAsync(cancellationToken))
         {
             var recorded = EnumSpelling.Of(text.Redistribution);
-            if (!Included.Contains(text.Redistribution))
+            if (WithdrawnTexts.Of(text.Slug) is { } withdrawal)
+            {
+                withheld.Add(new WithheldText(text.Slug, recorded, $"withdrawn from publication ({withdrawal.Ticket}): {withdrawal.Why}"));
+            }
+            else if (!Included.Contains(text.Redistribution))
             {
                 withheld.Add(new WithheldText(text.Slug, recorded, WhyNot(text.Redistribution)));
             }

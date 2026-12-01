@@ -51,3 +51,16 @@ name no dictionary and are read as nothing.
 
 The translation is **Franz Eugen Schlachter**'s (1905); the 1951 revision is the **Genfer
 Bibelgesellschaft**'s. The SWORD module is **CrossWire Bible Society**'s.
+
+## Withdrawn from publication, 2026-12-01 (PRB-2135, TSK-2136)
+
+"Copyrighted; Free non-commercial distribution" is CrossWire's statement in `gersch.conf`, not the rights holder's.
+Under RUL-0207 a copyrighted text's terms are read from its rights holder, and the Genfer Bibelgesellschaft states
+nothing about its 1951 revision: its site carries no statement and the .ch address did not resolve (read 2026-12-01),
+while eBible's deu1951 says CC BY 4.0, which contradicts CrossWire. Two intermediaries disagreeing settle nothing, so
+the owner withdrew it: the text stays in this machine's corpus, loaded and mapped, marked as withdrawn wherever it is
+shown, and no release carries it or anything made from it (`Essenthos.Corpus/Corpus/WithdrawnTexts.tsv`;
+`forge release` makes the release from a copy without it). It is a composition target only (through ELB1905 and
+LUTH1912), never a middle text, so no text that stays loses a link. It comes back on the day the Genfer
+Bibelgesellschaft grants it. The source, the Strong numbers, the mapping files, the names overrides and the tests stay
+meanwhile.

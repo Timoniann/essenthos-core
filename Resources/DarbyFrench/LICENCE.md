@@ -36,6 +36,16 @@ TSK-0909.
 The conf has no `Copyright=` line. Every statement attached to the bytes says public domain, and
 the About says the 2024 text is provided free of rights by BPC; that is what `text.licence` records.
 
+## The rights holder's own statement (read 2026-12-01)
+
+CrossWire only repeats a claim (RUL-0207), so the terms were read again where the reviser publishes the text himself:
+Bibles et Publications Chrétiennes' page for it on open.bible, <https://open.bible/bibles/bible-jn-darby>, read in a
+browser by the lead on 2026-12-01. It says "Provided by: Bibles et Publications Chrétiennes"; its licence block reads
+"Texte libre de droits" under the Public Domain mark; the text is revision 2, dated 2024-09-28. So the 2024 revision
+served here is public domain on its reviser's own word, as `text.licence` says, and the text stays published (PRB-2135,
+TSK-2136). The Strong numbers are another matter: concordance.bible reserves its data, and they stay used for the
+mapping only, never served (TSK-1443, the `strong` row in `build/licences.tsv`).
+
 ## How it is read
 
 `Versification=German`: SWORD's German scheme, which is the Hebrew's numbering in the Old
