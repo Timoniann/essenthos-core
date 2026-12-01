@@ -18,6 +18,8 @@ AVD1865	1-39	BHSA	the default for the book
 AVD1865	40-66	NESTLE1904	the default for the book
 BBE	1-39	BHSA	same-family-as BHSA
 BBE	40-66	NESTLE1904	the default for the book
+BEREIA	1-39	BHSA	the default for the book
+BEREIA	40-66	NESTLE1904	the default for the book
 BG1881	1-39	BHSA	the default for the book
 BG1881	40-66	NESTLE1904	the default for the book
 BKR1613	1-39	BHSA	the default for the book
@@ -81,6 +83,10 @@ LSG1910	40-66	TR1894	for the words NESTLE1904 does not link
 LUTH1912	1-39	BHSA	same-family-as BHSA
 LUTH1912	40-66	TR1894	same-family-as TR1550, which is same-family-as TR1894 or the other way
 LUTH1912	40-66	NESTLE1904	for the words TR1894 does not link
+NBV2007	1-39	BHSA	the default for the book
+NBV2007	40-66	NESTLE1904	the default for the book
+NEN2015	1-39	BHSA	the default for the book
+NEN2015	40-66	NESTLE1904	the default for the book
 NPK2023	40-66	NESTLE1904	the default for the book
 NPU2022	19	BHSA	the default for the book
 NPU2022	40-66	NESTLE1904	the default for the book
@@ -111,6 +117,7 @@ SCH1951	1-39	BHSA	the default for the book
 SCH1951	40-66	NESTLE1904	the default for the book
 SCH1951	40-66	TR1894	for the words NESTLE1904 does not link
 SIN	40-66	NESTLE1904	the reference text in grc
+SNC2012	40-66	NESTLE1904	the default for the book
 SWETE	1-20	GRCBRENT	GRCBRENT is same-family-as SWETE
 SWETE	22-39	GRCBRENT	GRCBRENT is same-family-as SWETE
 SWETE	67-68	GRCBRENT	GRCBRENT is same-family-as SWETE

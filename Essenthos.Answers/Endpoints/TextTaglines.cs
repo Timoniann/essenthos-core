@@ -210,6 +210,26 @@ internal static class TextTaglines
                 "Новий Заповіт сучасною словацькою від Biblica, простими реченнями.",
                 "Biblicas Neues Testament im heutigen Slowakisch, in schlichten Sätzen.",
                 "El Nuevo Testamento de Biblica en eslovaco actual, en frases sencillas."),
+            ["BEREIA"] = Say(
+                "A Brazilian Portuguese Bible begun from the Berean's English and revised against the originals, in the public domain.",
+                "Бразильська португальська Біблія, почата з англійської Берейської й звірена з оригіналами, у суспільному надбанні.",
+                "Eine brasilianisch-portugiesische Bibel, aus dem Englischen der Berean begonnen und an den Urtexten überarbeitet, gemeinfrei.",
+                "Una Biblia en portugués de Brasil, iniciada desde el inglés de la Berean y revisada con los originales, de dominio público."),
+            ["NBV2007"] = Say(
+                "Biblica's Bible in present-day Brazilian Portuguese, in plain sentences.",
+                "Біблія Biblica сучасною бразильською португальською, простими реченнями.",
+                "Biblicas Bibel im heutigen brasilianischen Portugiesisch, in schlichten Sätzen.",
+                "La Biblia de Biblica en portugués actual de Brasil, en frases sencillas."),
+            ["SNC2012"] = Say(
+                "Biblica's New Testament in present-day Czech, a paraphrase that explains as it goes.",
+                "Новий Заповіт сучасною чеською від Biblica, переказ, що пояснює по ходу.",
+                "Biblicas Neues Testament im heutigen Tschechisch, eine Paraphrase, die im Übersetzen erklärt.",
+                "El Nuevo Testamento de Biblica en checo actual, una paráfrasis que explica a medida que traduce."),
+            ["NEN2015"] = Say(
+                "Biblica's Bible in present-day Swahili, under an open licence.",
+                "Біблія Biblica сучасною мовою суахілі, під відкритою ліцензією.",
+                "Biblicas Bibel im heutigen Swahili, unter offener Lizenz.",
+                "La Biblia de Biblica en suajili actual, con licencia abierta."),
             ["CSP2009"] = Say(
                 "A Czech translation made to be studied, with notes on the literal wording.",
                 "Чеський переклад для вивчення, з примітками про буквальне формулювання.",
