@@ -103,6 +103,30 @@ internal static class EbibleTextSource
     public const string UpdatedGdansk = "UBG2018";
 
     /// <summary>
+    /// The Bíblia Bereia, a Brazilian Portuguese translation its makers dedicate to the public domain and
+    /// publish as USFM on their own site, still under revision. John 1:1 reads "No princípio era a Palavra".
+    /// </summary>
+    public const string Bereia = "BEREIA";
+
+    /// <summary>
+    /// Biblica's Open Nova Bíblia Viva of 2007, the whole Bible in present-day Brazilian Portuguese. John 3:16
+    /// reads "Porque Deus amou tanto o mundo que deu o seu Filho único".
+    /// </summary>
+    public const string BiblicaPortuguese = "NBV2007";
+
+    /// <summary>
+    /// Biblica's Open Slovo na cestu, the Czech Living New Testament of 2012. John 1:1 reads "Kristus existoval
+    /// od věčnosti", which is its sense put as a sentence of its own.
+    /// </summary>
+    public const string BiblicaCzech = "SNC2012";
+
+    /// <summary>
+    /// Biblica's Open Kiswahili Contemporary Version (Neno) of 2015, the whole Bible in Swahili. John 1:1 reads
+    /// "Hapo mwanzo alikuwako Neno".
+    /// </summary>
+    public const string BiblicaSwahili = "NEN2015";
+
+    /// <summary>
     /// Each text's folder under <c>Resources</c> and the definition it loads with, so the download
     /// and the identifier we publish can differ without either being guessed from the other. The
     /// fetch script names the folder; eBible's own identifier is on the row, in the source URL.
@@ -419,6 +443,147 @@ internal static class EbibleTextSource
                 "Uwspółcześniona Biblia Gdańska, copyright © 2018 Fundacja Wrota Nadziei, CC BY-ND 4.0, in the "
                 + "digital edition eBible.org publishes as polubg.",
         },
+
+        ["BibliaBereia"] = Definition(
+            Bereia, "-", "Berean Bible in Portuguese", "Bíblia Bereia", "por", 2025, "Alexandrian") with
+        {
+            SourceUrl = "https://www.bibliabereia.org/baixar",
+            Licence = "CC0-1.0",
+            LicenceUrl = "https://creativecommons.org/publicdomain/zero/1.0/",
+            Translators =
+                "Begun as a machine draft from the English of the Berean Standard Bible, then revised against the "
+                + "Hebrew, Aramaic and Greek by AI agents whose every change a human editor read and accepted or "
+                + "reverted",
+            Edition = "The text of 29 November 2026, as its makers published it while the revision goes on",
+            EditionYear = 2026,
+            About =
+                "A translation of the whole Bible into Brazilian Portuguese that began as an AI draft from the English "
+                + "of the Berean Standard Bible that BibleHub provided in 2025. Since then it has been brought back "
+                + "to the originals in passes over each book: AI agents compare the Portuguese with the Hebrew, Aramaic "
+                + "and Greek word by word and propose corrections, each showing the passage of the original that "
+                + "justifies it, another agent tries to refute them, and a human editor reads every changed line and "
+                + "accepts or reverts it. Its makers say it is still being revised: a book is left alone when a pass "
+                + "finds almost nothing to correct, then takes readers' suggestions and a yearly revision for three "
+                + "years before it is fixed. This copy is the archive they published on 29 November 2026. Its New "
+                + "Testament follows the critical Greek text: the verses the oldest manuscripts lack (Matthew 17:21, "
+                + "Acts 8:37, Romans 16:24 and others) stand in square brackets with a note saying so, and the heavenly "
+                + "witnesses of 1 John 5:7 are given only in a note. It writes the divine name as YaHWeH, and a psalm's "
+                + "title stands before its first verse.",
+            RightsNote =
+                "Dedicated to the public domain by its makers under Creative Commons CC0 1.0 Universal, stated on "
+                + "their download page and in the archive's own LEIA-ME.txt. The text is served as they published it; "
+                + "its section headings and the parallel passages printed under them are its editors' and are not "
+                + "loaded. Because the text is still revised, the archive is pinned by its SHA-256, and a later "
+                + "revision is a new copy to read and load, not a silent change of this one.",
+            Citation =
+                "Bíblia Bereia, dedicada ao domínio público sob a Creative Commons CC0 1.0 Universal, "
+                + "www.bibliabereia.org, the USFM archive of 29 November 2026 (SHA-256 "
+                + "258e91596113cda4047a0f8fc9da747575dc91939a2cc6ac93a3afa18762a332).",
+        },
+
+        ["BiblicaPortuguese2007"] = Definition(
+            BiblicaPortuguese, "poronbv", "Biblica® Open Nova Bíblia Viva 2007", "Biblica® Open Nova Bíblia Viva",
+            "por", 2007, "Alexandrian") with
+        {
+            RightsHolder = "Biblica, Inc.",
+            Licence = "CC-BY-SA-4.0",
+            LicenceUrl = "https://creativecommons.org/licenses/by-sa/4.0/",
+            Redistribution = Redistribution.ShareAlike,
+            Translators = "Biblica's Portuguese translation team",
+            Edition = "The open edition of 2007, revised in 2010",
+            EditionYear = 2010,
+            About =
+                "Biblica's translation of the whole Bible into present-day Brazilian Portuguese, published in 2007 and "
+                + "revised in 2010, and released under an open licence. It renders the sense in plain, spoken "
+                + "sentences rather than word for word: John 1:1 reads \"No princípio era aquele que é a Palavra\". "
+                + "Its New Testament leans on the critical Greek text, putting the doxology of the Lord's Prayer in a "
+                + "note and printing no heavenly witnesses in 1 John 5:7, though Matthew 17:21, Acts 8:37 and Romans "
+                + "16:24 stand in the text. A psalm's title stands before its first verse.",
+            RightsNote =
+                "Copyright 2007, 2010 Biblica, Inc., under Creative Commons Attribution-ShareAlike 4.0, as Biblica "
+                + "states on its own open.bible and as eBible repeats on its copyright page and in the copy of it "
+                + "inside the archive. ShareAlike binds an adaptation of this text, and not the texts it is read "
+                + "beside or the links that say which of its words renders which Hebrew or Greek word. The text is "
+                + "served unchanged and under Biblica's name and mark, as its terms ask of an unmodified copy; the "
+                + "section headings and the speakers' names over the Song of Songs are its editors' and are not "
+                + "loaded. \"Biblica\" is a trademark registered in the United States Patent and Trademark Office by "
+                + "Biblica, Inc., used with permission.",
+            Citation =
+                "Biblica® Open Nova Bíblia Viva™ Copyright © 2007, 2010 by Biblica, Inc., CC BY-SA 4.0, in the digital "
+                + "edition eBible.org publishes as poronbv. The original work by Biblica, Inc. is available for free "
+                + "at www.biblica.com and open.bible. “Biblica” é uma marca registrada na Oficina de Patentes e Marcas "
+                + "dos Estados Unidos por Biblica, Inc. Usado com permissão.",
+        },
+
+        ["BiblicaCzech2012"] = Definition(
+            BiblicaCzech, "ceslb", "Biblica® Open Czech Living New Testament", "Biblica® Open Slovo na cestu", "ces",
+            1988, "Alexandrian") with
+        {
+            RightsHolder = "Biblica, Inc.",
+            Licence = "CC-BY-SA-4.0",
+            LicenceUrl = "https://creativecommons.org/licenses/by-sa/4.0/",
+            Redistribution = Redistribution.ShareAlike,
+            Translators = "Biblica's Czech translation team",
+            Edition = "The open New Testament of 2012",
+            EditionYear = 2012,
+            About =
+                "Biblica's paraphrase of the New Testament in present-day Czech, Slovo na cestu, first published in "
+                + "1988, revised in 2000 and 2012, and released under an open licence; no Old Testament has been "
+                + "published. It explains as it goes rather than translating word for word: John 1:1 reads \"Kristus "
+                + "existoval od věčnosti, byl stále s Bohem Otcem a byl to Bůh sám\". In 471 places it renders two or "
+                + "more verses as one, so it holds 7,301 verses. The doxology of the Lord's Prayer and Acts 8:37 are "
+                + "printed, and 1 John 5:7 has no heavenly witnesses.",
+            RightsNote =
+                "Copyright 1988, 2000, 2012 Biblica, Inc., under Creative Commons Attribution-ShareAlike 4.0, as "
+                + "Biblica states on its own open.bible and as eBible repeats on its copyright page and in the copy of "
+                + "it inside the archive. ShareAlike binds an adaptation of this text, and not the texts it is read "
+                + "beside or the links that say which of its words renders which Greek word. The text is served "
+                + "unchanged and under Biblica's name and mark, as its terms ask of an unmodified copy; the section "
+                + "headings of this edition are its editors' and are not loaded. \"Biblica\" is a trademark registered "
+                + "in the United States Patent and Trademark Office by Biblica, Inc., used with permission.",
+            Citation =
+                "Biblica® Open Slovo na cestu™ Biblica® Open Czech Living New Testament™ Copyright © 1988, 2000, 2012 "
+                + "by Biblica, Inc., CC BY-SA 4.0, in the digital edition eBible.org publishes as ceslb. The original "
+                + "work by Biblica, Inc. is available for free at www.biblica.com and open.bible. “Biblica” is a "
+                + "trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with "
+                + "permission.",
+        },
+
+        ["BiblicaSwahili2015"] = Definition(
+            BiblicaSwahili, "swhonen", "Biblica® Open Kiswahili Contemporary Version (Neno) 2015",
+            "Biblica® Toleo Wazi la Neno: Biblia Takatifu", "swh", 1984, "Alexandrian") with
+        {
+            RightsHolder = "Biblica, Inc.",
+            Licence = "CC-BY-SA-4.0",
+            LicenceUrl = "https://creativecommons.org/licenses/by-sa/4.0/",
+            Redistribution = Redistribution.ShareAlike,
+            Translators = "Biblica's Swahili translation team",
+            Edition = "The edition of 2015 (Kenya)",
+            EditionYear = 2015,
+            About =
+                "Biblica's translation of the whole Bible into present-day Swahili, Neno: Biblia Takatifu, first "
+                + "published in 1984 and revised in 1989, 2009 and 2015, and released under an open licence. It renders the "
+                + "sense in plain sentences. The verses and phrases later manuscripts add are printed in square brackets: the "
+                + "doxology of the Lord's Prayer, Matthew 17:21, Acts 8:37, Romans 16:24 and the heavenly witnesses "
+                + "of 1 John 5:7. A psalm's title stands before its first verse.",
+            RightsNote =
+                "Copyright 1984, 1989, 2009, 2015 Biblica, Inc., under Creative Commons Attribution-ShareAlike 4.0, "
+                + "as Biblica states on its own open.bible and as eBible repeats on its copyright page and in the copy "
+                + "of it inside the archive. ShareAlike binds an adaptation of this text, and not the texts it is read "
+                + "beside or the links that say which of its words renders which Hebrew or Greek word. The text is "
+                + "served unchanged and under Biblica's name and mark, as its terms ask of an unmodified copy; the "
+                + "section headings and the speakers' names over the Song of Songs are its editors' and are not "
+                + "loaded. \"Biblica\" is a trademark registered in the United States Patent and Trademark Office by "
+                + "Biblica, Inc., used with permission.",
+            Citation =
+                "Biblica® Toleo Wazi la Neno: Biblia Takatifu™ Hakimiliki © 1984, 1989, 2009, 2015 na Biblica, Inc. "
+                + "Biblica® Open Kiswahili Contemporary Version™ Copyright © 1984, 1989, 2009, 2015 by Biblica, Inc., "
+                + "CC BY-SA 4.0, in the digital edition eBible.org publishes as swhonen. The original work by Biblica, "
+                + "Inc. is available for free at www.biblica.com and open.bible. “Biblica” ni alama ya biashara "
+                + "iliyosajiliwa katika Ofisi ya Hataza na Alama za Biashara Marekani (United States Patent and "
+                + "Trademark Office) na shirika la Biblica, Inc. Imetumiwa na ruhusa. “Biblica” is a trademark "
+                + "registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.",
+        },
     };
 
     /// <summary>
@@ -429,6 +594,7 @@ internal static class EbibleTextSource
     {
         ["BiblicaUkrainian2022"] = [19, .. Enumerable.Range(40, 27)],
         ["BiblicaSlovak2023"] = [.. Enumerable.Range(40, 27)],
+        ["BiblicaCzech2012"] = [.. Enumerable.Range(40, 27)],
     };
 
     /// <summary>
@@ -442,7 +608,15 @@ internal static class EbibleTextSource
     /// printed over the text; they are dropped rather than read as words of the verse beside them.
     /// </summary>
     private static readonly HashSet<string> HeadingsAreTheEditors =
-        new(["Segond1910", "VanDyck1865", "IrvHindi2019", "BiblicaUkrainian2022", "BiblicaSlovak2023"], StringComparer.OrdinalIgnoreCase);
+        new(["Segond1910", "VanDyck1865", "IrvHindi2019", "BiblicaUkrainian2022", "BiblicaSlovak2023", "BibliaBereia",
+            "BiblicaPortuguese2007", "BiblicaCzech2012", "BiblicaSwahili2015"], StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Editions whose <c>\id</c> names the book in their own language's abbreviation (the Bíblia Bereia writes
+    /// <c>Gn</c>, <c>Êx</c>, <c>Jo</c>) rather than by a USFM code; each file's name begins with the book's
+    /// canonical ordinal, 01 for Genesis to 66 for Revelation, and that number says which book it is.
+    /// </summary>
+    private static readonly HashSet<string> BooksNumberedByFileName = new(["BibliaBereia"], StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Every text this reader knows, by the folder its files are fetched into.</summary>
     public static IReadOnlyDictionary<string, TextDefinition> Definitions => Known;
@@ -569,9 +743,7 @@ internal static class EbibleTextSource
                 nameof(folder));
         }
 
-        var books = Directory.GetFiles(folder, "*.usfm")
-            .Select(path => UsfmReader.Read(File.ReadAllText(path), HeadingsAreTheEditors.Contains(name)))
-            .ToDictionary(book => book.Book, StringComparer.Ordinal);
+        var books = Books(folder, name);
 
         // Whose the numbers are is one question and whether they are word-level another; a layer
         // has to pass both.
@@ -626,9 +798,7 @@ internal static class EbibleTextSource
                 nameof(folder));
         }
 
-        var books = Directory.GetFiles(folder, "*.usfm")
-            .Select(path => UsfmReader.Read(File.ReadAllText(path), HeadingsAreTheEditors.Contains(name)))
-            .ToDictionary(book => book.Book, StringComparer.Ordinal);
+        var books = Books(folder, name);
         var numbers = new Dictionary<(int, int, int), List<EditionWord>>(32_000);
         var untagged = 0;
         foreach (var ordinal in Holds.GetValueOrDefault(name) ?? [.. Enumerable.Range(1, Canon.Length)])
@@ -656,6 +826,24 @@ internal static class EbibleTextSource
         }
 
         return numbers;
+    }
+
+    /// <summary>The edition's books by the USFM code of each, read with the edition's own rules.</summary>
+    private static Dictionary<string, UsfmBook> Books(string folder, string name) =>
+        Directory.GetFiles(folder, "*.usfm")
+            .Select(path => (Path: path, Book: UsfmReader.Read(File.ReadAllText(path), HeadingsAreTheEditors.Contains(name))))
+            .ToDictionary(read => BooksNumberedByFileName.Contains(name) ? CodeOfFile(read.Path) : read.Book.Book,
+                read => read.Book, StringComparer.Ordinal);
+
+    private static string CodeOfFile(string path)
+    {
+        var file = System.IO.Path.GetFileName(path);
+        var digits = new string([.. file.TakeWhile(char.IsAsciiDigit)]);
+        return int.TryParse(digits, out var ordinal) && ordinal is >= 1 and <= 66
+            ? Canon[ordinal - 1]
+            : throw new InvalidOperationException(
+                $"\"{file}\" does not begin with the canonical number of a book (01 to 66), which is how this "
+                + "edition names its books; its \\id is in its own language's abbreviations.");
     }
 
     internal static string? Corrected(string? name) =>

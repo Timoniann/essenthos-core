@@ -127,6 +127,16 @@ internal sealed class ComposedSource : IPairSource
         new("UBG2018", English, "NESTLE1904", Unmeasured: true),
         new("BG1881", English, "BHSA", Unmeasured: true),
         new("BG1881", English, "NESTLE1904", Unmeasured: true),
+
+        // The open texts of TSK-2143: nothing in Portuguese, Czech or Swahili states the originals, so these too are written
+        // from the threshold and held to the hand floors of each pair. The Bereia began as a draft from the Berean's English.
+        new("BEREIA", English, "BHSA", Unmeasured: true),
+        new("BEREIA", English, "NESTLE1904", Unmeasured: true),
+        new("NBV2007", English, "BHSA", Unmeasured: true),
+        new("NBV2007", English, "NESTLE1904", Unmeasured: true),
+        new("SNC2012", English, "NESTLE1904", Unmeasured: true),
+        new("NEN2015", English, "BHSA", Unmeasured: true),
+        new("NEN2015", English, "NESTLE1904", Unmeasured: true),
     ];
 
     private readonly IReadOnlyList<ComposedPair> _pairs;

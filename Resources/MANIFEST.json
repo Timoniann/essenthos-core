@@ -49,10 +49,30 @@
     "files": 19,
     "sha256": "7e6aaa7e7f7aac37733bb117df2ec09dfc5a8e90086d0186bfafdb27c6d08768"
   },
+  "BibliaBereia": {
+    "bytes": 4944066,
+    "files": 67,
+    "sha256": "57f4e15f17d405307d749e99db637efc20f494f13d28aac62e1b53d47cddcce1"
+  },
+  "BiblicaCzech2012": {
+    "bytes": 1025571,
+    "files": 28,
+    "sha256": "506b74487e02717f698380dbd796d89d5174eb484060babef4814a1da4a2709f"
+  },
+  "BiblicaPortuguese2007": {
+    "bytes": 5051793,
+    "files": 67,
+    "sha256": "ac11fbe31740aec07a29db2de97859775842bf9e2bd49b7095bee78cb8f95b6b"
+  },
   "BiblicaSlovak2023": {
     "bytes": 1059472,
     "files": 28,
     "sha256": "00ad62b7c8879219c44865f0c55cc3bbde9c7bbdd93d5cdde7ae88d1093ab24e"
+  },
+  "BiblicaSwahili2015": {
+    "bytes": 4645309,
+    "files": 67,
+    "sha256": "5212eb74a1b6d7d1eba10dbe92dcdeabda6a9aeb72e70d5692bc9486d883e79b"
   },
   "BiblicaUkrainian2022": {
     "bytes": 2131478,

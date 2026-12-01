@@ -172,7 +172,27 @@ internal static partial class UsfmReader
         // which the unfoldingWord Literal Text uses in Deuteronomy; a centred paragraph, a deeper
         // item of a list and the lines of an embedded poem, which Biblica's Ukrainian uses.
         "pm", "pmo", "pmc", "pc", "li4", "qm", "qm1", "qm2",
+
+        // The line over or under a list that belongs to it (Nova Bíblia Viva's "Jacó teve doze filhos." over
+        // Jacob's sons), the closing of a letter (Slovo na cestu's "Váš Pavel"), a line of poetry set to the right
+        // (Neno's refrain in Psalm 136) and an embedded paragraph set to the right (the people's "Amen!" after
+        // each curse of Deuteronomy 27).
+        "lh", "lf", "cls", "qr", "pmr",
     ];
+
+    /// <summary>
+    /// A table's rows and cells. Inside a chapter a table is verses set out in columns — Neno lists the kings
+    /// Joshua struck down as a table, the king in one cell and "mmoja" in the next — so its cells are words of
+    /// the verse open; before the first chapter it belongs to a book's introduction, as the Segond's do, and is
+    /// matter.
+    /// </summary>
+    private static readonly HashSet<string> TableCells = ["tr", "th1", "th2", "tc1", "tc2", "tc3", "tcr1", "tcr2"];
+
+    /// <summary>
+    /// The speakers' names an editor sets over the Song of Songs (<c>\sp</c>), which Biblica's editions note
+    /// are a guess and no part of the text; dropped where the edition's headings are its editors'.
+    /// </summary>
+    private const string Speaker = "sp";
 
     /// <summary>
     /// Markers that are titles, notes or metadata: read and discarded. The two that name the book —
@@ -186,7 +206,6 @@ internal static partial class UsfmReader
         // A book's introduction, its outline and the tables in it, which some editions print before
         // the first chapter: the Segond has a page of it before every book.
         "imt1", "imt2", "imt3", "ipi", "im", "ib", "ie", "iot", "io1", "io2",
-        "tr", "th1", "th2", "tc1", "tc2", "tc3",
 
         // References to other passages printed under a heading or over a section, and a heading over a
         // group of chapters: the Psalter's five books, which the World English Bible and the American
@@ -252,6 +271,12 @@ internal static partial class UsfmReader
         ["li1"] = TextBreak.Line,
         ["li2"] = TextBreak.Line,
         ["li3"] = TextBreak.Line,
+        ["lh"] = TextBreak.Paragraph,
+        ["lf"] = TextBreak.Paragraph,
+        ["cls"] = TextBreak.Paragraph,
+        ["qr"] = TextBreak.Line,
+        ["pmr"] = TextBreak.Paragraph,
+        ["tr"] = TextBreak.Line,
     };
 
     /// <summary>The marker of a psalm's superscription.</summary>
@@ -442,12 +467,24 @@ internal static partial class UsfmReader
                     break;
 
                 default:
-                    if (editorialHeadings && Headings.Contains(name))
+                    if (editorialHeadings && (Headings.Contains(name) || name == Speaker))
                     {
                         break;
                     }
 
-                    if (Titles.Contains(name))
+                    if (TableCells.Contains(name))
+                    {
+                        if (chapter > 0)
+                        {
+                            if (Breaks.TryGetValue(name, out var row))
+                            {
+                                pending = pending == TextBreak.Paragraph ? pending : row;
+                            }
+
+                            Append(rest);
+                        }
+                    }
+                    else if (Titles.Contains(name))
                     {
                         titleNotes.AddRange(Note().Matches(rest).Select(note => ReadNote(note, null)));
                     }

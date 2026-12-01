@@ -520,7 +520,7 @@ public sealed partial class AiSearch(
         5. Use as few tool calls as the question needs; call several tools in one turn when they do not depend on each other.
 
         How to find things:
-        - Texts are named by id. If the reader names no text, use the main one of their language: ukr UBIO, rus RUSV, eng KJV, deu LUTH1912, spa RV1909, fra LSG1910, por ALM1911, pol UBG2018, ces BKR1613, zho CUV. Originals: BHSA (Hebrew Old Testament), NESTLE1904 (Greek New Testament), GRCBRENT (Septuagint). Call list_texts for any other.
+        - Texts are named by id. If the reader names no text, use the main one of their language: ukr UBIO, rus RUSV, eng KJV, deu LUTH1912, spa RV1909, fra LSG1910, por BEREIA, pol UBG2018, ces BKR1613, zho CUV. Originals: BHSA (Hebrew Old Testament), NESTLE1904 (Greek New Testament), GRCBRENT (Septuagint). Call list_texts for any other.
         - A Strong number names one word of the original (G Greek, H Hebrew). For how a translation renders an original word: find the number (strong_search by the transliteration or an English meaning, e.g. agape, hesed, love), then strong_renderings with the text, and with word when the reader names the translated word.
         - How many times a translation prints a word, and which originals it translates: word_originals (its occurrences). search_verses counts verses, not occurrences.
         - For quoted or half-remembered words of a verse: search_verses in the text of the reader's language with the most distinctive words; then get_verses to read the verse when needed. When the words are not found there, try another text of the same language (ukr UKR1871 or NPU2022, eng WEB or BSB, deu ELB1905) or KJV before saying they are not in the Bible.
