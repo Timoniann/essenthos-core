@@ -143,6 +143,53 @@ public sealed class PeriodSpanTests : IDisposable
         shown.Credits![0].Licence.Should().Be("CC BY 4.0");
     }
 
+    /// <summary>
+    /// PRB-2110, with the live years: Ussher's Annals 6283 (Luke 3:1, AD 26) listed the wilderness, Moses' life and
+    /// Othniel's judgeship, because its year from creation on BibleData's count, 3987, fell inside their spans on the
+    /// Septuagint's count, which starts about 1,400 years earlier.
+    /// </summary>
+    [Fact]
+    public async Task AnEventIsHeldAgainstEachReckoningsSpanByItsYearInThatReckoningAlone()
+    {
+        var counted = Reckoning("bibledata", 1);
+        var ussher = Reckoning("ussher", 2, 4003);
+        var septuagint = Reckoning("septuagint", 3, 5387);
+        var alexandrinus = Reckoning("septuagint-alexandrinus", 4, 5307);
+        var annal = new Event { Slug = "ussher-6283", Name = "Annals 6283", Source = "test", YearFromCreation = 3987 };
+        _db.Events.Add(annal);
+        await _db.SaveChangesAsync();
+        _db.EventDates.Add(new EventDate { Event = annal, Chronology = ussher, Year = 4030, StatedYear = 26 });
+
+        Period Spanning(string slug, params (Chronology Reckoning, int From, int To)[] spans)
+        {
+            var opens = Happening($"begin-{slug}", slug);
+            var closes = Happening($"end-{slug}", slug);
+            foreach (var (reckoning, from, to) in spans)
+            {
+                Dated(opens, reckoning, from);
+                Dated(closes, reckoning, to);
+            }
+
+            return new Period { Slug = slug, Name = slug, Level = 1, StartEvent = opens, EndEvent = closes, Source = "test" };
+        }
+
+        _db.Periods.AddRange(
+            Spanning("era-wilderness", (counted, 2515, 2555), (ussher, 2513, 2553), (septuagint, 3981, 4021)),
+            Spanning("life-moses1", (counted, 2435, 2555), (ussher, 2433, 2553), (septuagint, 3901, 4021)),
+            Spanning("period-othnieljudge", (counted, 2601, 2641), (ussher, 2599, 2661), (alexandrinus, 3987, 4027)),
+            Spanning("an-ussher-span", (ussher, 4020, 4035)),
+            new Period { Slug = "world-romanempire", Name = "Roman Empire", Level = 1, StartYear = 3935, EndYear = 4356, Source = "test" });
+        await _db.SaveChangesAsync();
+
+        var settings = new SiteSettingsFile(
+            Path.Combine(Path.GetTempPath(), $"no-settings-{Guid.NewGuid():N}.json"),
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<SiteSettingsFile>.Instance);
+        var shown = await EncyclopediaEndpoints.EventDetail(_db, settings, "ussher-6283", "eng", "eng", default);
+
+        // Ussher's AD 26 is his 4029 on the axis his stated years are placed on, which his own span holds.
+        shown!.Periods!.Select(p => p.Slug).Should().BeEquivalentTo("an-ussher-span", "world-romanempire");
+    }
+
     [Fact]
     public async Task APeriodTitlesItsBoundsInTheReadersLanguageAndCarriesTheCreditOfItsSource()
     {
@@ -190,13 +237,13 @@ public sealed class PeriodSpanTests : IDisposable
         english!.Opens!.LocalName.Should().BeNull("the English is the title");
     }
 
-    private Chronology Reckoning(string slug, int position)
+    private Chronology Reckoning(string slug, int position, int zero = 3961)
     {
         var chronology = new Chronology
         {
             Slug = slug,
             Name = slug,
-            LastYearBeforeTheCommonEra = 3961,
+            LastYearBeforeTheCommonEra = zero,
             Position = position,
         };
         _db.Chronologies.Add(chronology);

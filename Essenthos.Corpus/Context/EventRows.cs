@@ -68,6 +68,11 @@ internal static class EventRows
                 {
                     Stated = d.StatedYear != null,
                     Parts = d.CalculationParts,
+                    Position = d.StatedYear != null
+                        ? d.StatedYear < 0
+                            ? d.Chronology.LastYearBeforeTheCommonEra + d.StatedYear.Value + 1
+                            : d.Chronology.LastYearBeforeTheCommonEra + d.StatedYear.Value
+                        : d.Year,
                 })
                 .ToList());
 }
@@ -126,6 +131,13 @@ internal record EventDateResponse(
     /// <summary>The parts as stored, read into <see cref="Working"/> once the row is in memory.</summary>
     [JsonIgnore]
     public string? Parts { get; init; }
+
+    /// <summary>
+    /// Where this reckoning's own axis puts the event, as <see cref="ChronologySpans.Placed"/> puts the events that open and
+    /// close a period: the only year a period's span in this reckoning can be held against.
+    /// </summary>
+    [JsonIgnore]
+    public int? Position { get; init; }
 
     /// <summary>The notes on this reckoning's date in the reader's language, a machine translation.</summary>
     public string? LocalNotes { get; init; }
