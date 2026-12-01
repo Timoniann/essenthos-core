@@ -306,8 +306,8 @@ public sealed class AiSearchStoreTests : IAsyncLifetime
     private AccountsDbContext NewContext() =>
         new(new DbContextOptionsBuilder<AccountsDbContext>().UseNpgsql(_connectionString).Options);
 
-    private AiSearch Search(AccountsDbContext db, ILanguageModel model, ISearchTools? tools = null) =>
-        new(model, tools ?? new ScriptedTools(), Prices, Options, db, TimeProvider.System, NullLogger<AiSearch>.Instance);
+    private AiSearch Search(AccountsDbContext db, ILanguageModel model, ISearchTools? tools = null, AiOptions? options = null) =>
+        new(model, tools ?? new ScriptedTools(), Prices, options ?? Options, db, TimeProvider.System, NullLogger<AiSearch>.Instance);
 
     private async Task SetBalance(decimal amount)
     {
@@ -375,6 +375,95 @@ public sealed class AiSearchStoreTests : IAsyncLifetime
         stored.Language.Should().Be("ukr");
         stored.Trace.Should().Contain("search_records").And.Contain("\"chosen\"", "the stored trace keeps its figures");
         (await check.AiAnswerCache.SingleAsync()).QuestionId.Should().Be(stored.Id);
+    }
+
+    [Fact]
+    public async Task AFollowUpIsAskedWithTheEarlierTurnsAndIsNeitherCachedNorAnsweredFromTheCache()
+    {
+        await SetBalance(10);
+        var model = new ScriptedModel(
+            _ => Calls(Call("search_records", """{"query":"Joseph"}""")),
+            _ => Calls(AnswerCall("Jacob.", ("record", "/people/jacob"))),
+            request =>
+            {
+                var messages = request.Messages;
+                messages.Should().HaveCount(5, "the first question, its step and result, its answer, then the follow-up");
+                messages[0].Parts.OfType<TextPart>().Single().Text.Should().Be(AiSearch.FirstPrompt("eng", "Who was Joseph's father?"));
+                var call = messages[1].Parts.OfType<ToolCallPart>().Single();
+                call.Name.Should().Be("search_records");
+                call.Input.GetProperty("query").GetString().Should().Be("Joseph");
+                messages[2].Parts.OfType<ToolResultPart>().Single().Should().Match<ToolResultPart>(r => r.CallId == call.Id && r.Content == "search_records ran");
+                messages[3].Role.Should().Be(ModelRole.Assistant);
+                messages[3].Parts.OfType<TextPart>().Single().Text.Should().Contain("Jacob.").And.Contain("/people/jacob");
+                messages[4].Parts.OfType<TextPart>().Single().Text.Should().Be(AiSearch.FollowUpPrompt("eng", "And his mother?"));
+                // The earlier answer's page may be given again, though no tool of this turn named it.
+                return new ModelReply([Call(SearchTools.Answer, """{"answer":"Rachel.","found":true,"cards":[{"type":"record","title":"Jacob","url":"/people/jacob","why":"x"},{"type":"record","title":"Made up","url":"/people/rachel","why":"x"}]}""")],
+                    ModelReply.Tool, new ModelUsage(500, 4_000, 300, 80), "claude-haiku-5-5");
+            },
+            _ => Calls(AnswerCall("Rachel again.")));
+        var reader = AiCaller.Anonymous("hash-chat");
+
+        await using var db = NewContext();
+        var search = Search(db, model);
+        var first = await search.Search("Who was Joseph's father?", "eng", reader, CancellationToken.None);
+        first.Conversation.Should().Be(new AiConversationResponse(first.Id!.Value, 1, false));
+
+        var second = (await search.Continue(first.Id!.Value, "And his mother?", "eng", reader, CancellationToken.None))!;
+        second.State.Should().Be(AiStates.Answered);
+        second.Answer.Should().Be("Rachel.");
+        second.Cards.Select(c => c.Url).Should().Equal(["/people/jacob"]);
+        second.Conversation.Should().Be(new AiConversationResponse(first.Id!.Value, 2, false));
+        second.Cost.Should().BeGreaterThan(0, "every turn is costed");
+
+        var third = (await search.Continue(first.Id!.Value, "And his mother?", "eng", reader, CancellationToken.None))!;
+        third.Cached.Should().BeFalse("a follow-up means what it means after its turns");
+        third.Conversation!.Turn.Should().Be(3);
+        model.Requests.Should().HaveCount(4);
+        model.Requests[3].Messages.Should().HaveCount(7, "both earlier turns are replayed");
+
+        (await search.Continue(first.Id!.Value, "And his mother?", "eng", AiCaller.Anonymous("hash-someone-else"), CancellationToken.None))
+            .Should().BeNull("a conversation is continued only by its own reader");
+        (await search.Continue(Guid.CreateVersion7(), "And his mother?", "eng", reader, CancellationToken.None))
+            .Should().BeNull();
+
+        await using var check = NewContext();
+        var stored = await check.AiQuestions.Where(q => q.ConversationId == first.Id).OrderBy(q => q.Turn).ToListAsync();
+        stored.Select(q => q.Turn).Should().Equal(1, 2, 3);
+        stored[1].ContextTokens.Should().Be(4_800);
+        (await check.AiAnswerCache.Select(c => c.QuestionId).ToListAsync()).Should().Equal([first.Id!.Value], "only the first question is cached");
+    }
+
+    [Fact]
+    public async Task AConversationPastItsMostContextAnswersTheTurnInProgressThenTakesNoMore()
+    {
+        await SetBalance(10);
+        var model = new ScriptedModel(
+            _ => Calls(AnswerCall("One.")),
+            _ => Calls(AnswerCall("Two.")) with { Usage = new ModelUsage(1_000, 5_000, 0, 100) },
+            _ => Calls(AnswerCall("Three.")));
+        var reader = await NewAccount();
+
+        await using var db = NewContext();
+        var search = Search(db, model, options: Options with { ChatMostContextTokens = 5_000 });
+        var first = await search.Search("one", "eng", AiCaller.SignedIn(reader), CancellationToken.None);
+        first.Conversation!.Closed.Should().BeFalse("4,000 tokens is under the most");
+
+        var second = (await search.Continue(first.Id!.Value, "two", "eng", AiCaller.SignedIn(reader), CancellationToken.None))!;
+        second.Answer.Should().Be("Two.", "the turn that passes the most, at 6,000 tokens, is still answered");
+        second.Conversation!.Closed.Should().BeTrue();
+
+        var third = (await search.Continue(first.Id!.Value, "three", "eng", AiCaller.SignedIn(reader), CancellationToken.None))!;
+        third.State.Should().Be(AiStates.Closed);
+        third.Cost.Should().Be(0);
+        third.Conversation!.Closed.Should().BeTrue();
+        model.Requests.Should().HaveCount(2, "a closed conversation asks nothing");
+        (await search.Search("three", "eng", AiCaller.SignedIn(reader), CancellationToken.None)).State
+            .Should().Be(AiStates.Answered, "a new conversation starts afresh");
+
+        await SetBalance(0);
+        var fresh = await search.Search("four", "eng", AiCaller.SignedIn(reader), CancellationToken.None);
+        (await search.Continue(fresh.Id!.Value, "five", "eng", AiCaller.SignedIn(reader), CancellationToken.None))!.State
+            .Should().Be(AiStates.Exhausted, "a follow-up is held to the balance like any question");
     }
 
     [Fact]
@@ -581,6 +670,24 @@ public sealed class AiSearchStoreTests : IAsyncLifetime
         var detail = (await server.Http.GetFromJsonAsync<AiQuestionResponse>($"/v1/admin/ai/questions/{questions.Items[0].Id}"))!;
         detail.Trace.Should().ContainSingle(t => t.Tool == SearchTools.Answer);
         detail.Query.Should().Be("Who was Joseph's father?");
+        detail.ConversationId.Should().Be(detail.Id);
+        detail.Turn.Should().Be(1);
+
+        server.SignInAs(reader);
+        var followUp = await server.Http.PostAsJsonAsync("/v1/ai/search", new AiSearchRequest("And his mother?", "uk", answer.Id));
+        followUp.StatusCode.Should().Be(HttpStatusCode.OK);
+        var continued = (await followUp.Content.ReadFromJsonAsync<AiSearchResponse>())!;
+        continued.State.Should().Be(AiStates.Exhausted, "the provider's zeroing above holds for a follow-up too");
+        continued.Conversation.Should().Be(new AiConversationResponse(answer.Id!.Value, 2, false));
+        server.SignOut();
+        (await server.Http.PostAsJsonAsync("/v1/ai/search", new AiSearchRequest("And his mother?", "uk", answer.Id)))
+            .StatusCode.Should().Be(HttpStatusCode.NotFound, "another reader cannot continue it");
+
+        server.SignInAs(admin);
+        var conversation = (await (await server.Http.PostAsJsonAsync("/v1/admin/ai/questions/search",
+                new AiQuestionQuery(null, null, null, null, null, null, null, null, answer.Id)))
+            .Content.ReadFromJsonAsync<AiQuestionsResponse>())!;
+        conversation.Items.Select(q => q.Turn).Should().Equal(2, 1);
 
         await using var audit = NewContext();
         (await audit.AdminActions.Select(a => a.Action).ToListAsync()).Should().BeEquivalentTo([AdminAction.AiBalance, AdminAction.AiSettings]);

@@ -11,6 +11,7 @@ namespace Essenthos.Core.Ai;
 /// <param name="Effort">How hard the model thinks: <c>low</c>, <c>medium</c> or <c>high</c>; null for its default.</param>
 /// <param name="MostPerQuestionUsd">A question that has cost this much stops asking the model, whatever its round.</param>
 /// <param name="ClientSalt">A server's secret for hashing addresses; without one, the salt kept in the settings row is used.</param>
+/// <param name="ChatMostContextTokens">A conversation whose last call read a prompt this long takes no further questions: past 100k tokens every token costs five times as much.</param>
 public sealed record AiOptions(
     bool Enabled,
     string DefaultModel,
@@ -21,7 +22,8 @@ public sealed record AiOptions(
     decimal SignedInDailyUsd,
     decimal AnonymousDailyUsd,
     int CacheDays,
-    string? ClientSalt)
+    string? ClientSalt,
+    int ChatMostContextTokens = 100_000)
 {
     public const string ConfigurationKey = "Ai";
 
@@ -38,7 +40,8 @@ public sealed record AiOptions(
             section.GetValue("SignedInDailyUsd", 0.20m),
             section.GetValue("AnonymousDailyUsd", 0.05m),
             section.GetValue("CacheDays", 7),
-            section["ClientSalt"] is { Length: > 0 } salt ? salt : null);
+            section["ClientSalt"] is { Length: > 0 } salt ? salt : null,
+            section.GetValue("ChatMostContextTokens", 100_000));
         if (options.MaxRounds < 2 || options.MaxTokens < 256 || options.CacheDays < 0)
         {
             throw new InvalidOperationException(

@@ -354,6 +354,14 @@ namespace Essenthos.Core.Accounts.Migrations
                         .HasColumnType("character varying(64)")
                         .HasColumnName("client_hash");
 
+                    b.Property<long>("ContextTokens")
+                        .HasColumnType("bigint")
+                        .HasColumnName("context_tokens");
+
+                    b.Property<Guid?>("ConversationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("conversation_id");
+
                     b.Property<decimal>("CostUsd")
                         .HasPrecision(12, 6)
                         .HasColumnType("numeric(12,6)")
@@ -421,6 +429,10 @@ namespace Essenthos.Core.Accounts.Migrations
                         .HasColumnType("jsonb")
                         .HasColumnName("trace");
 
+                    b.Property<int>("Turn")
+                        .HasColumnType("integer")
+                        .HasColumnName("turn");
+
                     b.HasKey("Id")
                         .HasName("pk_ai_question");
 
@@ -432,6 +444,9 @@ namespace Essenthos.Core.Accounts.Migrations
 
                     b.HasIndex("ClientHash", "At")
                         .HasDatabaseName("ix_ai_question_client_hash_at");
+
+                    b.HasIndex("ConversationId", "Turn")
+                        .HasDatabaseName("ix_ai_question_conversation_id_turn");
 
                     b.ToTable("ai_question", (string)null);
                 });
