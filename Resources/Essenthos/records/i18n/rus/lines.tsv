@@ -2,7 +2,7 @@
 # inputs     
 # producer   forge records-export   (Essenthos.Forge 1.0.0+2e96249ef632-dirty)
 # exported   from essenthos_core
-# owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-11-23
+# owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-12-01
 # A record's line under the name in this language, and the English line it renders.
 slug	line	english	by
 achsah	дочь Халева, сына Иефонниина, отданная Гофониилу (JOS 15:16-17)	daughter of Caleb son of Jephunneh, given to Othniel (JOS 15:16-17)	Essenthos, its own line rendered from the English by claude-opus-5-5, 2026-11-09
@@ -210,7 +210,7 @@ strouthion	воробей, две за ассарий, но ни одна не �
 succoth-benoth	бог, которого вавилоняне сделали себе в Самарии, названный в тексте (2KI 17:30)	a god the men of Babylon made in Samaria, named in the text (2KI 17:30)	Essenthos, its own line rendered from the English by claude-opus-5-5, 2026-11-16
 sus	сус · прежде всего боевой конь колесниц и всадников	sus · above all the war horse of chariots and riders	Essenthos, its own line rendered from the English by claude-opus-5-5, 2026-11-16, its original name put first on 2026-11-24
 susah	кобылица, один раз в Песни песней	the mare, once in the Song of Songs	Essenthos, its own line rendered from the English by claude-opus-5-5, 2026-11-16
-tachash	существо, названное в тексте, шкуры которого служили верхним покровом скинии (EXO 26:14; NUM 4:6)	a creature named in the text whose skins made the outer covering of the tabernacle (EXO 26:14; NUM 4:6)	Essenthos, its own line rendered from the English by claude-opus-5-5, 2026-11-16
+tachash	существо, названное в тексте, вероятно дюгонь (морская корова), шкуры которого служили верхним покровом скинии (EXO 26:14; NUM 4:6)	a creature named in the text, probably the dugong (sea cow), whose skins made the outer covering of the tabernacle (EXO 26:14; NUM 4:6)	Essenthos, its own line rendered from the English by claude-opus-5-5, 2026-11-16; the dugong added on the project owner's word of 2026-12-01
 tachmas	птица, названная среди нечистых птиц, после страуса (LEV 11:16; DEU 14:15)	a bird named among the unclean birds, after the ostrich (LEV 11:16; DEU 14:15)	Essenthos, its own line rendered from the English by claude-opus-5-5, 2026-11-16
 taleh	тале · сосунок	taleh · the young lamb, the suckling lamb	Essenthos, its own line rendered from the English by claude-opus-5-5, 2026-11-16, its original name put first on 2026-11-24
 tammuz	бог, названный в тексте, по котором женщины сидели и плакали у северных ворот дома Господня (EZK 8:14)	a god named in the text, for whom women sat weeping at the north gate of the house of the LORD (EZK 8:14)	Essenthos, its own line rendered from the English by claude-opus-5-5, 2026-11-16
