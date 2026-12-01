@@ -5,7 +5,7 @@ namespace Essenthos.Core.Loading.Encyclopedia;
 /// <summary>
 /// The personal pronouns of the languages a carried name lands on, each with the sex it states where
 /// it states one: <em>he</em> is a man and <em>she</em> a woman, <em>thee</em>, <em>their</em>,
-/// <em>sein</em> and <em>свой</em> say neither. The Greek is the personal and demonstrative
+/// <em>sein</em>, <em>seu</em> and <em>свой</em> say neither. The Greek is the personal and demonstrative
 /// pronouns and the reflexives, in the forms Brenton, Swete and the New Testament print them: a form
 /// that is masculine or neuter (<em>αὐτοῦ</em>) is taken for the masculine, since a person is what it
 /// is carried onto, and one that is only neuter or says no gender (<em>αὐτό</em>, <em>με</em>,
@@ -64,6 +64,13 @@ internal static class Pronouns
                 ["ella"],
                 ["ellos", "ellas", "le", "les", "se", "su", "sus", "suyo", "suya", "tú", "ti", "te", "tu", "tus",
                  "yo", "me", "mi", "mis", "nosotros", "nos", "vosotros", "os", "quien", "quién"]),
+            ["por"] = Words(
+                ["ele", "dele", "nele"],
+                ["ela", "dela", "nela"],
+                ["eles", "elas", "deles", "delas", "neles", "nelas", "lhe", "lhes", "se", "si", "consigo", "seu",
+                 "seus", "sua", "suas", "tu", "ti", "te", "contigo", "teu", "teus", "tua", "tuas", "você", "vocês",
+                 "eu", "me", "mim", "comigo", "meu", "meus", "minha", "minhas", "nós", "nos", "conosco", "nosso", "nossos",
+                 "nossa", "nossas", "vós", "vos", "convosco", "vosso", "vossos", "vossa", "vossas", "quem"]),
             ["grc"] = Words(
                 WithGraves(
                     ["αὐτός", "αὐτοῦ", "αὐτῷ", "αὐτόν", "οὗτος", "τούτου", "τούτῳ", "τοῦτον", "ἐκεῖνος", "ἐκείνου",
