@@ -1,0 +1,23 @@
+# product    Essenthos/records/i18n/por/images.tsv
+# inputs
+# producer   hand        Portuguese captions of the images, written as the captions of Resources/Images/commons/manifest.json (and PublicImages.json for noahs-ark) are written, key "por"
+slug	kind	role	ordinal	caption
+artemis	public	primary	0	A Bela Ártemis de Éfeso: cópia romana em mármore da estátua de culto da Ártemis dos efésios, século II d.C., encontrada no Pritaneu de Éfeso; Museu de Éfeso, Selçuk
+asherah	public	primary	0	Estatueta judaica de pilar, cerâmica, século VIII a.C.; Museu Hecht, Haifa. Estatuetas desse tipo são com frequência, mas não por todos os estudiosos, tidas por representações de Aserá. A fotografia foi modificada: os seios estão desfocados
+ashtoreth	public	primary	0	Astarote entronizada entre esfinges aladas (querubins), de túnica longa e colar: figura fenícia de calcário, de Chipre, primeira metade do século VI a.C.; Kunsthistorisches Museum, Viena
+baal-god	public	primary	0	Baal com o raio: estela de calcário de Ugarit (Ras Shamra), séculos XV–XIII a.C.; Louvre, AO 15775
+bel	public	primary	0	Bel, isto é, Marduque, o deus da Babilônia, de pé sobre o seu dragão, o mušḫuššu: sua estátua gravada em um selo cilíndrico de lápis-lazúli do rei babilônico Marduque-zaquir-sumi I, século IX a.C.; desenho publicado por F. H. Weissbach em 1903
+chemosh	public	primary	0	Um deus guerreiro, possivelmente Camos, na estela de Shihan, basalto, Moabe, início do primeiro milênio a.C.; Louvre, AO 5055
+dagon	public	primary	0	Uma estela dedicada a Dagã, com inscrição em cuneiforme ugarítico, do templo de Dagã em Ugarit (Ras Shamra), século XIII a.C.; Louvre, AO 19931. Traz apenas a inscrição, sem figura do deus
+dionysus	public	primary	0	A cabeça de Dioniso, barbado e coroado de hera: tetradracma de prata de Naxos, na Sicília, por volta de 461–450 a.C.; American Numismatic Society, em empréstimo ao Metropolitan Museum of Art, Nova York
+dioscuri	public	primary	0	Os Dióscuros, Castor e Pólux, lado a lado com seus gorros (pilei), duas estrelas acima deles: didracma de prata dos brútios, sul da Itália, por volta de 216–203 a.C.; Münzkabinett, Berlim, 18204025
+gad-god	public	primary	0	O Gad (Fortuna) de Dura, entre o rei Seleuco I Nicator e o doador Hairan: relevo de culto palmireno do Templo dos Gadde em Dura-Europos, século II d.C.; Yale University Art Gallery
+heracles	public	primary	0	A cabeça do jovem Héracles com a pele de leão: tetradracma de prata de Alexandre, o Grande, 336–323 a.C.; Cleveland Museum of Art, 1916.981.a
+hermes-god	public	primary	0	Hermes com seu chapéu de viajante (pétaso) e sua capa (clâmide), segurando o bastão de arauto (cadúceu): ânfora ática de figuras vermelhas do Pintor de Sileu, por volta de 480 a.C., de Vulci; Martin von Wagner Museum, Würzburg, L 501
+merodach	public	primary	0	Marduque, o deus da Babilônia, de pé sobre o seu dragão, o mušḫuššu: sua estátua gravada em um selo cilíndrico de lápis-lazúli do rei babilônico Marduque-zaquir-sumi I, século IX a.C.; desenho publicado por F. H. Weissbach em 1903
+nanea	public	primary	0	O rei Melisipaque I apresenta sua filha à deusa Nanaia, sentada em seu trono: marco de fronteira (kudurru) do período cassita, 1186–1172 a.C.; Louvre, Sb 23
+nebo-god	public	primary	0	Estátua colossal do deus Nabu, século VIII a.C., de Ninrude; Museu do Iraque, Bagdá
+nergal	public	primary	0	Nergal, em um fragmento de impressão de selo de Larsa, segundo milênio a.C.; Bagdá
+noahs-ark	public	primary	0	A formação de Durupınar, perto de Doğubayazıt, na província de Ağrı (Turquia), a cerca de 30 km ao sul do monte Ararate, em 2009. Alguns tomam essa elevação em forma de barco pelos restos da arca de Noé; sua origem é disputada, e os geólogos a descreveram como uma formação natural. A Bíblia diz apenas que a arca repousou sobre os montes de Ararate (Gênesis 8:4).
+rimmon-god	public	primary	0	O deus da tempestade Adade (Hadade) brandindo raios, de pé sobre um touro: estela de Arslan Tash, século VIII a.C.; Louvre, AO 13092. Rimom é geralmente tido por Hadade, o deus da tempestade adorado em Damasco
+zeus	public	primary	0	O chamado Zeus de Otricoli: cópia romana em mármore segundo um original grego do século IV a.C.; Museus do Vaticano, Pio-Clementino

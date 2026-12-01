@@ -9,7 +9,7 @@ namespace Essenthos.Core.Endpoints;
 /// </summary>
 internal static class MeEndpoints
 {
-    private static readonly string[] Locales = ["en", "uk", "de", "es"];
+    private static readonly string[] Locales = ["en", "uk", "de", "es", "pt"];
 
     public static void MapMe(this IEndpointRouteBuilder routes)
     {

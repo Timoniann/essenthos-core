@@ -65,7 +65,7 @@ internal static class EntityNames
     /// The languages whose texts print a name the same way in every sentence, so that the spelling a
     /// text heads with is the name and not one case of it.
     /// </summary>
-    private static readonly HashSet<string> Undeclined = new(StringComparer.Ordinal) { "spa" };
+    private static readonly HashSet<string> Undeclined = new(StringComparer.Ordinal) { "spa", "por" };
 
     /// <summary>Whether a record with no form in this language is called by its text's printed spelling.</summary>
     public static bool NamesByThePrintedSpelling(string? language) => Local(language) is { } local && Undeclined.Contains(local);
@@ -80,6 +80,7 @@ internal static class EntityNames
         ["rus"] = "ru-x-icu",
         ["deu"] = "de-x-icu",
         ["spa"] = "es-x-icu",
+        ["por"] = "pt-x-icu",
     };
 
     /// <summary>The language as the query spelled it, or null where it asks for the headword's.</summary>

@@ -375,21 +375,25 @@ internal static class TextSummaries
         };
 
     /// <summary>The interface languages every summary is written in.</summary>
-    public static readonly IReadOnlyList<string> Languages = ["en", "uk", "de", "es"];
+    public static readonly IReadOnlyList<string> Languages = ["en", "uk", "de", "es", "pt"];
 
     /// <summary>
     /// The summary of the text with this identifier, looked up under the identifier and under every
     /// spelling it answers to. Null for a text nobody has described yet.
     /// </summary>
+    private static readonly Lazy<IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>> WithPortuguese =
+        new(() => PortugueseText.Merge(Written, "summaries"));
+
     public static IReadOnlyDictionary<string, string>? For(string slug)
     {
-        if (Written.TryGetValue(slug, out var summary))
+        var written = WithPortuguese.Value;
+        if (written.TryGetValue(slug, out var summary))
         {
             return summary;
         }
 
         return TextAliases.Of(slug)
-            .Select(alias => Written.GetValueOrDefault(alias))
+            .Select(alias => written.GetValueOrDefault(alias))
             .FirstOrDefault(found => found is not null);
     }
 

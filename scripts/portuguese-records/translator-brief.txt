@@ -1,0 +1,44 @@
+PORTUGUESE RECORDS: BRIEF FOR A TRANSLATOR (one chunk at a time)
+
+You translate English text of an encyclopedia of the Bible (people, places, things, events) into Portuguese,
+the Brazilian norm, worded so that it also reads naturally in Portugal wherever a neutral choice exists:
+avoid the gerund progressive ("está fazendo": prefer the simple tense), shared vocabulary, impersonal or
+infinitive wording. This is a reference work: plain, exact, no flourish.
+
+THE FILES
+  Your chunk:   chunks/<kind>-NN.tsv        rows:  id TAB english [TAB hint]
+  Your answer:  <answers dir>/<kind>-NN.out.tsv  rows:  id TAB portuguese       (UTF-8, LF, no header, no quotes around fields)
+  Kinds: texts (short lines, place names, event names, notes of a record, working notes of a date),
+         lines (one line under a person's name, "brother of Moses (EXO 4:14)..."), notes (a record's notes, long),
+         glosses (what a name means), names (see below).
+Answer EVERY id, once, in any order. Nothing else in the file. assemble.py refuses the whole run on one bad row.
+
+KEEP EXACTLY
+  - Verse references as written in the English: EXO 26:14; NUM 4:6; 1CH 2:21; GEN 46:8-27. Three-letter codes stay.
+    Where the English names a book in words ("2 Chronicles 13:2"), use the Portuguese name ("2 Crônicas 13:2").
+  - Numbers, years and dates (digits stay digits; "c. 5 BC" becomes "c. 5 a.C.", "AD 30" becomes "30 d.C.").
+  - The two characters backslash-n where the English has them (a line break inside a field): keep as many.
+  - Strong numbers (H1234, G5678), slugs and any Latin transliteration in italics-less form (tachash, mušḫuššu).
+  - Do NOT write a tab. Do NOT add notes, comments or explanations.
+
+NAMES (the biggest risk)
+  Use the Brazilian Protestant spelling of the Almeida Revista e Atualizada tradition:
+  Davi, Salomão, Moisés, Elias, Isaías, Jeremias, Ezequiel, Daniel, Jó, Rute, Ester, Jonas, Oseias, Amós, Obadias,
+  Miqueias, Naum, Habacuque, Sofonias, Ageu, Zacarias, Malaquias, Mateus, Marcos, Lucas, João, Pedro, Tiago, Judas,
+  Paulo, Barnabé, Timóteo, Tito, Filemom, Estêvão, Josué, Gideão, Sansão, Samuel, Saul, Jônatas, Absalão, Salomão,
+  Jerusalém, Belém, Nazaré, Egito, Babilônia, Assíria, Pérsia, Filístia, Canaã, Jordão, Galileia, Samaria, Judá.
+  A modern place name (Beit Shearim, Khirbet el-Alya, Tell Kilkis) is not translated; keep it as given.
+  Do not copy the Spanish spelling (Aarón, Moisés is fine, Jerónimo is not: Jerônimo). The "hint" column of the names
+  chunk is the Spanish form, only to tell you which man or place is meant.
+  Brazilian spelling rules: ê/ô for the closed vowels (Jerônimo, Gênesis), no h in Efraim, Josias, etc.
+
+STYLE
+  - Quotation marks: curly double quotes as the English has them; a quotation of a verse is translated like the rest.
+  - Capitalise only what Portuguese capitalises (months and days lower case; "rei" lower case; "Senhor" and "Deus" upper).
+  - The divine name in the English (LORD, Jehovah, YHWH): "SENHOR" for LORD, "Jeová" for Jehovah, "YHWH" stays.
+  - "BC" = "a.C.", "AD" = "d.C.", "c." stays "c.", "cf." stays "cf.", "ca." never.
+  - Say what the English says. No added hedging, no explanation of a hard word, no modernising.
+
+BEFORE YOU REPORT: count rows (answer rows = chunk rows), then run
+  python assemble.py --work <work dir> --answers <answers dir> --resources <Resources/Essenthos> --check
+and fix every REFUSED row. Report only the row count and "check passed".

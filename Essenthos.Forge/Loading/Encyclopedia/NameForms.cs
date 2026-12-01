@@ -45,6 +45,8 @@ internal static class NameForms
             },
             ["spa"] = new(StringComparer.OrdinalIgnoreCase)
                 { "en", "a", "de", "del", "al", "el", "la", "los", "las" },
+            ["por"] = new(StringComparer.OrdinalIgnoreCase)
+                { "em", "no", "na", "nos", "nas", "a", "ao", "à", "aos", "às", "de", "do", "da", "dos", "das", "o", "os", "as", "por", "pelo", "pela" },
         };
 
     /// <summary>

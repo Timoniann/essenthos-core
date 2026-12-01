@@ -920,7 +920,7 @@ internal sealed class CorpusCheck(AppDbContext db, ILogger<CorpusCheck> logger, 
                             WHERE t.language = language.code
                               AND t.english_sha256 = encode(sha256(convert_to(e.modern_equivalent, 'UTF8')), 'hex'))) AS line
                 FROM entity e
-                CROSS JOIN (VALUES ('eng'), ('ukr'), ('deu'), ('spa')) AS language (code)
+                CROSS JOIN (VALUES ('eng'), ('ukr'), ('deu'), ('spa'), ('por')) AS language (code)
                 WHERE e.kind = 'place')
             SELECT count(*) FROM said a
             JOIN said b ON a.name = b.name AND a.code = b.code AND a.id < b.id

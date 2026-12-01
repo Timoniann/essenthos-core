@@ -22,6 +22,7 @@ internal static partial class PeriodNames
         ["rus"] = new() { ["reign"] = "Царствование {0}", ["prophet"] = "Пророческое служение {0}", ["judge"] = "Судейство {0}" },
         ["deu"] = new() { ["reign"] = "Herrschaft von {0}", ["prophet"] = "Prophetisches Wirken von {0}", ["judge"] = "Richteramt von {0}" },
         ["spa"] = new() { ["reign"] = "Reinado de {0}", ["prophet"] = "Ministerio profético de {0}", ["judge"] = "Judicatura de {0}" },
+        ["por"] = new() { ["reign"] = "Reinado de {0}", ["prophet"] = "Ministério profético de {0}", ["judge"] = "Judicatura de {0}" },
     };
 
     /// <summary>The lands a reign is over, in each language.</summary>
@@ -31,6 +32,7 @@ internal static partial class PeriodNames
         ["rus"] = new() { ["Judah"] = "над Иудой", ["Israel"] = "над Израилем", ["Persia"] = "над Персией", ["Babylon"] = "над Вавилоном" },
         ["deu"] = new() { ["Judah"] = "über Juda", ["Israel"] = "über Israel", ["Persia"] = "über Persien", ["Babylon"] = "über Babylon" },
         ["spa"] = new() { ["Judah"] = "sobre Judá", ["Israel"] = "sobre Israel", ["Persia"] = "sobre Persia", ["Babylon"] = "sobre Babilonia" },
+        ["por"] = new() { ["Judah"] = "sobre Judá", ["Israel"] = "sobre Israel", ["Persia"] = "sobre a Pérsia", ["Babylon"] = "sobre a Babilônia" },
     };
 
     /// <summary>The languages that put the person in the genitive; the others name him as he is named.</summary>

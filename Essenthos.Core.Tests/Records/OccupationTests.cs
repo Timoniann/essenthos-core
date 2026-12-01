@@ -206,6 +206,7 @@ public sealed class OccupationTests : IDisposable
         ["ukr"] = new("Лікар", "Лікар", "Лікарка"),
         ["deu"] = new("Arzt", "Arzt", "Ärztin"),
         ["spa"] = new("Médico", "Médico", "Médica"),
+        ["por"] = new("Médico", "Médico", "Médica"),
     });
 
     private static OccupationFile File(params OccupationClaim[] claims) => new(1, "a test reading", [Physician()],
@@ -419,6 +420,7 @@ public sealed class OccupationTests : IDisposable
     [InlineData("ukr", "Лікарка")]
     [InlineData("deu", "Ärztin")]
     [InlineData("spa", "Médica")]
+    [InlineData("por", "Médica")]
     [InlineData("eng", "Physician")]
     public async Task RoleWordsFollowTheInterfaceAndTheGenderWhileNamesFollowTheText(string prose, string role)
     {

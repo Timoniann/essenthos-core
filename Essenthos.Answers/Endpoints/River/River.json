@@ -7,26 +7,30 @@
    "eng": "Eusebius",
    "ukr": "Євсевій",
    "deu": "Eusebius",
-   "spa": "Eusebio"
+   "spa": "Eusebio",
+   "por": "Eusébio"
   },
   "note": {
    "eng": "Eusebius of Caesarea, Chronicle (c. 325), in Jerome's Latin. Septuagint numbers. Creation 5199 years before Christ, the Exodus 1512 BC. It dates the era boundaries and the landmarks; the site's other events are not yet read from the Chronicle.",
    "ukr": "Євсевій Кесарійський, «Хроніка» (бл. 325) у латинському перекладі Ієроніма. Числа Септуагінти. Створення 5199 р. до Р. Х., Вихід 1512 р. до н. е. Датує межі епох і віхи; решту подій сайту ще не прочитано з «Хроніки».",
    "deu": "Eusebius von Caesarea, Chronik (um 325), in der lateinischen Fassung des Hieronymus. Zahlen der Septuaginta. Schöpfung 5199 Jahre vor Christus, Auszug 1512 v. Chr. Sie datiert die Epochengrenzen und die Wegmarken; die übrigen Ereignisse der Seite sind noch nicht aus der Chronik gelesen.",
-   "spa": "Eusebio de Cesarea, Crónica (c. 325), en el latín de Jerónimo. Números de la Septuaginta. Creación 5199 años antes de Cristo, el Éxodo 1512 a. C. Fecha los límites de las épocas y los hitos; los demás acontecimientos del sitio aún no se han leído de la Crónica."
+   "spa": "Eusebio de Cesarea, Crónica (c. 325), en el latín de Jerónimo. Números de la Septuaginta. Creación 5199 años antes de Cristo, el Éxodo 1512 a. C. Fecha los límites de las épocas y los hitos; los demás acontecimientos del sitio aún no se han leído de la Crónica.",
+   "por": "Eusébio de Cesareia, Crônica (c. 325), no latim de Jerônimo. Números da Septuaginta. Criação 5199 anos antes de Cristo, Êxodo em 1512 a.C. Ela data os limites das eras e os marcos; os demais acontecimentos do site ainda não são lidos a partir da Crônica."
   },
   "basis": {
    "eng": "Eusebius–Jerome, Chronicle; years of Abraham converted by R. Pearse's labels (year of Abraham 1 = 2016 BC), ±1.",
    "ukr": "Євсевій–Ієронім, «Хроніка»; роки Авраама переведено за позначками Р. Пірса (1-й рік Авраама = 2016 р. до н. е.), ±1.",
    "deu": "Eusebius–Hieronymus, Chronik; Jahre Abrahams nach den Angaben von R. Pearse umgerechnet (Jahr Abrahams 1 = 2016 v. Chr.), ±1.",
-   "spa": "Eusebio–Jerónimo, Crónica; años de Abraham convertidos según las indicaciones de R. Pearse (año de Abraham 1 = 2016 a. C.), ±1."
+   "spa": "Eusebio–Jerónimo, Crónica; años de Abraham convertidos según las indicaciones de R. Pearse (año de Abraham 1 = 2016 a. C.), ±1.",
+   "por": "Eusébio–Jerônimo, Crônica; anos de Abraão convertidos segundo as indicações de R. Pearse (ano de Abraão 1 = 2016 a.C.), ±1."
   }
  },
  "scholars": {
   "eng": "modern scholarship",
   "ukr": "сучасні дослідники",
   "deu": "moderne Forschung",
-  "spa": "la investigación moderna"
+  "spa": "la investigación moderna",
+  "por": "a erudição moderna"
  },
  "works": [
   {
@@ -35,7 +39,8 @@
     "eng": "Ussher, Annals",
     "ukr": "Ашшер, «Аннали»",
     "deu": "Ussher, Annalen",
-    "spa": "Ussher, Anales"
+    "spa": "Ussher, Anales",
+    "por": "Ussher, Anais"
    }
   },
   {
@@ -44,7 +49,8 @@
     "eng": "Eusebius–Jerome, Chronicle, year of Abraham",
     "ukr": "Євсевій, «Хроніка», рік Авраама",
     "deu": "Eusebius–Hieronymus, Chronik, Jahr Abrahams",
-    "spa": "Eusebio–Jerónimo, Crónica, año de Abraham"
+    "spa": "Eusebio–Jerónimo, Crónica, año de Abraham",
+    "por": "Eusébio–Jerônimo, Crônica, ano de Abraão"
    }
   },
   {
@@ -53,7 +59,8 @@
     "eng": "Eusebius–Jerome, Chronicle",
     "ukr": "Євсевій, «Хроніка»",
     "deu": "Eusebius–Hieronymus, Chronik",
-    "spa": "Eusebio–Jerónimo, Crónica"
+    "spa": "Eusebio–Jerónimo, Crónica",
+    "por": "Eusébio–Jerônimo, Crônica"
    }
   },
   {
@@ -62,7 +69,8 @@
     "eng": "Eusebius–Jerome",
     "ukr": "Євсевій",
     "deu": "Eusebius–Hieronymus",
-    "spa": "Eusebio–Jerónimo"
+    "spa": "Eusebio–Jerónimo",
+    "por": "Eusébio–Jerônimo"
    }
   },
   {
@@ -71,7 +79,8 @@
     "eng": "Seder Olam (Shulman)",
     "ukr": "Седер Олам (Шульман)",
     "deu": "Seder Olam (Shulman)",
-    "spa": "Seder Olam (Shulman)"
+    "spa": "Seder Olam (Shulman)",
+    "por": "Seder Olam (Shulman)"
    }
   },
   {
@@ -80,7 +89,8 @@
     "eng": "Seder Olam Rabbah",
     "ukr": "Седер Олам Рабба",
     "deu": "Seder Olam Rabba",
-    "spa": "Seder Olam Rabá"
+    "spa": "Seder Olam Rabá",
+    "por": "Seder Olam Rabá"
    }
   },
   {
@@ -89,7 +99,8 @@
     "eng": "BibleData (Stephenson)",
     "ukr": "BibleData (Стівенсон)",
     "deu": "BibleData (Stephenson)",
-    "spa": "BibleData (Stephenson)"
+    "spa": "BibleData (Stephenson)",
+    "por": "BibleData (Stephenson)"
    }
   },
   {
@@ -98,7 +109,8 @@
     "eng": "the Septuagint (Brenton) reckoning",
     "ukr": "літочислення Септуагінти (Брентон)",
     "deu": "die Zählung der Septuaginta (Brenton)",
-    "spa": "el cómputo de la Septuaginta (Brenton)"
+    "spa": "el cómputo de la Septuaginta (Brenton)",
+    "por": "a cronologia da Septuaginta (Brenton)"
    }
   },
   {
@@ -107,7 +119,8 @@
     "eng": "the Septuagint (Alexandrinus) reckoning",
     "ukr": "літочислення Септуагінти (Олександрійський)",
     "deu": "die Zählung der Septuaginta (Alexandrinus)",
-    "spa": "el cómputo de la Septuaginta (Alejandrino)"
+    "spa": "el cómputo de la Septuaginta (Alejandrino)",
+    "por": "a cronologia da Septuaginta (Alexandrino)"
    }
   },
   {
@@ -116,7 +129,8 @@
     "eng": "Josephus, Jewish War",
     "ukr": "Йосип Флавій, «Юдейська війна»",
     "deu": "Josephus, Jüdischer Krieg",
-    "spa": "Josefo, Guerra de los judíos"
+    "spa": "Josefo, Guerra de los judíos",
+    "por": "Josefo, Guerra dos Judeus"
    }
   },
   {
@@ -125,7 +139,8 @@
     "eng": "Josephus, Antiquities",
     "ukr": "Йосип Флавій, «Юдейські старожитності»",
     "deu": "Josephus, Jüdische Altertümer",
-    "spa": "Josefo, Antigüedades"
+    "spa": "Josefo, Antigüedades",
+    "por": "Josefo, Antiguidades"
    }
   },
   {
@@ -134,7 +149,8 @@
     "eng": "Josephus, Antiquities",
     "ukr": "Йосип Флавій, «Юдейські старожитності»",
     "deu": "Josephus, Jüdische Altertümer",
-    "spa": "Josefo, Antigüedades"
+    "spa": "Josefo, Antigüedades",
+    "por": "Josefo, Antiguidades"
    }
   },
   {
@@ -143,7 +159,8 @@
     "eng": "Babylonian Chronicle",
     "ukr": "Вавилонська хроніка",
     "deu": "Babylonische Chronik",
-    "spa": "Crónica babilónica"
+    "spa": "Crónica babilónica",
+    "por": "Crônica Babilônica"
    }
   },
   {
@@ -152,7 +169,8 @@
     "eng": "Nabonidus Chronicle",
     "ukr": "Хроніка Набоніда",
     "deu": "Nabonid-Chronik",
-    "spa": "Crónica de Nabonido"
+    "spa": "Crónica de Nabonido",
+    "por": "Crônica de Nabonido"
    }
   },
   {
@@ -161,7 +179,8 @@
     "eng": "Rabbinic tradition",
     "ukr": "рабинська традиція",
     "deu": "rabbinische Überlieferung",
-    "spa": "tradición rabínica"
+    "spa": "tradición rabínica",
+    "por": "tradição rabínica"
    }
   },
   {
@@ -170,7 +189,8 @@
     "eng": "Arrian, Anabasis",
     "ukr": "Арріан, «Анабасис»",
     "deu": "Arrian, Anabasis",
-    "spa": "Arriano, Anábasis"
+    "spa": "Arriano, Anábasis",
+    "por": "Arriano, Anábase"
    }
   },
   {
@@ -179,7 +199,8 @@
     "eng": "annals of Tiglath-pileser III",
     "ukr": "аннали Тиглат-Палассара III",
     "deu": "Annalen Tiglat-Pilesers III.",
-    "spa": "anales de Tiglat-Piléser III"
+    "spa": "anales de Tiglat-Piléser III",
+    "por": "anais de Tiglate-Pileser III"
    }
   },
   {
@@ -188,7 +209,8 @@
     "eng": "Sennacherib's annals (Taylor Prism)",
     "ukr": "аннали Санхеріва (призма Тейлора)",
     "deu": "Sanheribs Annalen (Taylor-Prisma)",
-    "spa": "anales de Senaquerib (prisma de Taylor)"
+    "spa": "anales de Senaquerib (prisma de Taylor)",
+    "por": "anais de Senaqueribe (Prisma de Taylor)"
    }
   },
   {
@@ -197,7 +219,8 @@
     "eng": "the same",
     "ukr": "те саме",
     "deu": "ebenso",
-    "spa": "lo mismo"
+    "spa": "lo mismo",
+    "por": "o mesmo"
    }
   }
  ],
@@ -208,7 +231,8 @@
     "eng": "death of Alexander, June 323 BC",
     "ukr": "смерть Александра, червень 323 р. до н. е.",
     "deu": "Tod Alexanders, Juni 323 v. Chr.",
-    "spa": "muerte de Alejandro, junio de 323 a. C."
+    "spa": "muerte de Alejandro, junio de 323 a. C.",
+    "por": "morte de Alexandre, junho de 323 a.C."
    }
   },
   {
@@ -217,7 +241,8 @@
     "eng": "battle of Ipsus, 301 BC",
     "ukr": "битва при Іпсі, 301 р. до н. е.",
     "deu": "Schlacht bei Ipsos, 301 v. Chr.",
-    "spa": "batalla de Ipso, 301 a. C."
+    "spa": "batalla de Ipso, 301 a. C.",
+    "por": "batalha de Ipso, 301 a.C."
    }
   },
   {
@@ -226,7 +251,8 @@
     "eng": "battle of Panium (Polybius, Josephus)",
     "ukr": "битва при Панії (Полібій, Йосип Флавій)",
     "deu": "Schlacht bei Panion (Polybios, Josephus)",
-    "spa": "batalla de Panio (Polibio, Josefo)"
+    "spa": "batalla de Panio (Polibio, Josefo)",
+    "por": "batalha de Paneas (Políbio, Josefo)"
    }
   },
   {
@@ -235,7 +261,8 @@
     "eng": "Pompey takes Jerusalem, 63 BC (Josephus)",
     "ukr": "Помпей бере Єрусалим, 63 р. до н. е. (Йосип Флавій)",
     "deu": "Pompeius nimmt Jerusalem ein, 63 v. Chr. (Josephus)",
-    "spa": "Pompeyo toma Jerusalén, 63 a. C. (Josefo)"
+    "spa": "Pompeyo toma Jerusalén, 63 a. C. (Josefo)",
+    "por": "Pompeu toma Jerusalém, 63 a.C. (Josefo)"
    }
   },
   {
@@ -244,7 +271,8 @@
     "eng": "Seleucid year 170 = 142 BC (1 Maccabees 13:41)",
     "ukr": "170 рік Селевкідів = 142 р. до н. е. (1 Макавеїв 13:41)",
     "deu": "Seleukidenjahr 170 = 142 v. Chr. (1. Makkabäer 13,41)",
-    "spa": "año seléucida 170 = 142 a. C. (1 Macabeos 13:41)"
+    "spa": "año seléucida 170 = 142 a. C. (1 Macabeos 13:41)",
+    "por": "ano selêucida 170 = 142 a.C. (1 Macabeus 13:41)"
    }
   },
   {
@@ -253,7 +281,8 @@
     "eng": "Cyrus' first year over Babylon, 538 BC",
     "ukr": "перший рік Кіра над Вавилоном, 538 р. до н. е.",
     "deu": "das erste Jahr des Kyrus über Babylon, 538 v. Chr.",
-    "spa": "el primer año de Ciro sobre Babilonia, 538 a. C."
+    "spa": "el primer año de Ciro sobre Babilonia, 538 a. C.",
+    "por": "primeiro ano de Ciro sobre a Babilônia, 538 a.C."
    }
   },
   {
@@ -262,7 +291,8 @@
     "eng": "3 Adar of Darius I's 6th year = 12 March 515 BC",
     "ukr": "3 адара 6-го року Дарія I = 12 березня 515 р. до н. е.",
     "deu": "3. Adar im 6. Jahr Darius' I. = 12. März 515 v. Chr.",
-    "spa": "3 de adar del año 6 de Darío I = 12 de marzo de 515 a. C."
+    "spa": "3 de adar del año 6 de Darío I = 12 de marzo de 515 a. C.",
+    "por": "3 de adar do sexto ano de Dario I = 12 de março de 515 a.C."
    }
   },
   {
@@ -271,7 +301,8 @@
     "eng": "Artaxerxes I's 20th year, 445 BC",
     "ukr": "20-й рік Артаксеркса I, 445 р. до н. е.",
     "deu": "das 20. Jahr Artaxerxes' I., 445 v. Chr.",
-    "spa": "el año 20 de Artajerjes I, 445 a. C."
+    "spa": "el año 20 de Artajerjes I, 445 a. C.",
+    "por": "vigésimo ano de Artaxerxes I, 445 a.C."
    }
   },
   {
@@ -280,7 +311,8 @@
     "eng": "15 Kislev, Seleucid year 145 = December 167 BC",
     "ukr": "15 кіслева 145 року Селевкідів = грудень 167 р. до н. е.",
     "deu": "15. Kislew, Seleukidenjahr 145 = Dezember 167 v. Chr.",
-    "spa": "15 de kislev del año seléucida 145 = diciembre de 167 a. C."
+    "spa": "15 de kislev del año seléucida 145 = diciembre de 167 a. C.",
+    "por": "15 de quisleu do ano selêucida 145 = dezembro de 167 a.C."
    }
   },
   {
@@ -289,7 +321,8 @@
     "eng": "25 Kislev, Seleucid year 148 = December 164 BC",
     "ukr": "25 кіслева 148 року Селевкідів = грудень 164 р. до н. е.",
     "deu": "25. Kislew, Seleukidenjahr 148 = Dezember 164 v. Chr.",
-    "spa": "25 de kislev del año seléucida 148 = diciembre de 164 a. C."
+    "spa": "25 de kislev del año seléucida 148 = diciembre de 164 a. C.",
+    "por": "25 de quisleu do ano selêucida 148 = dezembro de 164 a.C."
    }
   },
   {
@@ -298,7 +331,8 @@
     "eng": "Nebuchadnezzar's 19th year (2 Kings 25:8)",
     "ukr": "19-й рік Навуходоносора (2 Царів 25:8)",
     "deu": "das 19. Jahr Nebukadnezars (2. Könige 25,8)",
-    "spa": "el año 19 de Nabucodonosor (2 Reyes 25:8)"
+    "spa": "el año 19 de Nabucodonosor (2 Reyes 25:8)",
+    "por": "décimo nono ano de Nabucodonosor (2 Reis 25:8)"
    }
   },
   {
@@ -307,7 +341,8 @@
     "eng": "birth (c. 7–4 BC) + 12 (Luke 2:42)",
     "ukr": "народження (бл. 7–4 р. до н. е.) + 12 (Лука 2:42)",
     "deu": "Geburt (um 7–4 v. Chr.) + 12 (Lukas 2,42)",
-    "spa": "nacimiento (c. 7–4 a. C.) + 12 (Lucas 2:42)"
+    "spa": "nacimiento (c. 7–4 a. C.) + 12 (Lucas 2:42)",
+    "por": "nascimento (c. 7–4 a.C.) + 12 (Lucas 2:42)"
    }
   },
   {
@@ -316,7 +351,8 @@
     "eng": "the 15th year of Tiberius from Augustus' death (Luke 3:1); Meier 1991",
     "ukr": "15-й рік Тиберія від смерті Августа (Лука 3:1); Meier 1991",
     "deu": "das 15. Jahr des Tiberius ab dem Tod des Augustus (Lukas 3,1); Meier 1991",
-    "spa": "el año 15 de Tiberio desde la muerte de Augusto (Lucas 3:1); Meier 1991"
+    "spa": "el año 15 de Tiberio desde la muerte de Augusto (Lucas 3:1); Meier 1991",
+    "por": "o décimo quinto ano de Tibério a partir da morte de Augusto (Lucas 3:1); Meier 1991"
    }
   },
   {
@@ -325,7 +361,8 @@
     "eng": "the year of the crucifixion (AD 30)",
     "ukr": "рік Розп'яття (30 р. н. е.)",
     "deu": "das Jahr der Kreuzigung (30 n. Chr.)",
-    "spa": "el año de la crucifixión (30 d. C.)"
+    "spa": "el año de la crucifixión (30 d. C.)",
+    "por": "o ano da crucificação (30 d.C.)"
    }
   },
   {
@@ -334,7 +371,8 @@
     "eng": "the year of the crucifixion (AD 33)",
     "ukr": "рік Розп'яття (33 р. н. е.)",
     "deu": "das Jahr der Kreuzigung (33 n. Chr.)",
-    "spa": "el año de la crucifixión (33 d. C.)"
+    "spa": "el año de la crucifixión (33 d. C.)",
+    "por": "o ano da crucificação (33 d.C.)"
    }
   },
   {
@@ -343,7 +381,8 @@
     "eng": "between the crucifixion and Paul's conversion; no anchor of its own",
     "ukr": "між Розп'яттям і наверненням Павла; власної опори немає",
     "deu": "zwischen Kreuzigung und Bekehrung des Paulus; ohne eigenen Anhaltspunkt",
-    "spa": "entre la crucifixión y la conversión de Pablo; sin ancla propia"
+    "spa": "entre la crucifixión y la conversión de Pablo; sin ancla propia",
+    "por": "entre a crucificação e a conversão de Paulo; sem âncora própria"
    }
   },
   {
@@ -352,7 +391,8 @@
     "eng": "conversion + 3 (Galatians 1:18; inclusive counting allows 2)",
     "ukr": "навернення + 3 (Галатів 1:18; при включному ліку 2)",
     "deu": "Bekehrung + 3 (Galater 1,18; inklusiv gezählt 2)",
-    "spa": "conversión + 3 (Gálatas 1:18; contando inclusive, 2)"
+    "spa": "conversión + 3 (Gálatas 1:18; contando inclusive, 2)",
+    "por": "conversão + 3 (Gálatas 1:18; a contagem inclusiva admite 2)"
    }
   }
  ],
@@ -363,7 +403,8 @@
     "eng": "Arrian, Anabasis 2.25-27; Ussher, Annals 1815",
     "ukr": "Арріан, «Анабасис» 2.25-27; Ашшер, «Аннали» 1815",
     "deu": "Arrian, Anabasis 2.25-27; Ussher, Annalen 1815",
-    "spa": "Arriano, Anábasis 2.25-27; Ussher, Anales 1815"
+    "spa": "Arriano, Anábasis 2.25-27; Ussher, Anales 1815",
+    "por": "Arriano, Anábase 2.25-27; Ussher, Anais 1815"
    }
   },
   {
@@ -372,7 +413,8 @@
     "eng": "Josephus, Jewish War 7.252-406; Ussher, Annals 6992 (AD 72)",
     "ukr": "Йосип Флавій, «Юдейська війна» 7.252-406; Ашшер, «Аннали» 6992 (72 р. н. е.)",
     "deu": "Josephus, Jüdischer Krieg 7.252-406; Ussher, Annalen 6992 (72 n. Chr.)",
-    "spa": "Josefo, Guerra de los judíos 7.252-406; Ussher, Anales 6992 (72 d. C.)"
+    "spa": "Josefo, Guerra de los judíos 7.252-406; Ussher, Anales 6992 (72 d. C.)",
+    "por": "Josefo, Guerra dos Judeus 7.252-406; Ussher, Anais 6992 (72 d.C.)"
    }
   },
   {
@@ -381,7 +423,8 @@
     "eng": "E. Schürer, History of the Jewish People (rev. Vermes and Millar, 1973) I, 326–328",
     "ukr": "E. Schürer, History of the Jewish People (ред. Vermes і Millar, 1973) I, 326–328",
     "deu": "E. Schürer, History of the Jewish People (bearb. von Vermes und Millar, 1973) I, 326–328",
-    "spa": "E. Schürer, History of the Jewish People (rev. por Vermes y Millar, 1973) I, 326–328"
+    "spa": "E. Schürer, History of the Jewish People (rev. por Vermes y Millar, 1973) I, 326–328",
+    "por": "E. Schürer, History of the Jewish People (rev. Vermes e Millar, 1973) I, 326–328"
    }
   },
   {
@@ -390,7 +433,8 @@
     "eng": "H. W. Hoehner, Chronological Aspects of the Life of Christ (1977)",
     "ukr": "H. W. Hoehner, Chronological Aspects of the Life of Christ (1977)",
     "deu": "H. W. Hoehner, Chronological Aspects of the Life of Christ (1977)",
-    "spa": "H. W. Hoehner, Chronological Aspects of the Life of Christ (1977)"
+    "spa": "H. W. Hoehner, Chronological Aspects of the Life of Christ (1977)",
+    "por": "H. W. Hoehner, Chronological Aspects of the Life of Christ (1977)"
    }
   },
   {
@@ -399,7 +443,8 @@
     "eng": "J. P. Meier, A Marginal Jew I (1991)",
     "ukr": "J. P. Meier, A Marginal Jew I (1991)",
     "deu": "J. P. Meier, A Marginal Jew I (1991)",
-    "spa": "J. P. Meier, A Marginal Jew I (1991)"
+    "spa": "J. P. Meier, A Marginal Jew I (1991)",
+    "por": "J. P. Meier, A Marginal Jew I (1991)"
    }
   },
   {
@@ -408,7 +453,8 @@
     "eng": "Hoehner 1977",
     "ukr": "Hoehner 1977",
     "deu": "Hoehner 1977",
-    "spa": "Hoehner 1977"
+    "spa": "Hoehner 1977",
+    "por": "Hoehner 1977"
    }
   },
   {
@@ -417,7 +463,8 @@
     "eng": "Meier 1991",
     "ukr": "Meier 1991",
     "deu": "Meier 1991",
-    "spa": "Meier 1991"
+    "spa": "Meier 1991",
+    "por": "Meier 1991"
    }
   },
   {
@@ -426,7 +473,8 @@
     "eng": "Riesner 1998",
     "ukr": "Riesner 1998",
     "deu": "Riesner 1998",
-    "spa": "Riesner 1998"
+    "spa": "Riesner 1998",
+    "por": "Riesner 1998"
    }
   },
   {
@@ -435,7 +483,8 @@
     "eng": "Riesner 1998; Hemer 1989",
     "ukr": "Riesner 1998; Hemer 1989",
     "deu": "Riesner 1998; Hemer 1989",
-    "spa": "Riesner 1998; Hemer 1989"
+    "spa": "Riesner 1998; Hemer 1989",
+    "por": "Riesner 1998; Hemer 1989"
    }
   },
   {
@@ -444,7 +493,8 @@
     "eng": "Riesner 1998; Hemer, The Book of Acts in the Setting of Hellenistic History (1989)",
     "ukr": "Riesner 1998; Hemer, The Book of Acts in the Setting of Hellenistic History (1989)",
     "deu": "Riesner 1998; Hemer, The Book of Acts in the Setting of Hellenistic History (1989)",
-    "spa": "Riesner 1998; Hemer, The Book of Acts in the Setting of Hellenistic History (1989)"
+    "spa": "Riesner 1998; Hemer, The Book of Acts in the Setting of Hellenistic History (1989)",
+    "por": "Riesner 1998; Hemer, The Book of Acts in the Setting of Hellenistic History (1989)"
    }
   },
   {
@@ -453,7 +503,8 @@
     "eng": "Meier 1991 and R. Riesner, Paul's Early Period (1998)",
     "ukr": "Meier 1991 і R. Riesner, Paul's Early Period (1998)",
     "deu": "Meier 1991 und R. Riesner, Paul's Early Period (1998)",
-    "spa": "Meier 1991 y R. Riesner, Paul's Early Period (1998)"
+    "spa": "Meier 1991 y R. Riesner, Paul's Early Period (1998)",
+    "por": "Meier 1991 e R. Riesner, Paul's Early Period (1998)"
    }
   },
   {
@@ -462,7 +513,8 @@
     "eng": "Hoehner 1977; Humphreys and Waddington 1983",
     "ukr": "Hoehner 1977; Humphreys і Waddington 1983",
     "deu": "Hoehner 1977; Humphreys und Waddington 1983",
-    "spa": "Hoehner 1977; Humphreys y Waddington 1983"
+    "spa": "Hoehner 1977; Humphreys y Waddington 1983",
+    "por": "Hoehner 1977; Humphreys e Waddington 1983"
    }
   },
   {
@@ -471,7 +523,8 @@
     "eng": "Josephus, Antiquities 19.343-352; all chronologies agree",
     "ukr": "Йосип Флавій, «Юдейські старожитності» 19.343-352; усі хронології згодні",
     "deu": "Josephus, Jüdische Altertümer 19.343-352; alle Chronologien stimmen überein",
-    "spa": "Josefo, Antigüedades 19.343-352; todas las cronologías coinciden"
+    "spa": "Josefo, Antigüedades 19.343-352; todas las cronologías coinciden",
+    "por": "Josefo, Antiguidades 19.343-352; todas as cronologias concordam"
    }
   },
   {
@@ -480,7 +533,8 @@
     "eng": "Josephus, Antiquities 20.101; Riesner 1998",
     "ukr": "Йосип Флавій, «Юдейські старожитності» 20.101; Riesner 1998",
     "deu": "Josephus, Jüdische Altertümer 20.101; Riesner 1998",
-    "spa": "Josefo, Antigüedades 20.101; Riesner 1998"
+    "spa": "Josefo, Antigüedades 20.101; Riesner 1998",
+    "por": "Josefo, Antiguidades 20.101; Riesner 1998"
    }
   },
   {
@@ -489,7 +543,8 @@
     "eng": "most handbooks AD 48/49 (Riesner 1998: 48); Jewett 1979: AD 51",
     "ukr": "більшість довідників: 48/49 р. н. е. (Riesner 1998: 48); Jewett 1979: 51 р. н. е.",
     "deu": "die meisten Handbücher 48/49 n. Chr. (Riesner 1998: 48); Jewett 1979: 51 n. Chr.",
-    "spa": "la mayoría de los manuales, 48/49 d. C. (Riesner 1998: 48); Jewett 1979: 51 d. C."
+    "spa": "la mayoría de los manuales, 48/49 d. C. (Riesner 1998: 48); Jewett 1979: 51 d. C.",
+    "por": "a maioria dos manuais 48/49 d.C. (Riesner 1998: 48); Jewett 1979: 51 d.C."
    }
   },
   {
@@ -498,7 +553,8 @@
     "eng": "Orosius 7.6.15",
     "ukr": "Орозій 7.6.15",
     "deu": "Orosius 7.6.15",
-    "spa": "Orosio 7.6.15"
+    "spa": "Orosio 7.6.15",
+    "por": "Orósio 7.6.15"
    }
   },
   {
@@ -507,7 +563,8 @@
     "eng": "the Gallio inscription; the fixed point of Pauline chronology",
     "ukr": "напис Галліона; опорна точка хронології Павла",
     "deu": "die Gallio-Inschrift; der Fixpunkt der paulinischen Chronologie",
-    "spa": "la inscripción de Galión; el punto fijo de la cronología paulina"
+    "spa": "la inscripción de Galión; el punto fijo de la cronología paulina",
+    "por": "a inscrição de Gálio; o ponto fixo da cronologia paulina"
    }
   },
   {
@@ -516,7 +573,8 @@
     "eng": "Pentecost AD 57 (Riesner 1998; Hemer 1989)",
     "ukr": "П'ятидесятниця 57 р. н. е. (Riesner 1998; Hemer 1989)",
     "deu": "Pfingsten 57 n. Chr. (Riesner 1998; Hemer 1989)",
-    "spa": "Pentecostés del 57 d. C. (Riesner 1998; Hemer 1989)"
+    "spa": "Pentecostés del 57 d. C. (Riesner 1998; Hemer 1989)",
+    "por": "Pentecostes de 57 d.C. (Riesner 1998; Hemer 1989)"
    }
   },
   {
@@ -525,7 +583,8 @@
     "eng": "Tacitus, Annals 15.38-44",
     "ukr": "Тацит, «Аннали» 15.38-44",
     "deu": "Tacitus, Annalen 15.38-44",
-    "spa": "Tácito, Anales 15.38-44"
+    "spa": "Tácito, Anales 15.38-44",
+    "por": "Tácito, Anais 15.38-44"
    }
   },
   {
@@ -534,7 +593,8 @@
     "eng": "Irenaeus, Against Heresies 5.30.3; the majority view",
     "ukr": "Іриней, «Проти єресей» 5.30.3; погляд більшості",
     "deu": "Irenäus, Gegen die Häresien 5.30.3; die Mehrheitsmeinung",
-    "spa": "Ireneo, Contra las herejías 5.30.3; la opinión mayoritaria"
+    "spa": "Ireneo, Contra las herejías 5.30.3; la opinión mayoritaria",
+    "por": "Irineu, Contra as Heresias 5.30.3; a opinião da maioria"
    }
   },
   {
@@ -543,7 +603,8 @@
     "eng": "the early-date view, under Nero or just after (J. A. T. Robinson, Redating the New Testament, 1976)",
     "ukr": "раннє датування: за Нерона або невдовзі після нього (J. A. T. Robinson, Redating the New Testament, 1976)",
     "deu": "die Frühdatierung, unter Nero oder kurz danach (J. A. T. Robinson, Redating the New Testament, 1976)",
-    "spa": "la datación temprana, bajo Nerón o poco después (J. A. T. Robinson, Redating the New Testament, 1976)"
+    "spa": "la datación temprana, bajo Nerón o poco después (J. A. T. Robinson, Redating the New Testament, 1976)",
+    "por": "a tese da data antiga, sob Nero ou logo depois (J. A. T. Robinson, Redating the New Testament, 1976)"
    }
   },
   {
@@ -552,7 +613,8 @@
     "eng": "arrival in Jerusalem at Pentecost (Acts 20:16)",
     "ukr": "прибуття до Єрусалима на П'ятидесятницю (Дії 20:16)",
     "deu": "Ankunft in Jerusalem zu Pfingsten (Apostelgeschichte 20,16)",
-    "spa": "llegada a Jerusalén en Pentecostés (Hechos 20:16)"
+    "spa": "llegada a Jerusalén en Pentecostés (Hechos 20:16)",
+    "por": "chegada a Jerusalém no Pentecostes (Atos 20:16)"
    }
   },
   {
@@ -561,7 +623,8 @@
     "eng": "two whole years (Acts 28:30)",
     "ukr": "цілі два роки (Дії 28:30)",
     "deu": "zwei volle Jahre (Apostelgeschichte 28,30)",
-    "spa": "dos años enteros (Hechos 28:30)"
+    "spa": "dos años enteros (Hechos 28:30)",
+    "por": "dois anos inteiros (Atos 28:30)"
    }
   },
   {
@@ -570,7 +633,8 @@
     "eng": "in Nero's persecution, AD 64–65, or later under Nero (to June 68)",
     "ukr": "під час Неронового гоніння, 64–65 р. н. е., або пізніше за Нерона (до червня 68)",
     "deu": "in der Verfolgung unter Nero, 64–65 n. Chr., oder später unter Nero (bis Juni 68)",
-    "spa": "en la persecución de Nerón, 64–65 d. C., o más tarde bajo Nerón (hasta junio del 68)"
+    "spa": "en la persecución de Nerón, 64–65 d. C., o más tarde bajo Nerón (hasta junio del 68)",
+    "por": "na perseguição de Nero, 64–65 d.C., ou mais tarde sob Nero (até junho de 68)"
    }
   },
   {
@@ -579,7 +643,8 @@
     "eng": "under Nero, AD 64–68; many put it in 64/65, those who accept a release from the first imprisonment in 67",
     "ukr": "за Нерона, 64–68 р. н. е.; багато хто ставить 64/65, а ті, хто приймає звільнення з першого ув'язнення, — 67",
     "deu": "unter Nero, 64–68 n. Chr.; viele setzen 64/65 an, wer eine Freilassung aus der ersten Haft annimmt, 67",
-    "spa": "bajo Nerón, 64–68 d. C.; muchos lo sitúan en 64/65, y quienes aceptan una liberación de la primera prisión, en 67"
+    "spa": "bajo Nerón, 64–68 d. C.; muchos lo sitúan en 64/65, y quienes aceptan una liberación de la primera prisión, en 67",
+    "por": "sob Nero, 64–68 d.C.; muitos a situam em 64/65, e os que aceitam uma libertação da primeira prisão, em 67"
    }
   },
   {
@@ -588,7 +653,8 @@
     "eng": "Ezra 6:15 (3 Adar, the 6th year of Darius I) = March 515 BC",
     "ukr": "Ездра 6:15 (3 адара, 6-й рік Дарія I) = березень 515 р. до н. е.",
     "deu": "Esra 6,15 (3. Adar, 6. Jahr Darius' I.) = März 515 v. Chr.",
-    "spa": "Esdras 6:15 (3 de adar, año 6 de Darío I) = marzo de 515 a. C."
+    "spa": "Esdras 6:15 (3 de adar, año 6 de Darío I) = marzo de 515 a. C.",
+    "por": "Esdras 6:15 (3 de adar, sexto ano de Dario I) = março de 515 a.C."
    }
   },
   {
@@ -597,7 +663,8 @@
     "eng": "1 Maccabees 13:41: in the 170th year the yoke of the heathen was taken away from Israel; Seleucid year 170 = 142 BC",
     "ukr": "1 Макавеїв 13:41: у 170-му році з Ізраїлю знято ярмо поган; 170 рік Селевкідів = 142 р. до н. е.",
     "deu": "1. Makkabäer 13,41: im 170. Jahr wurde das Joch der Heiden von Israel genommen; Seleukidenjahr 170 = 142 v. Chr.",
-    "spa": "1 Macabeos 13:41: en el año 170 fue quitado de Israel el yugo de los gentiles; año seléucida 170 = 142 a. C."
+    "spa": "1 Macabeos 13:41: en el año 170 fue quitado de Israel el yugo de los gentiles; año seléucida 170 = 142 a. C.",
+    "por": "1 Macabeus 13:41: no ano 170 o jugo dos gentios foi tirado de Israel; ano selêucida 170 = 142 a.C."
    }
   },
   {
@@ -606,7 +673,8 @@
     "eng": "Seder Olam Rabbah, after Shulman p. 107 (a BibleData note)",
     "ukr": "Седер Олам Рабба, за Шульманом, с. 107 (примітка BibleData)",
     "deu": "Seder Olam Rabba, nach Shulman S. 107 (Anmerkung in BibleData)",
-    "spa": "Seder Olam Rabá, según Shulman, p. 107 (nota de BibleData)"
+    "spa": "Seder Olam Rabá, según Shulman, p. 107 (nota de BibleData)",
+    "por": "Seder Olam Rabá, segundo Shulman, p. 107 (uma nota do BibleData)"
    }
   },
   {
@@ -615,7 +683,8 @@
     "eng": "Seder Olam Rabbah 12, after Shulman p. 107 (a BibleData note)",
     "ukr": "Седер Олам Рабба 12, за Шульманом, с. 107 (примітка BibleData)",
     "deu": "Seder Olam Rabba 12, nach Shulman S. 107 (Anmerkung in BibleData)",
-    "spa": "Seder Olam Rabá 12, según Shulman, p. 107 (nota de BibleData)"
+    "spa": "Seder Olam Rabá 12, según Shulman, p. 107 (nota de BibleData)",
+    "por": "Seder Olam Rabá 12, segundo Shulman, p. 107 (uma nota do BibleData)"
    }
   },
   {
@@ -624,7 +693,8 @@
     "eng": "Ussher, Annals 366, 387 (year of the world 2888)",
     "ukr": "Ашшер, «Аннали» 366, 387 (2888 рік від створення світу)",
     "deu": "Ussher, Annalen 366, 387 (Weltjahr 2888)",
-    "spa": "Ussher, Anales 366, 387 (año del mundo 2888)"
+    "spa": "Ussher, Anales 366, 387 (año del mundo 2888)",
+    "por": "Ussher, Anais 366, 387 (ano do mundo 2888)"
    }
   },
   {
@@ -633,7 +703,8 @@
     "eng": "Seder Olam Rabbah 13 (Samuel died 4 months before Saul) with the Talmud's 52 years",
     "ukr": "Седер Олам Рабба 13 (Самуїл помер за 4 місяці до Саула) і 52 роки за Талмудом",
     "deu": "Seder Olam Rabba 13 (Samuel starb 4 Monate vor Saul) mit den 52 Jahren des Talmud",
-    "spa": "Seder Olam Rabá 13 (Samuel murió 4 meses antes que Saúl) con los 52 años del Talmud"
+    "spa": "Seder Olam Rabá 13 (Samuel murió 4 meses antes que Saúl) con los 52 años del Talmud",
+    "por": "Seder Olam Rabá 13 (Samuel morreu 4 meses antes de Saul) com os 52 anos do Talmude"
    }
   },
   {
@@ -642,7 +713,8 @@
     "eng": "Babylonian Talmud, Moed Katan 28a and Taanit 5b",
     "ukr": "Вавилонський Талмуд, Моед Катан 28а і Таанит 5б",
     "deu": "Babylonischer Talmud, Moed Katan 28a und Taanit 5b",
-    "spa": "Talmud de Babilonia, Moed Katán 28a y Taanit 5b"
+    "spa": "Talmud de Babilonia, Moed Katán 28a y Taanit 5b",
+    "por": "Talmude Babilônico, Moed Katan 28a e Taanit 5b"
    }
   },
   {
@@ -651,7 +723,8 @@
     "eng": "Ussher, Annals 347 (the deliverance), 350 (Jabin, after the death of Ehud)",
     "ukr": "Ашшер, «Аннали» 347 (визволення), 350 (Явін, після смерті Егуда)",
     "deu": "Ussher, Annalen 347 (die Befreiung), 350 (Jabin, nach dem Tod Ehuds)",
-    "spa": "Ussher, Anales 347 (la liberación), 350 (Jabín, tras la muerte de Aod)"
+    "spa": "Ussher, Anales 347 (la liberación), 350 (Jabín, tras la muerte de Aod)",
+    "por": "Ussher, Anais 347 (o livramento), 350 (Jabim, depois da morte de Eúde)"
    }
   },
   {
@@ -660,7 +733,8 @@
     "eng": "Ussher, Annals 383 (began to judge at 22), 385",
     "ukr": "Ашшер, «Аннали» 383 (почав судити у 22 роки), 385",
     "deu": "Ussher, Annalen 383 (Richter mit 22 Jahren), 385",
-    "spa": "Ussher, Anales 383 (empezó a juzgar a los 22 años), 385"
+    "spa": "Ussher, Anales 383 (empezó a juzgar a los 22 años), 385",
+    "por": "Ussher, Anais 383 (começou a julgar aos 22 anos), 385"
    }
   },
   {
@@ -669,7 +743,8 @@
     "eng": "Ussher, Annals 387 (Eli dies), 392 (Saul made king); Ussher gives Samuel no years of his own",
     "ukr": "Ашшер, «Аннали» 387 (смерть Ілія), 392 (Саула поставлено царем); власних років Самуїлові Ашшер не дає",
     "deu": "Ussher, Annalen 387 (Elis Tod), 392 (Saul wird König); eigene Jahre gibt Ussher Samuel nicht",
-    "spa": "Ussher, Anales 387 (muere Eli), 392 (Saúl es hecho rey); Ussher no da a Samuel años propios"
+    "spa": "Ussher, Anales 387 (muere Eli), 392 (Saúl es hecho rey); Ussher no da a Samuel años propios",
+    "por": "Ussher, Anais 387 (morte de Eli), 392 (Saul feito rei); Ussher não dá a Samuel anos próprios"
    }
   }
  ],
@@ -680,7 +755,8 @@
     "eng": "Covenant, promise",
     "ukr": "Заповіт, обітниця",
     "deu": "Bund, Verheißung",
-    "spa": "Pacto, promesa"
+    "spa": "Pacto, promesa",
+    "por": "Aliança, promessa"
    },
    "base": 6
   },
@@ -690,7 +766,8 @@
     "eng": "Deliverance",
     "ukr": "Визволення",
     "deu": "Befreiung",
-    "spa": "Liberación"
+    "spa": "Liberación",
+    "por": "Livramento"
    },
    "base": 6
   },
@@ -700,7 +777,8 @@
     "eng": "Judgement, destruction",
     "ukr": "Суд, руйнування",
     "deu": "Gericht, Zerstörung",
-    "spa": "Juicio, destrucción"
+    "spa": "Juicio, destrucción",
+    "por": "Juízo, destruição"
    },
    "base": 5
   },
@@ -710,7 +788,8 @@
     "eng": "Captivity",
     "ukr": "Полон",
     "deu": "Gefangenschaft",
-    "spa": "Cautiverio"
+    "spa": "Cautiverio",
+    "por": "Cativeiro"
    },
    "base": 5
   },
@@ -720,7 +799,8 @@
     "eng": "Wonder, act of God",
     "ukr": "Диво, Божа дія",
     "deu": "Wunder, Handeln Gottes",
-    "spa": "Milagro, acto de Dios"
+    "spa": "Milagro, acto de Dios",
+    "por": "Maravilha, ato de Deus"
    },
    "base": 5
   },
@@ -730,7 +810,8 @@
     "eng": "Battle",
     "ukr": "Битва",
     "deu": "Schlacht",
-    "spa": "Batalla"
+    "spa": "Batalla",
+    "por": "Batalha"
    },
    "base": 4
   },
@@ -740,7 +821,8 @@
     "eng": "Prophecy, vision, dream",
     "ukr": "Пророцтво, видіння, сон",
     "deu": "Prophetie, Vision, Traum",
-    "spa": "Profecía, visión, sueño"
+    "spa": "Profecía, visión, sueño",
+    "por": "Profecia, visão, sonho"
    },
    "base": 4
   },
@@ -750,7 +832,8 @@
     "eng": "Decree, law, letter",
     "ukr": "Указ, закон, лист",
     "deu": "Erlass, Gesetz, Brief",
-    "spa": "Decreto, ley, carta"
+    "spa": "Decreto, ley, carta",
+    "por": "Decreto, lei, carta"
    },
    "base": 4
   },
@@ -760,7 +843,8 @@
     "eng": "Journey, migration",
     "ukr": "Дорога, переселення",
     "deu": "Reise, Wanderung",
-    "spa": "Viaje, migración"
+    "spa": "Viaje, migración",
+    "por": "Viagem, migração"
    },
    "base": 3
   },
@@ -770,7 +854,8 @@
     "eng": "Building",
     "ukr": "Будівництво",
     "deu": "Bau",
-    "spa": "Construcción"
+    "spa": "Construcción",
+    "por": "Construção"
    },
    "base": 3
   },
@@ -780,7 +865,8 @@
     "eng": "Worship, feast",
     "ukr": "Поклоніння, свято",
     "deu": "Gottesdienst, Fest",
-    "spa": "Culto, fiesta"
+    "spa": "Culto, fiesta",
+    "por": "Culto, festa"
    },
    "base": 3
   },
@@ -790,7 +876,8 @@
     "eng": "Family, meeting",
     "ukr": "Родина, зустріч",
     "deu": "Familie, Begegnung",
-    "spa": "Familia, encuentro"
+    "spa": "Familia, encuentro",
+    "por": "Família, encontro"
    },
    "base": 2
   },
@@ -800,7 +887,8 @@
     "eng": "Entry in Ussher's Annals",
     "ukr": "Запис «Анналів» Ашшера",
     "deu": "Eintrag in Usshers Annalen",
-    "spa": "Entrada de los Anales de Ussher"
+    "spa": "Entrada de los Anales de Ussher",
+    "por": "Registro nos Anais de Ussher"
    },
    "base": 1
   },
@@ -810,7 +898,8 @@
     "eng": "Jubilee year",
     "ukr": "Ювілейний рік",
     "deu": "Jubeljahr",
-    "spa": "Año del jubileo"
+    "spa": "Año del jubileo",
+    "por": "Ano do Jubileu"
    },
    "base": 0
   }
@@ -895,37 +984,43 @@
    "eng": "The Flood",
    "ukr": "Потоп",
    "deu": "Die Sintflut",
-   "spa": "El Diluvio"
+   "spa": "El Diluvio",
+   "por": "O Dilúvio"
   },
   "covenantwithnoah": {
    "eng": "The covenant with Noah",
    "ukr": "Заповіт з Ноєм",
    "deu": "Der Bund mit Noah",
-   "spa": "El pacto con Noé"
+   "spa": "El pacto con Noé",
+   "por": "A aliança com Noé"
   },
   "abramdepartedharan": {
    "eng": "The call of Abram",
    "ukr": "Поклик Аврама",
    "deu": "Die Berufung Abrams",
-   "spa": "El llamamiento de Abram"
+   "spa": "El llamamiento de Abram",
+   "por": "O chamado de Abrão"
   },
   "covenantwithabram": {
    "eng": "The covenant with Abraham",
    "ukr": "Заповіт з Авраамом",
    "deu": "Der Bund mit Abraham",
-   "spa": "El pacto con Abraham"
+   "spa": "El pacto con Abraham",
+   "por": "A aliança com Abraão"
   },
   "covenantatsinai": {
    "eng": "The covenant at Sinai",
    "ukr": "Заповіт на Сінаї",
    "deu": "Der Bund am Sinai",
-   "spa": "El pacto en el Sinaí"
+   "spa": "El pacto en el Sinaí",
+   "por": "A aliança no Sinai"
   },
   "covenantwithdavid": {
    "eng": "The covenant with David",
    "ukr": "Заповіт з Давидом",
    "deu": "Der Bund mit David",
-   "spa": "El pacto con David"
+   "spa": "El pacto con David",
+   "por": "A aliança com Davi"
   }
  },
  "dropEvents": [
@@ -978,28 +1073,32 @@
     "eng": "Before the Flood",
     "ukr": "Допотопний світ",
     "deu": "Vor der Sintflut",
-    "spa": "Antes del Diluvio"
+    "spa": "Antes del Diluvio",
+    "por": "Antes do Dilúvio"
    },
    "alt": [
     {
      "eng": "The antediluvian world",
      "ukr": "Допотопний період",
      "deu": "Die vorsintflutliche Welt",
-     "spa": "El mundo antediluviano"
+     "spa": "El mundo antediluviano",
+     "por": "O mundo antediluviano"
     }
    ],
    "note": {
     "eng": "The Flood belongs to this era.",
     "ukr": "Потоп належить цій епосі.",
     "deu": "Die Sintflut gehört zu dieser Epoche.",
-    "spa": "El Diluvio pertenece a esta época."
+    "spa": "El Diluvio pertenece a esta época.",
+    "por": "O Dilúvio pertence a esta era."
    },
    "start": {
     "why": {
      "eng": "Genesis 1:1",
      "ukr": "Буття 1:1",
      "deu": "1. Mose 1,1",
-     "spa": "Génesis 1:1"
+     "spa": "Génesis 1:1",
+     "por": "Gênesis 1:1"
     },
     "try": [
      {
@@ -1013,7 +1112,8 @@
      "eng": "the end of the Flood, Genesis 8:19",
      "ukr": "кінець Потопу, Буття 8:19",
      "deu": "das Ende der Sintflut, 1. Mose 8,19",
-     "spa": "el fin del Diluvio, Génesis 8:19"
+     "spa": "el fin del Diluvio, Génesis 8:19",
+     "por": "o fim do Dilúvio, Gênesis 8:19"
     },
     "try": [
      {
@@ -1033,28 +1133,32 @@
     "eng": "The Nations",
     "ukr": "Розселення народів",
     "deu": "Die Völker",
-    "spa": "Las naciones"
+    "spa": "Las naciones",
+    "por": "As nações"
    },
    "alt": [
     {
      "eng": "After the Flood",
      "ukr": "Післяпотопна доба",
      "deu": "Nach der Sintflut",
-     "spa": "Después del Diluvio"
+     "spa": "Después del Diluvio",
+     "por": "Depois do Dilúvio"
     }
    ],
    "note": {
     "eng": "Genesis 10–11: the Table of Nations and Babel.",
     "ukr": "Буття 10–11: родовід народів і Вавилонська вежа.",
     "deu": "1. Mose 10–11: die Völkertafel und Babel.",
-    "spa": "Génesis 10–11: la tabla de las naciones y Babel."
+    "spa": "Génesis 10–11: la tabla de las naciones y Babel.",
+    "por": "Gênesis 10–11: a Tabela das Nações e Babel."
    },
    "start": {
     "why": {
      "eng": "the end of the Flood",
      "ukr": "кінець Потопу",
      "deu": "das Ende der Sintflut",
-     "spa": "el fin del Diluvio"
+     "spa": "el fin del Diluvio",
+     "por": "o fim do Dilúvio"
     },
     "try": [
      {
@@ -1072,7 +1176,8 @@
      "eng": "the call of Abram, Genesis 12",
      "ukr": "поклик Аврама, Буття 12",
      "deu": "die Berufung Abrams, 1. Mose 12",
-     "spa": "el llamamiento de Abram, Génesis 12"
+     "spa": "el llamamiento de Abram, Génesis 12",
+     "por": "o chamado de Abrão, Gênesis 12"
     },
     "try": [
      {
@@ -1088,7 +1193,8 @@
        "eng": "Genesis 12:4: Abram was 75 when he left Haran",
        "ukr": "Буття 12:4: «Аврамові було 75 років, коли він вийшов з Харану»",
        "deu": "1. Mose 12,4: Abram war 75 Jahre alt, als er aus Haran zog",
-       "spa": "Génesis 12:4: Abram tenía 75 años cuando salió de Harán"
+       "spa": "Génesis 12:4: Abram tenía 75 años cuando salió de Harán",
+       "por": "Gênesis 12:4: Abrão tinha 75 anos quando saiu de Harã"
       }
      }
     ],
@@ -1101,14 +1207,16 @@
     "eng": "The Patriarchs",
     "ukr": "Патріархи",
     "deu": "Die Erzväter",
-    "spa": "Los patriarcas"
+    "spa": "Los patriarcas",
+    "por": "Os patriarcas"
    },
    "start": {
     "why": {
      "eng": "the call of Abram, Genesis 12",
      "ukr": "поклик Аврама, Буття 12",
      "deu": "die Berufung Abrams, 1. Mose 12",
-     "spa": "el llamamiento de Abram, Génesis 12"
+     "spa": "el llamamiento de Abram, Génesis 12",
+     "por": "o chamado de Abrão, Gênesis 12"
     },
     "try": [
      {
@@ -1124,7 +1232,8 @@
        "eng": "Genesis 12:4: Abram was 75 when he left Haran",
        "ukr": "Буття 12:4: «Аврамові було 75 років, коли він вийшов з Харану»",
        "deu": "1. Mose 12,4: Abram war 75 Jahre alt, als er aus Haran zog",
-       "spa": "Génesis 12:4: Abram tenía 75 años cuando salió de Harán"
+       "spa": "Génesis 12:4: Abram tenía 75 años cuando salió de Harán",
+       "por": "Gênesis 12:4: Abrão tinha 75 anos quando saiu de Harã"
       }
      }
     ],
@@ -1135,7 +1244,8 @@
      "eng": "Jacob's family goes down to Egypt, Genesis 46",
      "ukr": "родина Якова йде до Єгипту, Буття 46",
      "deu": "Jakobs Familie zieht nach Ägypten, 1. Mose 46",
-     "spa": "la familia de Jacob baja a Egipto, Génesis 46"
+     "spa": "la familia de Jacob baja a Egipto, Génesis 46",
+     "por": "A família de Jacó desce ao Egito, Gênesis 46"
     },
     "try": [
      {
@@ -1155,14 +1265,16 @@
     "eng": "Israel in Egypt",
     "ukr": "Ізраїль у Єгипті",
     "deu": "Israel in Ägypten",
-    "spa": "Israel en Egipto"
+    "spa": "Israel en Egipto",
+    "por": "Israel no Egito"
    },
    "start": {
     "why": {
      "eng": "Genesis 46",
      "ukr": "Буття 46",
      "deu": "1. Mose 46",
-     "spa": "Génesis 46"
+     "spa": "Génesis 46",
+     "por": "Gênesis 46"
     },
     "try": [
      {
@@ -1180,7 +1292,8 @@
      "eng": "the Exodus, Exodus 12",
      "ukr": "Вихід, Вихід 12",
      "deu": "der Auszug, 2. Mose 12",
-     "spa": "el Éxodo, Éxodo 12"
+     "spa": "el Éxodo, Éxodo 12",
+     "por": "o Êxodo, Êxodo 12"
     },
     "try": [
      {
@@ -1199,7 +1312,8 @@
      "eng": "Exodus 12:40 in the Masoretic text: 430 years in Egypt. The Septuagint and the Samaritan Pentateuch: 430 years \"in Egypt and in Canaan\", that is 215 in Egypt. All five reckonings here take 215.",
      "ukr": "Вихід 12:40 за масоретським текстом: 430 років у Єгипті. Септуагінта і Самарійське П'ятикнижжя: 430 років «у Єгипті й у Ханаані», тобто 215 у Єгипті. Усі п'ять літочислень тут беруть 215.",
      "deu": "2. Mose 12,40 im masoretischen Text: 430 Jahre in Ägypten. Die Septuaginta und der samaritanische Pentateuch: 430 Jahre „in Ägypten und in Kanaan“, also 215 in Ägypten. Alle fünf Zählungen hier nehmen 215.",
-     "spa": "Éxodo 12:40 en el texto masorético: 430 años en Egipto. La Septuaginta y el Pentateuco samaritano: 430 años «en Egipto y en Canaán», es decir, 215 en Egipto. Los cinco cómputos de aquí toman 215."
+     "spa": "Éxodo 12:40 en el texto masorético: 430 años en Egipto. La Septuaginta y el Pentateuco samaritano: 430 años «en Egipto y en Canaán», es decir, 215 en Egipto. Los cinco cómputos de aquí toman 215.",
+     "por": "Êxodo 12:40 no texto massorético: 430 anos no Egito. A Septuaginta e o Pentateuco Samaritano: 430 anos \"no Egito e em Canaã\", isto é, 215 no Egito. As cinco cronologias aqui adotam 215."
     }
    }
   },
@@ -1209,14 +1323,16 @@
     "eng": "The Wilderness",
     "ukr": "Мандри пустелею",
     "deu": "Die Wüste",
-    "spa": "El desierto"
+    "spa": "El desierto",
+    "por": "O deserto"
    },
    "start": {
     "why": {
      "eng": "Exodus 12",
      "ukr": "Вихід 12",
      "deu": "2. Mose 12",
-     "spa": "Éxodo 12"
+     "spa": "Éxodo 12",
+     "por": "Êxodo 12"
     },
     "try": [
      {
@@ -1234,7 +1350,8 @@
      "eng": "the crossing of the Jordan, Joshua 3",
      "ukr": "перехід через Йордан, Ісус Навин 3",
      "deu": "der Zug durch den Jordan, Josua 3",
-     "spa": "el paso del Jordán, Josué 3"
+     "spa": "el paso del Jordán, Josué 3",
+     "por": "a travessia do Jordão, Josué 3"
     },
     "try": [
      {
@@ -1254,14 +1371,16 @@
     "eng": "The Conquest",
     "ukr": "Завоювання Ханаану",
     "deu": "Die Landnahme",
-    "spa": "La conquista"
+    "spa": "La conquista",
+    "por": "A conquista"
    },
    "start": {
     "why": {
      "eng": "Joshua 3",
      "ukr": "Ісус Навин 3",
      "deu": "Josua 3",
-     "spa": "Josué 3"
+     "spa": "Josué 3",
+     "por": "Josué 3"
     },
     "try": [
      {
@@ -1279,7 +1398,8 @@
      "eng": "the land given; Joshua dies, Joshua 21:43–24:31",
      "ukr": "земля дана, смерть Ісуса Навина, Ісус Навин 21:43–24:31",
      "deu": "das Land gegeben; Josua stirbt, Josua 21,43–24,31",
-     "spa": "la tierra dada; muere Josué, Josué 21:43–24:31"
+     "spa": "la tierra dada; muere Josué, Josué 21:43–24:31",
+     "por": "a terra dada; morte de Josué, Josué 21:43–24:31"
     },
     "try": [
      {
@@ -1300,14 +1420,16 @@
     "eng": "The Judges",
     "ukr": "Судді",
     "deu": "Die Richter",
-    "spa": "Los jueces"
+    "spa": "Los jueces",
+    "por": "Os juízes"
    },
    "start": {
     "why": {
      "eng": "Joshua 24",
      "ukr": "Ісус Навин 24",
      "deu": "Josua 24",
-     "spa": "Josué 24"
+     "spa": "Josué 24",
+     "por": "Josué 24"
     },
     "try": [
      {
@@ -1326,7 +1448,8 @@
      "eng": "Saul anointed king, 1 Samuel 10",
      "ukr": "Саула помазано на царя, 1 Самуїлова 10",
      "deu": "Saul zum König gesalbt, 1. Samuel 10",
-     "spa": "Saúl ungido rey, 1 Samuel 10"
+     "spa": "Saúl ungido rey, 1 Samuel 10",
+     "por": "Saul ungido rei, 1 Samuel 10"
     },
     "try": [
      {
@@ -1343,14 +1466,16 @@
     "eng": "The Kingdom",
     "ukr": "Єдине царство",
     "deu": "Das Königreich",
-    "spa": "El reino"
+    "spa": "El reino",
+    "por": "O reino"
    },
    "alt": [
     {
      "eng": "The United Monarchy",
      "ukr": "Об'єднане царство",
      "deu": "Die vereinigte Monarchie",
-     "spa": "La monarquía unida"
+     "spa": "La monarquía unida",
+     "por": "A monarquia unida"
     }
    ],
    "start": {
@@ -1358,7 +1483,8 @@
      "eng": "Saul",
      "ukr": "Саул",
      "deu": "Saul",
-     "spa": "Saúl"
+     "spa": "Saúl",
+     "por": "Saul"
     },
     "try": [
      {
@@ -1373,7 +1499,8 @@
      "eng": "the death of Solomon",
      "ukr": "смерть Соломона",
      "deu": "der Tod Salomos",
-     "spa": "la muerte de Salomón"
+     "spa": "la muerte de Salomón",
+     "por": "a morte de Salomão"
     },
     "try": [
      {
@@ -1390,20 +1517,23 @@
     "eng": "Two Kingdoms",
     "ukr": "Два царства",
     "deu": "Zwei Reiche",
-    "spa": "Dos reinos"
+    "spa": "Dos reinos",
+    "por": "Dois reinos"
    },
    "alt": [
     {
      "eng": "The Divided Monarchy",
      "ukr": "Поділене царство",
      "deu": "Die geteilte Monarchie",
-     "spa": "La monarquía dividida"
+     "spa": "La monarquía dividida",
+     "por": "A monarquia dividida"
     },
     {
      "eng": "Israel and Judah",
      "ukr": "Ізраїль і Юдея",
      "deu": "Israel und Juda",
-     "spa": "Israel y Judá"
+     "spa": "Israel y Judá",
+     "por": "Israel e Judá"
     }
    ],
    "start": {
@@ -1411,7 +1541,8 @@
      "eng": "the kingdom divided, 1 Kings 12",
      "ukr": "поділ царства, 1 Царів 12",
      "deu": "die Reichsteilung, 1. Könige 12",
-     "spa": "la división del reino, 1 Reyes 12"
+     "spa": "la división del reino, 1 Reyes 12",
+     "por": "o reino dividido, 1 Reis 12"
     },
     "try": [
      {
@@ -1426,7 +1557,8 @@
      "eng": "the fall of Jerusalem, 2 Kings 25",
      "ukr": "падіння Єрусалима, 2 Царів 25",
      "deu": "der Fall Jerusalems, 2. Könige 25",
-     "spa": "la caída de Jerusalén, 2 Reyes 25"
+     "spa": "la caída de Jerusalén, 2 Reyes 25",
+     "por": "a queda de Jerusalém, 2 Reis 25"
     },
     "try": [
      {
@@ -1448,7 +1580,8 @@
       "eng": "Fall of Samaria",
       "ukr": "Падіння Самарії",
       "deu": "Fall Samarias",
-      "spa": "Caída de Samaria"
+      "spa": "Caída de Samaria",
+      "por": "Queda de Samaria"
      }
     }
    ]
@@ -1459,14 +1592,16 @@
     "eng": "The Exile",
     "ukr": "Вавилонський полон",
     "deu": "Das Exil",
-    "spa": "El exilio"
+    "spa": "El exilio",
+    "por": "O exílio"
    },
    "start": {
     "why": {
      "eng": "the fall of Jerusalem, 2 Kings 25",
      "ukr": "падіння Єрусалима, 2 Царів 25",
      "deu": "der Fall Jerusalems, 2. Könige 25",
-     "spa": "la caída de Jerusalén, 2 Reyes 25"
+     "spa": "la caída de Jerusalén, 2 Reyes 25",
+     "por": "a queda de Jerusalém, 2 Reis 25"
     },
     "try": [
      {
@@ -1484,7 +1619,8 @@
      "eng": "the decree of Cyrus, Ezra 1:1",
      "ukr": "указ Кіра, Ездра 1:1",
      "deu": "das Edikt des Kyrus, Esra 1,1",
-     "spa": "el decreto de Ciro, Esdras 1:1"
+     "spa": "el decreto de Ciro, Esdras 1:1",
+     "por": "o decreto de Ciro, Esdras 1:1"
     },
     "try": [
      {
@@ -1503,14 +1639,16 @@
     "eng": "The Return",
     "ukr": "Повернення",
     "deu": "Die Rückkehr",
-    "spa": "El retorno"
+    "spa": "El retorno",
+    "por": "O retorno"
    },
    "alt": [
     {
      "eng": "The Persian period",
      "ukr": "Перська доба",
      "deu": "Die persische Zeit",
-     "spa": "El período persa"
+     "spa": "El período persa",
+     "por": "O período persa"
     }
    ],
    "start": {
@@ -1518,7 +1656,8 @@
      "eng": "Ezra 1:1",
      "ukr": "Ездра 1:1",
      "deu": "Esra 1,1",
-     "spa": "Esdras 1:1"
+     "spa": "Esdras 1:1",
+     "por": "Esdras 1:1"
     },
     "try": [
      {
@@ -1535,7 +1674,8 @@
      "eng": "Nehemiah and Malachi, c. 430 BC",
      "ukr": "Неемія і Малахія, бл. 430 р. до н. е.",
      "deu": "Nehemia und Maleachi, um 430 v. Chr.",
-     "spa": "Nehemías y Malaquías, c. 430 a. C."
+     "spa": "Nehemías y Malaquías, c. 430 a. C.",
+     "por": "Neemias e Malaquias, c. 430 a.C."
     },
     "try": [
      {
@@ -1555,28 +1695,32 @@
     "eng": "400 Silent Years",
     "ukr": "400 років мовчання",
     "deu": "400 Jahre des Schweigens",
-    "spa": "400 años de silencio"
+    "spa": "400 años de silencio",
+    "por": "400 anos de silêncio"
    },
    "alt": [
     {
      "eng": "The intertestamental period",
      "ukr": "Міжзавітна доба",
      "deu": "Die Zeit zwischen den Testamenten",
-     "spa": "El período intertestamentario"
+     "spa": "El período intertestamentario",
+     "por": "O período intertestamentário"
     }
    ],
    "note": {
     "eng": "The traditional name: the 400 years between Malachi and John the Baptist when there was no prophet (cf. 1 Maccabees 9:27).",
     "ukr": "Традиційна назва: 400 років між Малахією і Іваном Хрестителем, коли не було пророка (пор. 1 Макавеїв 9:27).",
     "deu": "Der überlieferte Name: die 400 Jahre zwischen Maleachi und Johannes dem Täufer, in denen es keinen Propheten gab (vgl. 1. Makkabäer 9,27).",
-    "spa": "El nombre tradicional: los 400 años entre Malaquías y Juan el Bautista en que no hubo profeta (cf. 1 Macabeos 9:27)."
+    "spa": "El nombre tradicional: los 400 años entre Malaquías y Juan el Bautista en que no hubo profeta (cf. 1 Macabeos 9:27).",
+    "por": "O nome tradicional: os 400 anos entre Malaquias e João Batista em que não houve profeta (cf. 1 Macabeus 9:27)."
    },
    "start": {
     "why": {
      "eng": "after Malachi",
      "ukr": "після Малахії",
      "deu": "nach Maleachi",
-     "spa": "después de Malaquías"
+     "spa": "después de Malaquías",
+     "por": "depois de Malaquias"
     },
     "try": [
      {
@@ -1594,7 +1738,8 @@
      "eng": "c. 5 BC",
      "ukr": "бл. 5 р. до н. е.",
      "deu": "um 5 v. Chr.",
-     "spa": "c. 5 a. C."
+     "spa": "c. 5 a. C.",
+     "por": "c. 5 a.C."
     },
     "try": [
      {
@@ -1610,7 +1755,8 @@
       "eng": "Persian rule",
       "ukr": "Перська влада",
       "deu": "Persische Herrschaft",
-      "spa": "Dominio persa"
+      "spa": "Dominio persa",
+      "por": "Domínio persa"
      },
      "from": -430,
      "to": -332,
@@ -1618,7 +1764,8 @@
       "eng": "until Alexander of Macedon",
       "ukr": "до Александра Македонського",
       "deu": "bis Alexander dem Großen",
-      "spa": "hasta Alejandro Magno"
+      "spa": "hasta Alejandro Magno",
+      "por": "até Alexandre da Macedônia"
      }
     },
     {
@@ -1626,7 +1773,8 @@
       "eng": "Greek rule",
       "ukr": "Грецька влада",
       "deu": "Griechische Herrschaft",
-      "spa": "Dominio griego"
+      "spa": "Dominio griego",
+      "por": "Domínio grego"
      },
      "from": -332,
      "to": -167,
@@ -1634,7 +1782,8 @@
       "eng": "Alexander, the Ptolemies, the Seleucids",
       "ukr": "Александр, Птолемеї, Селевкіди",
       "deu": "Alexander, die Ptolemäer, die Seleukiden",
-      "spa": "Alejandro, los Ptolomeos, los Seléucidas"
+      "spa": "Alejandro, los Ptolomeos, los Seléucidas",
+      "por": "Alexandre, os Ptolomeus, os Selêucidas"
      }
     },
     {
@@ -1642,7 +1791,8 @@
       "eng": "The Hasmoneans",
       "ukr": "Хасмонеї",
       "deu": "Die Hasmonäer",
-      "spa": "Los asmoneos"
+      "spa": "Los asmoneos",
+      "por": "Os asmoneus"
      },
      "from": -167,
      "to": -63,
@@ -1650,7 +1800,8 @@
       "eng": "the Maccabean revolt, 167 BC",
       "ukr": "повстання Маккавеїв, 167 р. до н. е.",
       "deu": "der Makkabäeraufstand, 167 v. Chr.",
-      "spa": "la revuelta de los Macabeos, 167 a. C."
+      "spa": "la revuelta de los Macabeos, 167 a. C.",
+      "por": "a revolta dos macabeus, 167 a.C."
      }
     },
     {
@@ -1658,7 +1809,8 @@
       "eng": "Rome",
       "ukr": "Рим",
       "deu": "Rom",
-      "spa": "Roma"
+      "spa": "Roma",
+      "por": "Roma"
      },
      "from": -63,
      "to": -5,
@@ -1666,7 +1818,8 @@
       "eng": "Pompey takes Jerusalem, 63 BC",
       "ukr": "Помпей бере Єрусалим, 63 р. до н. е.",
       "deu": "Pompeius nimmt Jerusalem ein, 63 v. Chr.",
-      "spa": "Pompeyo toma Jerusalén, 63 a. C."
+      "spa": "Pompeyo toma Jerusalén, 63 a. C.",
+      "por": "Pompeu toma Jerusalém, 63 a.C."
      }
     }
    ]
@@ -1677,14 +1830,16 @@
     "eng": "The Life of Christ",
     "ukr": "Земне життя Христа",
     "deu": "Das Leben Christi",
-    "spa": "La vida de Cristo"
+    "spa": "La vida de Cristo",
+    "por": "A vida de Cristo"
    },
    "start": {
     "why": {
      "eng": "the Nativity, c. 5 BC",
      "ukr": "Різдво, бл. 5 р. до н. е.",
      "deu": "die Geburt Christi, um 5 v. Chr.",
-     "spa": "la Natividad, c. 5 a. C."
+     "spa": "la Natividad, c. 5 a. C.",
+     "por": "o nascimento, c. 5 a.C."
     },
     "try": [
      {
@@ -1698,7 +1853,8 @@
      "eng": "the Ascension, c. AD 30 or 33",
      "ukr": "Вознесіння, бл. 30 або 33 р. н. е.",
      "deu": "die Himmelfahrt, um 30 oder 33 n. Chr.",
-     "spa": "la Ascensión, c. 30 o 33 d. C."
+     "spa": "la Ascensión, c. 30 o 33 d. C.",
+     "por": "a ascensão, c. 30 ou 33 d.C."
     },
     "range": [
      {
@@ -1723,7 +1879,8 @@
       "eng": "Ministry",
       "ukr": "Служіння",
       "deu": "Wirken",
-      "spa": "Ministerio"
+      "spa": "Ministerio",
+      "por": "Ministério"
      },
      "from": 27,
      "to": 30,
@@ -1732,7 +1889,8 @@
       "eng": "c. AD 27–30/33",
       "ukr": "бл. 27–30/33 р. н. е.",
       "deu": "um 27–30/33 n. Chr.",
-      "spa": "c. 27–30/33 d. C."
+      "spa": "c. 27–30/33 d. C.",
+      "por": "c. 27–30/33 d.C."
      }
     }
    ]
@@ -1743,14 +1901,16 @@
     "eng": "The Apostolic Age",
     "ukr": "Апостольська доба",
     "deu": "Das apostolische Zeitalter",
-    "spa": "La era apostólica"
+    "spa": "La era apostólica",
+    "por": "A era apostólica"
    },
    "alt": [
     {
      "eng": "The age of the Gospel",
      "ukr": "Доба Євангелія",
      "deu": "Das Zeitalter des Evangeliums",
-     "spa": "La era del Evangelio"
+     "spa": "La era del Evangelio",
+     "por": "A era do evangelho"
     }
    ],
    "start": {
@@ -1758,7 +1918,8 @@
      "eng": "Pentecost",
      "ukr": "П'ятидесятниця",
      "deu": "Pfingsten",
-     "spa": "Pentecostés"
+     "spa": "Pentecostés",
+     "por": "Pentecostes"
     },
     "range": [
      {
@@ -1775,7 +1936,8 @@
      "eng": "c. AD 100, the death of the last apostle",
      "ukr": "бл. 100 р. н. е., смерть останнього апостола",
      "deu": "um 100 n. Chr., der Tod des letzten Apostels",
-     "spa": "c. 100 d. C., la muerte del último apóstol"
+     "spa": "c. 100 d. C., la muerte del último apóstol",
+     "por": "c. 100 d.C., a morte do último apóstolo"
     },
     "try": [
      {
@@ -1819,7 +1981,8 @@
       "eng": "The Temple destroyed",
       "ukr": "Зруйновано Храм",
       "deu": "Der Tempel zerstört",
-      "spa": "El Templo destruido"
+      "spa": "El Templo destruido",
+      "por": "O Templo destruído"
      }
     }
    ],
@@ -1829,13 +1992,15 @@
      "eng": "The Apostolic Age",
      "ukr": "Апостольська доба",
      "deu": "Das apostolische Zeitalter",
-     "spa": "La era apostólica"
+     "spa": "La era apostólica",
+     "por": "A era apostólica"
     },
     "second": {
      "eng": "The churches of the apostles",
      "ukr": "Церкви апостолів",
      "deu": "Die Gemeinden der Apostel",
-     "spa": "Las iglesias de los apóstoles"
+     "spa": "Las iglesias de los apóstoles",
+     "por": "As igrejas dos apóstolos"
     }
    }
   }
@@ -1847,13 +2012,15 @@
     "eng": "Creation",
     "ukr": "Створення світу",
     "deu": "Die Schöpfung",
-    "spa": "La Creación"
+    "spa": "La Creación",
+    "por": "Criação"
    },
    "short": {
     "eng": "Creation",
     "ukr": "Створення",
     "deu": "Schöpfung",
-    "spa": "Creación"
+    "spa": "Creación",
+    "por": "Criação"
    },
    "weight": 10,
    "type": "covenant",
@@ -1915,13 +2082,15 @@
     "eng": "The Flood",
     "ukr": "Потоп",
     "deu": "Die Sintflut",
-    "spa": "El Diluvio"
+    "spa": "El Diluvio",
+    "por": "O Dilúvio"
    },
    "short": {
     "eng": "The Flood",
     "ukr": "Потоп",
     "deu": "Sintflut",
-    "spa": "Diluvio"
+    "spa": "Diluvio",
+    "por": "O Dilúvio"
    },
    "weight": 10,
    "type": "deliverance",
@@ -2018,13 +2187,15 @@
     "eng": "The call of Abram",
     "ukr": "Поклик Аврама",
     "deu": "Die Berufung Abrams",
-    "spa": "El llamamiento de Abram"
+    "spa": "El llamamiento de Abram",
+    "por": "O chamado de Abrão"
    },
    "short": {
     "eng": "Call of Abram",
     "ukr": "Поклик Аврама",
     "deu": "Berufung Abrams",
-    "spa": "Llamamiento de Abram"
+    "spa": "Llamamiento de Abram",
+    "por": "Chamado de Abrão"
    },
    "weight": 10,
    "type": "deliverance",
@@ -2081,13 +2252,15 @@
     "eng": "The Exodus",
     "ukr": "Вихід з Єгипту",
     "deu": "Der Auszug aus Ägypten",
-    "spa": "El Éxodo"
+    "spa": "El Éxodo",
+    "por": "O Êxodo"
    },
    "short": {
     "eng": "Exodus",
     "ukr": "Вихід",
     "deu": "Auszug",
-    "spa": "Éxodo"
+    "spa": "Éxodo",
+    "por": "Êxodo"
    },
    "weight": 10,
    "type": "deliverance",
@@ -2191,13 +2364,15 @@
     "eng": "Israel enters Canaan",
     "ukr": "Ізраїль входить у Ханаан",
     "deu": "Israel zieht in Kanaan ein",
-    "spa": "Israel entra en Canaán"
+    "spa": "Israel entra en Canaán",
+    "por": "Israel entra em Canaã"
    },
    "short": {
     "eng": "Into Canaan",
     "ukr": "Вхід у Ханаан",
     "deu": "Nach Kanaan",
-    "spa": "Entrada en Canaán"
+    "spa": "Entrada en Canaán",
+    "por": "Em Canaã"
    },
    "weight": 10,
    "type": "deliverance",
@@ -2296,13 +2471,15 @@
     "eng": "Foundation of the First Temple",
     "ukr": "Закладено Перший Храм",
     "deu": "Grundsteinlegung des Ersten Tempels",
-    "spa": "Fundación del Primer Templo"
+    "spa": "Fundación del Primer Templo",
+    "por": "Fundação do Primeiro Templo"
    },
    "short": {
     "eng": "Temple founded",
     "ukr": "Храм закладено",
     "deu": "Tempel gegründet",
-    "spa": "Templo fundado"
+    "spa": "Templo fundado",
+    "por": "Templo fundado"
    },
    "weight": 10,
    "type": "building",
@@ -2404,13 +2581,15 @@
     "eng": "Dedication of the First Temple",
     "ukr": "Освячення Першого Храму",
     "deu": "Einweihung des Ersten Tempels",
-    "spa": "Dedicación del Primer Templo"
+    "spa": "Dedicación del Primer Templo",
+    "por": "Dedicação do Primeiro Templo"
    },
    "short": {
     "eng": "Temple dedicated",
     "ukr": "Освячення Храму",
     "deu": "Tempelweihe",
-    "spa": "Dedicación del Templo"
+    "spa": "Dedicación del Templo",
+    "por": "Templo dedicado"
    },
    "weight": 10,
    "type": "building",
@@ -2507,13 +2686,15 @@
     "eng": "The kingdom divided",
     "ukr": "Поділ царства",
     "deu": "Die Reichsteilung",
-    "spa": "La división del reino"
+    "spa": "La división del reino",
+    "por": "O reino dividido"
    },
    "short": {
     "eng": "Kingdom divided",
     "ukr": "Поділ царства",
     "deu": "Reichsteilung",
-    "spa": "Reino dividido"
+    "spa": "Reino dividido",
+    "por": "Reino dividido"
    },
    "weight": 10,
    "type": "deliverance",
@@ -2610,13 +2791,15 @@
     "eng": "Fall of Samaria",
     "ukr": "Падіння Самарії",
     "deu": "Fall Samarias",
-    "spa": "Caída de Samaria"
+    "spa": "Caída de Samaria",
+    "por": "Queda de Samaria"
    },
    "short": {
     "eng": "Fall of Samaria",
     "ukr": "Падіння Самарії",
     "deu": "Fall Samarias",
-    "spa": "Caída de Samaria"
+    "spa": "Caída de Samaria",
+    "por": "Queda de Samaria"
    },
    "weight": 10,
    "type": "judgement",
@@ -2715,13 +2898,15 @@
     "eng": "Sennacherib besieges Jerusalem",
     "ukr": "Санхерів облягає Єрусалим",
     "deu": "Sanherib belagert Jerusalem",
-    "spa": "Senaquerib sitia Jerusalén"
+    "spa": "Senaquerib sitia Jerusalén",
+    "por": "Senaqueribe cerca Jerusalém"
    },
    "short": {
     "eng": "Sennacherib's siege",
     "ukr": "Облога Санхеріва",
     "deu": "Sanheribs Belagerung",
-    "spa": "Asedio de Senaquerib"
+    "spa": "Asedio de Senaquerib",
+    "por": "Cerco de Senaqueribe"
    },
    "weight": 7,
    "type": "battle",
@@ -2780,13 +2965,15 @@
     "eng": "Josiah's reform and Passover",
     "ukr": "Реформа і Пасха Йосії",
     "deu": "Josias Reform und Passa",
-    "spa": "La reforma y la Pascua de Josías"
+    "spa": "La reforma y la Pascua de Josías",
+    "por": "Reforma e Páscoa de Josias"
    },
    "short": {
     "eng": "Josiah's reform",
     "ukr": "Реформа Йосії",
     "deu": "Josias Reform",
-    "spa": "Reforma de Josías"
+    "spa": "Reforma de Josías",
+    "por": "Reforma de Josias"
    },
    "weight": 5,
    "type": "worship",
@@ -2837,13 +3024,15 @@
     "eng": "First deportation (Daniel)",
     "ukr": "Перше переселення (Даниїл)",
     "deu": "Erste Wegführung (Daniel)",
-    "spa": "Primera deportación (Daniel)"
+    "spa": "Primera deportación (Daniel)",
+    "por": "Primeira deportação (Daniel)"
    },
    "short": {
     "eng": "First deportation",
     "ukr": "Перше переселення",
     "deu": "Erste Wegführung",
-    "spa": "Primera deportación"
+    "spa": "Primera deportación",
+    "por": "Primeira deportação"
    },
    "weight": 5,
    "type": "captivity",
@@ -2933,13 +3122,15 @@
     "eng": "Jehoiachin and the ten thousand carried away",
     "ukr": "Йояхина і десять тисяч виведено",
     "deu": "Jojachin und die Zehntausend weggeführt",
-    "spa": "Joaquín y los diez mil llevados cautivos"
+    "spa": "Joaquín y los diez mil llevados cautivos",
+    "por": "Joaquim e os dez mil levados cativos"
    },
    "short": {
     "eng": "Jehoiachin exiled",
     "ukr": "Полон Йояхина",
     "deu": "Jojachin weggeführt",
-    "spa": "Joaquín al exilio"
+    "spa": "Joaquín al exilio",
+    "por": "Joaquim exilado"
    },
    "weight": 7,
    "type": "captivity",
@@ -3033,13 +3224,15 @@
     "eng": "Destruction of the First Temple",
     "ukr": "Зруйновано Перший Храм",
     "deu": "Zerstörung des Ersten Tempels",
-    "spa": "Destrucción del Primer Templo"
+    "spa": "Destrucción del Primer Templo",
+    "por": "Destruição do Primeiro Templo"
    },
    "short": {
     "eng": "Temple destroyed",
     "ukr": "Храм зруйновано",
     "deu": "Tempel zerstört",
-    "spa": "Templo destruido"
+    "spa": "Templo destruido",
+    "por": "Templo destruído"
    },
    "weight": 10,
    "type": "judgement",
@@ -3138,13 +3331,15 @@
     "eng": "Fall of Babylon",
     "ukr": "Падіння Вавилона",
     "deu": "Fall Babylons",
-    "spa": "Caída de Babilonia"
+    "spa": "Caída de Babilonia",
+    "por": "Queda da Babilônia"
    },
    "short": {
     "eng": "Fall of Babylon",
     "ukr": "Падіння Вавилона",
     "deu": "Fall Babylons",
-    "spa": "Caída de Babilonia"
+    "spa": "Caída de Babilonia",
+    "por": "Queda da Babilônia"
    },
    "weight": 7,
    "type": "deliverance",
@@ -3202,13 +3397,15 @@
     "eng": "Decree of Cyrus; the return",
     "ukr": "Указ Кіра: повернення",
     "deu": "Edikt des Kyrus; die Rückkehr",
-    "spa": "Decreto de Ciro; el retorno"
+    "spa": "Decreto de Ciro; el retorno",
+    "por": "Decreto de Ciro; o retorno"
    },
    "short": {
     "eng": "Cyrus's decree",
     "ukr": "Указ Кіра",
     "deu": "Edikt des Kyrus",
-    "spa": "Decreto de Ciro"
+    "spa": "Decreto de Ciro",
+    "por": "Decreto de Ciro"
    },
    "weight": 10,
    "type": "deliverance",
@@ -3315,13 +3512,15 @@
     "eng": "Foundation of the Second Temple",
     "ukr": "Закладено Другий Храм",
     "deu": "Grundsteinlegung des Zweiten Tempels",
-    "spa": "Fundación del Segundo Templo"
+    "spa": "Fundación del Segundo Templo",
+    "por": "Fundação do Segundo Templo"
    },
    "short": {
     "eng": "Second Temple founded",
     "ukr": "Другий Храм закладено",
     "deu": "Zweiter Tempel gegründet",
-    "spa": "Segundo Templo fundado"
+    "spa": "Segundo Templo fundado",
+    "por": "Segundo Templo fundado"
    },
    "weight": 5,
    "type": "building",
@@ -3414,13 +3613,15 @@
     "eng": "Dedication of the Second Temple",
     "ukr": "Освячення Другого Храму",
     "deu": "Einweihung des Zweiten Tempels",
-    "spa": "Dedicación del Segundo Templo"
+    "spa": "Dedicación del Segundo Templo",
+    "por": "Dedicação do Segundo Templo"
    },
    "short": {
     "eng": "Second Temple dedicated",
     "ukr": "Освячення Другого Храму",
     "deu": "Zweiter Tempel geweiht",
-    "spa": "Segundo Templo dedicado"
+    "spa": "Segundo Templo dedicado",
+    "por": "Segundo Templo dedicado"
    },
    "weight": 10,
    "type": "building",
@@ -3511,13 +3712,15 @@
     "eng": "Nehemiah completes the walls",
     "ukr": "Неемія відбудовує мури",
     "deu": "Nehemia vollendet die Mauern",
-    "spa": "Nehemías termina los muros"
+    "spa": "Nehemías termina los muros",
+    "por": "Neemias conclui as muralhas"
    },
    "short": {
     "eng": "Nehemiah's walls",
     "ukr": "Мури Неемії",
     "deu": "Nehemias Mauern",
-    "spa": "Muros de Nehemías"
+    "spa": "Muros de Nehemías",
+    "por": "Muralhas de Neemias"
    },
    "weight": 5,
    "type": "building",
@@ -3591,13 +3794,15 @@
     "eng": "Alexander conquers Judea",
     "ukr": "Александр підкорює Юдею",
     "deu": "Alexander erobert Judäa",
-    "spa": "Alejandro conquista Judea"
+    "spa": "Alejandro conquista Judea",
+    "por": "Alexandre conquista a Judeia"
    },
    "short": {
     "eng": "Alexander",
     "ukr": "Александр",
     "deu": "Alexander",
-    "spa": "Alejandro"
+    "spa": "Alejandro",
+    "por": "Alexandre"
    },
    "weight": 5,
    "type": "battle",
@@ -3657,13 +3862,15 @@
     "eng": "Antiochus IV profanes the Temple",
     "ukr": "Антіох IV оскверняє Храм",
     "deu": "Antiochos IV. entweiht den Tempel",
-    "spa": "Antíoco IV profana el Templo"
+    "spa": "Antíoco IV profana el Templo",
+    "por": "Antíoco IV profana o Templo"
    },
    "short": {
     "eng": "Temple profaned",
     "ukr": "Осквернення Храму",
     "deu": "Tempel entweiht",
-    "spa": "Templo profanado"
+    "spa": "Templo profanado",
+    "por": "Templo profanado"
    },
    "weight": 7,
    "type": "judgement",
@@ -3754,13 +3961,15 @@
     "eng": "Rededication of the Temple (Hanukkah)",
     "ukr": "Нове освячення Храму (Ханука)",
     "deu": "Neuweihe des Tempels (Chanukka)",
-    "spa": "Nueva dedicación del Templo (Janucá)"
+    "spa": "Nueva dedicación del Templo (Janucá)",
+    "por": "Rededicação do Templo (Hanuká)"
    },
    "short": {
     "eng": "Hanukkah",
     "ukr": "Ханука",
     "deu": "Chanukka",
-    "spa": "Janucá"
+    "spa": "Janucá",
+    "por": "Hanuká"
    },
    "weight": 7,
    "type": "worship",
@@ -3860,13 +4069,15 @@
     "eng": "The yoke of the nations removed",
     "ukr": "Скинуто ярмо народів",
     "deu": "Das Joch der Völker abgeworfen",
-    "spa": "Quitado el yugo de las naciones"
+    "spa": "Quitado el yugo de las naciones",
+    "por": "O jugo das nações retirado"
    },
    "short": {
     "eng": "Independence",
     "ukr": "Незалежність",
     "deu": "Unabhängigkeit",
-    "spa": "Independencia"
+    "spa": "Independencia",
+    "por": "Independência"
    },
    "weight": 5,
    "type": "deliverance",
@@ -3964,13 +4175,15 @@
     "eng": "Pompey takes Jerusalem",
     "ukr": "Помпей бере Єрусалим",
     "deu": "Pompeius nimmt Jerusalem ein",
-    "spa": "Pompeyo toma Jerusalén"
+    "spa": "Pompeyo toma Jerusalén",
+    "por": "Pompeu toma Jerusalém"
    },
    "short": {
     "eng": "Pompey",
     "ukr": "Помпей",
     "deu": "Pompeius",
-    "spa": "Pompeyo"
+    "spa": "Pompeyo",
+    "por": "Pompeu"
    },
    "weight": 7,
    "type": "battle",
@@ -4015,13 +4228,15 @@
     "eng": "Herod begins rebuilding the Temple",
     "ukr": "Ірод перебудовує Храм",
     "deu": "Herodes beginnt den Tempelneubau",
-    "spa": "Herodes comienza a reconstruir el Templo"
+    "spa": "Herodes comienza a reconstruir el Templo",
+    "por": "Herodes começa a reconstruir o Templo"
    },
    "short": {
     "eng": "Herod's Temple",
     "ukr": "Храм Ірода",
     "deu": "Herodes' Tempel",
-    "spa": "Templo de Herodes"
+    "spa": "Templo de Herodes",
+    "por": "Templo de Herodes"
    },
    "weight": 5,
    "type": "building",
@@ -4072,13 +4287,15 @@
     "eng": "Destruction of the Second Temple",
     "ukr": "Зруйновано Другий Храм",
     "deu": "Zerstörung des Zweiten Tempels",
-    "spa": "Destrucción del Segundo Templo"
+    "spa": "Destrucción del Segundo Templo",
+    "por": "Destruição do Segundo Templo"
    },
    "short": {
     "eng": "Second Temple destroyed",
     "ukr": "Другий Храм зруйновано",
     "deu": "Zweiter Tempel zerstört",
-    "spa": "Segundo Templo destruido"
+    "spa": "Segundo Templo destruido",
+    "por": "Segundo Templo destruído"
    },
    "weight": 10,
    "type": "judgement",
@@ -4144,13 +4361,15 @@
     "eng": "Fall of Masada",
     "ukr": "Падіння Масади",
     "deu": "Fall von Masada",
-    "spa": "Caída de Masada"
+    "spa": "Caída de Masada",
+    "por": "Queda de Massada"
    },
    "short": {
     "eng": "Masada",
     "ukr": "Масада",
     "deu": "Masada",
-    "spa": "Masada"
+    "spa": "Masada",
+    "por": "Massada"
    },
    "weight": 3,
    "type": "judgement",
@@ -4196,7 +4415,8 @@
     "eng": "Death of Herod the Great",
     "ukr": "Смерть Ірода Великого",
     "deu": "Tod Herodes' des Großen",
-    "spa": "Muerte de Herodes el Grande"
+    "spa": "Muerte de Herodes el Grande",
+    "por": "Morte de Herodes, o Grande"
    },
    "type": "word",
    "weight": 5,
@@ -4246,7 +4466,8 @@
     "eng": "The birth of Jesus",
     "ukr": "Різдво Ісуса Христа",
     "deu": "Die Geburt Jesu",
-    "spa": "El nacimiento de Jesús"
+    "spa": "El nacimiento de Jesús",
+    "por": "O nascimento de Jesus"
    },
    "type": "wonder",
    "weight": 10,
@@ -4324,7 +4545,8 @@
     "eng": "Jesus at twelve in the Temple",
     "ukr": "Ісус дванадцятилітній у Храмі",
     "deu": "Der zwölfjährige Jesus im Tempel",
-    "spa": "Jesús a los doce años en el Templo"
+    "spa": "Jesús a los doce años en el Templo",
+    "por": "Jesus aos doze anos no Templo"
    },
    "type": "worship",
    "weight": 4,
@@ -4369,7 +4591,8 @@
     "eng": "John the Baptist begins to preach",
     "ukr": "Іван Хреститель починає проповідь",
     "deu": "Johannes der Täufer beginnt zu predigen",
-    "spa": "Juan el Bautista comienza a predicar"
+    "spa": "Juan el Bautista comienza a predicar",
+    "por": "João Batista começa a pregar"
    },
    "type": "prophecy",
    "weight": 5,
@@ -4434,7 +4657,8 @@
     "eng": "The baptism of Jesus",
     "ukr": "Хрещення Ісуса",
     "deu": "Die Taufe Jesu",
-    "spa": "El bautismo de Jesús"
+    "spa": "El bautismo de Jesús",
+    "por": "O batismo de Jesus"
    },
    "type": "wonder",
    "weight": 8,
@@ -4507,7 +4731,8 @@
     "eng": "The Crucifixion and Resurrection",
     "ukr": "Розп'яття і Воскресіння",
     "deu": "Kreuzigung und Auferstehung",
-    "spa": "La crucifixión y la resurrección"
+    "spa": "La crucifixión y la resurrección",
+    "por": "A crucificação e a ressurreição"
    },
    "type": "wonder",
    "weight": 10,
@@ -4620,7 +4845,8 @@
     "eng": "Pentecost",
     "ukr": "П'ятидесятниця",
     "deu": "Pfingsten",
-    "spa": "Pentecostés"
+    "spa": "Pentecostés",
+    "por": "Pentecostes"
    },
    "type": "wonder",
    "weight": 10,
@@ -4665,7 +4891,8 @@
     "eng": "Stephen stoned",
     "ukr": "Стефана побито камінням",
     "deu": "Stephanus gesteinigt",
-    "spa": "Esteban apedreado"
+    "spa": "Esteban apedreado",
+    "por": "Estêvão apedrejado"
    },
    "type": "judgement",
    "weight": 5,
@@ -4711,7 +4938,8 @@
     "eng": "The conversion of Paul",
     "ukr": "Навернення Павла",
     "deu": "Die Bekehrung des Paulus",
-    "spa": "La conversión de Pablo"
+    "spa": "La conversión de Pablo",
+    "por": "A conversão de Paulo"
    },
    "type": "wonder",
    "weight": 7,
@@ -4764,7 +4992,8 @@
     "eng": "Paul's first visit to Jerusalem",
     "ukr": "Павло вперше в Єрусалимі",
     "deu": "Paulus' erster Besuch in Jerusalem",
-    "spa": "Primera visita de Pablo a Jerusalén"
+    "spa": "Primera visita de Pablo a Jerusalén",
+    "por": "Primeira visita de Paulo a Jerusalém"
    },
    "type": "journey",
    "weight": 3,
@@ -4814,7 +5043,8 @@
     "eng": "James killed; Herod Agrippa dies",
     "ukr": "Страта Якова; смерть Ірода Агриппи",
     "deu": "Jakobus getötet; Herodes Agrippa stirbt",
-    "spa": "Muerte de Santiago; muere Herodes Agripa"
+    "spa": "Muerte de Santiago; muere Herodes Agripa",
+    "por": "Tiago morto; morte de Herodes Agripa"
    },
    "type": "judgement",
    "weight": 4,
@@ -4866,7 +5096,8 @@
     "eng": "Famine relief (Agabus)",
     "ukr": "Допомога в голод (Агав)",
     "deu": "Hungerhilfe (Agabus)",
-    "spa": "Socorro en la hambruna (Agabo)"
+    "spa": "Socorro en la hambruna (Agabo)",
+    "por": "Socorro na fome (Ágabo)"
    },
    "type": "journey",
    "weight": 3,
@@ -4911,7 +5142,8 @@
     "eng": "The Council of Jerusalem",
     "ukr": "Єрусалимський собор",
     "deu": "Das Apostelkonzil",
-    "spa": "El Concilio de Jerusalén"
+    "spa": "El Concilio de Jerusalén",
+    "por": "O Concílio de Jerusalém"
    },
    "type": "word",
    "weight": 7,
@@ -4963,7 +5195,8 @@
     "eng": "Claudius expels the Jews from Rome",
     "ukr": "Клавдій виганяє юдеїв з Рима",
     "deu": "Claudius vertreibt die Juden aus Rom",
-    "spa": "Claudio expulsa a los judíos de Roma"
+    "spa": "Claudio expulsa a los judíos de Roma",
+    "por": "Cláudio expulsa os judeus de Roma"
    },
    "type": "word",
    "weight": 3,
@@ -4995,7 +5228,8 @@
     "eng": "Paul before Gallio",
     "ukr": "Павло перед Галліоном",
     "deu": "Paulus vor Gallio",
-    "spa": "Pablo ante Galión"
+    "spa": "Pablo ante Galión",
+    "por": "Paulo diante de Gálio"
    },
    "type": "word",
    "weight": 4,
@@ -5040,7 +5274,8 @@
     "eng": "Paul arrested in Jerusalem",
     "ukr": "Павла заарештовано в Єрусалимі",
     "deu": "Paulus in Jerusalem verhaftet",
-    "spa": "Pablo arrestado en Jerusalén"
+    "spa": "Pablo arrestado en Jerusalén",
+    "por": "Paulo preso em Jerusalém"
    },
    "type": "captivity",
    "weight": 5,
@@ -5089,7 +5324,8 @@
     "eng": "James the Lord's brother killed",
     "ukr": "Страта Якова, брата Господнього",
     "deu": "Jakobus, der Bruder des Herrn, getötet",
-    "spa": "Muerte de Santiago, hermano del Señor"
+    "spa": "Muerte de Santiago, hermano del Señor",
+    "por": "Tiago, irmão do Senhor, morto"
    },
    "type": "judgement",
    "weight": 3,
@@ -5125,7 +5361,8 @@
     "eng": "Fire of Rome; Nero's persecution",
     "ukr": "Пожежа Рима; переслідування Нерона",
     "deu": "Brand Roms; Neros Verfolgung",
-    "spa": "Incendio de Roma; persecución de Nerón"
+    "spa": "Incendio de Roma; persecución de Nerón",
+    "por": "Incêndio de Roma; perseguição de Nero"
    },
    "type": "judgement",
    "weight": 4,
@@ -5150,7 +5387,8 @@
     "eng": "John on Patmos (Revelation)",
     "ukr": "Іван на Патмосі (Об'явлення)",
     "deu": "Johannes auf Patmos (Offenbarung)",
-    "spa": "Juan en Patmos (Apocalipsis)"
+    "spa": "Juan en Patmos (Apocalipsis)",
+    "por": "João em Patmos (Apocalipse)"
    },
    "type": "prophecy",
    "weight": 6,
@@ -5205,7 +5443,8 @@
     "eng": "Paul's first journey",
     "ukr": "Перша подорож Павла",
     "deu": "Paulus' erste Reise",
-    "spa": "Primer viaje de Pablo"
+    "spa": "Primer viaje de Pablo",
+    "por": "Primeira viagem de Paulo"
    },
    "kind": "journey",
    "nt": true,
@@ -5265,7 +5504,8 @@
     "eng": "Paul's second journey",
     "ukr": "Друга подорож Павла",
     "deu": "Paulus' zweite Reise",
-    "spa": "Segundo viaje de Pablo"
+    "spa": "Segundo viaje de Pablo",
+    "por": "Segunda viagem de Paulo"
    },
    "kind": "journey",
    "nt": true,
@@ -5333,7 +5573,8 @@
     "eng": "Paul's third journey",
     "ukr": "Третя подорож Павла",
     "deu": "Paulus' dritte Reise",
-    "spa": "Tercer viaje de Pablo"
+    "spa": "Tercer viaje de Pablo",
+    "por": "Terceira viagem de Paulo"
    },
    "kind": "journey",
    "nt": true,
@@ -5411,7 +5652,8 @@
     "eng": "Paul under guard in Rome",
     "ukr": "Павло в Римі під вартою",
     "deu": "Paulus in Rom unter Bewachung",
-    "spa": "Pablo bajo custodia en Roma"
+    "spa": "Pablo bajo custodia en Roma",
+    "por": "Paulo sob guarda em Roma"
    },
    "kind": "journey",
    "nt": true,
@@ -5474,7 +5716,8 @@
     "eng": "Jesus Christ",
     "ukr": "Ісус Христос",
     "deu": "Jesus Christus",
-    "spa": "Jesucristo"
+    "spa": "Jesucristo",
+    "por": "Jesus Cristo"
    },
    "life": {
     "from": {
@@ -5594,7 +5837,8 @@
     "eng": "Peter",
     "ukr": "Петро",
     "deu": "Petrus",
-    "spa": "Pedro"
+    "spa": "Pedro",
+    "por": "Pedro"
    },
    "acts": [
     {
@@ -5655,7 +5899,8 @@
     "eng": "Paul",
     "ukr": "Павло",
     "deu": "Paulus",
-    "spa": "Pablo"
+    "spa": "Pablo",
+    "por": "Paulo"
    },
    "acts": [
     {
@@ -5707,7 +5952,8 @@
     "eng": "The Flood, one year",
     "ukr": "Потоп, один рік",
     "deu": "Die Sintflut, ein Jahr",
-    "spa": "El Diluvio, un año"
+    "spa": "El Diluvio, un año",
+    "por": "O Dilúvio, um ano"
    },
    "kind": "judgement",
    "years": {
@@ -5866,7 +6112,8 @@
     "eng": "Flood",
     "ukr": "Потоп",
     "deu": "Sintflut",
-    "spa": "Diluvio"
+    "spa": "Diluvio",
+    "por": "Dilúvio"
    },
    "text": [
     [
@@ -5894,7 +6141,8 @@
     "eng": "In Egypt 215 years",
     "ukr": "У Єгипті 215 років",
     "deu": "215 Jahre in Ägypten",
-    "spa": "215 años en Egipto"
+    "spa": "215 años en Egipto",
+    "por": "No Egito, 215 anos"
    },
    "kind": "sojourn",
    "years": {
@@ -6053,7 +6301,8 @@
     "eng": "215 yrs",
     "ukr": "215 років",
     "deu": "215 J.",
-    "spa": "215 años"
+    "spa": "215 años",
+    "por": "215 anos"
    },
    "text": [
     [
@@ -6074,7 +6323,8 @@
     "eng": "430 years from the promise to the Law",
     "ukr": "430 років від обітниці до Закону",
     "deu": "430 Jahre von der Verheißung bis zum Gesetz",
-    "spa": "430 años de la promesa a la Ley"
+    "spa": "430 años de la promesa a la Ley",
+    "por": "430 anos da promessa até a Lei"
    },
    "kind": "count",
    "years": {
@@ -6264,7 +6514,8 @@
     "eng": "400 years of affliction",
     "ukr": "400 років утиску",
     "deu": "400 Jahre Bedrückung",
-    "spa": "400 años de aflicción"
+    "spa": "400 años de aflicción",
+    "por": "400 anos de aflição"
    },
    "kind": "count",
    "years": {
@@ -6438,7 +6689,8 @@
     "eng": "In Egypt 430 years (the Masoretic reading)",
     "ukr": "У Єгипті 430 років (масоретське прочитання)",
     "deu": "430 Jahre in Ägypten (masoretische Lesart)",
-    "spa": "430 años en Egipto (lectura masorética)"
+    "spa": "430 años en Egipto (lectura masorética)",
+    "por": "No Egito, 430 anos (a leitura massorética)"
    },
    "kind": "sojourn",
    "years": {
@@ -6598,7 +6850,8 @@
     "eng": "40 years in the wilderness",
     "ukr": "40 років у пустелі",
     "deu": "40 Jahre in der Wüste",
-    "spa": "40 años en el desierto"
+    "spa": "40 años en el desierto",
+    "por": "40 anos no deserto"
    },
    "kind": "wilderness",
    "years": {
@@ -6771,7 +7024,8 @@
     "eng": "40 yrs",
     "ukr": "40 років",
     "deu": "40 J.",
-    "spa": "40 años"
+    "spa": "40 años",
+    "por": "40 anos"
    },
    "text": [
     [
@@ -6804,7 +7058,8 @@
     "eng": "The conquest, 7 years",
     "ukr": "Завоювання, 7 років",
     "deu": "Die Landnahme, 7 Jahre",
-    "spa": "La conquista, 7 años"
+    "spa": "La conquista, 7 años",
+    "por": "A conquista, 7 anos"
    },
    "kind": "battle",
    "years": {
@@ -6977,7 +7232,8 @@
     "eng": "7 yrs",
     "ukr": "7 років",
     "deu": "7 J.",
-    "spa": "7 años"
+    "spa": "7 años",
+    "por": "7 anos"
    },
    "text": [
     [
@@ -7007,7 +7263,8 @@
     "eng": "The First Temple",
     "ukr": "Перший Храм",
     "deu": "Der Erste Tempel",
-    "spa": "El Primer Templo"
+    "spa": "El Primer Templo",
+    "por": "O Primeiro Templo"
    },
    "kind": "temple",
    "years": {
@@ -7201,7 +7458,8 @@
     "eng": "70 years of the Temple's desolation",
     "ukr": "70 років запустіння Храму",
     "deu": "70 Jahre Verwüstung des Tempels",
-    "spa": "70 años de desolación del Templo"
+    "spa": "70 años de desolación del Templo",
+    "por": "70 anos de desolação do Templo"
    },
    "kind": "exile",
    "years": {
@@ -7360,7 +7618,8 @@
     "eng": "70 yrs",
     "ukr": "70 років",
     "deu": "70 J.",
-    "spa": "70 años"
+    "spa": "70 años",
+    "por": "70 anos"
    },
    "text": [
     [
@@ -7386,7 +7645,8 @@
     "eng": "70 years of servitude to Babylon",
     "ukr": "70 років служіння Вавилону",
     "deu": "70 Jahre Dienst an Babylon",
-    "spa": "70 años de servidumbre a Babilonia"
+    "spa": "70 años de servidumbre a Babilonia",
+    "por": "70 anos de servidão à Babilônia"
    },
    "kind": "exile",
    "years": {
@@ -7535,7 +7795,8 @@
     "eng": "70 yrs",
     "ukr": "70 років",
     "deu": "70 J.",
-    "spa": "70 años"
+    "spa": "70 años",
+    "por": "70 anos"
    },
    "variant": true,
    "text": [
@@ -7576,7 +7837,8 @@
     "eng": "The Second Temple",
     "ukr": "Другий Храм",
     "deu": "Der Zweite Tempel",
-    "spa": "El Segundo Templo"
+    "spa": "El Segundo Templo",
+    "por": "O Segundo Templo"
    },
    "kind": "temple",
    "years": {
@@ -7728,7 +7990,8 @@
     "eng": "Cushan-rishathaim, Mesopotamia",
     "ukr": "Кушан-Ріш'атаїм, Месопотамія",
     "deu": "Kuschan-Rischatajim, Mesopotamien",
-    "spa": "Cusán-risataim, Mesopotamia"
+    "spa": "Cusán-risataim, Mesopotamia",
+    "por": "Cusã-Risataim, Mesopotâmia"
    },
    "power": "east",
    "years": {
@@ -7841,7 +8104,8 @@
     "eng": "Cushan",
     "ukr": "Кушан",
     "deu": "Kuschan",
-    "spa": "Cusán"
+    "spa": "Cusán",
+    "por": "Cusã"
    },
    "text": [
     [
@@ -7857,7 +8121,8 @@
     "eng": "Eglon of Moab",
     "ukr": "Еглон, Моав",
     "deu": "Eglon von Moab",
-    "spa": "Eglón de Moab"
+    "spa": "Eglón de Moab",
+    "por": "Eglom de Moabe"
    },
    "power": "moab",
    "years": {
@@ -7970,7 +8235,8 @@
     "eng": "Moab",
     "ukr": "Моав",
     "deu": "Moab",
-    "spa": "Moab"
+    "spa": "Moab",
+    "por": "Moabe"
    },
    "text": [
     [
@@ -7988,7 +8254,8 @@
     "eng": "Jabin of Canaan",
     "ukr": "Явін, Ханаан",
     "deu": "Jabin von Kanaan",
-    "spa": "Jabín de Canaán"
+    "spa": "Jabín de Canaán",
+    "por": "Jabim de Canaã"
    },
    "power": "canaan",
    "years": {
@@ -8101,7 +8368,8 @@
     "eng": "Jabin",
     "ukr": "Явін",
     "deu": "Jabin",
-    "spa": "Jabín"
+    "spa": "Jabín",
+    "por": "Jabim"
    },
    "text": [
     [
@@ -8119,7 +8387,8 @@
     "eng": "Midian",
     "ukr": "Мідіян",
     "deu": "Midian",
-    "spa": "Madián"
+    "spa": "Madián",
+    "por": "Midiã"
    },
    "power": "midian",
    "years": {
@@ -8232,7 +8501,8 @@
     "eng": "Midian",
     "ukr": "Мідіян",
     "deu": "Midian",
-    "spa": "Madián"
+    "spa": "Madián",
+    "por": "Midiã"
    },
    "text": [
     [
@@ -8250,7 +8520,8 @@
     "eng": "Philistines and Ammonites",
     "ukr": "Филистимляни й аммонітяни",
     "deu": "Philister und Ammoniter",
-    "spa": "Filisteos y amonitas"
+    "spa": "Filisteos y amonitas",
+    "por": "Filisteus e amonitas"
    },
    "power": "philistia",
    "years": {
@@ -8393,7 +8664,8 @@
     "eng": "Philistia, Ammon",
     "ukr": "Филист. й Аммон",
     "deu": "Philister, Ammon",
-    "spa": "Filistea, Amón"
+    "spa": "Filistea, Amón",
+    "por": "Filístia, Amom"
    },
    "text": [
     [
@@ -8411,7 +8683,8 @@
     "eng": "The Philistines, 40 years",
     "ukr": "Филистимляни, 40 років",
     "deu": "Die Philister, 40 Jahre",
-    "spa": "Los filisteos, 40 años"
+    "spa": "Los filisteos, 40 años",
+    "por": "Os filisteus, 40 anos"
    },
    "power": "philistia",
    "years": {
@@ -8524,7 +8797,8 @@
     "eng": "Philistines",
     "ukr": "Филистимляни",
     "deu": "Philister",
-    "spa": "Filisteos"
+    "spa": "Filisteos",
+    "por": "Filisteus"
    },
    "text": [
     [
@@ -8540,7 +8814,8 @@
     "eng": "Assyria",
     "ukr": "Ассирія",
     "deu": "Assyrien",
-    "spa": "Asiria"
+    "spa": "Asiria",
+    "por": "Assíria"
    },
    "power": "assyria",
    "years": {},
@@ -8595,7 +8870,8 @@
     "eng": "Babylon",
     "ukr": "Вавилон",
     "deu": "Babylon",
-    "spa": "Babilonia"
+    "spa": "Babilonia",
+    "por": "Babilônia"
    },
    "power": "babylon",
    "years": {
@@ -8757,7 +9033,8 @@
     "eng": "Persia",
     "ukr": "Персія",
     "deu": "Persien",
-    "spa": "Persia"
+    "spa": "Persia",
+    "por": "Pérsia"
    },
    "power": "persia",
    "years": {},
@@ -8818,7 +9095,8 @@
     "eng": "Alexander of Macedon",
     "ukr": "Александр Македонський",
     "deu": "Alexander der Große",
-    "spa": "Alejandro Magno"
+    "spa": "Alejandro Magno",
+    "por": "Alexandre da Macedônia"
    },
    "power": "greece",
    "years": {},
@@ -8826,7 +9104,8 @@
     "eng": "Alexander",
     "ukr": "Александр",
     "deu": "Alexander",
-    "spa": "Alejandro"
+    "spa": "Alejandro",
+    "por": "Alexandre"
    },
    "hist": {
     "from": {
@@ -8877,7 +9156,8 @@
     "eng": "The Ptolemies",
     "ukr": "Птолемеї",
     "deu": "Die Ptolemäer",
-    "spa": "Los Ptolomeos"
+    "spa": "Los Ptolomeos",
+    "por": "Os Ptolomeus"
    },
    "power": "greece",
    "years": {},
@@ -8911,7 +9191,8 @@
     "eng": "The Seleucids",
     "ukr": "Селевкіди",
     "deu": "Die Seleukiden",
-    "spa": "Los Seléucidas"
+    "spa": "Los Seléucidas",
+    "por": "Os Selêucidas"
    },
    "power": "greece",
    "years": {},
@@ -8971,7 +9252,8 @@
     "eng": "Hasmonean independence",
     "ukr": "Незалежність Хасмонеїв",
     "deu": "Unabhängigkeit der Hasmonäer",
-    "spa": "Independencia asmonea"
+    "spa": "Independencia asmonea",
+    "por": "Independência asmoneia"
    },
    "power": "free",
    "years": {},
@@ -8979,7 +9261,8 @@
     "eng": "Hasmoneans",
     "ukr": "Хасмонеї",
     "deu": "Hasmonäer",
-    "spa": "Asmoneos"
+    "spa": "Asmoneos",
+    "por": "Asmoneus"
    },
    "hist": {
     "from": {
@@ -9025,7 +9308,8 @@
     "eng": "Rome",
     "ukr": "Рим",
     "deu": "Rom",
-    "spa": "Roma"
+    "spa": "Roma",
+    "por": "Roma"
    },
    "power": "rome",
    "years": {},
@@ -9974,7 +10258,8 @@
        "eng": "in Egypt",
        "ukr": "у Єгипті",
        "deu": "in Ägypten",
-       "spa": "en Egipto"
+       "spa": "en Egipto",
+       "por": "no Egito"
       },
       "from": -1571,
       "to": -1531,
@@ -9993,7 +10278,8 @@
        "eng": "in Midian",
        "ukr": "у Мідіяні",
        "deu": "in Midian",
-       "spa": "en Madián"
+       "spa": "en Madián",
+       "por": "em Midiã"
       },
       "from": -1531,
       "to": -1491,
@@ -10019,7 +10305,8 @@
        "eng": "leading Israel in the wilderness",
        "ukr": "веде Ізраїль пустелею",
        "deu": "führt Israel durch die Wüste",
-       "spa": "guía a Israel por el desierto"
+       "spa": "guía a Israel por el desierto",
+       "por": "conduzindo Israel no deserto"
       },
       "from": -1491,
       "to": -1451,
@@ -10050,7 +10337,8 @@
        "eng": "in Egypt",
        "ukr": "у Єгипті",
        "deu": "in Ägypten",
-       "spa": "en Egipto"
+       "spa": "en Egipto",
+       "por": "no Egito"
       },
       "from": -1527,
       "to": -1487,
@@ -10069,7 +10357,8 @@
        "eng": "in Midian",
        "ukr": "у Мідіяні",
        "deu": "in Midian",
-       "spa": "en Madián"
+       "spa": "en Madián",
+       "por": "em Midiã"
       },
       "from": -1487,
       "to": -1447,
@@ -10095,7 +10384,8 @@
        "eng": "leading Israel in the wilderness",
        "ukr": "веде Ізраїль пустелею",
        "deu": "führt Israel durch die Wüste",
-       "spa": "guía a Israel por el desierto"
+       "spa": "guía a Israel por el desierto",
+       "por": "conduzindo Israel no deserto"
       },
       "from": -1447,
       "to": -1407,
@@ -10126,7 +10416,8 @@
        "eng": "in Egypt",
        "ukr": "у Єгипті",
        "deu": "in Ägypten",
-       "spa": "en Egipto"
+       "spa": "en Egipto",
+       "por": "no Egito"
       },
       "from": -1393,
       "to": -1353,
@@ -10145,7 +10436,8 @@
        "eng": "in Midian",
        "ukr": "у Мідіяні",
        "deu": "in Midian",
-       "spa": "en Madián"
+       "spa": "en Madián",
+       "por": "em Midiã"
       },
       "from": -1353,
       "to": -1313,
@@ -10171,7 +10463,8 @@
        "eng": "leading Israel in the wilderness",
        "ukr": "веде Ізраїль пустелею",
        "deu": "führt Israel durch die Wüste",
-       "spa": "guía a Israel por el desierto"
+       "spa": "guía a Israel por el desierto",
+       "por": "conduzindo Israel no deserto"
       },
       "from": -1313,
       "to": -1273,
@@ -10202,7 +10495,8 @@
        "eng": "in Egypt",
        "ukr": "у Єгипті",
        "deu": "in Ägypten",
-       "spa": "en Egipto"
+       "spa": "en Egipto",
+       "por": "no Egito"
       },
       "from": -1487,
       "to": -1447,
@@ -10221,7 +10515,8 @@
        "eng": "in Midian",
        "ukr": "у Мідіяні",
        "deu": "in Midian",
-       "spa": "en Madián"
+       "spa": "en Madián",
+       "por": "em Midiã"
       },
       "from": -1447,
       "to": -1407,
@@ -10247,7 +10542,8 @@
        "eng": "leading Israel in the wilderness",
        "ukr": "веде Ізраїль пустелею",
        "deu": "führt Israel durch die Wüste",
-       "spa": "guía a Israel por el desierto"
+       "spa": "guía a Israel por el desierto",
+       "por": "conduzindo Israel no deserto"
       },
       "from": -1407,
       "to": -1367,
@@ -10278,7 +10574,8 @@
        "eng": "in Egypt",
        "ukr": "у Єгипті",
        "deu": "in Ägypten",
-       "spa": "en Egipto"
+       "spa": "en Egipto",
+       "por": "no Egito"
       },
       "from": -1487,
       "to": -1447,
@@ -10297,7 +10594,8 @@
        "eng": "in Midian",
        "ukr": "у Мідіяні",
        "deu": "in Midian",
-       "spa": "en Madián"
+       "spa": "en Madián",
+       "por": "em Midiã"
       },
       "from": -1447,
       "to": -1407,
@@ -10323,7 +10621,8 @@
        "eng": "leading Israel in the wilderness",
        "ukr": "веде Ізраїль пустелею",
        "deu": "führt Israel durch die Wüste",
-       "spa": "guía a Israel por el desierto"
+       "spa": "guía a Israel por el desierto",
+       "por": "conduzindo Israel no deserto"
       },
       "from": -1407,
       "to": -1367,
@@ -11598,7 +11897,8 @@
     "eng": "Deborah and Barak",
     "ukr": "Девора і Варак",
     "deu": "Debora und Barak",
-    "spa": "Débora y Barac"
+    "spa": "Débora y Barac",
+    "por": "Débora e Baraque"
    },
    "text": [
     [

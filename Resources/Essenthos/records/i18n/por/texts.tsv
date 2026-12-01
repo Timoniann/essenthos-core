@@ -1,0 +1,7 @@
+# product    Essenthos/records/i18n/por/texts.tsv
+# inputs     
+# producer   forge records-export   (Essenthos.Forge 1.0.0+2e96249ef632-dirty)
+# exported   from essenthos_core
+# owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-11-29
+# Renderings of English the records and the datasets give (lines, places today, reasons, event names), keyed by the English's SHA-256.
+english_sha256	text	by

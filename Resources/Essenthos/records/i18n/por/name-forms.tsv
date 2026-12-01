@@ -1,0 +1,7 @@
+# product    Essenthos/records/i18n/por/name-forms.tsv
+# inputs     
+# producer   forge records-export   (Essenthos.Forge 1.0.0+2e96249ef632-dirty)
+# exported   from essenthos_core
+# owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-11-23
+# A record's name in each grammatical case of this language.
+slug	grammatical_case	form	method	confidence	by	run

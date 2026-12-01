@@ -215,7 +215,7 @@ public sealed class DescriptorVocabularyTests
     /// </summary>
     [Fact]
     public void TheEncyclopediaSpeaksTheLanguagesTheClientIsWrittenIn() =>
-        DescriptorPhrasings.Languages.Should().BeEquivalentTo(["eng", "ukr", "deu", "spa"]);
+        DescriptorPhrasings.Languages.Should().BeEquivalentTo(["eng", "ukr", "deu", "spa", "por"]);
 
     /// <summary>Asking for no language is not asking for one, so it is answered in English.</summary>
     [Theory]
@@ -298,6 +298,14 @@ public sealed class DescriptorVocabularyTests
     [InlineData("deu", "of-tribe", "people", "nominative=Judäer", "vom Stamm der Judäer")]
     [InlineData("deu", "of-tribe", "people", "nominative=Asser", "vom Stamm Asser")]
     [InlineData("deu", "of-tribe", "person", "nominative=Dan", "vom Stamm Dan")]
+    [InlineData("por", "son-of", "person", "nominative=Jessé", "filho de Jessé")]
+    [InlineData("por", "king-of", "people", "nominative=israelitas", "rei dos israelitas")]
+    [InlineData("por", "king-of", "people", "nominative=os israelitas", "rei dos israelitas")]
+    [InlineData("por", "lived-in", "place", "nominative=o Egito", "morou no Egito")]
+    [InlineData("por", "from-place", "place", "nominative=a Galileia", "da Galileia")]
+    [InlineData("por", "killed-by", "person", "nominative=o rei", "morto pelo rei")]
+    [InlineData("por", "of-tribe", "people", "nominative=Judá", "da tribo de Judá")]
+    [InlineData("por", "of-people", "people", "nominative=amorreus", "do povo dos amorreus")]
     public void ANameIsSaidWithWhatItsLanguageNeedsAroundIt(
         string language, string relation, string kind, string forms, string expected)
     {
@@ -323,6 +331,7 @@ public sealed class DescriptorVocabularyTests
     [InlineData("ukr", "названа мати Дана")]
     [InlineData("deu", "Adoptivmutter Dans")]
     [InlineData("spa", "madre adoptiva de Dan")]
+    [InlineData("por", "mãe adotiva de Dan")]
     public void AnAdoptiveMotherIsSaidInEveryLanguage(string language, string expected)
     {
         var forms = new Dictionary<string, string> { ["genitive"] = language == "ukr" ? "Дана" : "Dans", ["nominative"] = "Dan" };

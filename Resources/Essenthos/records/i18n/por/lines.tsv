@@ -1,0 +1,7 @@
+# product    Essenthos/records/i18n/por/lines.tsv
+# inputs     
+# producer   forge records-export   (Essenthos.Forge 1.0.0+2e96249ef632-dirty)
+# exported   from essenthos_core
+# owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-11-23
+# A record's line under the name in this language, and the English line it renders.
+slug	line	english	by

@@ -26,7 +26,9 @@ internal sealed record SiteLanguage(string Code, string Corpus, string Locale, s
 
     public static readonly SiteLanguage Spanish = new("es", "spa", "es_ES", "RV1909");
 
-    public static readonly IReadOnlyList<SiteLanguage> All = [English, Ukrainian, German, Spanish];
+    public static readonly SiteLanguage Portuguese = new("pt", "por", "pt_BR", "ALM1911");
+
+    public static readonly IReadOnlyList<SiteLanguage> All = [English, Ukrainian, German, Spanish, Portuguese];
 
     public static SiteLanguage? Prefixed(string segment) =>
         All.FirstOrDefault(language => !language.IsEnglish && language.Code == segment);

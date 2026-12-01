@@ -793,7 +793,7 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<OccupationLabel>(entity =>
         {
             entity.HasOne(l => l.Occupation).WithMany(o => o.Labels).HasForeignKey(l => l.OccupationId);
-            entity.ToTable("occupation_label", t => t.HasCheckConstraint("ck_occupation_label_language", "language IN ('eng', 'ukr', 'deu', 'spa')"));
+            entity.ToTable("occupation_label", t => t.HasCheckConstraint("ck_occupation_label_language", "language IN ('eng', 'ukr', 'deu', 'spa', 'por')"));
         });
         modelBuilder.Entity<PersonOccupation>(entity =>
         {

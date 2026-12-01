@@ -82,6 +82,16 @@ internal static class PortugueseStemmer
     private static string Plural(string word) =>
         word.Length - 1 >= Keep && word[^1] == 's' ? word[..^1] : word;
 
+    /// <summary>
+    /// The stem a reader's search compares: the stem with its accents folded away, so that <em>coração</em>
+    /// and the <em>coracao</em> a reader types without the marks come to the same string, and so do their
+    /// plurals. Kept apart from <see cref="Stem"/>, which the aligner's counts depend on.
+    /// </summary>
+    public static string Search(string word) => Fold(Stem(word));
+
+    /// <summary>The letters of a word without the accents Portuguese writes: <em>não</em> is <em>nao</em>.</summary>
+    public static string Unaccented(string word) => Fold(word.ToLowerInvariant());
+
     private static string Fold(string stem) =>
         stem.Replace('á', 'a').Replace('à', 'a').Replace('â', 'a').Replace('ã', 'a').Replace('é', 'e')
             .Replace('ê', 'e').Replace('í', 'i').Replace('ó', 'o').Replace('ô', 'o').Replace('õ', 'o')

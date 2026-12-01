@@ -1,0 +1,574 @@
+{
+  "site": "Essenthos",
+  "titled": "{{title}} · Essenthos",
+  "home": {
+    "title": "Essenthos — a Bíblia ao lado do hebraico e do grego, palavra por palavra",
+    "description": "Leia a Bíblia ao lado do hebraico e do grego de que foi traduzida, palavra por palavra, com o Dicionário de Strong, uma enciclopédia de pessoas e lugares, uma linha do tempo e um mapa.",
+    "about": {
+      "heading": "O que é o Essenthos",
+      "statement": "O Essenthos é um projeto gratuito para estudar a Bíblia.",
+      "statementMore": "As traduções ficam ao lado dos originais, e suas palavras levam ao texto hebraico e grego.",
+      "moreHeading": "Mais sobre o Essenthos",
+      "intro": "O Essenthos é um projeto gratuito e sem fins comerciais para estudar e pesquisar a Bíblia. Ele coloca as traduções ao lado dos textos hebraicos e gregos de que foram feitas, liga suas palavras e descreve as pessoas, os lugares e as coisas que o texto nomeia.",
+      "groups": {
+        "read": {
+          "heading": "Ler",
+          "summary": "O texto, palavra por palavra",
+          "points": {
+            "parallel": {
+              "title": "Textos em colunas paralelas",
+              "text": "Um capítulo abre em um texto ou em vários ao mesmo tempo.",
+              "more": "Cada texto é uma coluna e os versículos ficam em linhas, de modo que um versículo pode ser lido na horizontal, por exemplo na King James Version, no hebraico da BHSA e na tradução ucraniana de Ohienko. Dois textos também podem ser comparados palavra por palavra."
+            },
+            "links": {
+              "title": "Palavras ligadas ao original",
+              "text": "Nas traduções com palavras mapeadas, a maior parte das palavras está ligada às palavras hebraicas ou gregas que elas traduzem, diretamente ou por meio de outro texto, e às palavras de outras traduções.",
+              "more": "Ao apontar para uma palavra, suas correspondentes se acendem em todas as colunas; ao clicar nela, abrem-se a palavra original, sua forma, seu significado e todos os versículos em que aparece. Para cada texto, o leitor mostra quantas palavras de um capítulo estão ligadas."
+            },
+            "names": {
+              "title": "Nomes que abrem um registro",
+              "text": "Quando o texto nomeia uma pessoa, um lugar, um povo, um objeto, uma festa ou outra coisa notável que tem registro, a palavra aparece sublinhada.",
+              "more": "Ao apontar para ela, aparece um cartão curto; ao clicar, abre-se o registro."
+            },
+            "context": {
+              "title": "Contexto do capítulo",
+              "text": "Ao lado de cada capítulo, o Contexto do capítulo reúne suas pessoas, seus lugares e povos, seus acontecimentos com os respectivos anos e um mapa dos lugares.",
+              "more": "Quando se aplicam, também reúne pesos, medidas e moedas, mandamentos, temas da Bíblia Temática de Nave e modelos 3D."
+            }
+          }
+        },
+        "study": {
+          "heading": "Estudar",
+          "summary": "As palavras e seus significados, as pessoas e seus parentes",
+          "points": {
+            "dictionaries": {
+              "title": "Dicionários",
+              "text": "O Dicionário de Strong cobre todos os números de Strong, hebraicos e gregos, com a maneira como as traduções vertem cada palavra e todos os versículos em que ela aparece.",
+              "more": "Ao lado dele ficam o Brown-Driver-Briggs (BDB) para o hebraico e o Thayer, o Abbott-Smith e o Liddell-Scott-Jones (LSJ) para o grego, onde houver verbete para o número."
+            },
+            "concordance": {
+              "title": "Concordância",
+              "text": "A concordância parte de uma palavra de uma tradução e mostra que palavras hebraicas e gregas ela representa, quantas vezes cada uma e onde.",
+              "more": "Ela é construída a partir das ligações entre palavras, por isso cobre apenas as palavras ligadas."
+            },
+            "family": {
+              "title": "Árvore genealógica",
+              "text": "A partir de qualquer pessoa, a árvore genealógica mostra os parentes registrados: pais, avós, irmãos e irmãs, cônjuges e filhos, e mais longe bisavós, netos, tios, tias e primos.",
+              "more": "Quando o texto dá outro pai, ou um parentesco pela lei, a árvore diz isso."
+            }
+          }
+        },
+        "explore": {
+          "heading": "Explorar",
+          "summary": "As pessoas, os lugares e os tempos do texto",
+          "points": {
+            "encyclopedia": {
+              "title": "Enciclopédia",
+              "text": "A enciclopédia tem um registro para cada pessoa, lugar, povo, objeto, festa, título, deus ou criatura e palavra para Deus que o texto nomeia: mais de 3.000 pessoas, 1.400 lugares e 240 povos.",
+              "more": "Um registro traz o nome nos originais, o que o texto diz, parentes e funções, acontecimentos, onde fica um lugar e todos os versículos que o nomeiam."
+            },
+            "map": {
+              "title": "Mapa",
+              "text": "Todo lugar que o texto nomeia e cujo sítio pode ser localizado está no mapa, com o grau de certeza da localização e os versículos que o nomeiam.",
+              "more": "O mapa pode ser filtrado por testamento, período e livro, e cada lugar abre o seu registro."
+            },
+            "timeline": {
+              "title": "Acontecimentos e linha do tempo",
+              "text": "Todo acontecimento datado está listado em ordem, com seus versículos, pessoas e lugares e o cálculo por trás do seu ano.",
+              "more": "A linha do tempo os desenha com eras, reinados e vidas em um só eixo, a Escritura ao lado da história do mundo, na cronologia escolhida: a de Ussher, o Seder Olam rabínico ou outras três. Os reis de Israel e de Judá, com seus profetas, têm uma página própria."
+            }
+          }
+        },
+        "open": {
+          "heading": "Aberto a todos",
+          "summary": "Gratuito, aberto e documentado",
+          "points": {
+            "languages": {
+              "title": "Cinco idiomas de interface",
+              "text": "A interface está disponível em cinco idiomas: inglês, ucraniano, alemão, espanhol e português. Os textos são outra questão: mais de 60 textos em mais de 30 idiomas, antigos e modernos."
+            },
+            "account": {
+              "title": "Sem necessidade de conta",
+              "text": "A leitura, os dicionários, a enciclopédia, a linha do tempo, o mapa e a API funcionam sem login.",
+              "more": "Uma conta, pelo Google ou pelo GitHub, acrescenta marcadores em versículos, o ponto de leitura em vários dispositivos, textos favoritos, conjuntos de colunas salvos e sugestões ao projeto."
+            },
+            "api": {
+              "title": "API aberta",
+              "text": "Tudo o que o site mostra vem de uma API pública: JSON sobre HTTP, gratuita, sem chave e sem conta.",
+              "more": "Só os dados da conta, como os marcadores, são privados, e as requisições são limitadas por endereço para manter o serviço justo."
+            },
+            "sources": {
+              "title": "Fontes e licenças",
+              "text": "A origem de cada texto e de cada conjunto de dados, quem o fez e a sua licença estão listados em Fontes e licenças; o que pode ser reutilizado está na página Licença."
+            }
+          }
+        },
+        "method": {
+          "heading": "Como as ligações são feitas e conferidas",
+          "points": {
+            "basis": {
+              "title": "Cada ligação diz o que a estabeleceu",
+              "text": "Cada ligação entre duas palavras registra o que a estabeleceu: uma fonte que a afirma, uma pessoa que a conferiu à mão ou um método que a calculou, como um número de Strong em comum, um alinhador automático ou regras explícitas."
+            },
+            "estimates": {
+              "title": "O que foi calculado nunca aparece como afirmado",
+              "text": "Uma ligação calculada traz uma estimativa de quanta certeza se tem dela e nunca aparece como se uma fonte a afirmasse.",
+              "more": "Sob cada palavra, o leitor diz o que a ligou e, quando é uma estimativa, o grau de certeza; onde duas ligações chegam à mesma palavra, mostra-se a afirmada."
+            },
+            "agreement": {
+              "title": "Fontes conferidas entre si",
+              "text": "Onde uma segunda fonte ligou a mesma palavra, o leitor mostra com que frequência as duas concordam.",
+              "more": "Para cada texto, também informa quantas de suas ligações com o original foram conferidas à mão."
+            },
+            "verses": {
+              "title": "Toda afirmação pode ser conferida",
+              "text": "O que um registro ou uma página de acontecimento diz aponta para os versículos de onde vem, e onde algo não se sabe, a página diz isso."
+            }
+          }
+        }
+      }
+    }
+  },
+  "quoted": "“{{text}}”",
+  "chapterVerse": "{{chapter}}:{{verse}}",
+  "books": {
+    "1": "Gênesis",
+    "2": "Êxodo",
+    "3": "Levítico",
+    "4": "Números",
+    "5": "Deuteronômio",
+    "6": "Josué",
+    "7": "Juízes",
+    "8": "Rute",
+    "9": "1 Samuel",
+    "10": "2 Samuel",
+    "11": "1 Reis",
+    "12": "2 Reis",
+    "13": "1 Crônicas",
+    "14": "2 Crônicas",
+    "15": "Esdras",
+    "16": "Neemias",
+    "17": "Ester",
+    "18": "Jó",
+    "19": "Salmos",
+    "20": "Provérbios",
+    "21": "Eclesiastes",
+    "22": "Cantares de Salomão",
+    "23": "Isaías",
+    "24": "Jeremias",
+    "25": "Lamentações",
+    "26": "Ezequiel",
+    "27": "Daniel",
+    "28": "Oseias",
+    "29": "Joel",
+    "30": "Amós",
+    "31": "Obadias",
+    "32": "Jonas",
+    "33": "Miqueias",
+    "34": "Naum",
+    "35": "Habacuque",
+    "36": "Sofonias",
+    "37": "Ageu",
+    "38": "Zacarias",
+    "39": "Malaquias",
+    "40": "Mateus",
+    "41": "Marcos",
+    "42": "Lucas",
+    "43": "João",
+    "44": "Atos",
+    "45": "Romanos",
+    "46": "1 Coríntios",
+    "47": "2 Coríntios",
+    "48": "Gálatas",
+    "49": "Efésios",
+    "50": "Filipenses",
+    "51": "Colossenses",
+    "52": "1 Tessalonicenses",
+    "53": "2 Tessalonicenses",
+    "54": "1 Timóteo",
+    "55": "2 Timóteo",
+    "56": "Tito",
+    "57": "Filemom",
+    "58": "Hebreus",
+    "59": "Tiago",
+    "60": "1 Pedro",
+    "61": "2 Pedro",
+    "62": "1 João",
+    "63": "2 João",
+    "64": "3 João",
+    "65": "Judas",
+    "66": "Apocalipse",
+    "67": "Baruque",
+    "68": "1 Esdras",
+    "69": "2 Esdras",
+    "70": "Tobias",
+    "71": "Judite",
+    "72": "Eclesiástico (Sirácida)",
+    "73": "1 Macabeus",
+    "74": "2 Macabeus",
+    "75": "Sabedoria de Salomão",
+    "76": "Carta de Jeremias",
+    "77": "Susana",
+    "78": "Bel e o Dragão",
+    "79": "Oração de Manassés",
+    "80": "3 Macabeus",
+    "81": "4 Macabeus",
+    "82": "Salmo 151",
+    "83": "Odes",
+    "84": "Salmos de Salomão",
+    "85": "1 Enoque",
+    "86": "Jubileus",
+    "87": "1 Meqabyan",
+    "88": "2 Meqabyan",
+    "89": "3 Meqabyan",
+    "90": "4 Baruque",
+    "91": "Messale",
+    "92": "Tagsas",
+    "93": "Cântico dos Três Jovens"
+  },
+  "beside": {
+    "hebrew": "Leia-o ao lado do hebraico, palavra por palavra.",
+    "greek": "Leia-o ao lado do grego, palavra por palavra."
+  },
+  "chapter": {
+    "description": "{{reference}}, {{text}}: {{opening}} {{beside}}",
+    "plain": "{{reference}}. {{beside}}",
+    "psalm": "Salmo {{number}}"
+  },
+  "verse": {
+    "description": "{{reference}}, {{text}}: {{quote}} {{beside}}",
+    "original": "no original, {{text}}",
+    "otherTexts": "{{reference}} em outros textos",
+    "wholeChapter": "Ler o capítulo inteiro: {{chapter}}"
+  },
+  "entity": {
+    "verses_one": "Nomeado em {{count}} versículo da Bíblia.",
+    "verses_many": "Nomeado em {{count}} de versículos da Bíblia.",
+    "verses_other": "Nomeado em {{count}} versículos da Bíblia.",
+    "kind": {
+      "person": "uma pessoa na Bíblia",
+      "place": "um lugar na Bíblia",
+      "people": "um povo na Bíblia",
+      "term": "uma palavra que a Bíblia usa para Deus",
+      "title": "um título na Bíblia",
+      "object": "um objeto na Bíblia",
+      "observance": "uma festa ou observância na Bíblia",
+      "being": "um deus ou uma criatura nomeados na Bíblia"
+    }
+  },
+  "strong": {
+    "hebrew": "Palavra hebraica",
+    "greek": "Palavra grega",
+    "uses_one": "Usada {{count}} vez na Bíblia.",
+    "uses_many": "Usada {{count}} de vezes na Bíblia.",
+    "uses_other": "Usada {{count}} vezes na Bíblia.",
+    "countedIn": "Contada em {{text}}.",
+    "renderedBy": "Como {{text}} traduz a palavra",
+    "books": "Onde aparece, livro por livro"
+  },
+  "verses": {
+    "title": "{{name}}: todos os versículos",
+    "description": "{{name}} em cada versículo da Bíblia, com as palavras de cada um, livro por livro.",
+    "count_one": "{{count}} versículo.",
+    "count_many": "{{count}} de versículos.",
+    "count_other": "{{count}} versículos.",
+    "quotedFrom": "Citado de {{text}}.",
+    "earlier": "Versículos anteriores",
+    "later": "Versículos seguintes",
+    "all": "Todos os versículos ({{count}})",
+    "every": "Todos os versículos em que aparece"
+  },
+  "event": {
+    "description": "{{name}}: quando aconteceu em cada cronologia da Bíblia e os versículos de onde é lido.",
+    "when": "Quando aconteceu",
+    "where": "Onde está escrito",
+    "whom": "Com quem aconteceu",
+    "written": "O que está escrito",
+    "reckoning": "Cronologia",
+    "year": "Ano",
+    "working": "No que se apoia",
+    "hypothesis": "inferência do compilador",
+    "outsideScripture": "de fora da Escritura",
+    "wikipedia": "Wikipédia",
+    "wikipediaInEnglish": "Wikipédia"
+  },
+  "period": {
+    "description": "{{name}}: seus anos em cada cronologia e os acontecimentos que caem dentro dele.",
+    "spans": "Sua duração, cronologia por cronologia",
+    "opens": "Começa em",
+    "closes": "Termina em",
+    "inside": "Os acontecimentos dentro dele",
+    "nested": "Os períodos contidos nele",
+    "within": "Onde este se situa"
+  },
+  "year": {
+    "bce": "{{year}} a.C.",
+    "ce": "{{year}} d.C."
+  },
+  "takenFrom": "Tirado de {{source}}",
+  "text": {
+    "translation": "Leia {{name}} online, capítulo por capítulo, ao lado do hebraico e do grego de que foi traduzida.",
+    "original": "Leia {{name}} online, capítulo por capítulo, palavra por palavra, com sua gramática e seus significados."
+  },
+  "familyTree": {
+    "title": "Árvore genealógica de {{name}}",
+    "description": "Os ancestrais e descendentes de {{name}}, como a Bíblia os registra."
+  },
+  "syntaxGroup": {
+    "title": "Sintaxe de {{reference}}",
+    "description": "{{reference}}: uma oração ou frase do hebraico e o que a análise diz que ela faz."
+  },
+  "search": {
+    "query": "“{{query}}” — buscar na Bíblia"
+  },
+  "textName": {
+    "ALEX": "Códice Alexandrino",
+    "ALM1911": "Bíblia de Almeida (1911)",
+    "ASV": "Versão Padrão Americana",
+    "AVD1865": "Bíblia de Van Dyck",
+    "BBE": "Bíblia em inglês básico",
+    "BHSA": "Biblia Hebraica Stuttgartensia",
+    "BRENTON": "Septuaginta inglesa de Brenton",
+    "BSB": "Bíblia Padrão de Bereia",
+    "CHARLES1913": "Enoque e Jubileus de Charles",
+    "CSLELIZABETH": "Bíblia de Isabel (eslavo eclesiástico)",
+    "CUV": "Versão União Chinesa",
+    "CUVS": "Versão União Chinesa (simplificada)",
+    "DRA": "Bíblia de Douay-Reims",
+    "ELB1905": "Bíblia de Elberfeld 1905",
+    "GEEZ81": "Bíblia etíope (ge'ez)",
+    "GNV1599": "Bíblia de Genebra",
+    "GRCBRENT": "Septuaginta (edição de Brenton)",
+    "IRV2019": "Versão Revisada Indiana (hindi)",
+    "IRVASM": "Versão Revisada Indiana (assamês)",
+    "IRVBEN": "Versão Revisada Indiana (bengali)",
+    "IRVGUJ": "Versão Revisada Indiana (guzerate)",
+    "IRVKAN": "Versão Revisada Indiana (canarês)",
+    "IRVMAL": "Versão Revisada Indiana (malaiala)",
+    "IRVMAR": "Versão Revisada Indiana (marata)",
+    "IRVPAN": "Versão Revisada Indiana (panjabi)",
+    "IRVTAM": "Versão Revisada Indiana (tâmil)",
+    "IRVTEL": "Versão Revisada Indiana (telugo)",
+    "IRVURD": "Versão Revisada Indiana (urdu, em devanágari)",
+    "JND2024": "Bíblia de Darby (francês)",
+    "JPS1917": "Tanakh da Jewish Publication Society (1917)",
+    "KJV": "Bíblia do Rei Tiago",
+    "KRV": "Versão Revisada Coreana",
+    "LSG1910": "Bíblia de Louis Segond",
+    "LUTH1912": "Bíblia de Lutero 1912",
+    "NESTLE1904": "Novo Testamento grego de Nestle 1904",
+    "NPK2023": "Novo Testamento eslovaco «Esperança para todos»",
+    "CSP2009": "Tradução de Estudo Tcheca",
+    "BKR1613": "Bíblia de Kralice 1613",
+    "UBG2018": "Bíblia de Gdańsk atualizada",
+    "BG1881": "Bíblia de Gdańsk 1881",
+    "NPU2022": "Nova Tradução Ucraniana",
+    "OHCB": "Bíblia contemporânea em hauçá",
+    "OTTLEY": "Isaías de Ottley (Códice Alexandrino)",
+    "RLT2018": "Tradução Literal Revisada",
+    "RP2018": "Texto bizantino de Robinson e Pierpont",
+    "RUSV": "Versão Sinodal Russa",
+    "RV1909": "Reina-Valera 1909",
+    "SBLGNT": "Novo Testamento grego da Society of Biblical Literature",
+    "SCH1951": "Bíblia de Schlachter 1951",
+    "SIN": "Códice Sinaítico",
+    "SP": "Pentateuco Samaritano",
+    "PESHITTA": "Peshita (Antigo Testamento siríaco)",
+    "ONKELOS": "Targum de Onquelos",
+    "TGJONATHAN": "Targum de Jônatas sobre os Profetas",
+    "TGWRITINGS": "Os Targuns dos Escritos",
+    "SWETE": "Septuaginta de Swete",
+    "SWETEOG": "Daniel em grego antigo de Swete",
+    "TISCH": "Novo Testamento grego de Tischendorf (8.ª edição)",
+    "TR1550": "Textus Receptus de Estéfano 1550",
+    "TR1894": "Textus Receptus de Scrivener 1894",
+    "TYN1534": "Novo Testamento de Tyndale",
+    "UBIO": "Bíblia de Ohienko",
+    "UKR1871": "Bíblia de Kulish",
+    "ULT": "Texto literal da unfoldingWord",
+    "UST": "Texto simplificado da unfoldingWord",
+    "VAT": "Códice Vaticano",
+    "VIGLT": "Texto literal vietnamita",
+    "VULGCLEM": "Vulgata Clementina",
+    "WEB": "World English Bible (editada)",
+    "WH1881": "Novo Testamento grego de Westcott e Hort 1881",
+    "YLT": "Tradução literal de Young"
+  },
+  "page": {
+    "texts": {
+      "title": "Textos e traduções da Bíblia",
+      "description": "Todas as Bíblias daqui — o hebraico e o grego, as traduções antigas e as modernas — e o que cada uma é."
+    },
+    "lexicon": {
+      "title": "Dicionário de Strong do hebraico e do grego bíblicos",
+      "description": "O dicionário de Strong: toda palavra hebraica e grega da Bíblia, o que significa e todos os versículos que a usam."
+    },
+    "syntax": {
+      "title": "Sintaxe da Bíblia hebraica",
+      "description": "Toda oração e frase do hebraico e o que a análise diz que cada uma faz."
+    },
+    "encyclopedia": {
+      "title": "Pessoas e lugares da Bíblia",
+      "description": "Todos e tudo o que a Bíblia nomeia, como os chama e como se relacionam entre si."
+    },
+    "familyTree": {
+      "title": "Árvores genealógicas da Bíblia",
+      "description": "Os ancestrais e descendentes de qualquer pessoa em uma só página, tão longe e tão amplamente quanto os registros alcançam."
+    },
+    "genealogyOfJesus": {
+      "title": "A genealogia de Jesus",
+      "description": "As genealogias de Jesus em Mateus e em Lucas lado a lado, e como cada uma é lida: o casamento levirato, a linhagem de Maria, a linha legal e a natural."
+    },
+    "events": {
+      "title": "Acontecimentos da Bíblia",
+      "description": "Todo acontecimento que a cronologia da Bíblia data, em ordem, cada um mostrando o cálculo por trás do seu ano."
+    },
+    "reckonings": {
+      "title": "Como cada cronologia conta",
+      "description": "As cinco cronologias bíblicas — a de Ussher, a do BibleData, a do Seder Olam e as duas da Septuaginta: em que cada uma se apoia e como conta os anos."
+    },
+    "timeline": {
+      "title": "Linha do tempo da Bíblia e da história do mundo",
+      "description": "A Escritura e a história do mundo em um só eixo, na cronologia que você escolher."
+    },
+    "kings": {
+      "title": "Reis de Israel e de Judá",
+      "description": "Os reis de Israel e de Judá lado a lado, cada reinado onde a Bíblia o data."
+    },
+    "map": {
+      "title": "Mapa dos lugares da Bíblia",
+      "description": "Todo lugar que a Bíblia nomeia e que pode ser localizado, por período, livro e terra."
+    },
+    "concordance": {
+      "title": "Concordância",
+      "description": "Todo versículo em que uma palavra é usada e o hebraico ou o grego que ela traduz."
+    },
+    "word": {
+      "title": "Uma palavra em seu texto",
+      "description": "Todo lugar em que uma palavra aparece em uma Bíblia e todo lugar em que aparece o seu original, com a maneira como essa Bíblia o traduz."
+    },
+    "parallels": {
+      "title": "Passagens paralelas",
+      "description": "Duas passagens que contam os mesmos acontecimentos, lado a lado."
+    },
+    "ask": {
+      "title": "Pergunte à IA sobre a Bíblia",
+      "description": "Faça uma pergunta com as suas palavras: a resposta traz links para os versículos, registros e palavras de que vem."
+    },
+    "search": {
+      "title": "Buscar na Bíblia",
+      "description": "Busque no texto de todas as Bíblias daqui, em qualquer um dos seus idiomas."
+    },
+    "about": {
+      "title": "Sobre o Essenthos",
+      "description": "O que é o Essenthos: a Bíblia lida ao lado do hebraico e do grego de que foi traduzida, palavra por palavra."
+    },
+    "sources": {
+      "title": "Fontes e licenças",
+      "description": "A origem de cada texto e de cada conjunto de dados daqui, quem o fez e em que termos."
+    },
+    "licence": {
+      "title": "Licença",
+      "description": "O que pode ser reutilizado do Essenthos e o que a licença de cada fonte pede."
+    },
+    "privacy": {
+      "title": "Privacidade",
+      "description": "O que o Essenthos guarda sobre seus leitores e o que não guarda."
+    },
+    "terms": {
+      "title": "Termos de uso",
+      "description": "Os termos em que o Essenthos pode ser usado."
+    },
+    "contact": {
+      "title": "Contato",
+      "description": "Como falar com as pessoas que fazem o Essenthos."
+    },
+    "support": {
+      "title": "Apoiar o projeto",
+      "description": "Como contribuir com o Essenthos e para que serve o dinheiro."
+    },
+    "downloads": {
+      "title": "Downloads",
+      "description": "Textos inteiros e dados para levar."
+    },
+    "api": {
+      "title": "API",
+      "description": "Como ler os textos, o Dicionário de Strong e a enciclopédia a partir do seu próprio programa."
+    },
+    "suggestions": {
+      "title": "Sugestões e ideias",
+      "description": "Correções e ideias que os leitores enviaram e o que resultou delas."
+    },
+    "newSuggestion": {
+      "title": "Sugerir uma correção ou uma ideia",
+      "description": "Envie uma correção ou uma ideia às pessoas que fazem o Essenthos."
+    },
+    "allPages": {
+      "title": "Todas as páginas",
+      "description": "Todas as páginas do Essenthos em uma só lista."
+    },
+    "settings": {
+      "title": "Configurações",
+      "description": "A aparência do site, seu idioma e o texto de que ele cita."
+    },
+    "account": {
+      "title": "Sua conta",
+      "description": "Seu perfil, seus logins e seus dispositivos."
+    },
+    "bookmarks": {
+      "title": "Seus marcadores",
+      "description": "Todos os versículos e capítulos que você marcou, na ordem da Bíblia."
+    },
+    "drafts": {
+      "title": "Seus rascunhos",
+      "description": "Seus próprios estudos, sermões e anotações, com os versículos que usam."
+    },
+    "sharedDraft": {
+      "untitled": "Rascunho sem título",
+      "by": "Por {{author}}",
+      "description": "Um rascunho de {{author}}, compartilhado do Essenthos."
+    },
+    "admin": {
+      "title": "Administração",
+      "description": "Sugestões, leitores e atividade."
+    },
+    "notFound": {
+      "title": "Página inexistente",
+      "description": "Esse endereço não corresponde a nada aqui."
+    },
+    "varied": {
+      "title": "Palavras traduzidas de mais maneiras",
+      "description": "As palavras hebraicas e gregas que uma tradução verte de modos mais variados, com suas traduções mais comuns e quantos lugares cada uma cobre."
+    },
+    "occupations": {
+      "title": "Ofícios e funções",
+      "description": "Explore os ofícios, cargos e funções das pessoas da Bíblia, com os versículos que os nomeiam."
+    }
+  },
+  "occupation": {
+    "description": "{{name}}: pessoas da Bíblia e os versículos que nomeiam o seu ofício ou função.",
+    "heavenlyRole": "Função celestial"
+  },
+  "dataset": {
+    "description": "{{name}}: o texto inteiro (versículos: {{verses}}, livros: {{books}}) em um só arquivo JSON Lines, com um segundo arquivo ao lado dizendo quem fez o texto e em que termos ele pode ser repassado."
+  },
+  "reading": {
+    "together": "Juntos",
+    "alignedTo": "Alinhado a {{name}}",
+    "base": "base",
+    "notPresentAt": "Ausente em {{corpus}} no versículo {{verse}}",
+    "otherNumbering": {
+      "this_greek": "Na numeração da Igreja (Septuaginta, Vulgata, eslava) este é {{reference}}.",
+      "this_hebrewPsalms": "Na numeração hebraica, que a maioria das traduções modernas segue, este é {{reference}}.",
+      "this_english": "Na numeração inglesa este é {{reference}}.",
+      "this_hebrew": "Na numeração hebraica este é {{reference}}.",
+      "sought_greek": "Procurando {{reference}} como a Igreja numera?",
+      "sought_hebrewPsalms": "Procurando {{reference}} como o hebraico numera?",
+      "sought_english": "Procurando {{reference}} como as Bíblias inglesas numeram?",
+      "sought_hebrew": "Procurando {{reference}} como o hebraico numera?",
+      "psalm": "Salmo {{number}}",
+      "psalms": "Salmos {{number}}",
+      "psalmTitle": "Salmo {{number}}"
+    }
+  }
+}

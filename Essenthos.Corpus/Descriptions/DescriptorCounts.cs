@@ -46,6 +46,7 @@ internal static partial class DescriptorPhrasings
         Ukrainian => "та",
         German => "und",
         Spanish => "y",
+        Portuguese => "e",
         _ => "and",
     };
 
@@ -67,6 +68,8 @@ internal static partial class DescriptorPhrasings
         (German, _) => "genannt ",
         (Spanish, true) => "llamada ",
         (Spanish, false) => "llamado ",
+        (Portuguese, true) => "chamada ",
+        (Portuguese, false) => "chamado ",
         _ => "called ",
     };
 
@@ -75,6 +78,7 @@ internal static partial class DescriptorPhrasings
         Ukrainian => UkrainianCount(kin, count, named),
         German => GermanCount(kin, count, named),
         Spanish => SpanishCount(kin, count, named),
+        Portuguese => PortugueseCount(kin, count, named),
         _ => EnglishCount(kin, count, named),
     };
 
@@ -158,6 +162,30 @@ internal static partial class DescriptorPhrasings
         return count == 1 ? one + adjective : $"{Number(SpanishNumbers, count)} {many}{adjective}";
     }
 
+    /// <summary>A child of either sex is <em>filho</em>, as the plural <em>filhos</em> says sons and daughters alike.</summary>
+    private static string PortugueseCount(Kin kin, int count, bool named)
+    {
+        var (one, many) = kin switch
+        {
+            Kin.Son or Kin.Child => ("um filho", "filhos"),
+            Kin.Daughter => ("uma filha", "filhas"),
+            Kin.Brother or Kin.Sibling => ("um irmão", "irmãos"),
+            Kin.Grandson => ("um neto", "netos"),
+            _ => ("uma irmã", "irmãs"),
+        };
+        var feminine = kin is Kin.Daughter or Kin.Sister;
+        var adjective = !named ? "" : count == 1 ? (feminine ? " nomeada" : " nomeado") : feminine ? " nomeadas" : " nomeados";
+        return count == 1 ? one + adjective : $"{PortugueseNumber(count, feminine)} {many}{adjective}";
+    }
+
+    /// <summary>The cardinal in Portuguese, which says <em>dois</em> and <em>duas</em> by the gender of what is counted.</summary>
+    private static string PortugueseNumber(int count, bool feminine) => count switch
+    {
+        1 => feminine ? "uma" : "um",
+        2 => feminine ? "duas" : "dois",
+        _ => Number(PortugueseNumbers, count),
+    };
+
     private static string Number(string[] words, int count) =>
         count < words.Length ? words[count] : count.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
@@ -179,6 +207,12 @@ internal static partial class DescriptorPhrasings
     [
         "", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf",
         "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn", "zwanzig",
+    ];
+
+    private static readonly string[] PortugueseNumbers =
+    [
+        "", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze",
+        "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove", "vinte",
     ];
 
     private static readonly string[] SpanishNumbers =
