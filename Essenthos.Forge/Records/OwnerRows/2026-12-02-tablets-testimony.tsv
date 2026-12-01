@@ -1,0 +1,56 @@
+# producer   by hand: the testimony put in the ark and laid up before, the stone tablets (PRB-2131), named on the Tablets of the Covenant in BHSA and in the Septuagint, the Vulgate, the Samaritan Pentateuch and the Ge'ez, applied by forge owner-rows
+# by         Essenthos: the project owner's word of 2026-12-02, each verse read in the Hebrew, the Septuagint, the Vulgate, the Samaritan Pentateuch and the Ge'ez by claude-opus-5-5 on 2026-12-02
+# One row per word that names the tablets, applied by forge owner-rows; 'why' is the reading the row rests on. The testimony is the two tablets of stone the LORD gave Moses (EXO 31:18), which Moses put in the ark (EXO 40:20; DEU 10:5); in the ark of the testimony, the tabernacle, tent or veil of the testimony the word names what holds the tablets and is left to that word, as the ark's and the tabernacle's records do.
+entry	product	op	at	record	from	role	strong	label	why
+PRB-2131	names/BHSA	add	2.16:34.13	tablets-of-the-covenant	\N	thing	H5715	\N	וַיַּנִּיחֵהוּ אַהֲרֹן לִפְנֵי הָעֵדֻת לְמִשְׁמָרֶת (EXO 16:34): Aaron laid the pot of manna up before the testimony, the tablets later put in the ark
+PRB-2131	names/BHSA	add	2.25:16.8	tablets-of-the-covenant	\N	thing	H5715	\N	וְנָתַתָּ אֶל־הָאָרֹן אֵת הָעֵדֻת אֲשֶׁר אֶתֵּן אֵלֶיךָ (EXO 25:16): what is put into the ark is the testimony the LORD will give, the tablets
+PRB-2131	names/BHSA	add	2.25:21.19	tablets-of-the-covenant	\N	thing	H5715	\N	וְאֶל־הָאָרֹן תִּתֵּן אֶת־הָעֵדֻת אֲשֶׁר אֶתֵּן אֵלֶיךָ (EXO 25:21): the testimony put into the ark under the mercy seat is the tablets
+PRB-2131	names/BHSA	add	2.27:21.12	tablets-of-the-covenant	\N	thing	H5715	\N	מִחוּץ לַפָּרֹכֶת אֲשֶׁר עַל־הָעֵדֻת (EXO 27:21): the veil hangs before the testimony, the tablets in the ark; the ark itself is אֲרֹן הָעֵדֻת
+PRB-2131	names/BHSA	add	2.30:6.20	tablets-of-the-covenant	\N	thing	H5715	\N	לִפְנֵי הַכַּפֹּרֶת אֲשֶׁר עַל־הָעֵדֻת (EXO 30:6): the mercy seat that is over the testimony, the lid above the tablets; the verse's first עֵדֻת is of the ark of the testimony and is not this row
+PRB-2131	names/BHSA	add	2.30:36.11	tablets-of-the-covenant	\N	thing	H5715	\N	וְנָתַתָּה מִמֶּנָּה לִפְנֵי הָעֵדֻת בְּאֹהֶל מֹועֵד (EXO 30:36): the incense is put before the testimony in the tent of meeting, the tablets in the ark
+PRB-2131	names/BHSA	add	2.31:18.16	tablets-of-the-covenant	\N	thing	H5715	\N	שְׁנֵי לֻחֹת הָעֵדֻת לֻחֹת אֶבֶן (EXO 31:18): the two tablets of the testimony; the word is of the tablets' own name, beside לֻחֹת
+PRB-2131	names/BHSA	add	2.32:15.13	tablets-of-the-covenant	\N	thing	H5715	\N	וּשְׁנֵי לֻחֹת הָעֵדֻת בְּיָדֹו (EXO 32:15): the two tablets of the testimony in Moses' hand; the word is of the tablets' own name, beside לֻחֹת
+PRB-2131	names/BHSA	add	2.34:29.13	tablets-of-the-covenant	\N	thing	H5715	\N	וּשְׁנֵי לֻחֹת הָעֵדֻת בְּיַד־מֹשֶׁה (EXO 34:29): the two tablets of the testimony in Moses' hand; the word is of the tablets' own name, beside לֻחֹת
+PRB-2131	names/BHSA	add	2.40:20.7	tablets-of-the-covenant	\N	thing	H5715	\N	וַיִּקַּח וַיִּתֵּן אֶת־הָעֵדֻת אֶל־הָאָרֹן (EXO 40:20): Moses took the testimony and put it into the ark, the tablets
+PRB-2131	names/BHSA	add	3.16:13.23	tablets-of-the-covenant	\N	thing	H5715	\N	וְכִסָּה עֲנַן הַקְּטֹרֶת אֶת־הַכַּפֹּרֶת אֲשֶׁר עַל־הָעֵדוּת (LEV 16:13): the mercy seat that is upon the testimony, the lid above the tablets
+PRB-2131	names/BHSA	add	4.17:19.9	tablets-of-the-covenant	\N	thing	H5715	\N	וְהִנַּחְתָּם בְּאֹהֶל מֹועֵד לִפְנֵי הָעֵדוּת (NUM 17:19, English 17:4): the rods are laid up in the tent of meeting before the testimony, the tablets in the ark
+PRB-2131	names/BHSA	add	4.17:25.13	tablets-of-the-covenant	\N	thing	H5715	\N	הָשֵׁב אֶת־מַטֵּה אַהֲרֹן לִפְנֵי הָעֵדוּת לְמִשְׁמֶרֶת (NUM 17:25, English 17:10): Aaron's rod is brought back before the testimony to be kept, the tablets in the ark
+PRB-2131	names/GRCBRENT	add	2.16:34.12	tablets-of-the-covenant	\N	thing	\N	\N	ἀπέθηκεν Ἀαρὼν ἐναντίον τοῦ μαρτυρίου (EXO 16:34): renders הָעֵדֻת, the tablets
+PRB-2131	names/GRCBRENT	add	2.25:16.7	tablets-of-the-covenant	\N	thing	\N	\N	ἐμβαλεῖς εἰς τὴν κιβωτὸν τὰ μαρτύρια (EXO 25:16): renders הָעֵדֻת put into the ark, the tablets
+PRB-2131	names/GRCBRENT	add	2.25:21.15	tablets-of-the-covenant	\N	thing	\N	\N	εἰς τὴν κιβωτὸν ἐμβαλεῖς τὰ μαρτύρια (EXO 25:21): renders הָעֵדֻת put into the ark, the tablets
+PRB-2131	names/GRCBRENT	add	2.30:36.10	tablets-of-the-covenant	\N	thing	\N	\N	θήσεις ἀπέναντι τῶν μαρτυρίων ἐν τῇ σκηνῇ τοῦ μαρτυρίου (EXO 30:36): the first word renders הָעֵדֻת, the tablets; the tent of witness renders אֹהֶל מוֹעֵד and is not this row
+PRB-2131	names/GRCBRENT	add	2.31:18.17	tablets-of-the-covenant	\N	thing	\N	\N	τὰς δύο πλάκας τοῦ μαρτυρίου (EXO 31:18): the tablets of the testimony; renders הָעֵדֻת of their name
+PRB-2131	names/GRCBRENT	add	2.32:15.13	tablets-of-the-covenant	\N	thing	\N	\N	αἱ δύο πλάκες τοῦ μαρτυρίου (EXO 32:15): the tablets of the testimony; renders הָעֵדֻת of their name
+PRB-2131	names/GRCBRENT	add	2.40:20.4	tablets-of-the-covenant	\N	thing	\N	\N	λαβὼν τὰ μαρτύρια ἐνέβαλεν εἰς τὴν κιβωτόν (EXO 40:20): renders הָעֵדֻת put into the ark, the tablets
+PRB-2131	names/GRCBRENT	add	3.16:13.21	tablets-of-the-covenant	\N	thing	\N	\N	τὸ ἱλαστήριον τὸ ἐπὶ τῶν μαρτυρίων (LEV 16:13): the mercy seat upon the testimony, the tablets
+PRB-2131	names/GRCBRENT	add	4.17:19.11	tablets-of-the-covenant	\N	thing	\N	\N	ἐν τῇ σκηνῇ τοῦ μαρτυρίου κατέναντι τοῦ μαρτυρίου (NUM 17:19): the second μαρτυρίου renders הָעֵדוּת, the tablets; the first is the tent of witness and is not this row
+PRB-2131	names/GRCBRENT	add	4.17:25.12	tablets-of-the-covenant	\N	thing	\N	\N	ἀπόθες τὴν ῥάβδον Ἀαρὼν ἐνώπιον τῶν μαρτυρίων (NUM 17:25): renders הָעֵדוּת, the tablets
+PRB-2131	names/VULGCLEM	add	2.25:16.4	tablets-of-the-covenant	\N	thing	\N	\N	Ponesque in arca testificationem quam dabo tibi (EXO 25:16): renders הָעֵדֻת put into the ark, the tablets
+PRB-2131	names/VULGCLEM	add	2.25:21.4	tablets-of-the-covenant	\N	thing	\N	\N	in qua pones testimonium quod dabo tibi (EXO 25:21): renders הָעֵדֻת put into the ark, the tablets
+PRB-2131	names/VULGCLEM	add	2.27:21.9	tablets-of-the-covenant	\N	thing	\N	\N	extra velum quod oppansum est testimonio (EXO 27:21): the veil spread before the testimony, the tablets in the ark
+PRB-2131	names/VULGCLEM	add	2.30:6.14	tablets-of-the-covenant	\N	thing	\N	\N	coram propitiatorio quo tegitur testimonium (EXO 30:6): the mercy seat that covers the testimony, the tablets
+PRB-2131	names/VULGCLEM	add	2.31:18.11	tablets-of-the-covenant	\N	thing	\N	\N	duas tabulas testimonii lapideas (EXO 31:18): tabulas are the two tablets of stone
+PRB-2131	names/VULGCLEM	add	2.31:18.12	tablets-of-the-covenant	\N	thing	\N	\N	duas tabulas testimonii lapideas (EXO 31:18): the tablets of the testimony; renders הָעֵדֻת of their name
+PRB-2131	names/VULGCLEM	add	2.32:15.9	tablets-of-the-covenant	\N	thing	\N	\N	portans duas tabulas testimonii (EXO 32:15): tabulas are the two tablets of the testimony
+PRB-2131	names/VULGCLEM	add	2.32:15.10	tablets-of-the-covenant	\N	thing	\N	\N	portans duas tabulas testimonii (EXO 32:15): the tablets of the testimony; renders הָעֵדֻת of their name
+PRB-2131	names/VULGCLEM	add	2.34:29.10	tablets-of-the-covenant	\N	thing	\N	\N	tenebat duas tabulas testimonii (EXO 34:29): the tablets of the testimony; renders הָעֵדֻת of their name
+PRB-2131	names/VULGCLEM	add	2.40:18.3	tablets-of-the-covenant	\N	thing	\N	\N	Posuit et testimonium in arca (EXO 40:18, the Hebrew's 40:20): renders הָעֵדֻת put into the ark, the tablets
+PRB-2131	names/VULGCLEM	add	3.16:13.15	tablets-of-the-covenant	\N	thing	\N	\N	oraculum quod est supra testimonium (LEV 16:13): the mercy seat above the testimony, the tablets
+PRB-2131	names/VULGCLEM	add	4.17:4.7	tablets-of-the-covenant	\N	thing	\N	\N	ponesque eas in tabernaculo fœderis coram testimonio (NUM 17:4): the rods laid up before the testimony, the tablets
+PRB-2131	names/SP	add	2.16:34.13	tablets-of-the-covenant	\N	thing	\N	\N	ויניחהו אהרן לפני העדות למשמרת (EXO 16:34): the same word as the Hebrew's, the tablets
+PRB-2131	names/SP	add	2.25:16.8	tablets-of-the-covenant	\N	thing	\N	\N	ונתתה אל הארון את העדות (EXO 25:16): the same word as the Hebrew's, the tablets put into the ark
+PRB-2131	names/SP	add	2.25:21.19	tablets-of-the-covenant	\N	thing	\N	\N	ואל הארון תתן את העדות (EXO 25:21): the same word as the Hebrew's, the tablets put into the ark
+PRB-2131	names/SP	add	2.27:21.11	tablets-of-the-covenant	\N	thing	\N	\N	מחוץ לפרכת אשר על העדות (EXO 27:21): the same word as the Hebrew's, the tablets behind the veil
+PRB-2131	names/SP	add	2.30:36.11	tablets-of-the-covenant	\N	thing	\N	\N	ונתתה ממנו לפני העדות באהל מועד (EXO 30:36): the same word as the Hebrew's, the tablets
+PRB-2131	names/SP	add	2.31:18.17	tablets-of-the-covenant	\N	thing	\N	\N	שני לוחת העדות (EXO 31:18): the same word as the Hebrew's, of the tablets' own name
+PRB-2131	names/SP	add	2.32:15.13	tablets-of-the-covenant	\N	thing	\N	\N	שני לוחת העדות (EXO 32:15): the same word as the Hebrew's, of the tablets' own name
+PRB-2131	names/SP	add	2.34:29.13	tablets-of-the-covenant	\N	thing	\N	\N	שני לוחת העדות (EXO 34:29): the same word as the Hebrew's, of the tablets' own name
+PRB-2131	names/SP	add	2.40:20.7	tablets-of-the-covenant	\N	thing	\N	\N	ויקח ויתן את העדות אל הארון (EXO 40:20): the same word as the Hebrew's, the tablets put into the ark
+PRB-2131	names/SP	add	3.16:13.23	tablets-of-the-covenant	\N	thing	\N	\N	הכפרת אשר על העדות (LEV 16:13): the same word as the Hebrew's, the tablets under the mercy seat
+PRB-2131	names/SP	add	4.17:19.9	tablets-of-the-covenant	\N	thing	\N	\N	באהל מועד לפני העדות (NUM 17:19): the same word as the Hebrew's, the tablets
+PRB-2131	names/SP	add	4.17:25.13	tablets-of-the-covenant	\N	thing	\N	\N	השיב את מטה אהרן לפני העדות (NUM 17:25): the same word as the Hebrew's, the tablets
+PRB-2131	names/GEEZ81	add	2.25:16.4	tablets-of-the-covenant	\N	thing	\N	\N	ወትደዩ ውስተ ታቦት ትእዛዘ (EXO 25:16): the commandment put into the ark renders הָעֵדֻת, the tablets
+PRB-2131	names/GEEZ81	add	2.25:21.9	tablets-of-the-covenant	\N	thing	\N	\N	ወውስተ ታቦት ትደይ ትእዛዘ (EXO 25:21): the commandment put into the ark renders הָעֵדֻת, the tablets
+PRB-2131	names/GEEZ81	add	2.27:21.4	tablets-of-the-covenant	\N	thing	\N	\N	አፍአ እመንጦላዕት ቅድመ ትእዛዝ (EXO 27:21): outside the veil before the commandment, which renders הָעֵדֻת, the tablets
+PRB-2131	names/GEEZ81	add	2.31:18.11	tablets-of-the-covenant	\N	thing	\N	\N	ክልኤ ጽላተ ዘትእዛዝ (EXO 31:18): the two tablets of the commandment; renders הָעֵדֻת of their name
+PRB-2131	names/GEEZ81	add	2.32:15.7	tablets-of-the-covenant	\N	thing	\N	\N	ወ፪ጽላተ ዘትእዛዝ (EXO 32:15): the two tablets of the commandment; renders הָעֵדֻת of their name
