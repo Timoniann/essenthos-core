@@ -116,6 +116,12 @@ internal sealed class PlacePictures(string folder)
             // Being replaced as it was read: the next request reads the new one.
             return null;
         }
+        catch (Exception)
+        {
+            // A picture that will not decode is a picture without a page, not a failed request:
+            // treated as unreadable, it reads again when its mtime or length changes.
+            return null;
+        }
 
         _read[path] = (info.LastWriteTimeUtc, info.Length, picture);
         return picture;

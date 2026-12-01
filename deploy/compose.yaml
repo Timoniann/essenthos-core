@@ -34,6 +34,14 @@ x-api: &api
   depends_on:
     db:
       condition: service_healthy
+  # Unhealthy while the readiness probe the Caddy proxy already trusts says not ready (a 503 until
+  # the warm-up ends): `docker compose ps` says so, and watch.sh's container loop passes it on.
+  healthcheck:
+    test: ["CMD-SHELL", "curl -fsS http://localhost:8080/v1/health/ready || exit 1"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 3m
   # The API holds nothing but the canonical frame and a pool of connections; this stops a leak in it
   # from taking memory the database's page cache is using.
   mem_limit: ${API_MEM_LIMIT:-1g}
@@ -42,6 +50,13 @@ x-web: &web
   image: ${WEB_IMAGE:?set WEB_IMAGE to the essenthos-web image tag to run}
   restart: unless-stopped
   logging: *logging
+  # The reader is nginx serving files; any answer to GET / — even a 404 — means it is serving. The
+  # alpine image has busybox's wget, not curl.
+  healthcheck:
+    test: ["CMD-SHELL", "wget -q -T 3 -O /dev/null http://localhost:8080/ || exit 1"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
   mem_limit: ${WEB_MEM_LIMIT:-128m}
 
 services:

@@ -87,9 +87,13 @@ if [ ! -e "$DATA/maintenance/on" ]; then
   done
 fi
 
-# The services that should run, by what docker says of them.
+# The services that should run, by what docker says of them. backup-offsite only where the offsite
+# profile put a container on the machine: where none was ever created the service is off on
+# purpose, and a missing one is not a problem.
+services="api web proxy db backup housekeeping umami"
+docker ps -a --filter name=essenthos-backup-offsite-1 --format '{{.Names}}' | grep -q . && services="$services backup-offsite"
 running=$(docker ps -a --filter name=essenthos- --format '{{.Names}} {{.Status}}')
-for service in api web proxy db backup housekeeping umami; do
+for service in $services; do
   line=$(printf '%s\n' "$running" | grep "^essenthos-$service-1 " || true)
   case "$line" in
     "") problem "container-$service" "Контейнера $service немає." ;;
@@ -104,8 +108,9 @@ full=$(df -P / "$DATA" | awk 'NR > 1 { sub("%", "", $5); if ($5 + 0 >= 85) { key
 [ -z "$full" ] || problems="$problems$full
 "
 
-# The nightly dump of readers' accounts.
-if [ -z "$(find "$DATA/backups" -name 'essenthos_app-*.dump.gpg' -mmin -1560 2>/dev/null | head -n 1)" ]; then
+# The nightly dump of readers' accounts. Plain dumps count too: where unencrypted dumps were asked
+# for, that is what is written, and a fresh one is as fresh as an encrypted one.
+if [ -z "$(find "$DATA/backups" \( -name 'essenthos_app-*.dump.gpg' -o -name 'essenthos_app-*.dump' \) -mmin -1560 2>/dev/null | head -n 1)" ]; then
   newest=$(ls -t "$DATA/backups" 2>/dev/null | grep '^essenthos_app-' | head -n 1)
   problem backup "Нічний бекап акаунтів не з'явився за 26 годин. Останній: ${newest:-немає}."
 fi

@@ -224,13 +224,14 @@ internal sealed partial class PageLoader
                         RightToLeft = row.Direction == TextDirection.RightToLeft,
                     }),
             ];
-        });
+        }, cancellationToken: cancellationToken);
 
     private Task<IReadOnlyDictionary<int, string>> BookNames(ReaderText text, CancellationToken cancellationToken) =>
         cache.Remember($"books:{text.Id}", PageCache.Corpus, async () =>
             (IReadOnlyDictionary<int, string>)await db.Books
                 .Where(b => b.TextId == text.Id && b.NameNative != null)
-                .ToDictionaryAsync(b => b.CanonicalOrdinal, b => b.NameNative!, cancellationToken));
+                .ToDictionaryAsync(b => b.CanonicalOrdinal, b => b.NameNative!, cancellationToken),
+            cancellationToken: cancellationToken);
 
 }
 

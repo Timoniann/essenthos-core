@@ -649,7 +649,8 @@ internal sealed partial class PageLoader
         int textId, int book, int chapter, CancellationToken cancellationToken) =>
         cache.Remember($"chapter:{textId}:{book}:{chapter}", PageCache.Page,
             () => ReadChapter(textId, book, chapter, cancellationToken),
-            verses => verses.Sum(verse => (long)verse.Text.Length) * sizeof(char));
+            verses => verses.Sum(verse => (long)verse.Text.Length) * sizeof(char),
+            cancellationToken: cancellationToken);
 
     /// <summary>
     /// A chapter of one text from its stored pane, word by word; null where the corpus keeps no pane
@@ -658,7 +659,7 @@ internal sealed partial class PageLoader
     private async Task<PaneText?> ChapterPane(int textId, int book, int chapter, CancellationToken cancellationToken) =>
         (await cache.Remember($"pane:{textId}:{book}:{chapter}", PageCache.Page,
             async () => new KeptPane(await ReadPane(textId, book, chapter, cancellationToken) is { } json ? Taken(book, chapter, json) : null),
-            kept => kept.Text?.Bytes ?? 0)).Text;
+            kept => kept.Text?.Bytes ?? 0, cancellationToken: cancellationToken)).Text;
 
     /// <summary>A chapter's pane in one text as <c>/v1/panes</c> sends it uncompressed; null where the corpus keeps none.</summary>
     private async Task<byte[]?> ReadPane(int textId, int book, int chapter, CancellationToken cancellationToken)
@@ -714,11 +715,15 @@ internal sealed partial class PageLoader
     }
 
     /// <summary>The text of a verse that reaches this address without being placed at it: one verse that spans two.</summary>
-    private async Task<string?> SpannedVerse(int textId, PageAddress address, CancellationToken cancellationToken)
+    internal async Task<string?> SpannedVerse(int textId, PageAddress address, CancellationToken cancellationToken)
     {
         var verseId = await db.VerseReferences
             .Where(r => r.CanonicalBook == address.Book && r.CanonicalChapter == address.Chapter
                         && r.CanonicalVerse == address.Verse && r.Verse!.TextId == textId)
+            .Select(r => new { r.VerseId, r.Verse!.Number, r.Verse.Label, r.Verse.Sequence })
+            // The edition's earliest of the verses that reach here, and the id where the edition
+            // itself does not decide: the order is total, so the same verse wins on every plan.
+            .OrderBy(r => r.Number).ThenBy(r => r.Label).ThenBy(r => r.VerseId)
             .Select(r => (int?)r.VerseId)
             .FirstOrDefaultAsync(cancellationToken);
         return verseId is { } id ? (await Said([id], cancellationToken)).GetValueOrDefault(id) : null;
