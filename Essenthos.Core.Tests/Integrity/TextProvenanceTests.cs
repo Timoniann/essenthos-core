@@ -145,7 +145,7 @@ public sealed class TextProvenanceTests
     {
         All.Where(definition => definition.Licence.Contains("SA", StringComparison.OrdinalIgnoreCase))
             .Should().OnlyContain(definition => definition.Redistribution == Redistribution.ShareAlike)
-            .And.HaveCount(26);
+            .And.HaveCount(27);
 
         Of(Bible4uTextSource.Ohienko).Redistribution.Should().Be(Redistribution.ShareAlike);
         Of(SweteTextSource.Slug).Redistribution.Should().Be(Redistribution.ShareAlike);
@@ -157,6 +157,7 @@ public sealed class TextProvenanceTests
         Of(EbibleTextSource.BiblicaPortuguese).Redistribution.Should().Be(Redistribution.ShareAlike);
         Of(EbibleTextSource.BiblicaCzech).Redistribution.Should().Be(Redistribution.ShareAlike);
         Of(EbibleTextSource.BiblicaSwahili).Redistribution.Should().Be(Redistribution.ShareAlike);
+        Of(EbibleTextSource.BiblicaTagalog).Redistribution.Should().Be(Redistribution.ShareAlike);
         Of(UnfoldingWordTextSource.Slug).Redistribution.Should().Be(Redistribution.ShareAlike);
         Of(GeezTextSource.Slug).Redistribution.Should().Be(Redistribution.ShareAlike);
         Of(AlexandrinusTextSource.Slug).Redistribution.Should().Be(Redistribution.ShareAlike);

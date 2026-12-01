@@ -77,6 +77,7 @@ internal sealed class TextProblems(Avioniq avioniq, ILogger<TextProblems> logger
         ["NBV2007"] = ["Nova Bíblia Viva", "Nova Biblia Viva", "NBV"],
         ["SNC2012"] = ["Slovo na cestu", "Czech Living"],
         ["NEN2015"] = ["Neno", "Kiswahili Contemporary", "Swahili"],
+        ["ASD2025"] = ["Ang Salita ng Diyos", "Tagalog Contemporary", "Tagalog"],
         ["CSP2009"] = ["Český studijní", "Czech Study", "CzeCSP"],
         ["BKR1613"] = ["Kralick", "Kralice"],
         ["UBG2018"] = ["Uwspółcześniona", "Updated Gdańsk", "Updated Gdansk"],

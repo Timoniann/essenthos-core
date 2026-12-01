@@ -127,6 +127,12 @@ internal static class EbibleTextSource
     public const string BiblicaSwahili = "NEN2015";
 
     /// <summary>
+    /// Biblica's Open Tagalog Contemporary Bible (Ang Salita ng Diyos) of 2025, the whole Bible in Tagalog. John
+    /// 1:1 reads "Nang pasimula, naroon na ang Salita".
+    /// </summary>
+    public const string BiblicaTagalog = "ASD2025";
+
+    /// <summary>
     /// Each text's folder under <c>Resources</c> and the definition it loads with, so the download
     /// and the identifier we publish can differ without either being guessed from the other. The
     /// fetch script names the folder; eBible's own identifier is on the row, in the source URL.
@@ -584,6 +590,43 @@ internal static class EbibleTextSource
                 + "Trademark Office) na shirika la Biblica, Inc. Imetumiwa na ruhusa. “Biblica” is a trademark "
                 + "registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.",
         },
+
+        ["BiblicaTagalog2025"] = Definition(
+            BiblicaTagalog, "-", "Biblica® Open Tagalog Contemporary Bible 2025", "Biblica® Open Ang Salita ng Diyos",
+            "tgl", 2009, "Alexandrian") with
+        {
+            SourceUrl = "https://open.bible/bibles/biblica-open-tagalog-contemporary-bible-2025",
+            RightsHolder = "Biblica, Inc.",
+            Licence = "CC-BY-SA-4.0",
+            LicenceUrl = "https://creativecommons.org/licenses/by-sa/4.0/",
+            Redistribution = Redistribution.ShareAlike,
+            Translators = "Biblica's Tagalog translation team",
+            Edition = "The open edition of 2025, revision 2 of 28 October 2025",
+            EditionYear = 2025,
+            About =
+                "Biblica's translation of the whole Bible into present-day Tagalog, Ang Salita ng Diyos, first published "
+                + "in 2009, revised in 2011, 2014 and 2025, and released under an open licence. It renders the sense in "
+                + "plain sentences: John 1:1 reads \"Nang pasimula, naroon na ang Salita\". The verses and passages later "
+                + "manuscripts add stand in square brackets, each with a note that some manuscripts lack it: the doxology "
+                + "of the Lord's Prayer, Matthew 17:21, Acts 8:37, Romans 16:24 and the longer ending of Mark; 1 John 5:7 "
+                + "has no heavenly witnesses. The divine name is Panginoon, set in small capitals, and a psalm's title "
+                + "stands before its first verse.",
+            RightsNote =
+                "Copyright 2009, 2011, 2014, 2025 Biblica, Inc., as every file of the edition states, under Creative "
+                + "Commons Attribution-ShareAlike 4.0, as Biblica states on its own open.bible, whose page gives the "
+                + "years as 2009, 2011, 2014, 2015. ShareAlike binds an adaptation of this text, and not the texts it is "
+                + "read beside or the links that say which of its words renders which Hebrew or Greek word. The text is "
+                + "served unchanged and under Biblica's name and mark, as its terms ask of an unmodified copy; the "
+                + "section headings, the passages printed under them and the speakers' names over the Song of Songs are "
+                + "its editors' and are not loaded. \"Biblica\" is a trademark registered in the United States Patent "
+                + "and Trademark Office by Biblica, Inc., used with permission.",
+            Citation =
+                "Biblica® Open Ang Salita ng Diyos™ Biblica® Open Tagalog Contemporary Bible™ Copyright © 2009, 2011, "
+                + "2014, 2025 by Biblica, Inc., CC BY-SA 4.0, the USFM of revision 2 (28 October 2025) Biblica publishes "
+                + "on open.bible. The original work by Biblica, Inc. is available for free at www.biblica.com and "
+                + "open.bible. “Biblica” is a trademark registered in the United States Patent and Trademark Office by "
+                + "Biblica, Inc. Used with permission.",
+        },
     };
 
     /// <summary>
@@ -609,7 +652,7 @@ internal static class EbibleTextSource
     /// </summary>
     private static readonly HashSet<string> HeadingsAreTheEditors =
         new(["Segond1910", "VanDyck1865", "IrvHindi2019", "BiblicaUkrainian2022", "BiblicaSlovak2023", "BibliaBereia",
-            "BiblicaPortuguese2007", "BiblicaCzech2012", "BiblicaSwahili2015"], StringComparer.OrdinalIgnoreCase);
+            "BiblicaPortuguese2007", "BiblicaCzech2012", "BiblicaSwahili2015", "BiblicaTagalog2025"], StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// Editions whose <c>\id</c> names the book in their own language's abbreviation (the Bíblia Bereia writes

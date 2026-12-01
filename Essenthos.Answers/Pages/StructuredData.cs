@@ -192,6 +192,7 @@ internal static class StructuredData
         "pol" => "pl",
         "slk" => "sk",
         "swh" => "sw",
+        "tgl" => "tl",
         "chu" => "cu",
         "grc" or "gez" or "arc" or "hbo" or "syc" or "cop" => corpus,
         _ => null,

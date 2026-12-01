@@ -165,7 +165,7 @@ internal static partial class UsfmReader
     /// </summary>
     private static readonly HashSet<string> Passage =
     [
-        "p", "m", "nb", "b", "q", "q1", "q2", "q3", "q4", "qc", "pi", "pi1", "pi2", "mi", "d", "s", "s1", "s2",
+        "p", "m", "nb", "b", "q", "q1", "q2", "q3", "q4", "qc", "pi", "pi1", "pi2", "mi", "d", "s", "s1", "s2", "s3",
         "sp", "li", "li1", "li2", "li3",
 
         // An embedded letter or speech set as its own paragraph — its opening, body and closing —
@@ -178,6 +178,10 @@ internal static partial class UsfmReader
         // (Neno's refrain in Psalm 136) and an embedded paragraph set to the right (the people's "Amen!" after
         // each curse of Deuteronomy 27).
         "lh", "lf", "cls", "qr", "pmr",
+
+        // The opening paragraph of a letter (the Tagalog's greeting at the head of each epistle) and a paragraph
+        // set to the right (its people's "Amen!" after each curse of Deuteronomy 27).
+        "po", "pr",
     ];
 
     /// <summary>
@@ -236,7 +240,7 @@ internal static partial class UsfmReader
     /// Bible print under an epistle — so it is kept; an edition that puts its publisher's section
     /// titles there says so, and they are dropped.
     /// </summary>
-    private static readonly HashSet<string> Headings = ["s", "s1", "s2", "ms", "ms1"];
+    private static readonly HashSet<string> Headings = ["s", "s1", "s2", "s3", "ms", "ms1"];
 
     /// <summary>
     /// The passage markers that start the text afresh, and how. A blank line between stanzas is a
@@ -276,6 +280,8 @@ internal static partial class UsfmReader
         ["cls"] = TextBreak.Paragraph,
         ["qr"] = TextBreak.Line,
         ["pmr"] = TextBreak.Paragraph,
+        ["po"] = TextBreak.Paragraph,
+        ["pr"] = TextBreak.Paragraph,
         ["tr"] = TextBreak.Line,
     };
 
@@ -555,12 +561,18 @@ internal static partial class UsfmReader
             }
 
             open = null;
-            yield return joined;
+            foreach (var part in AtEachVerse(joined))
+            {
+                yield return part;
+            }
         }
 
         if (open is not null)
         {
-            yield return open;
+            foreach (var part in AtEachVerse(open))
+            {
+                yield return part;
+            }
         }
 
         static int Count(string text, string marker)
@@ -576,6 +588,40 @@ internal static partial class UsfmReader
             return count;
         }
     }
+
+    /// <summary>
+    /// A line cut before each verse it opens after its start. eBible writes every verse on a line of its own;
+    /// Paratext's own files, as Biblica publishes its Tagalog, run a paragraph's verses on one line after its
+    /// marker (<c>\p \v 1 … \v 2 …</c>), which read as one line would leave the second verse marker among the
+    /// words of the first. A verse marker inside a note is the note's and is not cut at.
+    /// </summary>
+    private static IEnumerable<string> AtEachVerse(string line)
+    {
+        if (line.Length <= VerseMarker.Length || !line.Contains(VerseMarker, StringComparison.Ordinal))
+        {
+            yield return line;
+            yield break;
+        }
+
+        var notes = Note().Matches(line);
+        var from = 0;
+        for (var at = line.IndexOf(VerseMarker, 1, StringComparison.Ordinal);
+             at > 0;
+             at = line.IndexOf(VerseMarker, at + VerseMarker.Length, StringComparison.Ordinal))
+        {
+            if (notes.Any(note => at > note.Index && at < note.Index + note.Length))
+            {
+                continue;
+            }
+
+            yield return line[from..at];
+            from = at;
+        }
+
+        yield return line[from..];
+    }
+
+    private const string VerseMarker = "\\v ";
 
     /// <summary>
     /// The superscription each chapter opens with, by chapter number, for the chapters that have
@@ -772,8 +818,18 @@ internal static partial class UsfmReader
             notes.Add(ReadNote(note, position == 0 ? null : position));
         }
 
-        AppendWords(Marked().Replace(Note().Replace(text, string.Empty), string.Empty), into, running);
+        AppendWords(Scripture(text), into, running);
     }
+
+    /// <summary>
+    /// The text of a run without its notes and the markers that only style it. USFM's <c>//</c> is a place a
+    /// line may break when the line is set (the Tagalog marks 896 lines of poetry so, Neno a few table cells)
+    /// and is no mark of the text: read as one it would stand in the verse as punctuation nobody printed.
+    /// </summary>
+    private static string Scripture(string text) =>
+        Marked().Replace(Note().Replace(text, string.Empty), string.Empty).Replace(OptionalBreak, " ", StringComparison.Ordinal);
+
+    private const string OptionalBreak = "//";
 
     /// <summary>
     /// Counts the printed words before a note with the same reader that writes words to the corpus.
@@ -783,7 +839,7 @@ internal static partial class UsfmReader
     private static int WordsBefore(string text)
     {
         var words = new List<UsfmWord>();
-        AppendWords(Marked().Replace(Note().Replace(text, string.Empty), string.Empty), words, new Running());
+        AppendWords(Scripture(text), words, new Running());
         return words.Count;
     }
 
@@ -851,7 +907,7 @@ internal static partial class UsfmReader
         var opening = content.IndexOfAny([' ', '\t']);
         var closing = content.LastIndexOf($"\\{marker}*", StringComparison.Ordinal);
         content = opening < 0 || closing <= opening ? string.Empty : content[(opening + 1)..closing];
-        content = NoteMarker().Replace(content, " ");
+        content = NoteMarker().Replace(NoteApparatus().Replace(content, string.Empty), " ");
         // A leading plus is USFM's caller, not the first character of the note. Kulish uses the
         // anonymous caller, which is exactly one plus and a space before every \ft run.
         content = content.TrimStart();
@@ -1041,6 +1097,15 @@ internal static partial class UsfmReader
     private static partial Regex NoteMarker();
 
     /// <summary>
+    /// What a note carries for the program that typeset it and not for its reader: the category an editor
+    /// filed it under (<c>\cat dup\cat*</c>, a note the Tagalog prints twice) and the address a reference in it
+    /// links to (<c>talata 14|1CH 15:14</c>, "verse 14" linked to 1 Chronicles 15:14). The words before the
+    /// bar are the note's.
+    /// </summary>
+    [GeneratedRegex(@"\\cat\s[^\\]*\\cat\*|\|[1-4A-Z][A-Z0-9]{2} \d+(?::\d+)?(?:[-–‑]\d+(?::\d+)?)?")]
+    private static partial Regex NoteApparatus();
+
+    /// <summary>
     /// A character marker wrapping words of the text rather than words about it. Only the marker
     /// leaves and the words stay.
     ///
@@ -1063,8 +1128,9 @@ internal static partial class UsfmReader
     /// Indian Revised Version sets over words of its own verses, and <c>\ord</c> the raised letters
     /// of an ordinal: typography again, over letters that are the text's. <c>\sc</c> is small
     /// capitals, which Biblica's Ukrainian sets the inscription over the cross in, and <c>\bd</c> bold,
-    /// which the Telugu IRV sets over a word of its own.
+    /// which the Telugu IRV sets over a word of its own. <c>\litl</c> is the total an item of a list carries,
+    /// set apart to the right — the Tagalog's thirty gold dishes of Ezra 1 — and is a word of the verse.
     /// </summary>
-    [GeneratedRegex(@"\\\+?(?:wj|qs|bk|nd|it|bd|k|tl|ord|sc)\*?")]
+    [GeneratedRegex(@"\\\+?(?:wj|qs|bk|nd|it|bd|k|tl|ord|sc|litl)\*?")]
     private static partial Regex Marked();
 }
