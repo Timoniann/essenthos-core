@@ -80,7 +80,7 @@ internal static partial class OccupationFiles
 
     public const string WordsProduct = "records/derived/occupation-words";
 
-    internal static readonly string[] Languages = ["eng", "ukr", "deu", "spa"];
+    internal static readonly string[] Languages = ["eng", "ukr", "deu", "spa", "por"];
 
     internal static readonly string[] Categories =
         ["trade", "office", "military_role", "religious_role", "heavenly_role", "designation"];

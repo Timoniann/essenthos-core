@@ -3593,7 +3593,7 @@ namespace Essenthos.Core.Migrations
 
                     b.ToTable("occupation_label", null, t =>
                         {
-                            t.HasCheckConstraint("ck_occupation_label_language", "language IN ('eng', 'ukr', 'deu', 'spa')");
+                            t.HasCheckConstraint("ck_occupation_label_language", "language IN ('eng', 'ukr', 'deu', 'spa', 'por')");
                         });
                 });
 

@@ -68,7 +68,7 @@ internal static class OccupationEndpoints
 
     private static string Words(string? language, string? prose) => ReaderLanguages.Prose(prose, language)?.Trim() switch
     {
-        "uk" or "ukr" => "ukr", "de" or "deu" => "deu", "es" or "spa" => "spa", _ => "eng",
+        "uk" or "ukr" => "ukr", "de" or "deu" => "deu", "es" or "spa" => "spa", "pt" or "por" => "por", _ => "eng",
     };
 
     private static IQueryable<OccupationLabel> Labels(AppDbContext db, string language) =>

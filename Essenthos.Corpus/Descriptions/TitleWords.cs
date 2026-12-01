@@ -43,6 +43,11 @@ internal static class TitleWords
             "el", "la", "rey", "reina", "profeta", "profetisa", "apóstol", "san", "santo", "santa",
             "sacerdote", "sumo sacerdote", "juez", "príncipe", "evangelista", "patriarca",
         ],
+        ["por"] =
+        [
+            "o", "a", "rei", "rainha", "profeta", "profetisa", "apóstolo", "são", "santo", "santa",
+            "sacerdote", "sumo sacerdote", "juiz", "príncipe", "evangelista", "patriarca",
+        ],
     };
 
     /// <summary>Every title folded the way a typed name is, which runs a two-word title into one.</summary>

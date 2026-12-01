@@ -129,7 +129,7 @@ public sealed class OwnerDecisionsTests : IDisposable
         Write(store, "records/facts/known-for", ["bethel", "0", "exported"], ["gilgal", "0", "exported"], ["noah", "0", "KnownFor.json"]);
         Write(store, "records/facts/known-for-references");
         Write(store, "records/i18n/eng/known-for", ["bethel", "0", "bethel's clause"], ["gilgal", "0", "gilgal's clause"], ["noah", "0", "noah's clause"]);
-        foreach (var language in new[] { "ukr", "rus", "deu", "spa" })
+        foreach (var language in new[] { "ukr", "rus", "deu", "spa", "por" })
         {
             Write(store, $"records/i18n/{language}/known-for");
         }

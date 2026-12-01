@@ -76,7 +76,7 @@ internal sealed partial class PageWording
 
     /// <summary>
     /// The plural category of a whole number, as <c>Intl.PluralRules</c> gives it for each language
-    /// the site speaks: Ukrainian has one, few and many; Spanish sets a million and its multiples apart.
+    /// the site speaks: Ukrainian has one, few and many; Spanish and Portuguese set a million and its multiples apart.
     /// </summary>
     private string Category(int count) => Code switch
     {
@@ -87,6 +87,7 @@ internal sealed partial class PageWording
             _ => "many",
         },
         "es" => count == 1 ? "one" : count != 0 && count % 1_000_000 == 0 ? "many" : "other",
+        "pt" => count is 0 or 1 ? "one" : count % 1_000_000 == 0 ? "many" : "other",
         _ => count == 1 ? "one" : "other",
     };
 

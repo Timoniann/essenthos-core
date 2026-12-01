@@ -28,6 +28,11 @@
      "name": "Jefe de los descendientes de Aarón",
      "masculine": "Jefe de los descendientes de Aarón",
      "feminine": "Jefa de los descendientes de Aarón"
+    },
+    "por": {
+     "name": "Chefe dos descendentes de Arão",
+     "masculine": "Chefe dos descendentes de Arão",
+     "feminine": "Chefe dos descendentes de Arão"
     }
    }
   },
@@ -58,6 +63,11 @@
      "name": "Funcionario",
      "masculine": "Funcionario",
      "feminine": "Funcionaria"
+    },
+    "por": {
+     "name": "Funcionário administrativo",
+     "masculine": "Funcionário administrativo",
+     "feminine": "Funcionária administrativa"
     }
    }
   },
@@ -86,6 +96,11 @@
     "spa": {
      "name": "Apóstol",
      "masculine": "Apóstol",
+     "feminine": "Apóstola"
+    },
+    "por": {
+     "name": "Apóstolo",
+     "masculine": "Apóstolo",
      "feminine": "Apóstola"
     }
    }
@@ -117,6 +132,11 @@
      "name": "Arquero",
      "masculine": "Arquero",
      "feminine": "Arquera"
+    },
+    "por": {
+     "name": "Arqueiro",
+     "masculine": "Arqueiro",
+     "feminine": "Arqueira"
     }
    }
   },
@@ -146,6 +166,11 @@
      "name": "Portero del arca",
      "masculine": "Portero del arca",
      "feminine": "Portera del arca"
+    },
+    "por": {
+     "name": "Porteiro da arca",
+     "masculine": "Porteiro da arca",
+     "feminine": "Porteira da arca"
     }
    }
   },
@@ -176,6 +201,11 @@
      "name": "Escudero",
      "masculine": "Escudero",
      "feminine": "Escudera"
+    },
+    "por": {
+     "name": "Escudeiro",
+     "masculine": "Escudeiro",
+     "feminine": "Escudeira"
     }
    }
   },
@@ -205,6 +235,11 @@
      "name": "Comandante de una división del ejército",
      "masculine": "Comandante de una división del ejército",
      "feminine": "Comandante de una división del ejército"
+    },
+    "por": {
+     "name": "Comandante de uma divisão do exército",
+     "masculine": "Comandante de uma divisão do exército",
+     "feminine": "Comandante de uma divisão do exército"
     }
    }
   },
@@ -234,6 +269,11 @@
      "name": "Jefe de una tropa",
      "masculine": "Jefe de una tropa",
      "feminine": "Jefa de una tropa"
+    },
+    "por": {
+     "name": "Capitão de um bando",
+     "masculine": "Capitão de um bando",
+     "feminine": "Capitã de um bando"
     }
    }
   },
@@ -264,6 +304,11 @@
      "name": "Bautista",
      "masculine": "Bautista",
      "feminine": "Bautista"
+    },
+    "por": {
+     "name": "Batizador",
+     "masculine": "Batizador",
+     "feminine": "Batizadora"
     }
    }
   },
@@ -293,6 +338,11 @@
      "name": "Artesano del bronce",
      "masculine": "Artesano del bronce",
      "feminine": "Artesana del bronce"
+    },
+    "por": {
+     "name": "Artífice do bronze",
+     "masculine": "Artífice do bronze",
+     "feminine": "Artífice do bronze"
     }
    }
   },
@@ -323,6 +373,11 @@
      "name": "Capitán de centenas",
      "masculine": "Capitán de centenas",
      "feminine": "Capitana de centenas"
+    },
+    "por": {
+     "name": "Capitão de centenas",
+     "masculine": "Capitão de centenas",
+     "feminine": "Capitã de centenas"
     }
    }
   },
@@ -355,6 +410,11 @@
      "name": "Jefe de la guardia",
      "masculine": "Jefe de la guardia",
      "feminine": "Jefa de la guardia"
+    },
+    "por": {
+     "name": "Capitão da guarda",
+     "masculine": "Capitão da guarda",
+     "feminine": "Capitã da guarda"
     }
    }
   },
@@ -386,6 +446,11 @@
      "name": "Jefe de millares",
      "masculine": "Jefe de millares",
      "feminine": "Jefa de millares"
+    },
+    "por": {
+     "name": "Capitão de milhares",
+     "masculine": "Capitão de milhares",
+     "feminine": "Capitã de milhares"
     }
    }
   },
@@ -416,6 +481,11 @@
      "name": "Centurión",
      "masculine": "Centurión",
      "feminine": "Centuriona"
+    },
+    "por": {
+     "name": "Centurião",
+     "masculine": "Centurião",
+     "feminine": "Centuriã"
     }
    }
   },
@@ -446,6 +516,11 @@
      "name": "Campeón de combate singular",
      "masculine": "Campeón de combate singular",
      "feminine": "Campeona de combate singular"
+    },
+    "por": {
+     "name": "Campeão de combate singular",
+     "masculine": "Campeão de combate singular",
+     "feminine": "Campeã de combate singular"
     }
    }
   },
@@ -476,6 +551,11 @@
      "name": "Canciller",
      "masculine": "Canciller",
      "feminine": "Canciller"
+    },
+    "por": {
+     "name": "Chanceler",
+     "masculine": "Chanceler",
+     "feminine": "Chanceler"
     }
    }
   },
@@ -502,6 +582,11 @@
      "feminine": "Streitwagenführerin"
     },
     "spa": {
+     "name": "Comandante de carros de guerra",
+     "masculine": "Comandante de carros de guerra",
+     "feminine": "Comandante de carros de guerra"
+    },
+    "por": {
      "name": "Comandante de carros de guerra",
      "masculine": "Comandante de carros de guerra",
      "feminine": "Comandante de carros de guerra"
@@ -534,6 +619,11 @@
      "name": "Jefe en Casifia",
      "masculine": "Jefe en Casifia",
      "feminine": "Jefa en Casifia"
+    },
+    "por": {
+     "name": "Chefe em Casifia",
+     "masculine": "Chefe em Casifia",
+     "feminine": "Chefe em Casifia"
     }
    }
   },
@@ -564,6 +654,11 @@
      "name": "Jefe de los gobernadores de los sabios",
      "masculine": "Jefe de los gobernadores de los sabios",
      "feminine": "Jefa de los gobernadores de los sabios"
+    },
+    "por": {
+     "name": "Governador-chefe dos sábios",
+     "masculine": "Governador-chefe dos sábios",
+     "feminine": "Governadora-chefe dos sábios"
     }
    }
   },
@@ -595,6 +690,11 @@
      "name": "Jefe de los pastores",
      "masculine": "Jefe de los pastores",
      "feminine": "Jefa de los pastores"
+    },
+    "por": {
+     "name": "Chefe dos pastores",
+     "masculine": "Chefe dos pastores",
+     "feminine": "Chefe dos pastores"
     }
    }
   },
@@ -624,6 +724,11 @@
      "name": "Principal de la isla",
      "masculine": "Principal de la isla",
      "feminine": "Principal de la isla"
+    },
+    "por": {
+     "name": "Principal da ilha",
+     "masculine": "Principal da ilha",
+     "feminine": "Principal da ilha"
     }
    }
   },
@@ -655,6 +760,11 @@
      "name": "Jefe de los funcionarios de la corte",
      "masculine": "Jefe de los funcionarios de la corte",
      "feminine": "Jefa de los funcionarios de la corte"
+    },
+    "por": {
+     "name": "Chefe dos oficiais da corte",
+     "masculine": "Chefe dos oficiais da corte",
+     "feminine": "Chefe dos oficiais da corte"
     }
    }
   },
@@ -682,6 +792,11 @@
      "name": "Jefe de los funcionarios de distrito",
      "masculine": "Jefe de los funcionarios de distrito",
      "feminine": "Jefa de los funcionarios de distrito"
+    },
+    "por": {
+     "name": "Chefe dos oficiais de distrito",
+     "masculine": "Chefe dos oficiais de distrito",
+     "feminine": "Chefe dos oficiais de distrito"
     }
    }
   },
@@ -712,6 +827,11 @@
      "name": "Jefe de los porteros",
      "masculine": "Jefe de los porteros",
      "feminine": "Jefa de los porteros"
+    },
+    "por": {
+     "name": "Chefe dos porteiros",
+     "masculine": "Chefe dos porteiros",
+     "feminine": "Chefe dos porteiros"
     }
    }
   },
@@ -741,6 +861,11 @@
      "name": "Jefe de los jefes levitas",
      "masculine": "Jefe de los jefes levitas",
      "feminine": "Jefa de los jefes levitas"
+    },
+    "por": {
+     "name": "Chefe dos líderes levitas",
+     "masculine": "Chefe dos líderes levitas",
+     "feminine": "Chefe dos líderes levitas"
     }
    }
   },
@@ -771,6 +896,11 @@
      "name": "Jefe de los magos",
      "masculine": "Jefe de los magos",
      "feminine": "Jefa de los magos"
+    },
+    "por": {
+     "name": "Chefe dos magos",
+     "masculine": "Chefe dos magos",
+     "feminine": "Chefe dos magos"
     }
    }
   },
@@ -801,6 +931,11 @@
      "name": "Jefe de los sacerdotes",
      "masculine": "Jefe de los sacerdotes",
      "feminine": "Jefa de los sacerdotes"
+    },
+    "por": {
+     "name": "Chefe dos sacerdotes",
+     "masculine": "Chefe dos sacerdotes",
+     "feminine": "Chefe dos sacerdotes"
     }
    }
   },
@@ -831,6 +966,11 @@
      "name": "Jefe de los Treinta",
      "masculine": "Jefe de los Treinta",
      "feminine": "Jefa de los Treinta"
+    },
+    "por": {
+     "name": "Chefe dos Trinta",
+     "masculine": "Chefe dos Trinta",
+     "feminine": "Chefe dos Trinta"
     }
    }
   },
@@ -861,6 +1001,11 @@
      "name": "Jefe de los Tres",
      "masculine": "Jefe de los Tres",
      "feminine": "Jefa de los Tres"
+    },
+    "por": {
+     "name": "Chefe dos Três",
+     "masculine": "Chefe dos Três",
+     "feminine": "Chefe dos Três"
     }
    }
   },
@@ -890,6 +1035,11 @@
      "name": "Jefe de los recaudadores de impuestos",
      "masculine": "Jefe de los recaudadores de impuestos",
      "feminine": "Jefa de los recaudadores de impuestos"
+    },
+    "por": {
+     "name": "Chefe dos cobradores de impostos",
+     "masculine": "Chefe dos cobradores de impostos",
+     "feminine": "Chefe dos cobradores de impostos"
     }
    }
   },
@@ -920,6 +1070,11 @@
      "name": "Oficial principal del templo",
      "masculine": "Oficial principal del templo",
      "feminine": "Oficial principal del templo"
+    },
+    "por": {
+     "name": "Oficial principal do templo",
+     "masculine": "Oficial principal do templo",
+     "feminine": "Oficial principal do templo"
     }
    }
   },
@@ -949,6 +1104,11 @@
      "name": "Ministro cristiano",
      "masculine": "Ministro cristiano",
      "feminine": "Ministra cristiana"
+    },
+    "por": {
+     "name": "Ministro cristão",
+     "masculine": "Ministro cristão",
+     "feminine": "Ministra cristã"
     }
    }
   },
@@ -978,6 +1138,11 @@
      "name": "Anciano de la iglesia",
      "masculine": "Anciano de la iglesia",
      "feminine": "Anciana de la iglesia"
+    },
+    "por": {
+     "name": "Presbítero da igreja",
+     "masculine": "Presbítero da igreja",
+     "feminine": "Presbítera da igreja"
     }
    }
   },
@@ -1007,6 +1172,11 @@
      "name": "Servidor de la iglesia",
      "masculine": "Servidor de la iglesia",
      "feminine": "Servidora de la iglesia"
+    },
+    "por": {
+     "name": "Servo da igreja",
+     "masculine": "Servo da igreja",
+     "feminine": "Serva da igreja"
     }
    }
   },
@@ -1036,6 +1206,11 @@
      "name": "Gobernador de la ciudad",
      "masculine": "Gobernador de la ciudad",
      "feminine": "Gobernadora de la ciudad"
+    },
+    "por": {
+     "name": "Governador da cidade",
+     "masculine": "Governador da cidade",
+     "feminine": "Governadora da cidade"
     }
    }
   },
@@ -1065,6 +1240,11 @@
      "name": "Administrador de la ciudad",
      "masculine": "Administrador de la ciudad",
      "feminine": "Administradora de la ciudad"
+    },
+    "por": {
+     "name": "Administrador da cidade",
+     "masculine": "Administrador da cidade",
+     "feminine": "Administradora da cidade"
     }
    }
   },
@@ -1094,6 +1274,11 @@
      "name": "Jefe de un clan",
      "masculine": "Jefe de un clan",
      "feminine": "Jefa de un clan"
+    },
+    "por": {
+     "name": "Chefe de um clã",
+     "masculine": "Chefe de um clã",
+     "feminine": "Chefe de um clã"
     }
    }
   },
@@ -1121,6 +1306,11 @@
      "name": "Comandante de los cereteos y peleteos",
      "masculine": "Comandante de los cereteos y peleteos",
      "feminine": "Comandante de los cereteos y peleteos"
+    },
+    "por": {
+     "name": "Comandante dos quereteus e peleteus",
+     "masculine": "Comandante dos quereteus e peleteus",
+     "feminine": "Comandante dos quereteus e peleteus"
     }
    }
   },
@@ -1150,6 +1340,11 @@
      "name": "Calderero",
      "masculine": "Calderero",
      "feminine": "Calderera"
+    },
+    "por": {
+     "name": "Latoeiro",
+     "masculine": "Latoeiro",
+     "feminine": "Latoeira"
     }
    }
   },
@@ -1179,6 +1374,11 @@
      "name": "Miembro del consejo",
      "masculine": "Miembro del consejo",
      "feminine": "Miembro del consejo"
+    },
+    "por": {
+     "name": "Membro do conselho",
+     "masculine": "Membro do conselho",
+     "feminine": "Membro do conselho"
     }
    }
   },
@@ -1208,6 +1408,11 @@
      "name": "Funcionario de la corte",
      "masculine": "Funcionario de la corte",
      "feminine": "Funcionaria de la corte"
+    },
+    "por": {
+     "name": "Oficial da corte",
+     "masculine": "Oficial da corte",
+     "feminine": "Oficial da corte"
     }
    }
   },
@@ -1239,6 +1444,11 @@
      "name": "Artesano",
      "masculine": "Artesano",
      "feminine": "Artesana"
+    },
+    "por": {
+     "name": "Artesão",
+     "masculine": "Artesão",
+     "feminine": "Artesã"
     }
    }
   },
@@ -1268,6 +1478,11 @@
      "name": "Copero",
      "masculine": "Copero",
      "feminine": "Copera"
+    },
+    "por": {
+     "name": "Copeiro",
+     "masculine": "Copeiro",
+     "feminine": "Copeira"
     }
    }
   },
@@ -1297,6 +1512,11 @@
      "name": "Guerrero valiente de David",
      "masculine": "Guerrero valiente de David",
      "feminine": "Guerrera valiente de David"
+    },
+    "por": {
+     "name": "Guerreiro valente de Davi",
+     "masculine": "Guerreiro valente de Davi",
+     "feminine": "Guerreira valente de Davi"
     }
    }
   },
@@ -1326,6 +1546,11 @@
      "name": "Segundo gobernador de la ciudad",
      "masculine": "Segundo gobernador de la ciudad",
      "feminine": "Segunda gobernadora de la ciudad"
+    },
+    "por": {
+     "name": "Vice-governador da cidade",
+     "masculine": "Vice-governador da cidade",
+     "feminine": "Vice-governadora da cidade"
     }
    }
   },
@@ -1355,6 +1580,11 @@
      "name": "Subadministrador de las ofrendas",
      "masculine": "Subadministrador de las ofrendas",
      "feminine": "Subadministradora de las ofrendas"
+    },
+    "por": {
+     "name": "Subadministrador das ofertas",
+     "masculine": "Subadministrador das ofertas",
+     "feminine": "Subadministradora das ofertas"
     }
    }
   },
@@ -1384,6 +1614,11 @@
      "name": "Diseñador artesano",
      "masculine": "Diseñador artesano",
      "feminine": "Diseñadora artesana"
+    },
+    "por": {
+     "name": "Artesão projetista",
+     "masculine": "Artesão projetista",
+     "feminine": "Artesã projetista"
     }
    }
   },
@@ -1413,6 +1648,11 @@
      "name": "Funcionario de distrito",
      "masculine": "Funcionario de distrito",
      "feminine": "Funcionaria de distrito"
+    },
+    "por": {
+     "name": "Oficial de distrito",
+     "masculine": "Oficial de distrito",
+     "feminine": "Oficial de distrito"
     }
    }
   },
@@ -1442,6 +1682,11 @@
      "name": "Gobernador de distrito",
      "masculine": "Gobernador de distrito",
      "feminine": "Gobernadora de distrito"
+    },
+    "por": {
+     "name": "Governador de distrito",
+     "masculine": "Governador de distrito",
+     "feminine": "Governadora de distrito"
     }
    }
   },
@@ -1471,6 +1716,11 @@
      "name": "Jefe edomita",
      "masculine": "Jefe edomita",
      "feminine": "Jefa edomita"
+    },
+    "por": {
+     "name": "Chefe edomita",
+     "masculine": "Chefe edomita",
+     "feminine": "Chefe edomita"
     }
    }
   },
@@ -1497,6 +1747,11 @@
      "feminine": "Stickerin"
     },
     "spa": {
+     "name": "Bordador",
+     "masculine": "Bordador",
+     "feminine": "Bordadora"
+    },
+    "por": {
      "name": "Bordador",
      "masculine": "Bordador",
      "feminine": "Bordadora"
@@ -1530,6 +1785,11 @@
      "name": "Emperador",
      "masculine": "Emperador",
      "feminine": "Emperatriz"
+    },
+    "por": {
+     "name": "Imperador",
+     "masculine": "Imperador",
+     "feminine": "Imperatriz"
     }
    }
   },
@@ -1556,6 +1816,11 @@
      "name": "Enemigo de los judíos",
      "masculine": "Enemigo de los judíos",
      "feminine": "Enemiga de los judíos"
+    },
+    "por": {
+     "name": "Inimigo dos judeus",
+     "masculine": "Inimigo dos judeus",
+     "feminine": "Inimiga dos judeus"
     }
    },
    "strongNumbers": [
@@ -1588,6 +1853,11 @@
      "name": "Evangelista",
      "masculine": "Evangelista",
      "feminine": "Evangelista"
+    },
+    "por": {
+     "name": "Evangelista",
+     "masculine": "Evangelista",
+     "feminine": "Evangelista"
     }
    }
   },
@@ -1617,6 +1887,11 @@
      "name": "Jefe de una expedición militar",
      "masculine": "Jefe de una expedición militar",
      "feminine": "Jefa de una expedición militar"
+    },
+    "por": {
+     "name": "Chefe de uma expedição militar",
+     "masculine": "Chefe de uma expedição militar",
+     "feminine": "Chefe de uma expedição militar"
     }
    }
   },
@@ -1648,6 +1923,11 @@
      "name": "Falso profeta",
      "masculine": "falso profeta",
      "feminine": "falsa profetisa"
+    },
+    "por": {
+     "name": "Falso profeta",
+     "masculine": "Falso profeta",
+     "feminine": "Falsa profetisa"
     }
    }
   },
@@ -1680,6 +1960,11 @@
      "name": "Labrador",
      "masculine": "Labrador",
      "feminine": "Labradora"
+    },
+    "por": {
+     "name": "Lavrador",
+     "masculine": "Lavrador",
+     "feminine": "Lavradora"
     }
    }
   },
@@ -1707,6 +1992,11 @@
      "name": "Supervisor de los trabajadores del campo",
      "masculine": "Supervisor de los trabajadores del campo",
      "feminine": "Supervisora de los trabajadores del campo"
+    },
+    "por": {
+     "name": "Supervisor dos trabalhadores do campo",
+     "masculine": "Supervisor dos trabalhadores do campo",
+     "feminine": "Supervisora dos trabalhadores do campo"
     }
    }
   },
@@ -1733,6 +2023,11 @@
      "feminine": "Fischerin"
     },
     "spa": {
+     "name": "Pescador",
+     "masculine": "Pescador",
+     "feminine": "Pescadora"
+    },
+    "por": {
      "name": "Pescador",
      "masculine": "Pescador",
      "feminine": "Pescadora"
@@ -1763,6 +2058,11 @@
      "name": "Supervisor del trabajo forzado",
      "masculine": "Supervisor del trabajo forzado",
      "feminine": "Supervisora del trabajo forzado"
+    },
+    "por": {
+     "name": "Supervisor do trabalho forçado",
+     "masculine": "Supervisor do trabalho forçado",
+     "feminine": "Supervisora do trabalho forçado"
     }
    }
   },
@@ -1792,6 +2092,11 @@
      "name": "Comandante de la fortaleza",
      "masculine": "Comandante de la fortaleza",
      "feminine": "Comandante de la fortaleza"
+    },
+    "por": {
+     "name": "Comandante da fortaleza",
+     "masculine": "Comandante da fortaleza",
+     "feminine": "Comandante da fortaleza"
     }
    }
   },
@@ -1819,6 +2124,11 @@
      "name": "Supervisor de las ofrendas voluntarias",
      "masculine": "Supervisor de las ofrendas voluntarias",
      "feminine": "Supervisora de las ofrendas voluntarias"
+    },
+    "por": {
+     "name": "Supervisor das ofertas voluntárias",
+     "masculine": "Supervisor das ofertas voluntárias",
+     "feminine": "Supervisora das ofertas voluntárias"
     }
    }
   },
@@ -1848,6 +2158,11 @@
      "name": "Portero",
      "masculine": "Portero",
      "feminine": "Portera"
+    },
+    "por": {
+     "name": "Porteiro",
+     "masculine": "Porteiro",
+     "feminine": "Porteira"
     }
    }
   },
@@ -1877,6 +2192,11 @@
      "name": "Orfebre",
      "masculine": "Orfebre",
      "feminine": "Orfebre"
+    },
+    "por": {
+     "name": "Ourives",
+     "masculine": "Ourives",
+     "feminine": "Ourives"
     }
    }
   },
@@ -1906,6 +2226,11 @@
      "name": "Ministro del evangelio",
      "masculine": "Ministro del evangelio",
      "feminine": "Ministra del evangelio"
+    },
+    "por": {
+     "name": "Ministro do evangelho",
+     "masculine": "Ministro do evangelho",
+     "feminine": "Ministra do evangelho"
     }
    }
   },
@@ -1938,6 +2263,11 @@
      "name": "Gobernador",
      "masculine": "Gobernador",
      "feminine": "Gobernadora"
+    },
+    "por": {
+     "name": "Governador",
+     "masculine": "Governador",
+     "feminine": "Governadora"
     }
    }
   },
@@ -1967,6 +2297,11 @@
      "name": "Gobernador de Egipto",
      "masculine": "Gobernador de Egipto",
      "feminine": "Gobernadora de Egipto"
+    },
+    "por": {
+     "name": "Governador do Egito",
+     "masculine": "Governador do Egito",
+     "feminine": "Governadora do Egito"
     }
    }
   },
@@ -1993,6 +2328,11 @@
      "name": "Ramera",
      "masculine": "Ramera",
      "feminine": "Ramera"
+    },
+    "por": {
+     "name": "Prostituta",
+     "masculine": "Prostituta",
+     "feminine": "Prostituta"
     }
    },
    "strongNumbers": [
@@ -2026,6 +2366,11 @@
      "name": "Arpista",
      "masculine": "Arpista",
      "feminine": "Arpista"
+    },
+    "por": {
+     "name": "Harpista",
+     "masculine": "Harpista",
+     "feminine": "Harpista"
     }
    }
   },
@@ -2059,6 +2404,11 @@
      "masculine": "Apóstol",
      "feminine": "Apóstol",
      "description": "Función celestial"
+    },
+    "por": {
+     "name": "Apóstolo",
+     "masculine": "Apóstolo",
+     "feminine": "Apóstolo"
     }
    }
   },
@@ -2092,6 +2442,11 @@
      "masculine": "Jefe del ejército del SEÑOR",
      "feminine": "Jefe del ejército del SEÑOR",
      "description": "Función celestial"
+    },
+    "por": {
+     "name": "Comandante do exército do SENHOR",
+     "masculine": "Comandante do exército do SENHOR",
+     "feminine": "Comandante do exército do SENHOR"
     }
    }
   },
@@ -2125,6 +2480,11 @@
      "masculine": "Sumo sacerdote",
      "feminine": "Sumo sacerdote",
      "description": "Función celestial"
+    },
+    "por": {
+     "name": "Sumo sacerdote",
+     "masculine": "Sumo sacerdote",
+     "feminine": "Sumo sacerdote"
     }
    }
   },
@@ -2158,6 +2518,11 @@
      "masculine": "Gran príncipe",
      "feminine": "Gran príncipe",
      "description": "Función celestial"
+    },
+    "por": {
+     "name": "Grande príncipe",
+     "masculine": "Grande príncipe",
+     "feminine": "Grande príncipe"
     }
    }
   },
@@ -2191,6 +2556,11 @@
      "masculine": "Príncipe de un reino",
      "feminine": "Príncipe de un reino",
      "description": "Función celestial"
+    },
+    "por": {
+     "name": "Príncipe de um reino",
+     "masculine": "Príncipe de um reino",
+     "feminine": "Príncipe de um reino"
     }
    }
   },
@@ -2224,6 +2594,11 @@
      "masculine": "Soberano de los reyes de la tierra",
      "feminine": "Soberano de los reyes de la tierra",
      "description": "Función celestial"
+    },
+    "por": {
+     "name": "Soberano dos reis da terra",
+     "masculine": "Soberano dos reis da terra",
+     "feminine": "Soberano dos reis da terra"
     }
    }
   },
@@ -2255,6 +2630,11 @@
      "name": "Pastor de ganado",
      "masculine": "Pastor de ganado",
      "feminine": "Pastora de ganado"
+    },
+    "por": {
+     "name": "Pastor de gado",
+     "masculine": "Pastor de gado",
+     "feminine": "Pastora de gado"
     }
    }
   },
@@ -2287,6 +2667,11 @@
      "name": "Sumo sacerdote",
      "masculine": "Sumo sacerdote",
      "feminine": "Suma sacerdotisa"
+    },
+    "por": {
+     "name": "Sumo sacerdote",
+     "masculine": "Sumo sacerdote",
+     "feminine": "Suma sacerdotisa"
     }
    }
   },
@@ -2316,6 +2701,11 @@
      "name": "Administrador de la casa",
      "masculine": "Administrador de la casa",
      "feminine": "Administradora de la casa"
+    },
+    "por": {
+     "name": "Administrador da casa",
+     "masculine": "Administrador da casa",
+     "feminine": "Administradora da casa"
     }
    }
   },
@@ -2345,6 +2735,11 @@
      "name": "Cazador",
      "masculine": "Cazador",
      "feminine": "Cazadora"
+    },
+    "por": {
+     "name": "Caçador",
+     "masculine": "Caçador",
+     "feminine": "Caçadora"
     }
    }
   },
@@ -2374,6 +2769,11 @@
      "name": "Dirigente judío",
      "masculine": "Dirigente judío",
      "feminine": "Dirigente judía"
+    },
+    "por": {
+     "name": "Chefe judeu",
+     "masculine": "Chefe judeu",
+     "feminine": "Chefe judia"
     }
    }
   },
@@ -2403,6 +2803,11 @@
      "name": "Juez",
      "masculine": "Juez",
      "feminine": "Jueza"
+    },
+    "por": {
+     "name": "Juiz",
+     "masculine": "Juiz",
+     "feminine": "Juíza"
     }
    }
   },
@@ -2432,6 +2837,11 @@
      "name": "Juez de vivos y muertos",
      "masculine": "Juez de vivos y muertos",
      "feminine": "Jueza de vivos y muertos"
+    },
+    "por": {
+     "name": "Juiz dos vivos e dos mortos",
+     "masculine": "Juiz dos vivos e dos mortos",
+     "feminine": "Juíza dos vivos e dos mortos"
     }
    }
   },
@@ -2461,6 +2871,11 @@
      "name": "Guardián de las concubinas",
      "masculine": "Guardián de las concubinas",
      "feminine": "Guardiana de las concubinas"
+    },
+    "por": {
+     "name": "Guardião das concubinas",
+     "masculine": "Guardião das concubinas",
+     "feminine": "Guardiã das concubinas"
     }
    }
   },
@@ -2490,6 +2905,11 @@
      "name": "Guardián del arca",
      "masculine": "Guardián del arca",
      "feminine": "Guardiana del arca"
+    },
+    "por": {
+     "name": "Guardião da arca",
+     "masculine": "Guardião da arca",
+     "feminine": "Guardiã da arca"
     }
    }
   },
@@ -2519,6 +2939,11 @@
      "name": "Guarda de las vestiduras",
      "masculine": "Guarda de las vestiduras",
      "feminine": "Guarda de las vestiduras"
+    },
+    "por": {
+     "name": "Guarda das vestes",
+     "masculine": "Guarda das vestes",
+     "feminine": "Guarda das vestes"
     }
    }
   },
@@ -2548,6 +2973,11 @@
      "name": "Guardián de las mujeres",
      "masculine": "Guardián de las mujeres",
      "feminine": "Guardiana de las mujeres"
+    },
+    "por": {
+     "name": "Guardião das mulheres",
+     "masculine": "Guardião das mulheres",
+     "feminine": "Guardiã das mulheres"
     }
    }
   },
@@ -2579,6 +3009,11 @@
      "name": "Rey",
      "masculine": "Rey",
      "feminine": "Reina"
+    },
+    "por": {
+     "name": "Rei",
+     "masculine": "Rei",
+     "feminine": "Rainha"
     }
    }
   },
@@ -2608,6 +3043,11 @@
      "name": "Rey sobre las langostas",
      "masculine": "Rey sobre las langostas",
      "feminine": "Reina sobre las langostas"
+    },
+    "por": {
+     "name": "Rei sobre os gafanhotos",
+     "masculine": "Rei sobre os gafanhotos",
+     "feminine": "Rainha sobre os gafanhotos"
     }
    }
   },
@@ -2635,6 +3075,11 @@
      "name": "Supervisor de los trabajadores",
      "masculine": "Supervisor de los trabajadores",
      "feminine": "Supervisora de los trabajadores"
+    },
+    "por": {
+     "name": "Supervisor dos trabalhadores",
+     "masculine": "Supervisor dos trabalhadores",
+     "feminine": "Supervisora dos trabalhadores"
     }
    }
   },
@@ -2661,6 +3106,11 @@
      "feminine": "Rechtsgelehrte"
     },
     "spa": {
+     "name": "Jurista",
+     "masculine": "Jurista",
+     "feminine": "Jurista"
+    },
+    "por": {
      "name": "Jurista",
      "masculine": "Jurista",
      "feminine": "Jurista"
@@ -2693,6 +3143,11 @@
      "name": "Jefe de Galaad",
      "masculine": "Jefe de Galaad",
      "feminine": "Jefa de Galaad"
+    },
+    "por": {
+     "name": "Chefe de Gileade",
+     "masculine": "Chefe de Gileade",
+     "feminine": "Chefe de Gileade"
     }
    }
   },
@@ -2722,6 +3177,11 @@
      "name": "Jefe del pueblo",
      "masculine": "Jefe del pueblo",
      "feminine": "Jefa del pueblo"
+    },
+    "por": {
+     "name": "Chefe do povo",
+     "masculine": "Chefe do povo",
+     "feminine": "Chefe do povo"
     }
    }
   },
@@ -2751,6 +3211,11 @@
      "name": "Asistente de un dirigente",
      "masculine": "Asistente de un dirigente",
      "feminine": "Asistente de un dirigente"
+    },
+    "por": {
+     "name": "Assistente de um chefe",
+     "masculine": "Assistente de um chefe",
+     "feminine": "Assistente de um chefe"
     }
    }
   },
@@ -2781,6 +3246,11 @@
      "name": "Jefe de los levitas",
      "masculine": "Jefe de los levitas",
      "feminine": "Jefa de los levitas"
+    },
+    "por": {
+     "name": "Chefe dos levitas",
+     "masculine": "Chefe dos levitas",
+     "feminine": "Chefe dos levitas"
     }
    }
   },
@@ -2810,6 +3280,11 @@
      "name": "Jefe de un clan levita",
      "masculine": "Jefe de un clan levita",
      "feminine": "Jefa de un clan levita"
+    },
+    "por": {
+     "name": "Chefe de um clã levita",
+     "masculine": "Chefe de um clã levita",
+     "feminine": "Chefe de um clã levita"
     }
    }
   },
@@ -2839,6 +3314,11 @@
      "name": "Servidor levita ante el arca",
      "masculine": "Servidor levita ante el arca",
      "feminine": "Servidora levita ante el arca"
+    },
+    "por": {
+     "name": "Servidor levita diante da arca",
+     "masculine": "Servidor levita diante da arca",
+     "feminine": "Servidora levita diante da arca"
     }
    }
   },
@@ -2868,6 +3348,11 @@
      "name": "Supervisor de los levitas",
      "masculine": "Supervisor de los levitas",
      "feminine": "Supervisora de los levitas"
+    },
+    "por": {
+     "name": "Supervisor dos levitas",
+     "masculine": "Supervisor dos levitas",
+     "feminine": "Supervisora dos levitas"
     }
    }
   },
@@ -2895,6 +3380,11 @@
      "name": "Servidor levita del tabernáculo",
      "masculine": "Servidor levita del tabernáculo",
      "feminine": "Servidora levita del tabernáculo"
+    },
+    "por": {
+     "name": "Servidor levita do tabernáculo",
+     "masculine": "Servidor levita do tabernáculo",
+     "feminine": "Servidora levita do tabernáculo"
     }
    }
   },
@@ -2922,6 +3412,11 @@
      "name": "Servidor levita del templo",
      "masculine": "Servidor levita del templo",
      "feminine": "Servidora levita del templo"
+    },
+    "por": {
+     "name": "Servidor levita do templo",
+     "masculine": "Servidor levita do templo",
+     "feminine": "Servidora levita do templo"
     }
    }
   },
@@ -2951,6 +3446,11 @@
      "name": "Trabajador del metal",
      "masculine": "Trabajador del metal",
      "feminine": "Trabajadora del metal"
+    },
+    "por": {
+     "name": "Artífice de metais",
+     "masculine": "Artífice de metais",
+     "feminine": "Artífice de metais"
     }
    }
   },
@@ -2980,6 +3480,11 @@
      "name": "Partera",
      "masculine": "Partero",
      "feminine": "Partera"
+    },
+    "por": {
+     "name": "Parteira",
+     "masculine": "Parteira",
+     "feminine": "Parteira"
     }
    }
   },
@@ -3006,6 +3511,11 @@
      "feminine": "Heerführerin"
     },
     "spa": {
+     "name": "Comandante militar",
+     "masculine": "Comandante militar",
+     "feminine": "Comandante militar"
+    },
+    "por": {
      "name": "Comandante militar",
      "masculine": "Comandante militar",
      "feminine": "Comandante militar"
@@ -3038,6 +3548,11 @@
      "name": "Oficial militar",
      "masculine": "Oficial militar",
      "feminine": "Oficial militar"
+    },
+    "por": {
+     "name": "Oficial militar",
+     "masculine": "Oficial militar",
+     "feminine": "Oficial militar"
     }
    }
   },
@@ -3067,6 +3582,11 @@
      "name": "Tribuno militar",
      "masculine": "Tribuno militar",
      "feminine": "Tribuna militar"
+    },
+    "por": {
+     "name": "Tribuno militar",
+     "masculine": "Tribuno militar",
+     "feminine": "Tribuno militar"
     }
    }
   },
@@ -3096,6 +3616,11 @@
      "name": "Ayudante en el ministerio",
      "masculine": "Ayudante en el ministerio",
      "feminine": "Ayudante en el ministerio"
+    },
+    "por": {
+     "name": "Auxiliar no ministério",
+     "masculine": "Auxiliar no ministério",
+     "feminine": "Auxiliar no ministério"
     }
    }
   },
@@ -3124,6 +3649,11 @@
      "feminine": "Musikerin"
     },
     "spa": {
+     "name": "Músico",
+     "masculine": "Músico",
+     "feminine": "Música"
+    },
+    "por": {
      "name": "Músico",
      "masculine": "Músico",
      "feminine": "Música"
@@ -3156,6 +3686,11 @@
      "name": "Nodriza",
      "masculine": "Cuidador de niños",
      "feminine": "Nodriza"
+    },
+    "por": {
+     "name": "Ama",
+     "masculine": "Ama",
+     "feminine": "Ama"
     }
    }
   },
@@ -3185,6 +3720,11 @@
      "name": "Supervisor de las ofrendas",
      "masculine": "Supervisor de las ofrendas",
      "feminine": "Supervisora de las ofrendas"
+    },
+    "por": {
+     "name": "Supervisor das ofertas",
+     "masculine": "Supervisor das ofertas",
+     "feminine": "Supervisora das ofertas"
     }
    }
   },
@@ -3214,6 +3754,11 @@
      "name": "Orador y abogado",
      "masculine": "Orador y abogado",
      "feminine": "Oradora y abogada"
+    },
+    "por": {
+     "name": "Orador e advogado",
+     "masculine": "Orador e advogado",
+     "feminine": "Oradora e advogada"
     }
    }
   },
@@ -3240,6 +3785,11 @@
      "feminine": "Aufseherin"
     },
     "spa": {
+     "name": "Supervisor",
+     "masculine": "Supervisor",
+     "feminine": "Supervisora"
+    },
+    "por": {
      "name": "Supervisor",
      "masculine": "Supervisor",
      "feminine": "Supervisora"
@@ -3273,6 +3823,11 @@
      "name": "Portero del palacio",
      "masculine": "Portero del palacio",
      "feminine": "Portera del palacio"
+    },
+    "por": {
+     "name": "Porteiro do palácio",
+     "masculine": "Porteiro do palácio",
+     "feminine": "Porteira do palácio"
     }
    }
   },
@@ -3300,6 +3855,11 @@
      "name": "Administrador de la casa real",
      "masculine": "Administrador de la casa real",
      "feminine": "Administradora de la casa real"
+    },
+    "por": {
+     "name": "Administrador da casa real",
+     "masculine": "Administrador da casa real",
+     "feminine": "Administradora da casa real"
     }
    }
   },
@@ -3326,6 +3886,11 @@
      "feminine": "Salbenmischerin"
     },
     "spa": {
+     "name": "Perfumista",
+     "masculine": "Perfumista",
+     "feminine": "Perfumista"
+    },
+    "por": {
      "name": "Perfumista",
      "masculine": "Perfumista",
      "feminine": "Perfumista"
@@ -3358,6 +3923,11 @@
      "name": "Príncipe de Persia y Media",
      "masculine": "Príncipe de Persia y Media",
      "feminine": "Princesa de Persia y Media"
+    },
+    "por": {
+     "name": "Príncipe da Pérsia e da Média",
+     "masculine": "Príncipe da Pérsia e da Média",
+     "feminine": "Princesa da Pérsia e da Média"
     }
    }
   },
@@ -3384,6 +3954,11 @@
      "feminine": "Ärztin"
     },
     "spa": {
+     "name": "Médico",
+     "masculine": "Médico",
+     "feminine": "Médica"
+    },
+    "por": {
      "name": "Médico",
      "masculine": "Médico",
      "feminine": "Médica"
@@ -3416,6 +3991,11 @@
      "name": "Alfarero",
      "masculine": "Alfarero",
      "feminine": "Alfarera"
+    },
+    "por": {
+     "name": "Oleiro",
+     "masculine": "Oleiro",
+     "feminine": "Oleira"
     }
    }
   },
@@ -3445,6 +4025,11 @@
      "name": "Predicador",
      "masculine": "Predicador",
      "feminine": "Predicadora"
+    },
+    "por": {
+     "name": "Pregador",
+     "masculine": "Pregador",
+     "feminine": "Pregadora"
     }
    }
   },
@@ -3474,6 +4059,11 @@
      "name": "Predicador de justicia",
      "masculine": "Predicador de justicia",
      "feminine": "Predicadora de justicia"
+    },
+    "por": {
+     "name": "Pregador da justiça",
+     "masculine": "Pregador da justiça",
+     "feminine": "Pregadora da justiça"
     }
    }
   },
@@ -3503,6 +4093,11 @@
      "name": "Administrador sobre los sátrapas",
      "masculine": "Administrador sobre los sátrapas",
      "feminine": "Administradora sobre los sátrapas"
+    },
+    "por": {
+     "name": "Administrador dos sátrapas",
+     "masculine": "Administrador dos sátrapas",
+     "feminine": "Administradora dos sátrapas"
     }
    }
   },
@@ -3531,6 +4126,11 @@
      "feminine": "Priesterin"
     },
     "spa": {
+     "name": "Sacerdote",
+     "masculine": "Sacerdote",
+     "feminine": "Sacerdotisa"
+    },
+    "por": {
      "name": "Sacerdote",
      "masculine": "Sacerdote",
      "feminine": "Sacerdotisa"
@@ -3563,6 +4163,11 @@
      "name": "Sacerdote de Baal",
      "masculine": "Sacerdote de Baal",
      "feminine": "Sacerdotisa de Baal"
+    },
+    "por": {
+     "name": "Sacerdote de Baal",
+     "masculine": "Sacerdote de Baal",
+     "feminine": "Sacerdotisa de Baal"
     }
    }
   },
@@ -3592,6 +4197,11 @@
      "name": "Sacerdote trompetista",
      "masculine": "Sacerdote trompetista",
      "feminine": "Sacerdotisa trompetista"
+    },
+    "por": {
+     "name": "Sacerdote trombeteiro",
+     "masculine": "Sacerdote trombeteiro",
+     "feminine": "Sacerdotisa trombeteira"
     }
    }
   },
@@ -3618,6 +4228,11 @@
      "feminine": "Fürstin"
     },
     "spa": {
+     "name": "Príncipe",
+     "masculine": "Príncipe",
+     "feminine": "Princesa"
+    },
+    "por": {
      "name": "Príncipe",
      "masculine": "Príncipe",
      "feminine": "Princesa"
@@ -3650,6 +4265,11 @@
      "name": "Príncipe de Judá",
      "masculine": "Príncipe de Judá",
      "feminine": "Princesa de Judá"
+    },
+    "por": {
+     "name": "Príncipe de Judá",
+     "masculine": "Príncipe de Judá",
+     "feminine": "Princesa de Judá"
     }
    }
   },
@@ -3679,6 +4299,11 @@
      "name": "Procónsul",
      "masculine": "Procónsul",
      "feminine": "Procónsula"
+    },
+    "por": {
+     "name": "Procônsul",
+     "masculine": "Procônsul",
+     "feminine": "Procônsula"
     }
    }
   },
@@ -3713,6 +4338,11 @@
      "name": "Profeta",
      "masculine": "Profeta",
      "feminine": "Profetisa"
+    },
+    "por": {
+     "name": "Profeta",
+     "masculine": "Profeta",
+     "feminine": "Profetisa"
     }
    }
   },
@@ -3743,6 +4373,11 @@
      "name": "Profeta o maestro",
      "masculine": "profeta o maestro",
      "feminine": "profetisa o maestra"
+    },
+    "por": {
+     "name": "Profeta ou mestre",
+     "masculine": "Profeta ou mestre",
+     "feminine": "Profetisa ou mestra"
     }
    }
   },
@@ -3770,6 +4405,11 @@
      "name": "Jefe de un grupo de profetas",
      "masculine": "Jefe de un grupo de profetas",
      "feminine": "Jefa de un grupo de profetas"
+    },
+    "por": {
+     "name": "Chefe de um grupo de profetas",
+     "masculine": "Chefe de um grupo de profetas",
+     "feminine": "Chefe de um grupo de profetas"
     }
    }
   },
@@ -3796,6 +4436,11 @@
      "feminine": "Purpurhändlerin"
     },
     "spa": {
+     "name": "Comerciante de púrpura",
+     "masculine": "Comerciante de púrpura",
+     "feminine": "Comerciante de púrpura"
+    },
+    "por": {
      "name": "Comerciante de púrpura",
      "masculine": "Comerciante de púrpura",
      "feminine": "Comerciante de púrpura"
@@ -3830,6 +4475,11 @@
      "name": "Reina",
      "masculine": "Reina",
      "feminine": "Reina"
+    },
+    "por": {
+     "name": "Rainha",
+     "masculine": "Rainha",
+     "feminine": "Rainha"
     }
    }
   },
@@ -3859,6 +4509,11 @@
      "name": "Reina consorte",
      "masculine": "Reina consorte",
      "feminine": "Reina consorte"
+    },
+    "por": {
+     "name": "Rainha consorte",
+     "masculine": "Rainha consorte",
+     "feminine": "Rainha consorte"
     }
    }
   },
@@ -3888,6 +4543,11 @@
      "name": "Reina madre",
      "masculine": "reina madre",
      "feminine": "reina madre"
+    },
+    "por": {
+     "name": "Rainha-mãe",
+     "masculine": "Rainha-mãe",
+     "feminine": "Rainha-mãe"
     }
    }
   },
@@ -3917,6 +4577,11 @@
      "name": "Asistente de la reina",
      "masculine": "Asistente de la reina",
      "feminine": "Asistente de la reina"
+    },
+    "por": {
+     "name": "Assistente da rainha",
+     "masculine": "Assistente da rainha",
+     "feminine": "Assistente da rainha"
     }
    }
   },
@@ -3944,6 +4609,11 @@
      "name": "Funcionario regional",
      "masculine": "Funcionario regional",
      "feminine": "Funcionaria regional"
+    },
+    "por": {
+     "name": "Oficial regional",
+     "masculine": "Oficial regional",
+     "feminine": "Oficial regional"
     }
    }
   },
@@ -3973,6 +4643,11 @@
      "name": "Reina reinante",
      "masculine": "Reina reinante",
      "feminine": "Reina reinante"
+    },
+    "por": {
+     "name": "Rainha reinante",
+     "masculine": "Rainha reinante",
+     "feminine": "Rainha reinante"
     }
    }
   },
@@ -4003,6 +4678,11 @@
      "name": "Maestro",
      "masculine": "Maestro",
      "feminine": "Maestra"
+    },
+    "por": {
+     "name": "Mestre",
+     "masculine": "Mestre",
+     "feminine": "Mestra"
     }
    }
   },
@@ -4026,6 +4706,11 @@
      "feminine": "Räuberin"
     },
     "spa": {
+     "name": "Bandido",
+     "masculine": "Bandido",
+     "feminine": "Bandida"
+    },
+    "por": {
      "name": "Bandido",
      "masculine": "Bandido",
      "feminine": "Bandida"
@@ -4059,6 +4744,11 @@
      "name": "Representante real para los asuntos del pueblo",
      "masculine": "Representante real para los asuntos del pueblo",
      "feminine": "Representante real para los asuntos del pueblo"
+    },
+    "por": {
+     "name": "Representante real para os assuntos do povo",
+     "masculine": "Representante real para os assuntos do povo",
+     "feminine": "Representante real para os assuntos do povo"
     }
    }
   },
@@ -4086,6 +4776,11 @@
      "name": "Supervisor de los camellos del rey",
      "masculine": "Supervisor de los camellos del rey",
      "feminine": "Supervisora de los camellos del rey"
+    },
+    "por": {
+     "name": "Supervisor dos camelos do rei",
+     "masculine": "Supervisor dos camelos do rei",
+     "feminine": "Supervisora dos camelos do rei"
     }
    }
   },
@@ -4113,6 +4808,11 @@
      "name": "Supervisor del ganado vacuno del rey",
      "masculine": "Supervisor del ganado vacuno del rey",
      "feminine": "Supervisora del ganado vacuno del rey"
+    },
+    "por": {
+     "name": "Supervisor do gado bovino do rei",
+     "masculine": "Supervisor do gado bovino do rei",
+     "feminine": "Supervisora do gado bovino do rei"
     }
    }
   },
@@ -4140,6 +4840,11 @@
      "name": "Funcionario principal del rey",
      "masculine": "Funcionario principal del rey",
      "feminine": "Funcionaria principal del rey"
+    },
+    "por": {
+     "name": "Oficial principal do rei",
+     "masculine": "Oficial principal do rei",
+     "feminine": "Oficial principal do rei"
     }
    }
   },
@@ -4169,6 +4874,11 @@
      "name": "Consejero real",
      "masculine": "Consejero real",
      "feminine": "Consejera real"
+    },
+    "por": {
+     "name": "Conselheiro real",
+     "masculine": "Conselheiro real",
+     "feminine": "Conselheira real"
     }
    }
   },
@@ -4196,6 +4906,11 @@
      "name": "Supervisor de los asnos del rey",
      "masculine": "Supervisor de los asnos del rey",
      "feminine": "Supervisora de los asnos del rey"
+    },
+    "por": {
+     "name": "Supervisor dos jumentos do rei",
+     "masculine": "Supervisor dos jumentos do rei",
+     "feminine": "Supervisora dos jumentos do rei"
     }
    }
   },
@@ -4223,6 +4938,11 @@
      "name": "Supervisor de los rebaños del rey",
      "masculine": "Supervisor de los rebaños del rey",
      "feminine": "Supervisora de los rebaños del rey"
+    },
+    "por": {
+     "name": "Supervisor dos rebanhos do rei",
+     "masculine": "Supervisor dos rebanhos do rei",
+     "feminine": "Supervisora dos rebanhos do rei"
     }
    }
   },
@@ -4252,6 +4972,11 @@
      "name": "Guardián del bosque del rey",
      "masculine": "Guardián del bosque del rey",
      "feminine": "Guardiana del bosque del rey"
+    },
+    "por": {
+     "name": "Guardião da floresta do rei",
+     "masculine": "Guardião da floresta do rei",
+     "feminine": "Guardiã da floresta do rei"
     }
    }
   },
@@ -4281,6 +5006,11 @@
      "name": "Funcionario real",
      "masculine": "Funcionario real",
      "feminine": "Funcionaria real"
+    },
+    "por": {
+     "name": "Oficial real",
+     "masculine": "Oficial real",
+     "feminine": "Oficial real"
     }
    }
   },
@@ -4308,6 +5038,11 @@
      "name": "Supervisor de los depósitos de aceite del rey",
      "masculine": "Supervisor de los depósitos de aceite del rey",
      "feminine": "Supervisora de los depósitos de aceite del rey"
+    },
+    "por": {
+     "name": "Supervisor dos depósitos de azeite do rei",
+     "masculine": "Supervisor dos depósitos de azeite do rei",
+     "feminine": "Supervisora dos depósitos de azeite do rei"
     }
    }
   },
@@ -4335,6 +5070,11 @@
      "name": "Supervisor de los olivos y sicómoros del rey",
      "masculine": "Supervisor de los olivos y sicómoros del rey",
      "feminine": "Supervisora de los olivos y sicómoros del rey"
+    },
+    "por": {
+     "name": "Supervisor das oliveiras e sicômoros do rei",
+     "masculine": "Supervisor das oliveiras e sicômoros do rei",
+     "feminine": "Supervisora das oliveiras e sicômoros do rei"
     }
    }
   },
@@ -4361,6 +5101,11 @@
      "feminine": "Königliche Geschichtsschreiberin"
     },
     "spa": {
+     "name": "Cronista real",
+     "masculine": "Cronista real",
+     "feminine": "Cronista real"
+    },
+    "por": {
      "name": "Cronista real",
      "masculine": "Cronista real",
      "feminine": "Cronista real"
@@ -4393,6 +5138,11 @@
      "name": "Escriba real",
      "masculine": "Escriba real",
      "feminine": "Escriba real"
+    },
+    "por": {
+     "name": "Escriba real",
+     "masculine": "Escriba real",
+     "feminine": "Escriba real"
     }
    }
   },
@@ -4419,6 +5169,11 @@
      "feminine": "Königliche Dienerin"
     },
     "spa": {
+     "name": "Servidor real",
+     "masculine": "Servidor real",
+     "feminine": "Servidora real"
+    },
+    "por": {
      "name": "Servidor real",
      "masculine": "Servidor real",
      "feminine": "Servidora real"
@@ -4449,6 +5204,11 @@
      "name": "Supervisor de los almacenes del rey",
      "masculine": "Supervisor de los almacenes del rey",
      "feminine": "Supervisora de los almacenes del rey"
+    },
+    "por": {
+     "name": "Supervisor dos armazéns do rei",
+     "masculine": "Supervisor dos armazéns do rei",
+     "feminine": "Supervisora dos armazéns do rei"
     }
    }
   },
@@ -4478,6 +5238,11 @@
      "name": "Tesorero real",
      "masculine": "Tesorero real",
      "feminine": "Tesorera real"
+    },
+    "por": {
+     "name": "Tesoureiro real",
+     "masculine": "Tesoureiro real",
+     "feminine": "Tesoureira real"
     }
    }
   },
@@ -4505,6 +5270,11 @@
      "name": "Supervisor de las viñas del rey",
      "masculine": "Supervisor de las viñas del rey",
      "feminine": "Supervisora de las viñas del rey"
+    },
+    "por": {
+     "name": "Supervisor das vinhas do rei",
+     "masculine": "Supervisor das vinhas do rei",
+     "feminine": "Supervisora das vinhas do rei"
     }
    }
   },
@@ -4532,6 +5302,11 @@
      "name": "Supervisor de los depósitos de vino del rey",
      "masculine": "Supervisor de los depósitos de vino del rey",
      "feminine": "Supervisora de los depósitos de vino del rey"
+    },
+    "por": {
+     "name": "Supervisor dos depósitos de vinho do rei",
+     "masculine": "Supervisor dos depósitos de vinho do rei",
+     "feminine": "Supervisora dos depósitos de vinho do rei"
     }
    }
   },
@@ -4562,6 +5337,11 @@
      "name": "Gobernante",
      "masculine": "Gobernante",
      "feminine": "Gobernante"
+    },
+    "por": {
+     "name": "Governante",
+     "masculine": "Governante",
+     "feminine": "Governante"
     }
    }
   },
@@ -4591,6 +5371,11 @@
      "name": "Jefe de la casa de Judá",
      "masculine": "Jefe de la casa de Judá",
      "feminine": "Jefa de la casa de Judá"
+    },
+    "por": {
+     "name": "Chefe da casa de Judá",
+     "masculine": "Chefe da casa de Judá",
+     "feminine": "Chefe da casa de Judá"
     }
    }
   },
@@ -4620,6 +5405,11 @@
      "name": "Servidor del santuario",
      "masculine": "Servidor del santuario",
      "feminine": "Servidora del santuario"
+    },
+    "por": {
+     "name": "Servidor do santuário",
+     "masculine": "Servidor do santuário",
+     "feminine": "Servidora do santuário"
     }
    }
   },
@@ -4647,6 +5437,11 @@
      "feminine": "Schreiberin"
     },
     "spa": {
+     "name": "Escriba",
+     "masculine": "Escriba",
+     "feminine": "Escriba"
+    },
+    "por": {
      "name": "Escriba",
      "masculine": "Escriba",
      "feminine": "Escriba"
@@ -4680,6 +5475,11 @@
      "name": "Segundo sacerdote",
      "masculine": "Segundo sacerdote",
      "feminine": "Segunda sacerdotisa"
+    },
+    "por": {
+     "name": "Segundo sacerdote",
+     "masculine": "Segundo sacerdote",
+     "feminine": "Segunda sacerdotisa"
     }
    }
   },
@@ -4709,6 +5509,11 @@
      "name": "Segundo después del rey",
      "masculine": "Segundo después del rey",
      "feminine": "Segunda después del rey"
+    },
+    "por": {
+     "name": "Segundo depois do rei",
+     "masculine": "Segundo depois do rei",
+     "feminine": "Segunda depois do rei"
     }
    }
   },
@@ -4736,6 +5541,11 @@
      "feminine": "Seherin"
     },
     "spa": {
+     "name": "Vidente",
+     "masculine": "Vidente",
+     "feminine": "Vidente"
+    },
+    "por": {
      "name": "Vidente",
      "masculine": "Vidente",
      "feminine": "Vidente"
@@ -4768,6 +5578,11 @@
      "name": "Criador de ovejas",
      "masculine": "Criador de ovejas",
      "feminine": "Criadora de ovejas"
+    },
+    "por": {
+     "name": "Criador de ovelhas",
+     "masculine": "Criador de ovelhas",
+     "feminine": "Criadora de ovelhas"
     }
    }
   },
@@ -4797,6 +5612,11 @@
      "name": "Pastor de ovejas",
      "masculine": "Pastor de ovejas",
      "feminine": "Pastora de ovejas"
+    },
+    "por": {
+     "name": "Pastor de ovelhas",
+     "masculine": "Pastor de ovelhas",
+     "feminine": "Pastora de ovelhas"
     }
    }
   },
@@ -4826,6 +5646,11 @@
      "name": "Platero",
      "masculine": "Platero",
      "feminine": "Platera"
+    },
+    "por": {
+     "name": "Ourives de prata",
+     "masculine": "Ourives de prata",
+     "feminine": "Ourives de prata"
     }
    }
   },
@@ -4855,6 +5680,11 @@
      "name": "Supervisor de los cantores",
      "masculine": "Supervisor de los cantores",
      "feminine": "Supervisora de los cantores"
+    },
+    "por": {
+     "name": "Supervisor dos cantores",
+     "masculine": "Supervisor dos cantores",
+     "feminine": "Supervisora dos cantores"
     }
    }
   },
@@ -4881,6 +5711,11 @@
      "name": "Adivino",
      "masculine": "Adivino",
      "feminine": "Adivina"
+    },
+    "por": {
+     "name": "Adivinho",
+     "masculine": "Adivinho",
+     "feminine": "Adivinha"
     }
    },
    "strongNumbers": [
@@ -4910,6 +5745,11 @@
      "name": "Hechicero",
      "masculine": "Hechicero",
      "feminine": "Hechicera"
+    },
+    "por": {
+     "name": "Feiticeiro",
+     "masculine": "Feiticeiro",
+     "feminine": "Feiticeira"
     }
    },
    "strongNumbers": [
@@ -4944,6 +5784,11 @@
      "name": "Recolector de higos de sicómoro",
      "masculine": "Recolector de higos de sicómoro",
      "feminine": "Recolectora de higos de sicómoro"
+    },
+    "por": {
+     "name": "Colhedor de figos de sicômoro",
+     "masculine": "Colhedor de figos de sicômoro",
+     "feminine": "Colhedora de figos de sicômoro"
     }
    }
   },
@@ -4973,6 +5818,11 @@
      "name": "Principal de la sinagoga",
      "masculine": "Principal de la sinagoga",
      "feminine": "Principal de la sinagoga"
+    },
+    "por": {
+     "name": "Chefe da sinagoga",
+     "masculine": "Chefe da sinagoga",
+     "feminine": "Chefe da sinagoga"
     }
    }
   },
@@ -5002,6 +5852,11 @@
      "name": "Supervisor del tabernáculo",
      "masculine": "Supervisor del tabernáculo",
      "feminine": "Supervisora del tabernáculo"
+    },
+    "por": {
+     "name": "Supervisor do tabernáculo",
+     "masculine": "Supervisor do tabernáculo",
+     "feminine": "Supervisora do tabernáculo"
     }
    }
   },
@@ -5028,6 +5883,11 @@
      "feminine": "Gerberin"
     },
     "spa": {
+     "name": "Curtidor",
+     "masculine": "Curtidor",
+     "feminine": "Curtidora"
+    },
+    "por": {
      "name": "Curtidor",
      "masculine": "Curtidor",
      "feminine": "Curtidora"
@@ -5060,6 +5920,11 @@
      "name": "Recaudador de impuestos",
      "masculine": "Recaudador de impuestos",
      "feminine": "Recaudadora de impuestos"
+    },
+    "por": {
+     "name": "Cobrador de impostos",
+     "masculine": "Cobrador de impostos",
+     "feminine": "Cobradora de impostos"
     }
    }
   },
@@ -5089,6 +5954,11 @@
      "name": "Maestro de los gentiles",
      "masculine": "Maestro de los gentiles",
      "feminine": "Maestra de los gentiles"
+    },
+    "por": {
+     "name": "Mestre dos gentios",
+     "masculine": "Mestre dos gentios",
+     "feminine": "Mestra dos gentios"
     }
    }
   },
@@ -5118,6 +5988,11 @@
      "name": "Maestro de Israel",
      "masculine": "Maestro de Israel",
      "feminine": "Maestra de Israel"
+    },
+    "por": {
+     "name": "Mestre de Israel",
+     "masculine": "Mestre de Israel",
+     "feminine": "Mestra de Israel"
     }
    }
   },
@@ -5148,6 +6023,11 @@
      "name": "Maestro de la Ley",
      "masculine": "Maestro de la Ley",
      "feminine": "Maestra de la Ley"
+    },
+    "por": {
+     "name": "Mestre da Lei",
+     "masculine": "Mestre da Lei",
+     "feminine": "Mestra da Lei"
     }
    }
   },
@@ -5175,6 +6055,11 @@
      "name": "Panadero de tortas del templo",
      "masculine": "panadero de tortas del templo",
      "feminine": "panadera de tortas del templo"
+    },
+    "por": {
+     "name": "Padeiro de bolos do templo",
+     "masculine": "Padeiro de bolos do templo",
+     "feminine": "Padeira de bolos do templo"
     }
    }
   },
@@ -5204,6 +6089,11 @@
      "name": "Portero del templo",
      "masculine": "Portero del templo",
      "feminine": "Portera del templo"
+    },
+    "por": {
+     "name": "Porteiro do templo",
+     "masculine": "Porteiro do templo",
+     "feminine": "Porteira do templo"
     }
    }
   },
@@ -5231,6 +6121,11 @@
      "name": "Tañedor de lira del templo",
      "masculine": "Tañedor de lira del templo",
      "feminine": "Tañedora de lira del templo"
+    },
+    "por": {
+     "name": "Tocador de lira do templo",
+     "masculine": "Tocador de lira do templo",
+     "feminine": "Tocadora de lira do templo"
     }
    }
   },
@@ -5258,6 +6153,11 @@
      "name": "Músico del templo",
      "masculine": "Músico del templo",
      "feminine": "Música del templo"
+    },
+    "por": {
+     "name": "Músico do templo",
+     "masculine": "Músico do templo",
+     "feminine": "Música do templo"
     }
    }
   },
@@ -5285,6 +6185,11 @@
      "name": "Supervisor de las labores exteriores del templo",
      "masculine": "Supervisor de las labores exteriores del templo",
      "feminine": "Supervisora de las labores exteriores del templo"
+    },
+    "por": {
+     "name": "Supervisor das obras exteriores do templo",
+     "masculine": "Supervisor das obras exteriores do templo",
+     "feminine": "Supervisora das obras exteriores do templo"
     }
    }
   },
@@ -5312,6 +6217,11 @@
      "name": "Tañedor de salterio del templo",
      "masculine": "Tañedor de salterio del templo",
      "feminine": "Tañedora de salterio del templo"
+    },
+    "por": {
+     "name": "Tocador de saltério do templo",
+     "masculine": "Tocador de saltério do templo",
+     "feminine": "Tocadora de saltério do templo"
     }
    }
   },
@@ -5341,6 +6251,11 @@
      "name": "Gobernador del templo",
      "masculine": "Gobernador del templo",
      "feminine": "Gobernadora del templo"
+    },
+    "por": {
+     "name": "Governador do templo",
+     "masculine": "Governador do templo",
+     "feminine": "Governadora do templo"
     }
    }
   },
@@ -5368,6 +6283,11 @@
      "name": "Supervisor de los servidores del templo",
      "masculine": "Supervisor de los servidores del templo",
      "feminine": "Supervisora de los servidores del templo"
+    },
+    "por": {
+     "name": "Supervisor dos servidores do templo",
+     "masculine": "Supervisor dos servidores do templo",
+     "feminine": "Supervisora dos servidores do templo"
     }
    }
   },
@@ -5397,6 +6317,11 @@
      "name": "Cantor del templo",
      "masculine": "Cantor del templo",
      "feminine": "Cantora del templo"
+    },
+    "por": {
+     "name": "Cantor do templo",
+     "masculine": "Cantor do templo",
+     "feminine": "Cantora do templo"
     }
    }
   },
@@ -5426,6 +6351,11 @@
      "name": "Cantor del templo y tañedor de címbalos",
      "masculine": "Cantor del templo y tañedor de címbalos",
      "feminine": "Cantora del templo y tañedora de címbalos"
+    },
+    "por": {
+     "name": "Cantor do templo e tocador de címbalos",
+     "masculine": "Cantor do templo e tocador de címbalos",
+     "feminine": "Cantora do templo e tocadora de címbalos"
     }
    }
   },
@@ -5456,6 +6386,11 @@
      "name": "Guarda del umbral",
      "masculine": "Guarda del umbral",
      "feminine": "Guarda del umbral"
+    },
+    "por": {
+     "name": "Guarda do limiar",
+     "masculine": "Guarda do limiar",
+     "feminine": "Guarda do limiar"
     }
    }
   },
@@ -5483,6 +6418,11 @@
      "name": "Supervisor de los tesoros del templo",
      "masculine": "Supervisor de los tesoros del templo",
      "feminine": "Supervisora de los tesoros del templo"
+    },
+    "por": {
+     "name": "Supervisor dos tesouros do templo",
+     "masculine": "Supervisor dos tesouros do templo",
+     "feminine": "Supervisora dos tesouros do templo"
     }
    }
   },
@@ -5512,6 +6452,11 @@
      "name": "Supervisor de las reparaciones del templo",
      "masculine": "Supervisor de las reparaciones del templo",
      "feminine": "Supervisora de las reparaciones del templo"
+    },
+    "por": {
+     "name": "Supervisor dos reparos do templo",
+     "masculine": "Supervisor dos reparos do templo",
+     "feminine": "Supervisora dos reparos do templo"
     }
    }
   },
@@ -5541,6 +6486,11 @@
      "name": "Fabricante de tiendas",
      "masculine": "Fabricante de tiendas",
      "feminine": "Fabricante de tiendas"
+    },
+    "por": {
+     "name": "Fabricante de tendas",
+     "masculine": "Fabricante de tendas",
+     "feminine": "Fabricante de tendas"
     }
    }
   },
@@ -5568,6 +6518,11 @@
      "feminine": "Tetrarchin"
     },
     "spa": {
+     "name": "Tetrarca",
+     "masculine": "Tetrarca",
+     "feminine": "Tetrarca"
+    },
+    "por": {
      "name": "Tetrarca",
      "masculine": "Tetrarca",
      "feminine": "Tetrarca"
@@ -5600,6 +6555,11 @@
      "name": "Director de la acción de gracias en la oración",
      "masculine": "Director de la acción de gracias en la oración",
      "feminine": "Directora de la acción de gracias en la oración"
+    },
+    "por": {
+     "name": "Dirigente da ação de graças na oração",
+     "masculine": "Dirigente da ação de graças na oração",
+     "feminine": "Dirigente da ação de graças na oração"
     }
    }
   },
@@ -5626,6 +6586,11 @@
      "name": "Ladrón",
      "masculine": "Ladrón",
      "feminine": "Ladrona"
+    },
+    "por": {
+     "name": "Ladrão",
+     "masculine": "Ladrão",
+     "feminine": "Ladra"
     }
    },
    "strongNumbers": [
@@ -5652,6 +6617,11 @@
      "feminine": "Verräterin"
     },
     "spa": {
+     "name": "Traidor",
+     "masculine": "Traidor",
+     "feminine": "Traidora"
+    },
+    "por": {
      "name": "Traidor",
      "masculine": "Traidor",
      "feminine": "Traidora"
@@ -5687,6 +6657,11 @@
      "name": "Tesorero",
      "masculine": "Tesorero",
      "feminine": "Tesorera"
+    },
+    "por": {
+     "name": "Tesoureiro",
+     "masculine": "Tesoureiro",
+     "feminine": "Tesoureira"
     }
    }
   },
@@ -5717,6 +6692,11 @@
      "name": "Jefe de tribu",
      "masculine": "Jefe de tribu",
      "feminine": "Jefa de tribu"
+    },
+    "por": {
+     "name": "Chefe de tribo",
+     "masculine": "Chefe de tribo",
+     "feminine": "Chefe de tribo"
     }
    }
   },
@@ -5744,6 +6724,11 @@
      "name": "Comandante del ejército de una tribu",
      "masculine": "Comandante del ejército de una tribu",
      "feminine": "Comandante del ejército de una tribu"
+    },
+    "por": {
+     "name": "Comandante do exército de uma tribo",
+     "masculine": "Comandante do exército de uma tribo",
+     "feminine": "Comandante do exército de uma tribo"
     }
    }
   },
@@ -5773,6 +6758,11 @@
      "name": "Guerrero",
      "masculine": "Guerrero",
      "feminine": "Guerrera"
+    },
+    "por": {
+     "name": "Guerreiro",
+     "masculine": "Guerreiro",
+     "feminine": "Guerreira"
     }
    }
   },
@@ -5802,6 +6792,11 @@
      "name": "Jefe de guerreros",
      "masculine": "Jefe de guerreros",
      "feminine": "Jefa de guerreros"
+    },
+    "por": {
+     "name": "Chefe de guerreiros",
+     "masculine": "Chefe de guerreiros",
+     "feminine": "Chefe de guerreiros"
     }
    }
   },
@@ -5831,6 +6826,11 @@
      "name": "Tejedor",
      "masculine": "Tejedor",
      "feminine": "Tejedora"
+    },
+    "por": {
+     "name": "Tecelão",
+     "masculine": "Tecelão",
+     "feminine": "Tecelã"
     }
    }
   }

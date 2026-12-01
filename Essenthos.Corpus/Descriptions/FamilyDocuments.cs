@@ -35,7 +35,7 @@ internal static class FamilyDocuments
     public const int Format = 1;
 
     /// <summary>The languages a reader's page says its words in, for which the build makes every family's document.</summary>
-    public static readonly string[] ProseLanguages = ["eng", "ukr", "deu", "spa"];
+    public static readonly string[] ProseLanguages = ["eng", "ukr", "deu", "spa", "por"];
 
     /// <summary>How many records a card is composed for at once.</summary>
     public const int Batch = 400;

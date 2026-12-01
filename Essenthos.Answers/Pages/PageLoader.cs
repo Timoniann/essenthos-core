@@ -122,7 +122,7 @@ internal sealed partial class PageLoader
     private const string HeadwordLanguage = "eng";
 
     /// <summary>The languages other than English a record's structured line is phrased in for a page.</summary>
-    private static readonly HashSet<string> PhrasedLanguages = ["ukr", "deu", "spa"];
+    private static readonly HashSet<string> PhrasedLanguages = ["ukr", "deu", "spa", "por"];
 
     public async Task<PageContent> Load(PageAddress address, PageWording wording, CancellationToken cancellationToken)
     {

@@ -231,7 +231,7 @@ internal static class SuggestionEndpoints
 
     private static readonly Regex TextSlug = new("^[A-Za-z0-9][A-Za-z0-9_-]*$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-    private static readonly string[] Locales = ["en", "uk", "de", "es"];
+    private static readonly string[] Locales = ["en", "uk", "de", "es", "pt"];
 
     /// <summary>
     /// The request as a <see cref="Form"/>, or what is wrong with it. Every value is trimmed, an empty

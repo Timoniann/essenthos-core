@@ -93,6 +93,7 @@ internal static class PlaceLines
         [DescriptorPhrasings.Ukrainian] = new("місто в наділі ", GrammaticalCases.Genitive),
         [DescriptorPhrasings.German] = new("eine Stadt im Erbteil ", GrammaticalCases.Genitive),
         [DescriptorPhrasings.Spanish] = new("una ciudad en la heredad de ", GrammaticalCases.Nominative),
+        [DescriptorPhrasings.Portuguese] = new("uma cidade na herança de ", GrammaticalCases.Nominative),
     };
 
     /// <summary>

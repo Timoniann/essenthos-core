@@ -17,6 +17,7 @@ internal static partial class DescriptorPhrasings
         Ukrainian => named == 1 ? daughters ? ", з них названа " : ", з них названий " : ", з них названі ",
         German => ", darunter ",
         Spanish => daughters ? ", entre ellas " : ", entre ellos ",
+        Portuguese => daughters ? ", entre elas " : ", entre eles ",
         _ => ", among them ",
     };
 
@@ -28,6 +29,9 @@ internal static partial class DescriptorPhrasings
         Spanish => daughters
             ? $", {Number(SpanishNumbers, named)} de ellas nombradas"
             : $", {Number(SpanishNumbers, named)} de ellos nombrados",
+        Portuguese => daughters
+            ? $", {PortugueseNumber(named, true)} delas nomeadas"
+            : $", {PortugueseNumber(named, false)} deles nomeados",
         _ => $", {Number(EnglishNumbers, named)} of them named",
     };
 
@@ -48,6 +52,8 @@ internal static partial class DescriptorPhrasings
                 : " und weiterer " + (both ? "Söhne und Töchter" : sons ? "Söhne" : "Töchter"),
             Spanish => (afterCount ? ", y de " : " y ")
                        + (both ? "otros hijos e hijas" : sons ? "otros hijos" : "otras hijas"),
+            Portuguese => (afterCount ? ", e de " : " e ")
+                          + (both ? "outros filhos e filhas" : sons ? "outros filhos" : "outras filhas"),
             _ => (afterCount ? ", and of other " : " and other ")
                  + (both ? "sons and daughters" : sons ? "sons" : "daughters"),
         };
@@ -65,6 +71,7 @@ internal static partial class DescriptorPhrasings
             Ukrainian => both ? "синів і дочок" : sons ? "синів" : "дочок",
             German => "von " + (both ? "Söhnen und Töchtern" : sons ? "Söhnen" : "Töchtern"),
             Spanish => both ? "hijos e hijas" : sons ? "hijos" : "hijas",
+            Portuguese => both ? "filhos e filhas" : sons ? "filhos" : "filhas",
             _ => both ? "sons and daughters" : sons ? "sons" : "daughters",
         };
     }
@@ -75,6 +82,7 @@ internal static partial class DescriptorPhrasings
         Ukrainian => " та інших",
         German => " und anderer",
         Spanish => " y otros",
+        Portuguese => " e outros",
         _ => " and others",
     };
 
@@ -87,6 +95,7 @@ internal static partial class DescriptorPhrasings
         Ukrainian => " та інші",
         German => " und andere",
         Spanish => " y otros",
+        Portuguese => " e outros",
         _ => " and others",
     };
 
@@ -106,6 +115,7 @@ internal static partial class DescriptorPhrasings
             Ukrainian => many ? " та багатьох інших учнів" : " та інших учнів",
             German => many ? " und vieler anderer Jünger" : " und anderer Jünger",
             Spanish => many ? " y muchos otros discípulos" : " y otros discípulos",
+            Portuguese => many ? " e muitos outros discípulos" : " e outros discípulos",
             _ => many ? " and many other disciples" : " and other disciples",
         };
     }
@@ -132,6 +142,9 @@ internal static partial class DescriptorPhrasings
             Spanish => ordinal == 1
                 ? daughter ? "primogénita de " : "primogénito de "
                 : (daughter ? SpanishFeminineOrdinals : SpanishOrdinals)[ordinal] + (daughter ? " hija de " : " hijo de "),
+            Portuguese => ordinal == 1
+                ? daughter ? "primogênita de " : "primogênito de "
+                : (daughter ? PortugueseFeminineOrdinals : PortugueseOrdinals)[ordinal] + (daughter ? " filha de " : " filho de "),
             _ => ordinal == 1
                 ? daughter ? "firstborn daughter of " : "firstborn son of "
                 : EnglishOrdinals[ordinal] + (daughter ? " daughter of " : " son of "),
@@ -185,6 +198,18 @@ internal static partial class DescriptorPhrasings
     [
         "", "erste", "zweite", "dritte", "vierte", "fünfte", "sechste", "siebte", "achte", "neunte", "zehnte",
         "elfte", "zwölfte",
+    ];
+
+    private static readonly string[] PortugueseOrdinals =
+    [
+        "", "primeiro", "segundo", "terceiro", "quarto", "quinto", "sexto", "sétimo", "oitavo", "nono", "décimo",
+        "décimo primeiro", "décimo segundo",
+    ];
+
+    private static readonly string[] PortugueseFeminineOrdinals =
+    [
+        "", "primeira", "segunda", "terceira", "quarta", "quinta", "sexta", "sétima", "oitava", "nona", "décima",
+        "décima primeira", "décima segunda",
     ];
 
     private static readonly string[] SpanishOrdinals =

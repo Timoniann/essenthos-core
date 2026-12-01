@@ -143,6 +143,7 @@ internal sealed class FormIndex
         "eng" or "en" => EnglishStemmer.Stem,
         "deu" or "de" => GermanStemmer.Stem,
         "spa" or "es" => SpanishStemmer.Stem,
+        "por" or "pt" => PortugueseStemmer.Search,
         _ => null,
     };
 }

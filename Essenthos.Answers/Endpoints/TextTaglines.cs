@@ -376,15 +376,19 @@ internal static class TextTaglines
     /// The line for the text with this identifier, looked up under the identifier and under every
     /// spelling it answers to. Null for a text nobody has described yet.
     /// </summary>
+    private static readonly Lazy<IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>> WithPortuguese =
+        new(() => PortugueseText.Merge(Written, "taglines"));
+
     public static IReadOnlyDictionary<string, string>? For(string slug)
     {
-        if (Written.TryGetValue(slug, out var tagline))
+        var written = WithPortuguese.Value;
+        if (written.TryGetValue(slug, out var tagline))
         {
             return tagline;
         }
 
         return TextAliases.Of(slug)
-            .Select(alias => Written.GetValueOrDefault(alias))
+            .Select(alias => written.GetValueOrDefault(alias))
             .FirstOrDefault(found => found is not null);
     }
 

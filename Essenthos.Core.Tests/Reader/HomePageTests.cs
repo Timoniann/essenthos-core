@@ -38,6 +38,7 @@ public sealed class HomePageTests(WitnessDatabase database) : IDisposable
     [InlineData("uk", "Що таке Essenthos", "Докладніше про Essenthos", "Читати", "Вивчати", "Досліджувати", "Відкрито для всіх", "Як створюють і перевіряють зв’язки між словами")]
     [InlineData("de", "Was Essenthos ist", "Mehr über Essenthos", "Lesen", "Studieren", "Erkunden", "Offen für alle", "Wie die Verknüpfungen entstehen und geprüft werden")]
     [InlineData("es", "Qué es Essenthos", "Más sobre Essenthos", "Leer", "Estudiar", "Explorar", "Abierto a todos", "Cómo se hacen y se comprueban los enlaces")]
+    [InlineData("pt", "O que é o Essenthos", "Mais sobre o Essenthos", "Ler", "Estudar", "Explorar", "Aberto a todos", "Como as ligações são feitas e conferidas")]
     public void TheHomePageSaysWhatTheSiteIsUnderItsHeadingsInItsLanguage(
         string code, string site, string more, string read, string study, string explore, string open, string method)
     {
@@ -54,7 +55,7 @@ public sealed class HomePageTests(WitnessDatabase database) : IDisposable
             section.Should().MatchRegex("^<section><h2>[^<]+</h2>(<p>[^<]+</p>)?(<h3>[^<]+</h3><p>[^<]+</p>)+</section>$"));
         var words = sections.Sum(section =>
             Regex.Replace(section, "<[^>]+>", " ").Split(' ', StringSplitOptions.RemoveEmptyEntries).Length);
-        words.Should().BeInRange(650, 1000, "the sections describe the site in some detail, as plain text");
+        words.Should().BeInRange(650, 1100, "the sections describe the site in some detail, as plain text");
         page.Body.Should().NotContain("home.about", "every key has its text");
         html.Should().MatchRegex("<div id=\"root\"><main><article class=\"prerendered\" lang=\"" + code + "\"><h1>Essenthos</h1>.*</article></main></div>");
     }

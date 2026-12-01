@@ -24,7 +24,7 @@ public sealed class OccupationPageTests : IDisposable
     private readonly AppDbContext _db;
     private readonly PageCache _cache = new();
     private readonly string _folder = Directory.CreateTempSubdirectory("occupation-pages-").FullName;
-    private static readonly string[] Names = ["Physician", "Лікар", "Arzt", "Médico"];
+    private static readonly string[] Names = ["Physician", "Лікар", "Arzt", "Médico", "Médico"];
 
     public OccupationPageTests(WitnessDatabase database)
     {
@@ -103,6 +103,7 @@ public sealed class OccupationPageTests : IDisposable
     [InlineData("uk", "Небесна роль")]
     [InlineData("de", "Himmlische Rolle")]
     [InlineData("es", "Función celestial")]
+    [InlineData("pt", "Função celestial")]
     public async Task HeavenlyCategoryIsClearlyMarkedBeforeClientScriptsRun(string locale, string marker)
     {
         var occupation = await _db.Occupations.SingleAsync(o => o.Slug == "physician");
@@ -155,7 +156,7 @@ public sealed class OccupationPageTests : IDisposable
         bytes.Position = 0;
         var xml = XDocument.Load(bytes);
         XNamespace ns = "http://www.sitemaps.org/schemas/sitemap/0.9";
-        xml.Root!.Elements(ns + "url").Should().HaveCount(4);
+        xml.Root!.Elements(ns + "url").Should().HaveCount(5);
         xml.Descendants(ns + "loc").Select(e => e.Value).Should()
             .BeEquivalentTo(SiteLanguage.All.Select(language => "https://essenthos.org" + language.Path("/occupations/physician")));
     }

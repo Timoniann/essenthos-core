@@ -8,9 +8,9 @@ internal static partial class RecordFiles
     /// The languages of the files. A language with no rows in a table gets an empty file, so adding a
     /// language is adding its folder.
     /// </summary>
-    private static string[] Languages => ["eng", "ukr", "rus", "deu", "spa"];
+    private static string[] Languages => ["eng", "ukr", "rus", "deu", "spa", "por"];
 
-    private static string[] Renderings => ["ukr", "rus", "deu", "spa"];
+    private static string[] Renderings => ["ukr", "rus", "deu", "spa", "por"];
 
     private static IEnumerable<RecordFile> PerLanguage() =>
     [

@@ -26,6 +26,8 @@
         <!-- What each page is called in each language, as the reader's own meta.json words it; read
              from the web container where it publishes them, and from here where it does not. -->
         <EmbeddedResource Include="Pages\Wording\*.json" LogicalName="Wording.%(Filename).json" />
+        <!-- The Portuguese copy of the per-text summaries and taglines, laid over the four languages written in code. -->
+        <EmbeddedResource Include="Endpoints\Portuguese\*.json" LogicalName="Portuguese.%(Filename).json" />
         <!-- The passages that tell what happened where, which decide a record's story places (TSK-1235). -->
         <EmbeddedResource Include="Endpoints\NarrativePassages.tsv" LogicalName="NarrativePassages.tsv" />
         <!-- Everyday spellings of Hebrew words the lexicon search cannot fold to (StrongSpellings). -->

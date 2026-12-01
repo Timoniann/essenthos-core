@@ -64,7 +64,7 @@ internal static partial class DescriptorPhrasings
 ///
 /// <para>
 /// **The tables are the languages the interface is written in**, which the owner settled as
-/// English, Ukrainian, German and Spanish. Russian had a table before that and no longer does: the
+/// English, Ukrainian, German, Spanish and Portuguese. Russian had a table before that and no longer does: the
 /// client carries no Russian catalogue, so a Russian line had nothing around it to be read in,
 /// and a phrasing table for a language the product does not offer is a sentence nobody can reach.
 /// The Russian forms in <see cref="Database.Entities.EntityNameForm"/> are left where they are —
@@ -102,6 +102,8 @@ internal static partial class DescriptorPhrasings
     public const string German = "deu";
 
     public const string Spanish = "spa";
+
+    public const string Portuguese = "por";
 
     /// <summary>What separates two clauses of one description, in every language carried.</summary>
     public const string Separator = ", ";
@@ -572,6 +574,95 @@ internal static partial class DescriptorPhrasings
             [DescriptorRelations.Near] = new("cerca de ", Nominative),
         };
 
+    /// <summary>
+    /// Brazilian Portuguese, which inflects a name for nothing and says <em>de</em>, <em>em</em> and
+    /// <em>por</em>, each of which joins the article a name carries (<see cref="SayPortuguese"/>).
+    /// Every phrasing takes the nominative. Where Spanish marks the object of a verb with <em>a</em>,
+    /// Portuguese does not: <em>matou Golias</em>.
+    /// </summary>
+    private static IReadOnlyDictionary<string, Phrasing> Por { get; } =
+        new Dictionary<string, Phrasing>(StringComparer.Ordinal)
+        {
+            [DescriptorRelations.SonOf] = new("filho de ", Nominative),
+            [DescriptorRelations.DaughterOf] = new("filha de ", Nominative),
+            [DescriptorRelations.FatherOf] = new("pai de ", Nominative),
+            [DescriptorRelations.MotherOf] = new("mãe de ", Nominative),
+            [DescriptorRelations.AdoptiveMotherOf] = new("mãe adotiva de ", Nominative),
+            [DescriptorRelations.BrotherOf] = new("irmão de ", Nominative),
+            [DescriptorRelations.SisterOf] = new("irmã de ", Nominative),
+            [DescriptorRelations.HusbandOf] = new("marido de ", Nominative),
+            [DescriptorRelations.WifeOf] = new("mulher de ", Nominative),
+            [DescriptorRelations.HalfBrotherOf] = new("meio-irmão de ", Nominative),
+            [DescriptorRelations.HalfSisterOf] = new("meia-irmã de ", Nominative),
+            [DescriptorRelations.GrandfatherOf] = new("avô de ", Nominative),
+            [DescriptorRelations.GrandmotherOf] = new("avó de ", Nominative),
+            [DescriptorRelations.GrandsonOf] = new("neto de ", Nominative),
+            [DescriptorRelations.GranddaughterOf] = new("neta de ", Nominative),
+            [DescriptorRelations.UncleOf] = new("tio de ", Nominative),
+            [DescriptorRelations.AuntOf] = new("tia de ", Nominative),
+            [DescriptorRelations.NephewOf] = new("sobrinho de ", Nominative),
+            [DescriptorRelations.NieceOf] = new("sobrinha de ", Nominative),
+            [DescriptorRelations.AncestorOf] = new("antepassado de ", Nominative),
+            [DescriptorRelations.DescendantOf] = new("descendente de ", Nominative),
+            [DescriptorRelations.FatherInLawOf] = new("sogro de ", Nominative),
+            [DescriptorRelations.MotherInLawOf] = new("sogra de ", Nominative),
+            [DescriptorRelations.SonInLawOf] = new("genro de ", Nominative),
+            [DescriptorRelations.DaughterInLawOf] = new("nora de ", Nominative),
+            [DescriptorRelations.BrotherInLawOf] = new("cunhado de ", Nominative),
+            [DescriptorRelations.SisterInLawOf] = new("cunhada de ", Nominative),
+            [DescriptorRelations.ConcubineOf] = new("concubina de ", Nominative),
+            [DescriptorRelations.CousinOf] = new("primo de ", Nominative),
+            [DescriptorRelations.KingOf] = new("rei de ", Nominative),
+            [DescriptorRelations.QueenOf] = new("rainha de ", Nominative),
+            [DescriptorRelations.ProphetTo] = new("profeta de ", Nominative),
+            [DescriptorRelations.PriestOf] = new("sacerdote de ", Nominative),
+            [DescriptorRelations.JudgeOf] = new("juiz de ", Nominative),
+            [DescriptorRelations.LeaderOf] = new("líder de ", Nominative),
+            [DescriptorRelations.HighPriestOf] = new("sumo sacerdote de ", Nominative),
+            [DescriptorRelations.CommanderOf] = new("comandante do exército de ", Nominative),
+            [DescriptorRelations.GovernorOf] = new("governador de ", Nominative),
+            [DescriptorRelations.TetrarchOf] = new("tetrarca de ", Nominative),
+            [DescriptorRelations.ServantOf] = new("servo de ", Nominative),
+            [DescriptorRelations.MasterOf] = new("senhor de ", Nominative),
+            [DescriptorRelations.DiscipleOf] = new("discípulo de ", Nominative),
+            [DescriptorRelations.ApostleOf] = new("apóstolo de ", Nominative),
+            [DescriptorRelations.ScribeOf] = new("escriba de ", Nominative),
+            [DescriptorRelations.CompanionOf] = new("companheiro de ", Nominative),
+            [DescriptorRelations.TeacherOf] = new("mestre de ", Nominative),
+            [DescriptorRelations.MemberOf] = new("um de ", Nominative),
+            [DescriptorRelations.AllyOf] = new("aliado de ", Nominative),
+            [DescriptorRelations.FounderOf] = new("fundador de ", Nominative),
+            [DescriptorRelations.KilledBy] = new("morto por ", Nominative),
+            [DescriptorRelations.KillerOf] = new("matou ", Nominative),
+            [DescriptorRelations.StruckBy] = new("feridos por ", Nominative),
+            [DescriptorRelations.RapedBy] = new("violentada por ", Nominative),
+            [DescriptorRelations.RaperOf] = new("violentou ", Nominative),
+            [DescriptorRelations.SupporterOf] = new("benfeitor de ", Nominative),
+            [DescriptorRelations.SupportedBy] = new("sustentado por ", Nominative),
+            [DescriptorRelations.CreatorOf] = new("criador de ", Nominative),
+            [DescriptorRelations.CreatedBy] = new("criado por ", Nominative),
+            [DescriptorRelations.HeirOf] = new("herdeiro de ", Nominative),
+            [DescriptorRelations.InheritedBy] = new("cujo herdeiro era ", Nominative),
+            [DescriptorRelations.ExilerOf] = new("deportou ", Nominative),
+            [DescriptorRelations.ExiledBy] = new("deportado por ", Nominative),
+            [DescriptorRelations.AngelOf] = new("anjo de ", Nominative),
+            [DescriptorRelations.BearsTitle] = new("", Nominative),
+            [DescriptorRelations.GodOf] = new("Deus de ", Nominative),
+            [DescriptorRelations.ChosenInPlaceOf] = new("escolhido em lugar de ", Nominative),
+            [DescriptorRelations.OfTribe] = new("da tribo de ", Nominative),
+            [DescriptorRelations.OfPeople] = new("do povo de ", Nominative),
+            [DescriptorRelations.FromPlace] = new("de ", Nominative),
+            [DescriptorRelations.LivedIn] = new("morou em ", Nominative),
+            [DescriptorRelations.BuriedIn] = new("sepultado em ", Nominative),
+            [DescriptorRelations.DescendantsOf] = new("descendentes de ", Nominative),
+            [DescriptorRelations.CityIn] = new("uma cidade em ", Nominative),
+            [DescriptorRelations.RegionOf] = new("uma região de ", Nominative),
+            [DescriptorRelations.RiverOf] = new("um rio de ", Nominative),
+            [DescriptorRelations.MountainIn] = new("um monte em ", Nominative),
+            [DescriptorRelations.GateOf] = new("uma porta de ", Nominative),
+            [DescriptorRelations.Near] = new("perto de ", Nominative),
+        };
+
     private static readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, Phrasing>>
         ByLanguage = new Dictionary<string, IReadOnlyDictionary<string, Phrasing>>(StringComparer.Ordinal)
         {
@@ -579,6 +670,7 @@ internal static partial class DescriptorPhrasings
             [Ukrainian] = Ukr,
             [German] = Deu,
             [Spanish] = Spa,
+            [Portuguese] = Por,
         };
 }
 
@@ -657,6 +749,11 @@ internal static partial class DescriptorPhrasings
             return (before, englishName);
         }
 
+        if (language == Portuguese)
+        {
+            return SayPortuguese(before, kind, form, englishName);
+        }
+
         // A name that carries its own article (the Nephilim's Die Nephilim, Los nefilim) gives it up
         // to the phrase's, or to the one the grammar adds, and keeps it lower-case otherwise.
         if (OwnArticle(language, form) is { } article)
@@ -707,6 +804,54 @@ internal static partial class DescriptorPhrasings
     /// The endings of a people's German name that is a plural: <em>vom Stamm der Leviten</em>, where
     /// a tribe called by one name stays bare, <em>vom Stamm Asser</em>.
     /// </summary>
+
+    private static readonly string[] PortugueseArticles = ["o ", "a ", "os ", "as "];
+
+    /// <summary>
+    /// A Portuguese preposition and the definite article after it as Portuguese writes them together:
+    /// <em>do Egito</em>, <em>na Babilônia</em>, <em>pelos filhos</em>.
+    /// </summary>
+    private static readonly Dictionary<(string Preposition, string Article), string> PortugueseContracted = new()
+    {
+        [("de", "o")] = "do", [("de", "a")] = "da", [("de", "os")] = "dos", [("de", "as")] = "das",
+        [("em", "o")] = "no", [("em", "a")] = "na", [("em", "os")] = "nos", [("em", "as")] = "nas",
+        [("por", "o")] = "pelo", [("por", "a")] = "pela", [("por", "os")] = "pelos", [("por", "as")] = "pelas",
+        [("a", "o")] = "ao", [("a", "a")] = "à", [("a", "os")] = "aos", [("a", "as")] = "às",
+    };
+
+    /// <summary>
+    /// A name in Portuguese: its own article (<em>o Jordão</em>), or <em>os</em> where a people's name is a
+    /// plural after <em>de</em> (<em>rei dos israelitas</em>), joined to the preposition before it.
+    /// </summary>
+    private static (string Before, string Name) SayPortuguese(string before, EntityKind kind, string? form, string englishName)
+    {
+        if (form is null)
+        {
+            return (before, englishName);
+        }
+
+        var own = PortugueseArticles.FirstOrDefault(article => form.Length > article.Length
+            && form.StartsWith(article, StringComparison.OrdinalIgnoreCase));
+        var article = own?.ToLowerInvariant().TrimEnd();
+        var name = own is null ? form : form[own.Length..];
+        if (article is null && kind == EntityKind.People && before.EndsWith(" de ", StringComparison.Ordinal)
+            && form.EndsWith('s'))
+        {
+            article = "os";
+        }
+
+        if (article is null)
+        {
+            return (before, form);
+        }
+
+        var lead = before.TrimEnd();
+        var start = lead.LastIndexOf(' ') + 1;
+        return PortugueseContracted.TryGetValue((lead[start..], article), out var joined)
+            ? (lead[..start] + joined + " ", name)
+            : (before + article + " ", name);
+    }
+
     private static readonly string[] GermanPlurals = ["iter", "äer", "ten"];
 
     private static bool Articled(string form) =>

@@ -21,6 +21,7 @@ internal static class LanguageCodes
             ["uk"] = "ukr",
             ["de"] = "deu",
             ["es"] = "spa",
+            ["pt"] = "por",
             ["ru"] = "rus",
         };
 

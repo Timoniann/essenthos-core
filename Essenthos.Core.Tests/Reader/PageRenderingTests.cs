@@ -138,6 +138,7 @@ public sealed class PageRenderingTests
                 ("uk", $"{Origin}/uk/verse/mark/3/3"),
                 ("de", $"{Origin}/de/verse/mark/3/3"),
                 ("es", $"{Origin}/es/verse/mark/3/3"),
+                ("pt", $"{Origin}/pt/verse/mark/3/3"),
                 ("x-default", $"{Origin}/verse/mark/3/3"));
     }
 

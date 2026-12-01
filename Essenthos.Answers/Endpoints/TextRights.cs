@@ -28,7 +28,8 @@ internal static class TextRights
         "The digital copy it is read from may be copied only free of charge and with its biblical text unchanged.",
         "Цифрову копію, з якої взято цей текст, можна поширювати лише безкоштовно й без змін у біблійному тексті.",
         "Die digitale Kopie, aus der dieser Text stammt, darf nur kostenlos und mit unverändertem Bibeltext weitergegeben werden.",
-        "La copia digital de la que procede solo puede difundirse gratis y con el texto bíblico sin cambios.");
+        "La copia digital de la que procede solo puede difundirse gratis y con el texto bíblico sin cambios.",
+        "A cópia digital de que provém só pode ser difundida gratuitamente e com o texto bíblico inalterado.");
 
     private static readonly Dictionary<string, Entry> Listed = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -36,32 +37,38 @@ internal static class TextRights
             "The King James Version is in the public domain outside the United Kingdom. " + CopiedUnchanged["en"],
             "Біблія короля Якова — суспільне надбання за межами Великої Британії. " + CopiedUnchanged["uk"],
             "Die King-James-Bibel ist außerhalb des Vereinigten Königreichs gemeinfrei. " + CopiedUnchanged["de"],
-            "La Biblia del rey Jacobo es de dominio público fuera del Reino Unido. " + CopiedUnchanged["es"])),
+            "La Biblia del rey Jacobo es de dominio público fuera del Reino Unido. " + CopiedUnchanged["es"],
+            "A Bíblia do Rei Tiago é de domínio público fora do Reino Unido. " + CopiedUnchanged["pt"])),
         ["RUSV"] = new(ReuseTerms.Own, Note: Say(
             "The Synodal translation is in the public domain. " + CopiedUnchanged["en"],
             "Синодальний переклад — суспільне надбання. " + CopiedUnchanged["uk"],
             "Die Synodalübersetzung ist gemeinfrei. " + CopiedUnchanged["de"],
-            "La traducción sinodal es de dominio público. " + CopiedUnchanged["es"])),
+            "La traducción sinodal es de dominio público. " + CopiedUnchanged["es"],
+            "A tradução sinodal é de domínio público. " + CopiedUnchanged["pt"])),
         ["BBE"] = new(ReuseTerms.Own, Note: Say(
             "In the public domain in the United States. Elsewhere it may remain in copyright until 2038.",
             "Суспільне надбання у США. В інших країнах авторське право на нього може діяти до 2038 року.",
             "In den Vereinigten Staaten gemeinfrei. Anderswo kann sie bis 2038 urheberrechtlich geschützt sein.",
-            "De dominio público en Estados Unidos. En otros países puede seguir protegida por derechos de autor hasta 2038.")),
+            "De dominio público en Estados Unidos. En otros países puede seguir protegida por derechos de autor hasta 2038.",
+            "De domínio público nos Estados Unidos. Em outros países pode continuar protegida por direitos autorais até 2038.")),
         ["KRV"] = new(ReuseTerms.Attribution, "https://www.bskorea.or.kr/", Say(
             "Free to use without a fee. The Korean Bible Society asks to be named and that the wording and the title be left unaltered.",
             "Можна використовувати безкоштовно. Корейське біблійне товариство просить називати його й не змінювати ні тексту, ні назви.",
             "Ohne Gebühr frei nutzbar. Die Koreanische Bibelgesellschaft bittet, sie zu nennen und Wortlaut und Titel nicht zu verändern.",
-            "Se puede usar sin pagar. La Sociedad Bíblica de Corea pide que se la nombre y que no se alteren ni el texto ni el título.")),
+            "Se puede usar sin pagar. La Sociedad Bíblica de Corea pide que se la nombre y que no se alteren ni el texto ni el título.",
+            "Pode ser usada sem pagar. A Sociedade Bíblica da Coreia pede que seja citada e que nem o texto nem o título sejam alterados.")),
         ["SCH1951"] = new(ReuseTerms.Own, "https://www.bibelgesellschaft.com/", Say(
             "Copyright 1951, Genfer Bibelgesellschaft. The copy it is read from may be passed on free of charge for non-commercial use.",
             "Авторське право 1951 року належить Женевському біблійному товариству. Копію, з якої її взято, можна безкоштовно поширювати для некомерційного використання.",
             "Copyright 1951, Genfer Bibelgesellschaft. Die Kopie, aus der sie stammt, darf kostenlos für nichtkommerzielle Zwecke weitergegeben werden.",
-            "Copyright 1951, Sociedad Bíblica de Ginebra. La copia de la que procede puede difundirse gratis para usos no comerciales.")),
+            "Copyright 1951, Sociedad Bíblica de Ginebra. La copia de la que procede puede difundirse gratis para usos no comerciales.",
+            "Copyright 1951, Sociedade Bíblica de Genebra. A cópia de que provém pode ser difundida gratuitamente para usos não comerciais.")),
         ["GEEZ81"] = new(ReuseTerms.NonCommercialShareAlike, "https://betamasaheft.eu/", Say(
             "Shared under CC BY-SA 4.0. Fifteen books — Genesis to Ruth, the four books of Kingdoms, the Psalms, Wisdom and 4 Baruch — are also for non-commercial use only, with the notices of those who digitised them kept.",
             "Поширюється за CC BY-SA 4.0. П'ятнадцять книг — від Буття до Рут, чотири книги Царств, Псалтир, Премудрість і 4 Варуха — крім того, лише для некомерційного використання, зі збереженням застережень тих, хто їх оцифрував.",
             "Unter CC BY-SA 4.0. Fünfzehn Bücher – Genesis bis Rut, die vier Bücher der Königtümer, die Psalmen, Weisheit und 4 Baruch – dürfen außerdem nur nichtkommerziell genutzt werden, mit den Hinweisen derer, die sie digitalisiert haben.",
-            "Bajo CC BY-SA 4.0. Quince libros —de Génesis a Rut, los cuatro libros de los Reinos, los Salmos, Sabiduría y 4 Baruc— son además solo para uso no comercial, conservando los avisos de quienes los digitalizaron.")),
+            "Bajo CC BY-SA 4.0. Quince libros —de Génesis a Rut, los cuatro libros de los Reinos, los Salmos, Sabiduría y 4 Baruc— son además solo para uso no comercial, conservando los avisos de quienes los digitalizaron.",
+            "Sob CC BY-SA 4.0. Quinze livros — de Gênesis a Rute, os quatro livros dos Reinos, os Salmos, a Sabedoria e 4 Baruque — são além disso apenas para uso não comercial, mantidos os avisos de quem os digitalizou.")),
         ["CUV"] = new(HolderUrl: "https://bible.fhl.net/"),
         ["CUVS"] = new(HolderUrl: "https://bible.fhl.net/"),
         ["IRV2019"] = new(HolderUrl: Bridgeconn),
@@ -122,11 +129,12 @@ internal static class TextRights
         "Any corrections Essenthos makes to this text are shared under the text's own licence.",
         "Будь-які виправлення, які Essenthos вносить у цей текст, поширюються за власною ліцензією тексту.",
         "Korrekturen, die Essenthos an diesem Text vornimmt, stehen unter der eigenen Lizenz des Textes.",
-        "Las correcciones que Essenthos hace a este texto se comparten con la licencia propia del texto.");
+        "Las correcciones que Essenthos hace a este texto se comparten con la licencia propia del texto.",
+        "As correções que o Essenthos faz a este texto são compartilhadas sob a licença do próprio texto.");
 
     /// <summary>Every slug listed, for the test that checks each is a text the corpus loads.</summary>
     internal static IEnumerable<string> Slugs => Listed.Keys;
 
-    private static IReadOnlyDictionary<string, string> Say(string en, string uk, string de, string es) =>
-        new Dictionary<string, string> { ["en"] = en, ["uk"] = uk, ["de"] = de, ["es"] = es };
+    private static IReadOnlyDictionary<string, string> Say(string en, string uk, string de, string es, string pt) =>
+        new Dictionary<string, string> { ["en"] = en, ["uk"] = uk, ["de"] = de, ["es"] = es, ["pt"] = pt };
 }
