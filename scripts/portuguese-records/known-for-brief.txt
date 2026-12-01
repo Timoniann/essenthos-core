@@ -1,0 +1,52 @@
+PORTUGUESE KNOWN-FOR CLAUSES, QUOTED FROM THE BÍBLIA BEREIA: BRIEF FOR A QUOTER (one chunk at a time)
+
+An encyclopedia of the Bible says, under each person, place or thing, what it is known for: a list of short
+clauses, each resting on the verses it cites. English: Aaron, known for: "cast down his rod before Pharaoh, and
+it became a serpent" (EXO 7:10). You give each clause in Portuguese, QUOTED from the Bíblia Bereia (a Brazilian
+translation): the words of the cited verses as the Bereia prints them, with words left out, nothing else.
+
+THE FILES
+  Your chunk:   chunks/known-for-NN.jsonl, one clause per line:
+                {"id": "aaron#0", "english": "...", "spanish": "...", "runs": [{"reference": "EXO 7:10",
+                 "verses": [["EXO 7:10", "<the Bereia's words of the verse>"], ...]}, ...]}
+  Your answer:  answers/known-for-NN.out.tsv, one row per id:  id TAB portuguese   (UTF-8, LF, no header)
+  Answer EVERY id of your chunk once. An empty Portuguese (id TAB nothing) says no quote can say the clause.
+
+THE ONE RULE: a quote, never a rendering
+  - Every word must be a word of the clause's verses, spelled exactly as there (accents, hyphens: "tornou-se",
+    "oprimi-los" are one word each and stay as printed; "YaHWeH" stays "YaHWeH").
+  - The words keep the verses' order. You may leave words out anywhere; you may not add, change, inflect or
+    move a word. Only the clause's first word may change its capital letter (Então ... -> lowercase is fine,
+    but better to start at the verb).
+  - At most 4 unbroken runs of the verses' words (each place you leave words out starts a new run). Fewer is
+    better; one or two is usual.
+  - Punctuation is yours: commas and semicolons where they help; no full stop at the end; no quotation marks.
+  - When the clause cites several verses or runs, the quote may take words from any of them, in the order
+    they are given.
+
+WHAT THE QUOTE MUST SAY
+  - The same thing the English clause says (the Spanish is a second reading of it; neither is to be translated).
+    Pick the words of the verses that say it. Saying a little less than the English is fine; saying something
+    else, or something the English does not, is not.
+  - Begin, like the English, with what is said of the record, normally the verb: the record's name heads the
+    list, so leave out its subject ("Arão lançou a sua vara" -> "lançou a sua vara diante do Faraó").
+    Example: aaron#0 -> "lançou a sua vara diante do Faraó, e ela se transformou numa serpente"
+  - Where the record is acted upon (a city besieged, a man struck, a passive English clause) and the verses
+    have no passive, quote the whole statement with its subject: adam#0 -> "YaHWeH Deus formou o homem do pó
+    do solo; ... o colocou no jardim do Éden". The record must then be named or plainly meant in the quote.
+  - Keep it short: the fewest words that say the clause. Leave out time phrases and side details
+    ("Naquela noite", lists of companions) unless the English has them.
+  - It must read as a correct Portuguese clause on its own: no dangling preposition or article, agreement
+    intact, no imperative or first person standing as if it were a fact about the record.
+  - Leaving words out must never change the meaning: never drop a "não", "nunca", a condition, or the person
+    something is said of; never join two pieces so that they say what the verses do not.
+  - If the verses' words cannot make such a clause, answer empty. A wrong or broken quote is worse than none:
+    an empty answer shows the English clause instead.
+
+CHECK BEFORE YOU HAND IT BACK (required)
+  From the folder scripts/portuguese-records of the checkout given in your instructions, run:
+    python known_for_check.py --resources <RESOURCES> --store <STORE> --answers <your answers folder> --report <report.tsv>
+  It reads the verses again from the Bereia and lists every row that fails (a word not in the verses, a word out
+  of order, more than 4 runs, a full stop at the end). Fix each one, run it again, until it says 0 problems
+  for your ids (ids of other chunks show as "not answered"; that is expected). Then read your rows once more,
+  English beside Portuguese, for meaning and grammar.
