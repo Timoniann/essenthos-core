@@ -29,7 +29,7 @@ one USFM file per book, and `LEIA-ME.txt`. `scripts/fetch-open-texts.ps1` (actio
 66 books side by side under their own names with `LEIA-ME.txt`, holds every file to the SHA-256 in
 `scripts/fetch-open-texts.sha256` and re-reads both statements above first.
 
-**66 books, 31,103 verses (23,145 Old Testament, 7,958 New).** Numbered as the English Bibles are; a psalm's
+**66 books, 31,103 verses, 687,725 words (23,145 Old Testament, 7,958 New).** Numbered as the English Bibles are; a psalm's
 title (`\d`) stands before its first verse. The files' `\id` lines name the books in Portuguese abbreviations
 (`Gn`, `Êx`, `Jo`), not USFM codes; the number each file name begins with (01-GEN … 66-REV) places it. Section
 headings (`\s1`, `\s2`), the parallel passages printed under them (`\r`) and the acrostic letters of Psalm 119
