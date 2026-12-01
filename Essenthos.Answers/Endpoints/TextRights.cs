@@ -92,6 +92,7 @@ internal static class TextRights
         ["NBV2007"] = new(HolderUrl: "https://open.bible/bibles/biblica-open-nova-b%C3%ADblia-viva-2007"),
         ["SNC2012"] = new(HolderUrl: "https://open.bible/bibles/biblica-open-slovo-na-cestu-czech-living-new-testament"),
         ["NEN2015"] = new(HolderUrl: OpenBible),
+        ["ASD2025"] = new(HolderUrl: "https://open.bible/bibles/biblica-open-tagalog-contemporary-bible-2025"),
         ["BEREIA"] = new(HolderUrl: "https://www.bibliabereia.org/baixar"),
         ["CSP2009"] = new(HolderUrl: "https://biblecsp.cz/"),
         ["UBG2018"] = new(HolderUrl: "https://www.wrotanadziei.org/"),

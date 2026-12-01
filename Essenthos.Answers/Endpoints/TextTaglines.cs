@@ -230,6 +230,11 @@ internal static class TextTaglines
                 "Біблія Biblica сучасною мовою суахілі, під відкритою ліцензією.",
                 "Biblicas Bibel im heutigen Swahili, unter offener Lizenz.",
                 "La Biblia de Biblica en suajili actual, con licencia abierta."),
+            ["ASD2025"] = Say(
+                "Biblica's Bible in present-day Tagalog, the first here, under an open licence.",
+                "Біблія Biblica сучасною тагальською, перша тут, під відкритою ліцензією.",
+                "Biblicas Bibel im heutigen Tagalog, die erste hier, unter offener Lizenz.",
+                "La Biblia de Biblica en tagalo actual, la primera aquí, con licencia abierta."),
             ["CSP2009"] = Say(
                 "A Czech translation made to be studied, with notes on the literal wording.",
                 "Чеський переклад для вивчення, з примітками про буквальне формулювання.",

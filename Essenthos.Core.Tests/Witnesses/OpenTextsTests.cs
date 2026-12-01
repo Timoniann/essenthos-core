@@ -15,10 +15,12 @@ public sealed class OpenTexts
     internal TextSource Czech { get; } = EbibleTextSource.Read(TestResources.EbibleFolder("BiblicaCzech2012"));
 
     internal TextSource Swahili { get; } = EbibleTextSource.Read(TestResources.EbibleFolder("BiblicaSwahili2015"));
+
+    internal TextSource Tagalog { get; } = EbibleTextSource.Read(TestResources.EbibleFolder("BiblicaTagalog2025"));
 }
 
 /// <summary>
-/// The four texts as scripts/fetch-open-texts.ps1 leaves them: whole, every verse the archive holds, and nothing of
+/// The five texts as scripts/fetch-open-texts.ps1 leaves them: whole, every verse the archive holds, and nothing of
 /// the editors' apparatus read as words of the text, which is served verbatim.
 /// </summary>
 [Trait(TestCategory.Name, TestCategory.Corpus)]
@@ -41,6 +43,35 @@ public class OpenTextsTests(OpenTexts texts) : IClassFixture<OpenTexts>
         (texts.Portuguese.Books.Count, Verses(texts.Portuguese).Count()).Should().Be((66, 31_105));
         (texts.Czech.Books.Count, Verses(texts.Czech).Count()).Should().Be((27, 7_301));
         (texts.Swahili.Books.Count, Verses(texts.Swahili).Count()).Should().Be((66, 31_103));
+        (texts.Tagalog.Books.Count, Verses(texts.Tagalog).Count()).Should().Be((66, 30_868));
+    }
+
+    /// <summary>
+    /// The Tagalog marks where a line of poetry may break (<c>//</c>), files notes under a category and links the
+    /// references in them, greets at the head of each letter with <c>\po</c> and sets the people's "Amen!" of
+    /// Deuteronomy 27 to the right: the greeting and the answer are words of their verses, the rest is not.
+    /// </summary>
+    [Fact]
+    public void TheTagalogKeepsItsGreetingsAndTotalsAndLeavesItsTypesetting()
+    {
+        texts.Tagalog.Definition.Language.Should().Be("tgl");
+        texts.Tagalog.Definition.Redistribution.Should().Be(Redistribution.ShareAlike);
+        texts.Tagalog.Definition.Name.Should().StartWith("Biblica®");
+        Text(texts.Tagalog, 43, 1, 1).Should().Be("Nang pasimula, naroon na ang Salita. Ang Salita ay kasama ng Diyos at ang Salita ay Diyos.");
+        Text(texts.Tagalog, 46, 1, 1).Should().StartWith("Mula kay Pablo na tinawag upang maging apostol");
+        Text(texts.Tagalog, 5, 27, 15).Should().EndWith("“Amen!”");
+        Text(texts.Tagalog, 15, 1, 9).Should().Contain("bandehado 30");
+        Text(texts.Tagalog, 46, 1, 19).Should().Contain("ipapawalang-saysay ko ang katalinuhan");
+        Words(texts.Tagalog, 19, 3, 1).Should().Contain(word => word.Superscription);
+        Words(texts.Tagalog, 22, 1, 2)[0].Surface.Should().NotBe("Babae");
+        texts.Tagalog.Books.Single(book => book.CanonicalOrdinal == 13).Chapters.Single(c => c.Number == 4).Verses
+            .Should().Contain(verse => verse.Number == 17 && verse.Label == "-18");
+        Verses(texts.Tagalog).SelectMany(verse => verse.Words).Should()
+            .NotContain(word => word.Trailer.Contains("//") || word.Surface.Contains('/'));
+        Verses(texts.Tagalog).Should().NotContain(verse =>
+            string.Concat(verse.Words.Select(word => word.Surface + word.Trailer)).Contains("Nagkatotoo ang Panaginip"));
+        Verses(texts.Tagalog).SelectMany(verse => verse.Notes).Should()
+            .NotContain(note => note.Content.Contains('|') || note.Content.StartsWith("dup", StringComparison.Ordinal));
     }
 
     /// <summary>
@@ -77,6 +108,7 @@ public class OpenTextsTests(OpenTexts texts) : IClassFixture<OpenTexts>
         Words(texts.Swahili, 19, 3, 1).Should().Contain(word => word.Superscription);
         texts.Swahili.Definition.Language.Should().Be("swh");
         texts.Swahili.Definition.Redistribution.Should().Be(Redistribution.ShareAlike);
+        Text(texts.Swahili, 15, 2, 42).Should().NotContain("//");
         texts.Portuguese.Definition.Name.Should().StartWith("Biblica®");
     }
 

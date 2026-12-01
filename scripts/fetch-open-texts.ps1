@@ -1,13 +1,19 @@
 <#
 .SYNOPSIS
     Fetches the Bibles their rights holders publish under open terms (TSK-2143): the Bíblia Bereia from its makers'
-    site and three of Biblica's open texts from eBible.org, each pinned by SHA-256 with its terms re-read.
+    site and three of Biblica's open texts from eBible.org, each pinned by SHA-256 with its terms re-read, and
+    installs a fourth of Biblica's, which only a person can download, from the archive they downloaded.
 
 .DESCRIPTION
         BibliaBereia           bibliabereia.org  Bíblia Bereia (BEREIA), CC0 1.0, the archive of 2026-11-29
         BiblicaPortuguese2007  eBible poronbv    Biblica Open Nova Bíblia Viva 2007 (NBV2007), CC BY-SA 4.0
         BiblicaCzech2012       eBible ceslb      Biblica Open Slovo na cestu, Czech Living NT (SNC2012), CC BY-SA 4.0
         BiblicaSwahili2015     eBible swhonen    Biblica Open Kiswahili Contemporary Version (Neno) 2015 (NEN2015), CC BY-SA 4.0
+        BiblicaTagalog2025     open.bible, by hand  Biblica Open Tagalog Contemporary Bible 2025 (ASD2025), CC BY-SA 4.0
+
+    The Tagalog has no copy a program may fetch: open.bible refuses programs and eBible does not carry it. Download
+    its "PARATEXT (USFM)" archive of revision 2 from its page on open.bible in a browser and install it with
+    -Only BiblicaTagalog2025 -From <the zip>; without -From the run refuses it and says where to download it.
 
     Biblica's own open.bible states the licence of its three texts on each text's page (CC BY-SA 4.0) and is read
     again first; it has refused programs at times, and then the run says so and goes on, the reading of 2026-12-01
@@ -31,6 +37,9 @@
 
 .EXAMPLE
     ./scripts/fetch-open-texts.ps1 -Only BibliaBereia -From C:\Downloads\biblia-bereia-usfm.zip
+
+.EXAMPLE
+    ./scripts/fetch-open-texts.ps1 -Only BiblicaTagalog2025 -From C:\Downloads\797c5bee4849d8b3-rev2.zip
 #>
 
 [CmdletBinding()]
@@ -79,6 +88,14 @@ $Texts = @(
         Row = 'Copyright © 1984, 1989, 2009, 2015 Biblica, Inc.'
         Holder = 'https://open.bible/bibles/biblica-open-kiswahili-contemporary-version-neno-2015'
         HolderPhrases = @('Copyright © 1984, 1989, 2009, 2015 by Biblica, Inc.')
+    }
+    [pscustomobject]@{
+        Folder = 'BiblicaTagalog2025'; Kind = 'hand'; Books = 66; Verses = 30868
+        Archive = 'https://open.bible/bibles/biblica-open-tagalog-contemporary-bible-2025#797c5bee4849d8b3-rev2.zip'
+        Download = 'the "PARATEXT (USFM)" archive of revision 2 (Updated October 28, 2025)'
+        Holder = 'https://open.bible/bibles/biblica-open-tagalog-contemporary-bible-2025'
+        HolderPhrases = @('Copyright © 2009, 2011, 2014, 2015 Biblica, Inc.')
+        Notice = '\rem Copyright © 2009, 2011, 2014, 2025 by Biblica, Inc.'
     }
 )
 
@@ -164,6 +181,12 @@ try {
                   'move the folder aside to fetch again.'
         }
 
+        if ($text.Kind -eq 'hand' -and -not $From) {
+            throw "$($text.Folder) is not fetched by this script: its rights holder's site refuses programs and no other " +
+                  "copy is pinned. Download $($text.Download) from $($text.Holder) in a browser, then run " +
+                  "-Only $($text.Folder) -From <the zip>; its SHA-256 must be the one pinned in fetch-open-texts.sha256."
+        }
+
         $work = Join-Path $staging $text.Folder
         $built = Join-Path $staging "$($text.Folder).built"
         New-Item -ItemType Directory -Force -Path $work, $built | Out-Null
@@ -211,6 +234,18 @@ try {
                 $text.Phrases "the copr.htm inside $uri" $text.Folder
             $books = @(Get-ChildItem $unpacked -Filter '*.usfm')
             $keep = @($copy)
+        }
+        elseif ($text.Kind -eq 'hand') {
+            Get-Archive $text.Archive $zip
+            [IO.Compression.ZipFile]::ExtractToDirectory($zip, $unpacked)
+
+            # The archive carries no page of terms; every book states the holder's copyright, and that line travels.
+            $books = @(Get-ChildItem $unpacked -Filter '*.usfm' -Recurse)
+            $unmarked = @($books | Where-Object { -not ((Get-Content -Encoding UTF8 -TotalCount 5 $_.FullName) -join "`n").Contains($text.Notice) })
+            if ($unmarked.Count -gt 0) {
+                throw "These books do not state `"$($text.Notice)`": $($unmarked.Name -join ', '); nothing was installed."
+            }
+            $keep = @()
         }
         else {
             Write-Host "$($text.Folder): reading $($text.Page)"
