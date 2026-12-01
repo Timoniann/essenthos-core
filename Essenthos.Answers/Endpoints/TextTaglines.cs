@@ -235,6 +235,21 @@ internal static class TextTaglines
                 "Біблія Biblica сучасною тагальською, перша тут, під відкритою ліцензією.",
                 "Biblicas Bibel im heutigen Tagalog, die erste hier, unter offener Lizenz.",
                 "La Biblia de Biblica en tagalo actual, la primera aquí, con licencia abierta."),
+            ["ELBBK2019"] = Say(
+                "The unrevised Elberfelder in today's words, with its footnotes, unchanged.",
+                "Неперероблена Ельберфельдська Біблія сучасними словами, з примітками, без змін.",
+                "Die unrevidierte Elberfelder in heutigen Wörtern, mit ihren Fußnoten, unverändert.",
+                "La Elberfelder sin revisar con palabras de hoy, con sus notas, sin cambios."),
+            ["TKW1906"] = Say(
+                "The German scholars' Bible of Kautzsch and Weizsäcker, which names God Jahwe.",
+                "Німецька Біблія науковців Каутча й Вайцзеккера, що називає Бога Jahwe.",
+                "Die Gelehrtenbibel von Kautzsch und Weizsäcker, die Gott Jahwe nennt.",
+                "La Biblia de los eruditos alemanes Kautzsch y Weizsäcker, que llama a Dios Jahwe."),
+            ["SZ2016"] = Say(
+                "Biblica's New Testament in present-day Polish, in plain sentences.",
+                "Новий Заповіт сучасною польською від Biblica, простими реченнями.",
+                "Biblicas Neues Testament im heutigen Polnisch, in schlichten Sätzen.",
+                "El Nuevo Testamento de Biblica en polaco actual, en frases sencillas."),
             ["CSP2009"] = Say(
                 "A Czech translation made to be studied, with notes on the literal wording.",
                 "Чеський переклад для вивчення, з примітками про буквальне формулювання.",

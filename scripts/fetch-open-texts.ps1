@@ -1,8 +1,9 @@
 <#
 .SYNOPSIS
-    Fetches the Bibles their rights holders publish under open terms (TSK-2143): the Bíblia Bereia from its makers'
-    site and three of Biblica's open texts from eBible.org, each pinned by SHA-256 with its terms re-read, and
-    installs a fourth of Biblica's, which only a person can download, from the archive they downloaded.
+    Fetches the Bibles their rights holders publish under open terms (TSK-2143, TSK-2137): the Bíblia Bereia from its
+    makers' site, four of Biblica's open texts, the Elberfelder of bibelkommentare.de and the public-domain Textbibel
+    from eBible.org, each pinned by SHA-256 with its terms re-read, and installs a fifth of Biblica's, which only a
+    person can download, from the archive they downloaded.
 
 .DESCRIPTION
         BibliaBereia           bibliabereia.org  Bíblia Bereia (BEREIA), CC0 1.0, the archive of 2026-11-29
@@ -10,14 +11,20 @@
         BiblicaCzech2012       eBible ceslb      Biblica Open Slovo na cestu, Czech Living NT (SNC2012), CC BY-SA 4.0
         BiblicaSwahili2015     eBible swhonen    Biblica Open Kiswahili Contemporary Version (Neno) 2015 (NEN2015), CC BY-SA 4.0
         BiblicaTagalog2025     open.bible, by hand  Biblica Open Tagalog Contemporary Bible 2025 (ASD2025), CC BY-SA 4.0
+        BiblicaPolish2016      eBible polsz      Biblica Open Polish Living New Testament 2016 (SZ2016), CC BY-SA 4.0
+        ElberfelderBibelkommentare2019  eBible deuelbbk  Elberfelder Übersetzung, version of bibelkommentare.de (ELBBK2019), CC BY-NC-ND 4.0
+        Textbibel1906          eBible deutkw     Textbibel of Kautzsch and Weizsäcker 1906 (TKW1906), public domain by age
 
     The Tagalog has no copy a program may fetch: open.bible refuses programs and eBible does not carry it. Download
     its "PARATEXT (USFM)" archive of revision 2 from its page on open.bible in a browser and install it with
     -Only BiblicaTagalog2025 -From <the zip>; without -From the run refuses it and says where to download it.
 
-    Biblica's own open.bible states the licence of its three texts on each text's page (CC BY-SA 4.0) and is read
+    Biblica's own open.bible states the licence of its texts on each text's page (CC BY-SA 4.0) and is read
     again first; it has refused programs at times, and then the run says so and goes on, the reading of 2026-12-01
-    being quoted in Resources/<folder>/LICENCE.md. Its downloads are behind a form, so eBible's copy of the same
+    or 2026-12-02 being quoted in Resources/<folder>/LICENCE.md. The Elberfelder's holder, Verbreitung des
+    christlichen Glaubens e.V., states CC BY-NC-ND 4.0 on its page there and in the licence section of its own
+    bibelkommentare.de, and both are read again the same way. The Textbibel is public domain by age and has no holder
+    to read; eBible's statements and its catalogue row are read. Its downloads are behind a form, so eBible's copy of the same
     editions is taken, with eBible's copyright page, its catalogue row and the copy of the page inside the archive
     read again before anything is installed. The Bíblia Bereia is taken from its makers' own download page, whose dedication is read again, as is
     the LEIA-ME.txt inside the archive.
@@ -96,6 +103,28 @@ $Texts = @(
         Holder = 'https://open.bible/bibles/biblica-open-tagalog-contemporary-bible-2025'
         HolderPhrases = @('Copyright © 2009, 2011, 2014, 2015 Biblica, Inc.')
         Notice = '\rem Copyright © 2009, 2011, 2014, 2025 by Biblica, Inc.'
+    }
+    [pscustomobject]@{
+        Folder = 'BiblicaPolish2016'; Kind = 'ebible'; Id = 'polsz'; Books = 27; Verses = 7915
+        Phrases = @('Creative Commons Attribution-ShareAlike 4.0', 'Biblica® Słowo Życia, otwarty dostęp')
+        Row = 'Copyright © 1991, 2005, 2016 Biblica, Inc.'
+        Holder = 'https://open.bible/bibles/biblica-open-polish-living-new-testament-2016'
+        HolderPhrases = @('Copyright © 1991, 2005, 2016 by Biblica, Inc.')
+    }
+    [pscustomobject]@{
+        Folder = 'ElberfelderBibelkommentare2019'; Kind = 'ebible'; Id = 'deuelbbk'; Books = 66; Verses = 31165
+        Phrases = @('Creative Commons Attribution-Noncommercial-No Derivatives license 4.0', 'Verbreitung des christlichen Glaubens e.V.')
+        Row = 'Copyright © 2019 Verbreitung des christlichen Glaubens e.V.'
+        Holder = 'https://open.bible/bibles/elberfelder-%C3%BCbersetzung-version-von-bibelkommentarede'
+        HolderTerms = @('"licenseType":"CC_BY_NC_ND"', 'creativecommons.org/licenses/by-nc-nd/4.0')
+        HolderPhrases = @('© 2019 by Verbreitung des christlichen Glaubens e.V.')
+        HolderSite = 'https://www.bibelkommentare.de/bibel/elb_bk/vorwort'
+        HolderSitePhrases = @('Lizensierung der ELB-BK', 'Keine Bearbeitungen', 'creativecommons.org/licenses/by-nc-nd/4.0')
+    }
+    [pscustomobject]@{
+        Folder = 'Textbibel1906'; Kind = 'ebible'; Id = 'deutkw'; Books = 66; Verses = 31157
+        Phrases = @('Public Domain', 'Textbibel von Kautzsch und Weizsäcker')
+        Row = 'public domain'
     }
 )
 
@@ -204,9 +233,14 @@ try {
                                "rest on the reading quoted in Resources/$($text.Folder)/LICENCE.md.")
             }
             if ($html) {
-                Assert-Says ($html -replace '\\"', '"') (@('"licenseType":"CC_BY_SA"', 'creativecommons.org/licenses/by-sa/4.0') + $text.HolderPhrases) `
-                    $text.Holder $text.Folder
+                $terms = if ($text.HolderTerms) { $text.HolderTerms } else { @('"licenseType":"CC_BY_SA"', 'creativecommons.org/licenses/by-sa/4.0') }
+                Assert-Says ($html -replace '\\"', '"') (@($terms) + $text.HolderPhrases) $text.Holder $text.Folder
             }
+        }
+
+        if ($text.HolderSite) {
+            Write-Host "$($text.Folder): reading the rights holder's own site $($text.HolderSite)"
+            Assert-Says (Get-Page $text.HolderSite) $text.HolderSitePhrases $text.HolderSite $text.Folder
         }
 
         if ($text.Kind -eq 'ebible') {

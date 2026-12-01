@@ -139,6 +139,14 @@ internal sealed class ComposedSource : IPairSource
         new("NEN2015", English, "NESTLE1904", Unmeasured: true),
         new("ASD2025", English, "BHSA", Unmeasured: true),
         new("ASD2025", English, "NESTLE1904", Unmeasured: true),
+
+        // The texts of TSK-2137: the Elberfelder of bibelkommentare.de, the Textbibel and Biblica's Polish New Testament. Neither
+        // German text carries Strong numbers or an alignment, so these too are written from the threshold and held to hand floors.
+        new("ELBBK2019", English, "BHSA", Unmeasured: true),
+        new("ELBBK2019", English, "NESTLE1904", Unmeasured: true),
+        new("TKW1906", English, "BHSA", Unmeasured: true),
+        new("TKW1906", English, "NESTLE1904", Unmeasured: true),
+        new("SZ2016", English, "NESTLE1904", Unmeasured: true),
     ];
 
     private readonly IReadOnlyList<ComposedPair> _pairs;

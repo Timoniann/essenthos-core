@@ -1,0 +1,22 @@
+# product    Essenthos/mapping/SZ2016-NESTLE1904/floors.tsv
+# producer   by hand
+# Floors this pair is held to by hand (PRB-1607, NOT-0228). compose takes a combination's floor before anything it measures or borrows; the merge refuses the composed rows under it before the competition (status refused-by floor).
+# Measured by hand for TSK-2137 on 2026-12-02 (the text carries no Strong numbers or alignment to measure against): settled composed links of a scratch store drawn with every combination admitted from 0.25, sampled per group and band and judged blind against both verses by read-only judges. Right = the word renders that Greek word (a pronoun a verb holds counts as rendered; a preposition only on its own word or prefix; an article only on an article; a doubtful item counts as not right). The owner's bar (2026-11-24): a combination stands from a floor only where at least 38 of 40 read from it are right.
+# Słowo Życia renders the sense freely and often adds explanation: even what all four families find reads 74 of 80 right from 0.80, so every combination is refused and the text reaches the Greek by no composed link until a better route exists (correctness over coverage).
+# Polish has no articles: a Polish word on a Greek article was right only where it renders it.
+readings	from	right	scored	basis
+as written	refused	0.90	10	hand read TSK-2137 2026-12-02, blind: one family of readings pooled, from 0.80 9/10; refused as in every composed pair since TSK-1997
+as stems	refused	0.90	10	hand read TSK-2137 2026-12-02, blind: one family of readings pooled, from 0.80 9/10; refused as in every composed pair since TSK-1997
+through KJV	refused	0.90	10	hand read TSK-2137 2026-12-02, blind: one family of readings pooled, from 0.80 9/10; refused as in every composed pair since TSK-1997
+through BSB	refused	0.90	10	hand read TSK-2137 2026-12-02, blind: one family of readings pooled, from 0.80 9/10; refused as in every composed pair since TSK-1997
+as written and as stems	refused	0.90	10	hand read TSK-2137 2026-12-02, blind: one family of readings pooled, from 0.80 9/10; refused as in every composed pair since TSK-1997
+as written and through KJV	refused	0.80	5	hand read TSK-2137 2026-12-02, blind: the direct model with one middle text pooled, from 0.80 4/5; refused as in every composed pair since PRB-1981
+as written and through BSB	refused	0.80	5	hand read TSK-2137 2026-12-02, blind: the direct model with one middle text pooled, from 0.80 4/5; refused as in every composed pair since PRB-1981
+as stems and through KJV	refused	0.80	5	hand read TSK-2137 2026-12-02, blind: the direct model with one middle text pooled, from 0.80 4/5; refused as in every composed pair since PRB-1981
+as stems and through BSB	refused	0.80	5	hand read TSK-2137 2026-12-02, blind: the direct model with one middle text pooled, from 0.80 4/5; refused as in every composed pair since PRB-1981
+through KJV and through BSB	refused	0.80	40	hand read TSK-2137 2026-12-02, blind: through KJV and through BSB from 0.80 32/40 (wrong: a pronoun on another Greek word, a free rendering on a word it does not carry); refused
+as written and as stems and through KJV	refused	0.73	30	hand read TSK-2137 2026-12-02, blind: three families pooled, from 0.80 17/20, 0.60-0.80 5/10; refused
+as written and as stems and through BSB	refused	0.73	30	hand read TSK-2137 2026-12-02, blind: three families pooled, from 0.80 17/20, 0.60-0.80 5/10; refused
+as written and through KJV and through BSB	refused	0.73	30	hand read TSK-2137 2026-12-02, blind: three families pooled, from 0.80 17/20, 0.60-0.80 5/10; refused
+as stems and through KJV and through BSB	refused	0.73	30	hand read TSK-2137 2026-12-02, blind: three families pooled, from 0.80 17/20, 0.60-0.80 5/10; refused
+as written and as stems and through KJV and through BSB	refused	0.93	80	hand read TSK-2137 2026-12-02, blind: all four families, from 0.80 74/80 in two samples (38/40 and 36/40; wrong: a pronoun on the other αὐτός of the verse, "i" on another καί, a verb on the clause's other verb), 0.60-0.80 41/60; under the bar, refused

@@ -59,6 +59,11 @@
     "files": 28,
     "sha256": "506b74487e02717f698380dbd796d89d5174eb484060babef4814a1da4a2709f"
   },
+  "BiblicaPolish2016": {
+    "bytes": 1108460,
+    "files": 28,
+    "sha256": "346a123c9274c507dca700a896c1d48bcc3ec9bb7a1e33f18df63707570e571f"
+  },
   "BiblicaPortuguese2007": {
     "bytes": 5051793,
     "files": 67,
@@ -163,6 +168,11 @@
     "bytes": 4596093,
     "files": 67,
     "sha256": "6d6165ae6a757bd8ae8277599a0d238c13e57bb98426804b7c616cbd8cd98f3f"
+  },
+  "ElberfelderBibelkommentare2019": {
+    "bytes": 5187692,
+    "files": 67,
+    "sha256": "fc7f1d5ac8ccb87bbdfb8b528302fc7f00bb4d3e01912c1d487b7a9f6df8ae64"
   },
   "ElizabethBible": {
     "bytes": 2178500,
@@ -388,6 +398,11 @@
     "bytes": 5309226,
     "files": 34,
     "sha256": "02764a47b53de2d27a2110cddbee56fc7d3f3f89b3b51ce10292bd662be8d6ec"
+  },
+  "Textbibel1906": {
+    "bytes": 4663122,
+    "files": 67,
+    "sha256": "7a42ee96519dcde5158fb5fb27fb593a2ff40d5f73d2ea93920ac6b87278b7ef"
   },
   "TextusReceptus": {
     "bytes": 4011481,
