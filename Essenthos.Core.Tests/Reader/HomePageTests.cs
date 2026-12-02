@@ -83,8 +83,8 @@ public sealed class HomePageTests(WitnessDatabase database) : IDisposable
     public void TheHomePageSaysWhatItCanStandBehind()
     {
         var english = PageViews.Home(SiteLanguage.English, PageWording.Compiled("en"), []).Body;
-        english.Should().Contain("The interface is available in four languages: English, Ukrainian, German and Spanish.")
-            .And.Contain("more than 60 texts in more than 30 languages")
+        english.Should().Contain("The interface is available in five languages: English, Ukrainian, German, Spanish and Portuguese.")
+            .And.Contain("more than 70 texts in more than 30 languages")
             .And.Contain("most words are linked")
             .And.Contain("never shown as one a source states")
             .And.Contain("points to the verses it comes from")
