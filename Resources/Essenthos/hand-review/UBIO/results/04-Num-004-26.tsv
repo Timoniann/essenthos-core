@@ -1,0 +1,123 @@
+kind	from	to	relation	reason
+fixed	4.4:26			Added equipment, auxiliaries, pronouns, and a preposition.
+fixed	4.4:27			Added prepositions and links for the charge and carrying clause.
+ok	4.4:28			
+fixed	4.4:29			Added both grouping prepositions and the object pronoun.
+fixed	4.4:30			Added age limits, eligibility, and service links.
+fixed	4.4:31			Added the carrying obligation, service preposition, and possessives.
+unsure	4.4:32			The relative marker and subject pronoun have uncertain targets.
+fixed	4.4:33			Added the scope and supervision prepositions.
+fixed	4.4:34			Linked both grouping prepositions to their prefixes.
+fixed	4.4:35			Added age limits, participial relative, and service links.
+fixed	4.4:36			Added the copula, grouping prefix, and hundreds component.
+fixed	4.4:37			Added the census participle, quantifier, and participial relative.
+fixed	4.4:38			Added both grouping prepositions.
+fixed	4.4:39			Added age limits, participial relative, and service links.
+fixed	4.4:40			Corrected grouping prepositions and added the copula and compound number.
+fixed	4.4:41			Added the quantifier and participial relative.
+fixed	4.4:42			Linked both grouping prepositions to their prefixes.
+fixed	4.4:43			Added age limits, participial relative, and service links.
+fixed	4.4:44			Corrected the grouping preposition and added the copula.
+fixed	4.4:45			Added the counting verb, command noun, and agency preposition.
+fixed	4.4:46			Corrected grouping prepositions and added the counting verb.
+fixed	4.4:47			Added age limits and the relative clause rendering the participle.
+fixed	4.4:48			Added the copula and hundreds component.
+fixed	4.4:49			Added the object pronoun, distributive repetition, prepositions, and auxiliaries.
+refuse	4.4:34.11	4.4:34.15		Grouping preposition belongs on the lamed prefix.
+refuse	4.4:40.5	4.4:40.5		Grouping preposition belongs on the lamed prefix.
+refuse	4.4:42.6	4.4:42.7		Grouping preposition belongs on the lamed prefix.
+refuse	4.4:44.5	4.4:44.5		Grouping preposition belongs on the lamed prefix.
+refuse	4.4:46.12	4.4:46.16		Grouping preposition belongs on the lamed prefix.
+accept	4.4:26.21	4.4:26.28	renders	Equipment noun.
+accept	4.4:26.27	4.4:26.34	renders	Future passive auxiliary.
+accept	4.4:26.29,4.4:26.30	4.4:26.35	renders	Preposition and its pronominal suffix.
+accept	4.4:26.32,4.4:26.34	4.4:26.37	renders	Future auxiliary and plural subject.
+accept	4.4:27.1	4.4:27.1	renders	Preposition in the command formula.
+accept	4.4:27.12	4.4:27.12	renders	First scope prefix.
+accept	4.4:27.17	4.4:27.16	renders	Second scope prefix.
+accept	4.4:27.22	4.4:27.20	renders	Verb assigning the charge.
+accept	4.4:27.23	4.4:27.21	renders	Recipient expressed by the suffixed preposition.
+accept	4.4:27.24	4.4:27.23	renders	Custody expressed as an infinitive.
+accept	4.4:27.27,4.4:27.28,4.4:27.29,4.4:27.30	4.4:27.26	renders	Relative clause renders the load and its bearers.
+accept	4.4:29.3	4.4:29.3	renders	Clan grouping prefix.
+accept	4.4:29.6	4.4:29.5	renders	Household grouping prefix.
+accept	4.4:29.11	4.4:29.9	renders	Object pronoun in suffixed form.
+accept	4.4:30.1	4.4:30.1	renders	Lower age limit prefix.
+accept	4.4:30.8	4.4:30.8	renders	Part of the upper limit expression.
+accept	4.4:30.16,4.4:30.17	4.4:30.15	renders	Relative clause renders the eligibility participle.
+accept	4.4:30.18	4.4:30.16	renders	Prefix introducing the work.
+accept	4.4:30.19	4.4:30.18	renders	Service noun.
+accept	4.4:30.21	4.4:30.20,4.4:30.22	renders	Service verb and cognate object rendered together.
+accept	4.4:30.22	4.4:30.22	renders	Construct relation rendered as location.
+accept	4.4:31.3,4.4:31.4,4.4:31.5,4.4:31.7	4.4:31.4	renders	Relative clause renders the load and its bearers.
+accept	4.4:31.6	4.4:31.3	renders	Duty expressed as obligation.
+accept	4.4:31.8,4.4:31.9	4.4:31.5	renders	Service scope expressed by a temporal preposition.
+accept	4.4:31.19	4.4:31.15	renders	Possessive suffix on the bars.
+accept	4.4:31.22	4.4:31.17	renders	Possessive suffix on the pillars.
+accept	4.4:31.25	4.4:31.19	renders	Possessive suffix on the bases.
+accept	4.4:32.14	4.4:32.12	renders	Prefix introducing the equipment.
+accept	4.4:32.19	4.4:32.16	renders	Prefix introducing the service.
+accept	4.4:32.24	4.4:32.20	renders	Adverb incorporates the by-name prefix.
+accept	4.4:32.25	4.4:32.22	renders	Counting verb.
+accept	4.4:32.26	4.4:32.24	renders	Equipment being counted.
+accept	4.4:32.30	4.4:32.25	renders	Preposition expresses the charge construct relation.
+accept	4.4:33.6	4.4:33.6	renders	Service scope prefix.
+accept	4.4:33.13	4.4:33.12	renders	Prefix in the supervision idiom.
+accept	4.4:34.11	4.4:34.14	renders	Clan grouping prefix.
+accept	4.4:34.15	4.4:34.17	renders	Household grouping prefix.
+accept	4.4:35.1	4.4:35.1	renders	Lower age limit prefix.
+accept	4.4:35.8	4.4:35.8	renders	Part of the upper limit expression.
+accept	4.4:35.14	4.4:35.14	renders	Relative pronoun expands the participle.
+accept	4.4:35.16	4.4:35.15	renders	Prefix introducing the division.
+accept	4.4:35.17	4.4:35.17	renders	Service corps rendered as a division.
+accept	4.4:35.18	4.4:35.18	renders	Purpose prefix.
+accept	4.4:35.19	4.4:35.19	renders	Service noun.
+accept	4.4:36.2	4.4:36.2	renders	Written verb of being.
+accept	4.4:36.5	4.4:36.4	renders	Clan grouping prefix.
+accept	4.4:36.10	4.4:36.8	renders	Hundreds component of the compound number.
+accept	4.4:37.2	4.4:37.2	renders	Census participle.
+accept	4.4:37.5	4.4:37.6	renders	Distributive quantifier.
+accept	4.4:37.6	4.4:37.8	renders	Relative pronoun expands the participle.
+accept	4.4:38.5	4.4:38.5	renders	Clan grouping prefix.
+accept	4.4:38.9	4.4:38.8	renders	Household grouping prefix.
+accept	4.4:39.1	4.4:39.1	renders	Lower age limit prefix.
+accept	4.4:39.8	4.4:39.8	renders	Part of the upper limit expression.
+accept	4.4:39.14	4.4:39.14	renders	Relative pronoun expands the participle.
+accept	4.4:39.16	4.4:39.15	renders	Prefix introducing the division.
+accept	4.4:39.17	4.4:39.17	renders	Service corps rendered as a division.
+accept	4.4:39.18	4.4:39.18	renders	Purpose prefix.
+accept	4.4:39.19	4.4:39.19	renders	Service noun.
+accept	4.4:40.2	4.4:40.2	renders	Written verb of being.
+accept	4.4:40.5	4.4:40.4	renders	Clan grouping prefix.
+accept	4.4:40.8	4.4:40.6	renders	Household grouping prefix.
+accept	4.4:40.15	4.4:40.11,4.4:40.12	renders	Compound number six hundred.
+accept	4.4:41.6	4.4:41.6	renders	Distributive quantifier.
+accept	4.4:41.7	4.4:41.8	renders	Relative pronoun expands the participle.
+accept	4.4:42.6	4.4:42.6	renders	Clan grouping prefix.
+accept	4.4:42.9	4.4:42.8	renders	Household grouping prefix.
+accept	4.4:43.1	4.4:43.1	renders	Lower age limit prefix.
+accept	4.4:43.8	4.4:43.8	renders	Part of the upper limit expression.
+accept	4.4:43.14	4.4:43.14	renders	Relative pronoun expands the participle.
+accept	4.4:43.16	4.4:43.15	renders	Prefix introducing the division.
+accept	4.4:43.17	4.4:43.17	renders	Service corps rendered as a division.
+accept	4.4:43.18	4.4:43.18	renders	Purpose prefix.
+accept	4.4:43.19	4.4:43.19	renders	Service noun.
+accept	4.4:44.2	4.4:44.2	renders	Written verb of being.
+accept	4.4:44.5	4.4:44.4	renders	Clan grouping prefix.
+accept	4.4:45.7	4.4:45.7	renders	Counting verb in the relative clause.
+accept	4.4:45.13	4.4:45.12	renders	Command expressed by the mouth idiom.
+accept	4.4:45.14	4.4:45.14	renders	Prefix marking agency.
+accept	4.4:46.5	4.4:46.5	renders	Counting verb in the relative clause.
+accept	4.4:46.12	4.4:46.15	renders	Clan grouping prefix.
+accept	4.4:46.15	4.4:46.18	renders	Household grouping prefix.
+accept	4.4:47.1	4.4:47.1	renders	Lower age limit prefix.
+accept	4.4:47.8	4.4:47.8	renders	Part of the upper limit expression.
+accept	4.4:47.14,4.4:47.15	4.4:47.14	renders	Relative clause renders the participle.
+accept	4.4:48.2	4.4:48.2	renders	Written verb of being.
+accept	4.4:48.8	4.4:48.8	renders	Hundreds component of the compound number.
+accept	4.4:49.5	4.4:49.5	renders	Object pronoun in suffixed form.
+accept	4.4:49.8	4.4:49.10	renders	Second half of the distributive repetition.
+accept	4.4:49.9	4.4:49.11	renders	Preposition governing service.
+accept	4.4:49.13	4.4:49.14	renders	Preposition governing carrying.
+accept	4.4:49.17	4.4:49.17	renders	Auxiliary of the recast census predicate.
+accept	4.4:49.22	4.4:49.19	renders	Past tense auxiliary of the command verb.

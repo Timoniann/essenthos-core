@@ -1,0 +1,161 @@
+kind	from	to	relation	reason
+fixed	4.9:1			Added the temporal and departure relations. «місця» is an apparent typo for «місяця».
+fixed	4.9:2			Added the jussive particle.
+fixed	4.9:3			Corrected the first object pronoun and completed the date, verbs, and suffix links.
+fixed	4.9:4			Added the purpose marker and its verb.
+fixed	4.9:5			Added the opening verb, date components, comparison, and past auxiliary.
+fixed	4.9:6			Moved both demonstratives off the articles and added missing predicate, pronoun, and preposition links.
+fixed	4.9:7			Added the demonstrative, pronouns, passive predicate, and relational wording.
+fixed	4.9:8			Added both renderings of the suffixed prepositions.
+ok	4.9:9			
+fixed	4.9:10			Swapped the two disjunction links and added missing predicate and pronominal links.
+fixed	4.9:11			Completed the date, accompaniment, and verb links with their pronouns.
+fixed	4.9:12			Added suffixed prepositions, the regulation phrase, and the final object pronoun.
+fixed	4.9:13			Added the relative, demonstratives, verbs, and offering phrase.
+fixed	4.9:14			Added the Passover verb, suffixed prepositions, and regulation wording.
+fixed	4.9:15			Added time and predicate links. The ark wording lacks a Hebrew equivalent.
+fixed	4.9:16			Added the verb of being and the word for appearance.
+fixed	4.9:17			Completed the time and place expressions and added the cloud's settling verb.
+fixed	4.9:18			Added both command prepositions, the duration phrase, and the final subject.
+fixed	4.9:19			Added the temporal marker and the verb of keeping.
+fixed	4.9:20			Added the relative, verb of being, counted duration, subject, and both command prepositions.
+unsure	4.9:21			Added clear temporal and predicate links. The second «була» is elliptical, and its link is uncertain.
+fixed	4.9:22			Added the dual, continued presence, and pronouns. «рік» renders the Hebrew duration idiom.
+fixed	4.9:23			Moved the departure pronoun to its own verb and added missing command and charge links.
+refuse	4.9:3.7	4.9:3.16		Object of the first verb.
+refuse	4.9:6.18	4.9:6.18		Demonstrative linked to an article.
+refuse	4.9:6.23	4.9:6.32		Demonstrative linked to an article.
+refuse	4.9:10.10	4.9:10.14		Disjunction belongs to the descendants phrase.
+refuse	4.9:10.22	4.9:10.19		Disjunction belongs to the travel clause.
+refuse	4.9:23.11	4.9:23.13		Pronoun belongs to the departure clause.
+accept	4.9:1.10	4.9:1.9	renders	Temporal genitive marks the year.
+accept	4.9:1.11	4.9:1.14	renders	Dates the year from departure.
+accept	4.9:1.13	4.9:1.16	renders	Preposition of departure.
+accept	4.9:1.17	4.9:1.19,4.9:1.21	renders	Temporal genitive of the intended month.
+accept	4.9:2.2	4.9:2.2	renders	Jussive force of the verb.
+accept	4.9:3.1	4.9:3.3	renders	Second component of fourteen.
+accept	4.9:3.2	4.9:3.1	renders	Temporal genitive marks the day.
+accept	4.9:3.4	4.9:3.5	renders	Genitive situates the day within the month.
+accept	4.9:3.5	4.9:3.10	renders	Part of the evening time expression.
+accept	4.9:3.6	4.9:3.13	renders	First verb of observing.
+accept	4.9:3.7	4.9:3.14	renders	Suffixed object of the first verb.
+accept	4.9:3.9	4.9:3.15	renders	Temporal genitive marks the appointed time.
+accept	4.9:3.14	4.9:3.19	renders	Possessive suffix on regulations.
+accept	4.9:3.16	4.9:3.21	renders	Second conformity preposition.
+accept	4.9:3.18,4.9:3.19	4.9:3.23	renders	Ordinances and their possessive suffix.
+accept	4.9:3.20	4.9:3.24	renders	Second verb of observing.
+accept	4.9:3.21	4.9:3.25	renders	Suffixed object of the second verb.
+accept	4.9:4.7	4.9:4.7	renders	Purpose expressed by the infinitival prefix.
+accept	4.9:4.8	4.9:4.8	renders	Verb of observing Passover.
+accept	4.9:5.2	4.9:5.2	renders	Opening verb of observing.
+accept	4.9:5.6	4.9:5.6,4.9:5.8	renders	Temporal genitive names the implied month.
+accept	4.9:5.7	4.9:5.11	renders	Second component of fourteen.
+accept	4.9:5.8	4.9:5.9	renders	Temporal genitive marks the day.
+accept	4.9:5.9	4.9:5.13	renders	Genitive relates the day to the month.
+accept	4.9:5.10	4.9:5.16	renders	Part of the evening time expression.
+accept	4.9:5.15	4.9:5.22,4.9:5.24	renders	Introduces the comparison to what was commanded.
+accept	4.9:5.18	4.9:5.25	renders	Auxiliary of the past command.
+accept	4.9:6.7	4.9:6.7	renders	Marks the cause of impurity.
+accept	4.9:6.10	4.9:6.8	renders	Body in the expression for a corpse.
+accept	4.9:6.16	4.9:6.14	renders	Infinitive of observing Passover.
+accept	4.9:6.18	4.9:6.21	renders	First demonstrative of the day.
+accept	4.9:6.19	4.9:6.17	renders	First temporal genitive of the day.
+accept	4.9:6.22	4.9:6.23	renders	Subject of the approach verb.
+accept	4.9:6.23	4.9:6.35	renders	Second demonstrative of the day.
+accept	4.9:6.24	4.9:6.31	renders	Second temporal genitive of the day.
+accept	4.9:6.25	4.9:6.24	renders	Direction toward Moses.
+accept	4.9:6.28	4.9:6.28	renders	Direction toward Aaron.
+accept	4.9:7.2	4.9:7.1	renders	Part of the compound conjunction.
+accept	4.9:7.4	4.9:7.6	renders	Demonstrative identifying the men.
+accept	4.9:7.7	4.9:7.7	renders	Pronoun suffix on the preposition.
+accept	4.9:7.10	4.9:7.10	renders	Marks the cause of impurity.
+accept	4.9:7.13	4.9:7.11	renders	Body in the expression for a corpse.
+accept	4.9:7.17,4.9:7.18,4.9:7.19	4.9:7.14	renders	Subject and periphrastic passive of deprivation.
+accept	4.9:7.25	4.9:7.21	renders	Temporal genitive marks the appointed time.
+accept	4.9:7.26	4.9:7.23,4.9:7.24	renders	Compound preposition meaning in the midst.
+accept	4.9:8.3,4.9:8.4	4.9:8.3	renders	Direction and its pronominal complement.
+accept	4.9:8.13,4.9:8.14	4.9:8.11	renders	Relation and its second-person suffix.
+accept	4.9:10.6	4.9:10.7	renders	Distributive force of the repeated noun.
+accept	4.9:10.8,4.9:10.9	4.9:10.18	renders	Partitive relation and its pronominal complement.
+accept	4.9:10.10	4.9:10.19	renders	Disjunction introducing descendants.
+accept	4.9:10.11	4.9:10.20	renders	Partitive relation introducing descendants.
+accept	4.9:10.13	4.9:10.21	renders	Noun meaning generations or descendants.
+accept	4.9:10.14	4.9:10.9	renders	Introduces the condition.
+accept	4.9:10.17	4.9:10.12	renders	Marks the cause of impurity.
+accept	4.9:10.21	4.9:10.13	renders	Body in the expression for a corpse.
+accept	4.9:10.22	4.9:10.14	renders	Disjunction introducing travel.
+accept	4.9:10.23	4.9:10.10	renders	Shared verb of being in the second condition.
+accept	4.9:10.27	4.9:10.22	renders	Marks the consequence of the condition.
+accept	4.9:10.29,4.9:10.30	4.9:10.23	renders	Subject and verb of observing Passover.
+accept	4.9:11.1	4.9:11.1	renders	Temporal genitive marks the month.
+accept	4.9:11.3	4.9:11.8	renders	Second component of fourteen.
+accept	4.9:11.4	4.9:11.6	renders	Temporal genitive marks the day.
+accept	4.9:11.5	4.9:11.10	renders	Part of the evening time expression.
+accept	4.9:11.7	4.9:11.13	renders	Subject of the preparation verb.
+accept	4.9:11.8	4.9:11.14	renders	Suffixed object of the preparation verb.
+accept	4.9:11.9,4.9:11.12	4.9:11.15	renders	Shared accompaniment preposition.
+accept	4.9:11.14	4.9:11.18	renders	Noun in the rendering of bitter herbs.
+accept	4.9:11.15,4.9:11.17	4.9:11.19	renders	Future auxiliary and suffixed object.
+accept	4.9:12.3,4.9:12.4	4.9:12.3	renders	Source preposition and its suffix.
+accept	4.9:12.11,4.9:12.12	4.9:12.10	renders	Locative preposition and its suffix.
+accept	4.9:12.13	4.9:12.11	renders	Conformity preposition.
+accept	4.9:12.14	4.9:12.12	renders	Full extent of the regulation.
+accept	4.9:12.18	4.9:12.17	renders	Suffixed object pronoun.
+accept	4.9:13.3	4.9:13.4	renders	Relative marker.
+accept	4.9:13.9	4.9:13.11	renders	Written verb of being.
+accept	4.9:13.12	4.9:13.15	renders	Infinitive of observing Passover.
+accept	4.9:13.18	4.9:13.23	renders	Demonstrative modifying soul.
+accept	4.9:13.24	4.9:13.27	renders	Offering noun despite the typo.
+accept	4.9:13.25,4.9:13.27	4.9:13.30	renders	Subject and verb of bringing the offering.
+accept	4.9:13.29	4.9:13.31	renders	Temporal genitive marks the appointed time.
+accept	4.9:13.30	4.9:13.32	renders	Possessive suffix on the appointed time.
+accept	4.9:13.34	4.9:13.38	renders	Demonstrative modifying man.
+accept	4.9:14.4,4.9:14.5	4.9:14.4	renders	Accompaniment preposition and its suffix.
+accept	4.9:14.8,4.9:14.9	4.9:14.7	renders	Verb of observing and its subject.
+accept	4.9:14.15	4.9:14.12	renders	Marks the regulation's construct relation.
+accept	4.9:14.19,4.9:14.20,4.9:14.21	4.9:14.17	renders	Ordinance and its pronominal relation to Passover.
+accept	4.9:14.27,4.9:14.28	4.9:14.23	renders	Benefactive preposition and its suffix.
+accept	4.9:15.3	4.9:15.2	renders	Temporal genitive marks the day.
+accept	4.9:15.4	4.9:15.3	renders	Introduces the event specifying the day.
+accept	4.9:15.14	4.9:15.19	renders	Locative meaning within the evening adverb.
+accept	4.9:15.15	4.9:15.22	renders	Written verb of being.
+accept	4.9:15.19	4.9:15.27	renders	Appearance or likeness.
+accept	4.9:16.3	4.9:16.2	renders	Written verb of being.
+accept	4.9:16.11	4.9:16.8	renders	Appearance or likeness.
+accept	4.9:17.2	4.9:17.2,4.9:17.3	renders	Temporal interpretation of the compound preposition.
+accept	4.9:17.5	4.9:17.8	renders	Above component of the compound preposition.
+accept	4.9:17.8	4.9:17.13	renders	Demonstrative component of afterward.
+accept	4.9:17.16	4.9:17.22	renders	Locative relation within the relative clause.
+accept	4.9:17.17	4.9:17.20	renders	Relative marker.
+accept	4.9:17.19	4.9:17.21	renders	Verb of the cloud settling.
+accept	4.9:18.1	4.9:18.1	renders	Preposition of the first command phrase.
+accept	4.9:18.8	4.9:18.8	renders	Preposition of the second command phrase.
+accept	4.9:18.14	4.9:18.13	renders	Days of the cloud's stay.
+accept	4.9:18.15	4.9:18.14	renders	Relative marker with temporal force.
+accept	4.9:18.20	4.9:18.21	renders	Subject of the final encampment verb.
+accept	4.9:19.2	4.9:19.2	renders	Temporal prefix introducing the condition.
+accept	4.9:19.12	4.9:19.12	renders	Verb of keeping the charge.
+accept	4.9:20.3	4.9:20.3	renders	Marker introducing the subordinate clause.
+accept	4.9:20.5	4.9:20.4	renders	Written verb of being.
+accept	4.9:20.8	4.9:20.8	renders	Counted duration.
+accept	4.9:20.11	4.9:20.15	renders	Subject of the encampment verb.
+accept	4.9:20.12	4.9:20.12	renders	Preposition of the first command phrase.
+accept	4.9:20.17	4.9:20.17	renders	Preposition of the second command phrase.
+accept	4.9:21.3	4.9:21.3	renders	Marker introducing the subordinate clause.
+accept	4.9:21.5	4.9:21.4	renders	Written verb of being.
+accept	4.9:21.8	4.9:21.9	renders	Part of the expression for the endpoint.
+accept	4.9:21.14	4.9:21.15	renders	Temporal meaning within the morning adverb.
+accept	4.9:21.17	4.9:21.19	renders	Subject of the first departure verb.
+accept	4.9:22.2	4.9:22.2	renders	Number expressed by the Hebrew dual.
+accept	4.9:22.9	4.9:22.8,4.9:22.15	renders	Single verb renders continuing to stay.
+accept	4.9:22.10,4.9:22.11	4.9:22.16	renders	Locative preposition and its suffix.
+accept	4.9:22.22	4.9:22.25	renders	Subject suffix on the ascent infinitive.
+accept	4.9:22.25	4.9:22.26	renders	Subject of the final departure verb.
+accept	4.9:23.1	4.9:23.1	renders	Preposition of the first command phrase.
+accept	4.9:23.5	4.9:23.4	renders	Subject of the encampment verb.
+accept	4.9:23.7	4.9:23.6	renders	Preposition of the second command phrase.
+accept	4.9:23.11	4.9:23.9	renders	Subject of the departure verb.
+accept	4.9:23.13	4.9:23.13	renders	Verb of keeping the charge.
+accept	4.9:23.15	4.9:23.11	renders	Noun meaning charge or watch.
+accept	4.9:23.16	4.9:23.14	renders	Preposition of the third command phrase.
+accept	4.9:23.19	4.9:23.18	renders	Hand expresses agency in the idiom.

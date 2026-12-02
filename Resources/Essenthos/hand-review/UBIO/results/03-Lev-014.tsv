@@ -1,0 +1,156 @@
+kind	from	to	relation	reason
+ok	3.14:1			
+fixed	3.14:2			Missing construct relation, auxiliary, and subject.
+unsure	3.14:3			The recast location and patient phrases make the preposition links uncertain.
+fixed	3.14:4			Missing link for the scarlet material.
+fixed	3.14:5			Missing vessel and water adjective links.
+fixed	3.14:6			Missing pronouns, scarlet material, and modifiers.
+fixed	3.14:7			Missing cleansing, release, and direction links.
+fixed	3.14:8			Missing dwelling verb and location links.
+fixed	3.14:9			Mislinked possessive and eyes, with missing temporal and verb-form links.
+fixed	3.14:10			Missing temporal case, subject, age, and ewe links.
+fixed	3.14:11			Corrected the presence formula and added relative, object, and location links.
+fixed	3.14:12			Missing offering and verb-form links, with a mislinked presence preposition.
+fixed	3.14:13			Missing pronouns, offering relations, and part of the superlative.
+fixed	3.14:14			Mislinked thumb and missing partitive, offering, and body-part links.
+fixed	3.14:15			Missing source preposition and explicit possessor.
+fixed	3.14:16			Missing instrumental prefix and mislinked presence preposition.
+fixed	3.14:17			Missing giving verb, body-part details, and offering relation.
+fixed	3.14:18			Missing partitive and object links, with a mislinked presence preposition.
+fixed	3.14:19			Missing performance verb and offering phrase links.
+fixed	3.14:20			Missing altar direction, object pronoun, and verb-form links.
+fixed	3.14:21			Mislinked inability and missing subject, offering, and object links.
+fixed	3.14:22			Missing offspring, relative, possession, offering, and numeral links.
+fixed	3.14:23			Missing pronoun, temporal, and purpose links, with a mislinked presence preposition.
+fixed	3.14:24			Missing object and offering-role links, with a mislinked presence preposition.
+fixed	3.14:25			Missing offering, partitive, giving, and body-part links.
+fixed	3.14:26			Missing explicit possessor link.
+fixed	3.14:27			Missing possessive and instrumental links, with a mislinked presence preposition.
+fixed	3.14:28			Missing body-part details and offering relation.
+fixed	3.14:29			Missing remainder, purpose, and pronoun links, with a mislinked presence preposition.
+refuse	3.14:9.9	3.14:9.12		Bare object marker carries no possessive.
+refuse	3.14:9.17	3.14:9.19		This word names the brows.
+refuse	3.14:11.10	3.14:11.15		The separate word лице renders the face noun.
+refuse	3.14:12.23	3.14:12.25		The separate word лице renders the face noun.
+refuse	3.14:14.20	3.14:14.19		This adjective describes the right ear.
+refuse	3.14:16.22	3.14:16.27		The separate word лице renders the face noun.
+refuse	3.14:18.17	3.14:18.23		The separate word лице renders the face noun.
+refuse	3.14:21.8	3.14:21.7		This noun renders the hand and its possessor.
+refuse	3.14:23.16	3.14:23.19		The separate word лице renders the face noun.
+refuse	3.14:24.19	3.14:24.21		The separate word лице renders the face noun.
+refuse	3.14:27.16	3.14:27.20		The separate word лице renders the face noun.
+refuse	3.14:29.16	3.14:29.21		The separate word лице renders the face noun.
+accept	3.14:2.4	3.14:2.3	renders	Expresses the law's construct relation.
+accept	3.14:2.11,3.14:2.12	3.14:2.10	renders	Passive auxiliary and subject render the verb form.
+accept	3.14:4.17	3.14:4.18	renders	Specifies the scarlet material as thread.
+accept	3.14:5.10	3.14:5.13	renders	Renders the vessel noun.
+accept	3.14:5.12	3.14:5.17	renders	Renders the water adjective.
+accept	3.14:6.3	3.14:6.6	renders	Subject expressed by the verb form.
+accept	3.14:6.5	3.14:6.7	renders	Renders the singular object suffix.
+accept	3.14:6.11	3.14:6.15	renders	Specifies the scarlet material as thread.
+accept	3.14:6.16	3.14:6.24	renders	Renders the plural object suffix.
+accept	3.14:6.23	3.14:6.36	renders	Renders the slaughtered bird's participle.
+accept	3.14:6.25	3.14:6.41	renders	Renders the water adjective.
+accept	3.14:7.11,3.14:7.12	3.14:7.12	renders	Renders the cleansing verb and its object suffix.
+accept	3.14:7.16	3.14:7.14	renders	Renders the release verb.
+accept	3.14:7.17	3.14:7.20	renders	Renders the direction toward the field.
+accept	3.14:8.23,3.14:8.24	3.14:8.26	renders	Future auxiliary and verb render dwelling.
+accept	3.14:8.25	3.14:8.28	renders	Renders the external location.
+accept	3.14:9.4	3.14:9.3	renders	Temporal genitive renders the time prefix.
+accept	3.14:9.6	3.14:9.8	renders	Subject expressed by the shaving verb.
+accept	3.14:9.9	3.14:9.11	renders	Renders the first hair noun's possessive suffix.
+accept	3.14:9.17	3.14:9.20	renders	Renders the eyes noun.
+accept	3.14:9.35,3.14:9.36	3.14:9.38	renders	Change of state and subject render the verb form.
+accept	3.14:10.3	3.14:10.2	renders	Temporal genitive renders the time prefix.
+accept	3.14:10.5	3.14:10.7	renders	Subject expressed by the verb form.
+accept	3.14:10.11	3.14:10.14,3.14:10.15	renders	Renders the complete age expression.
+accept	3.14:10.13	3.14:10.12	renders	Renders the ewe noun.
+accept	3.14:11.4	3.14:11.6	renders	Relative introduces the translated participle.
+accept	3.14:11.9	3.14:11.13	renders	Renders the plural object suffix.
+accept	3.14:11.10	3.14:11.14	renders	Renders the preposition in the presence formula.
+accept	3.14:11.12	3.14:11.15	renders	Renders the face noun.
+accept	3.14:11.13	3.14:11.17	renders	Expresses the entrance noun's locative use.
+accept	3.14:12.8	3.14:12.12	renders	Renders the singular object suffix.
+accept	3.14:12.9	3.14:12.13	renders	Renders the offering-purpose prefix.
+accept	3.14:12.11,3.14:12.12	3.14:12.14	renders	Completes the translated guilt-offering expression.
+accept	3.14:12.18	3.14:12.21	renders	Future auxiliary renders the verb form.
+accept	3.14:12.20	3.14:12.22	renders	Renders the plural object suffix.
+accept	3.14:12.21	3.14:12.23	renders	Expresses the noun's role as a wave offering.
+accept	3.14:12.23	3.14:12.24	renders	Renders the preposition in the presence formula.
+accept	3.14:12.25	3.14:12.25	renders	Renders the face noun.
+accept	3.14:13.2	3.14:13.2	renders	Subject expressed by the first slaughter verb.
+accept	3.14:13.11	3.14:13.12	renders	Completes the first sin-offering expression.
+accept	3.14:13.21	3.14:13.24	renders	Completes the comparative sin-offering expression.
+accept	3.14:13.25	3.14:13.26	renders	Completes the guilt-offering expression.
+accept	3.14:13.27	3.14:13.27	renders	Renders the first explicit pronoun.
+accept	3.14:13.30	3.14:13.31	renders	First noun of the Hebrew superlative.
+accept	3.14:13.31	3.14:13.33	renders	Renders the second explicit pronoun.
+accept	3.14:14.4	3.14:14.5	renders	Partitive genitive renders the source prefix.
+accept	3.14:14.6	3.14:14.8	renders	Completes the guilt-offering expression.
+accept	3.14:14.14	3.14:14.19	renders	Renders right in the ear phrase.
+accept	3.14:14.19,3.14:14.20	3.14:14.22	renders	Together they render the thumb.
+accept	3.14:14.21	3.14:14.25	renders	Renders right in the hand phrase.
+accept	3.14:14.26,3.14:14.27	3.14:14.28	renders	Together they render the big toe.
+accept	3.14:15.4	3.14:15.5	renders	Renders the source prefix.
+accept	3.14:15.13	3.14:15.14	renders	Reflexive possessive renders the priest as explicit possessor.
+accept	3.14:16.18	3.14:16.22	renders	Instrumental case renders the instrumental prefix.
+accept	3.14:16.22	3.14:16.26	renders	Renders the preposition in the presence formula.
+accept	3.14:16.24	3.14:16.27	renders	Renders the face noun.
+accept	3.14:17.10	3.14:17.9	renders	Renders the giving verb.
+accept	3.14:17.13	3.14:17.18	renders	Renders right in the ear phrase.
+accept	3.14:17.18,3.14:17.19	3.14:17.21	renders	Together they render the thumb.
+accept	3.14:17.25	3.14:17.27	renders	Completes the big toe expression.
+accept	3.14:17.33	3.14:17.34	renders	Completes the guilt-offering expression.
+accept	3.14:18.3	3.14:18.4	renders	Expresses the partitive relation of the remaining oil.
+accept	3.14:18.16	3.14:18.19	renders	Renders the pronoun on the suffixed preposition.
+accept	3.14:18.17	3.14:18.22	renders	Renders the preposition in the presence formula.
+accept	3.14:18.19	3.14:18.23	renders	Renders the face noun.
+accept	3.14:19.2	3.14:19.2	renders	Renders the performance verb.
+accept	3.14:19.4,3.14:19.5	3.14:19.7	renders	Completes the sin-offering expression.
+accept	3.14:20.10	3.14:20.13	renders	Renders the directional ending on altar.
+accept	3.14:20.15	3.14:20.16	renders	Renders the pronoun on the suffixed preposition.
+accept	3.14:20.17,3.14:20.18	3.14:20.20	renders	Change of state and subject render the verb form.
+accept	3.14:21.4	3.14:21.3	renders	Renders the adjective for poverty.
+accept	3.14:21.6	3.14:21.7	renders	Renders the hand noun.
+accept	3.14:21.8	3.14:21.6,3.14:21.8	renders	Renders the negation and verb of ability.
+accept	3.14:21.13,3.14:21.15	3.14:21.13	renders	Express the offering role and its relation to guilt.
+accept	3.14:21.17	3.14:21.14	renders	Renders the wave-offering purpose prefix.
+accept	3.14:21.21	3.14:21.18	renders	Renders the pronoun on the suffixed preposition.
+accept	3.14:22.6	3.14:22.6	renders	The young-bird noun also renders offspring.
+accept	3.14:22.8	3.14:22.8	renders	Renders the relative word.
+accept	3.14:22.10,3.14:22.11	3.14:22.10	renders	Renders hand and its possessive suffix.
+accept	3.14:22.16	3.14:22.14	renders	Completes the sin-offering expression.
+accept	3.14:22.19	3.14:22.17	renders	Renders the numeral for the burnt offering.
+accept	3.14:23.2	3.14:23.2	renders	Subject expressed by the bringing verb.
+accept	3.14:23.4	3.14:23.3	renders	Renders the plural object suffix.
+accept	3.14:23.6	3.14:23.4	renders	Temporal genitive renders the time prefix.
+accept	3.14:23.7	3.14:23.9	renders	Renders the purification-purpose prefix.
+accept	3.14:23.16	3.14:23.18	renders	Renders the preposition in the presence formula.
+accept	3.14:23.18	3.14:23.19	renders	Renders the face noun.
+accept	3.14:24.15	3.14:24.16	renders	Renders the plural object suffix.
+accept	3.14:24.17	3.14:24.19	renders	Expresses the noun's role as a wave offering.
+accept	3.14:24.19	3.14:24.20	renders	Renders the preposition in the presence formula.
+accept	3.14:24.21	3.14:24.21	renders	Renders the face noun.
+accept	3.14:25.5	3.14:25.6	renders	Completes the lamb's guilt-offering expression.
+accept	3.14:25.10	3.14:25.11	renders	Partitive genitive renders the source prefix.
+accept	3.14:25.12	3.14:25.14	renders	Completes the blood's guilt-offering expression.
+accept	3.14:25.16	3.14:25.16	renders	Renders the giving verb.
+accept	3.14:25.19	3.14:25.23	renders	Renders right in the ear phrase.
+accept	3.14:25.23	3.14:25.25	renders	Renders upon in the hand phrase.
+accept	3.14:25.24,3.14:25.25	3.14:25.26	renders	Together they render the thumb.
+accept	3.14:25.30	3.14:25.31	renders	Renders upon in the foot phrase.
+accept	3.14:25.31,3.14:25.32	3.14:25.32	renders	Together they render the big toe.
+accept	3.14:26.9	3.14:26.11	renders	Reflexive possessive renders the priest as explicit possessor.
+accept	3.14:27.4	3.14:27.6	renders	Renders the finger noun's possessive suffix.
+accept	3.14:27.6	3.14:27.5	renders	Instrumental case renders the instrumental prefix.
+accept	3.14:27.16	3.14:27.19	renders	Renders the preposition in the presence formula.
+accept	3.14:27.18	3.14:27.20	renders	Renders the face noun.
+accept	3.14:28.12	3.14:28.17	renders	Renders right in the ear phrase.
+accept	3.14:28.17,3.14:28.18	3.14:28.20	renders	Together they render the thumb.
+accept	3.14:28.24	3.14:28.26	renders	Completes the big toe expression.
+accept	3.14:28.33	3.14:28.34	renders	Completes the guilt-offering expression.
+accept	3.14:29.2	3.14:29.3	renders	Renders the participle for what remains.
+accept	3.14:29.13	3.14:29.17	renders	Renders the atonement-purpose prefix.
+accept	3.14:29.15	3.14:29.19	renders	Renders the pronoun on the suffixed preposition.
+accept	3.14:29.16	3.14:29.20	renders	Renders the preposition in the presence formula.
+accept	3.14:29.18	3.14:29.21	renders	Renders the face noun.

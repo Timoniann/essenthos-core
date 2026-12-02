@@ -1,0 +1,112 @@
+kind	from	to	relation	reason
+unsure	3.21:1			Added the addressee, prohibition marker, and death reference. The target for «Ніхто» is uncertain.
+fixed	3.21:2			Added the kinship phrase and its repeated prepositions.
+fixed	3.21:3			Added relationship and verb links. Plural «тих» differs from the singular Hebrew suffix.
+fixed	3.21:4			Added marital status, prohibition marker, and reflexive.
+fixed	3.21:5			Added subject pronoun, locative preposition, and beard edge.
+fixed	3.21:6			Moved the misplaced subject pronoun and restored offering and God links.
+fixed	3.21:7			Added the first woman's descriptor and the first verb's subject.
+fixed	3.21:8			Added subject, preposition, and object. The first «вас» is plural where Hebrew is singular.
+fixed	3.21:9			Added the onset verb, the light verb, and the fire preposition.
+fixed	3.21:10			Added comparative, passive, consecration, and clothing links.
+fixed	3.21:11			Added the dead-person reference, prepositions, and prohibition modal.
+fixed	3.21:12			Added the departure and defilement verbs, prepositions, and consecration.
+ok	3.21:13			
+fixed	3.21:14			Added the exception phrase, both subjects, and the source and marital relations.
+fixed	3.21:15			Added the subject and the full sanctifying clause.
+ok	3.21:16			
+fixed	3.21:17			Added the relative and both parts of the suffixed locative.
+fixed	3.21:18			Added the quantifier and both parts of the suffixed locative.
+fixed	3.21:19			Added the possession construction, first fracture, and both body parts.
+unsure	3.21:20			Added the eye noun. The target for «з» in the final description is uncertain.
+fixed	3.21:21			Added the quantifier, both locatives, and the second verb's subject.
+fixed	3.21:22			Added the subject, first source preposition, and compound superlative.
+fixed	3.21:23			Added the opening restriction, first verb, locative, and participial relative.
+fixed	3.21:24			Added the speech verb.
+refuse	3.21:6.10	3.21:6.16		Explicit pronoun belongs to the offering clause.
+accept	3.21:1.13	3.21:1.14	renders	Suffixed addressee.
+accept	3.21:1.17	3.21:1.18	renders	Prohibitive force of the verb.
+accept	3.21:1.20	3.21:1.15	renders	Preposition marking the occasion of defilement.
+accept	3.21:1.23	3.21:1.16	renders	Person understood as deceased here.
+accept	3.21:2.3	3.21:2.3	renders	Preposition introducing the kinship exception.
+accept	3.21:2.6	3.21:2.6	renders	Closeness of kin.
+accept	3.21:2.7,3.21:2.8	3.21:2.4	renders	Blood kin and possessive suffix.
+accept	3.21:2.9	3.21:2.8	renders	Preposition before mother.
+accept	3.21:2.13	3.21:2.11	renders	Preposition before father.
+accept	3.21:2.17	3.21:2.14	renders	Preposition before son.
+accept	3.21:2.21	3.21:2.17	renders	Preposition before daughter.
+accept	3.21:2.25	3.21:2.20	renders	Preposition before brother.
+accept	3.21:3.2	3.21:3.2	renders	Preposition before sister.
+accept	3.21:3.7	3.21:3.8	renders	Suffixed complement of closeness.
+accept	3.21:3.10	3.21:3.11	renders	Written verb of being.
+accept	3.21:3.11	3.21:3.12	renders	Marital relation in «to a man».
+accept	3.21:3.12	3.21:3.14	renders	Prepositional part of the suffixed form.
+accept	3.21:3.14,3.21:3.15,3.21:3.16	3.21:3.15	renders	Subject, permission, and defilement verb.
+accept	3.21:4.1,3.21:4.2	3.21:4.3	renders	Husband rendered as a marital status.
+accept	3.21:4.3	3.21:4.2	renders	Prohibitive force of the verb.
+accept	3.21:4.12	3.21:4.7	renders	Reflexive object rendered from the suffix.
+accept	3.21:5.3	3.21:5.2	renders	Subject of the first prohibition.
+accept	3.21:5.5	3.21:5.4	renders	Locative prefix before head.
+accept	3.21:5.9	3.21:5.7	renders	Edge of the beard.
+accept	3.21:6.10	3.21:6.7	renders	Subject of the profaning verb.
+accept	3.21:6.12,3.21:6.13	3.21:6.9	renders	God and possessive in the name clause.
+accept	3.21:6.15	3.21:6.16	renders	Explicit subject of the offering clause.
+accept	3.21:6.16	3.21:6.17	renders	Verb of presenting an offering.
+accept	3.21:6.18	3.21:6.13	renders	Divine name rendered by a possessive adjective.
+accept	3.21:6.19	3.21:6.12	renders	Offering noun in the fire-offering term.
+accept	3.21:6.25	3.21:6.19	renders	Subject of the final verb of being.
+accept	3.21:7.2	3.21:7.2	renders	Descriptor expressing sexual misconduct.
+accept	3.21:7.5	3.21:7.6	renders	Subject of the first taking verb.
+accept	3.21:8.11	3.21:8.10	renders	Subject of the verb of being.
+accept	3.21:8.13	3.21:8.11	renders	Prepositional part of the suffixed form.
+accept	3.21:8.21	3.21:8.16	renders	Plural object suffix on the participle.
+accept	3.21:9.5	3.21:9.6	renders	Verb rendered as beginning.
+accept	3.21:9.6	3.21:9.8	renders	Light verb in the rendering of fornication.
+accept	3.21:9.12	3.21:9.13	renders	Locative prefix before fire.
+accept	3.21:10.3	3.21:10.5	renders	Greatness rendered as a superlative.
+accept	3.21:10.4	3.21:10.6	renders	Comparison prefix.
+accept	3.21:10.11	3.21:10.9	renders	Auxiliary of the passive pouring verb.
+accept	3.21:10.16	3.21:10.16	renders	Auxiliary of the consecration rendering.
+accept	3.21:10.17	3.21:10.18	renders	Hand is part of the consecration idiom.
+accept	3.21:10.18	3.21:10.19	renders	Purpose prefix before the clothing verb.
+accept	3.21:10.19	3.21:10.20	renders	Clothing verb rendered as a verbal noun.
+accept	3.21:10.21	3.21:10.27	renders	Subject of the first main prohibition.
+accept	3.21:11.2	3.21:11.2	renders	Preposition before the dead-person phrase.
+accept	3.21:11.4	3.21:11.4	renders	Substantivized adjective also expresses the person.
+accept	3.21:11.8	3.21:11.8	renders	Preposition before father.
+accept	3.21:11.12	3.21:11.11	renders	Preposition before mother.
+accept	3.21:11.16	3.21:11.14	renders	Modal expressing the prohibition.
+accept	3.21:12.2,3.21:12.4	3.21:12.6	renders	Departure verb and its subject.
+accept	3.21:12.5	3.21:12.2	renders	Preposition of departure.
+accept	3.21:12.9	3.21:12.9	renders	Verb of profaning the sanctuary.
+accept	3.21:12.14,3.21:12.15	3.21:12.18	renders	Preposition and pronominal suffix.
+accept	3.21:12.16	3.21:12.14	renders	Consecration noun.
+accept	3.21:14.8	3.21:14.10	renders	Subject of the first taking verb.
+accept	3.21:14.11,3.21:14.12	3.21:14.11,3.21:14.12	renders	Two-word exception phrase.
+accept	3.21:14.14	3.21:14.14	renders	Source prefix before kin.
+accept	3.21:14.17	3.21:14.16	renders	Subject of the second taking verb.
+accept	3.21:14.19	3.21:14.17	renders	Marks the role expressed by the wife noun.
+accept	3.21:15.4	3.21:15.3	renders	Subject of the profaning verb.
+accept	3.21:15.13,3.21:15.14,3.21:15.15	3.21:15.10	renders	Relative, sanctifying action, and object suffix.
+accept	3.21:17.9	3.21:17.9	renders	Prefix introducing the generations.
+accept	3.21:17.12	3.21:17.11	renders	Written relative marker.
+accept	3.21:17.14,3.21:17.15	3.21:17.13	renders	Locative prefix and pronominal suffix.
+accept	3.21:18.2	3.21:18.2	renders	Universal quantifier under negation.
+accept	3.21:18.5,3.21:18.6	3.21:18.5	renders	Locative prefix and pronominal suffix.
+accept	3.21:19.4	3.21:19.4,3.21:19.5	renders	Possession rendered from «will be in him».
+accept	3.21:19.5	3.21:19.6	renders	First fracture noun rendered adjectivally.
+accept	3.21:19.6	3.21:19.7	renders	Lower limb in the first fracture.
+accept	3.21:19.9	3.21:19.10	renders	Hand in the second fracture.
+accept	3.21:20.8	3.21:20.8	renders	Eye noun.
+accept	3.21:21.1	3.21:21.1	renders	Universal quantifier.
+accept	3.21:21.8,3.21:21.9	3.21:21.4	renders	First locative with its suffix.
+accept	3.21:21.20,3.21:21.21	3.21:21.19	renders	Second locative with its suffix.
+accept	3.21:21.24	3.21:21.24	renders	Subject of the second approach verb.
+accept	3.21:22.1	3.21:22.11	renders	Subject of the eating verb.
+accept	3.21:22.7	3.21:22.3	renders	First source prefix.
+accept	3.21:22.8	3.21:22.4,3.21:22.6	renders	Superlative compresses the holiness construct chain.
+accept	3.21:23.1	3.21:23.1	renders	Adversative rendering of the restrictive particle.
+accept	3.21:23.5,3.21:23.6	3.21:23.6	renders	First approach verb and its subject.
+accept	3.21:23.14,3.21:23.15	3.21:23.15	renders	Locative prefix and pronominal suffix.
+accept	3.21:23.24	3.21:23.24	renders	Relative introducing the participle's action.
+accept	3.21:24.3	3.21:24.2	renders	Moses' speech verb.

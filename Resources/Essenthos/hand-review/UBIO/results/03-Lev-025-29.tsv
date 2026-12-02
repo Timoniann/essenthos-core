@@ -1,0 +1,181 @@
+kind	from	to	relation	reason
+fixed	3.25:29			Missing links in the sale condition and both redemption clauses.
+fixed	3.25:30			The buyer preposition reached the permanence phrase. Several clause links were missing.
+fixed	3.25:31			Missing links for possession, reckoning, redemption, and the final subject.
+fixed	3.25:32			Missing property and perpetual redemption links.
+fixed	3.25:33			Missing relative, redemption verb, resumptive pronoun, and location phrase.
+fixed	3.25:34			Missing parts of the pasture phrase and the possession clause.
+fixed	3.25:35			Missing links for the failing hand, support, and living together.
+fixed	3.25:36			Missing suffix pronouns, interest noun, and fear auxiliary.
+fixed	3.25:37			Missing recipient, interest phrases, second giving verb, and food noun.
+fixed	3.25:38			Missing recipient and possessive links and the predicative prefix.
+fixed	3.25:39			Missing accompaniment, work phrase, and instrumental pronoun.
+fixed	3.25:40			The work auxiliary reached the first verb. Subject and accompaniment links were missing.
+fixed	3.25:41			Missing exit verb, suffix pronouns, and subjects of both returns.
+fixed	3.25:42			Missing object pronoun and parts of the final passive.
+fixed	3.25:43			Missing rule verb, its object, and the manner prefix.
+fixed	3.25:44			Missing possession and suffix links.
+fixed	3.25:45			Missing participial relative, prepositional forms, and inheritance links.
+fixed	3.25:46			Missing inheritance, service, and rule phrase links.
+fixed	3.25:47			The pronoun reached the poverty verb. Several sale and accompaniment links were missing.
+fixed	3.25:48			Missing parts of the temporal clause and the redemption beneficiary.
+fixed	3.25:49			Missing first redemption, kinship phrase, and means of self-redemption.
+fixed	3.25:50			Missing purchaser phrase, comparison, and price calculation links.
+fixed	3.25:51			Missing parts of the proportional expression and the subject of repayment.
+fixed	3.25:52			Missing recipient and parts of the proportional expression.
+fixed	3.25:53			Missing parts of the year-by-year expression, rule clause, and prepositional phrases.
+unsure	3.25:54			The antecedent of Hebrew ‘these’ is uncertain. The rendering ‘years’ remains unlinked.
+fixed	3.25:55			Missing first possessive and the object pronoun of bringing out.
+refuse	3.25:30.22	3.25:30.21		This prefix marks permanence.
+refuse	3.25:40.12	3.25:40.5		The auxiliary belongs to the work verb.
+refuse	3.25:47.15	3.25:47.10		The pronoun renders the suffix of ‘with him.’
+accept	3.25:29.3	3.25:29.2	renders	Indefinite person in the condition.
+accept	3.25:29.5	3.25:29.6	renders	Dwelling noun rendered adjectivally.
+accept	3.25:29.8	3.25:29.8	renders	Wall rendered as ‘walled.’
+accept	3.25:29.13	3.25:29.10	renders	First written verb of being.
+accept	3.25:29.14	3.25:29.12	renders	Marks the endpoint.
+accept	3.25:29.15	3.25:29.13	renders	Renders completion as an endpoint.
+accept	3.25:29.22	3.25:29.17	renders	Second written verb of being.
+accept	3.25:30.3,3.25:30.5	3.25:30.4	renders	Subject and auxiliary of the passive.
+accept	3.25:30.7,3.25:30.8	3.25:30.5	renders	Together mark the terminal limit.
+accept	3.25:30.9	3.25:30.6	renders	Renders completion.
+accept	3.25:30.18	3.25:30.18	renders	Second relative marker.
+accept	3.25:30.19	3.25:30.19	renders	The reading לו expresses possession.
+accept	3.25:30.21	3.25:30.21	renders	The adverb incorporates the permanence prefix.
+accept	3.25:30.22	3.25:30.24	renders	Preposition introducing the buyer.
+accept	3.25:30.24	3.25:30.27	renders	Object of the buying participle.
+accept	3.25:30.25	3.25:30.28	renders	Prefix introducing the generations.
+accept	3.25:30.30	3.25:30.31	renders	Subject of the exit verb.
+accept	3.25:31.7	3.25:31.7	renders	Possessive expression rendered as ‘have.’
+accept	3.25:31.10	3.25:31.10	renders	Preposition introducing the comparison class.
+accept	3.25:31.14	3.25:31.14	renders	Subject supplied by the verb form.
+accept	3.25:31.18	3.25:31.17	renders	Suffixed beneficiary.
+accept	3.25:31.19	3.25:31.15	renders	Right of redemption.
+accept	3.25:31.23	3.25:31.22	renders	Subject of the exit verb.
+accept	3.25:32.7,3.25:32.8	3.25:32.7	renders	Property noun and its possessive suffix.
+accept	3.25:32.9,3.25:32.14	3.25:32.8	renders	Together express the right to redeem.
+accept	3.25:32.12	3.25:32.9	renders	Expresses perpetual duration.
+accept	3.25:32.13	3.25:32.10	renders	Written verb of being.
+accept	3.25:33.2	3.25:33.2	renders	Renders the indefinite relative.
+accept	3.25:33.3	3.25:33.3	renders	Redemption verb.
+accept	3.25:33.17	3.25:33.22	renders	Renders the resumptive pronoun.
+accept	3.25:33.23	3.25:33.24,3.25:33.25	renders	Renders ‘in the midst of.’
+accept	3.25:34.2	3.25:34.2	renders	Includes the field in ‘pastureland.’
+accept	3.25:34.3	3.25:34.3	renders	Expresses the pasture's surrounding location.
+accept	3.25:34.10	3.25:34.10	renders	Renders the written subject pronoun.
+accept	3.25:34.13,3.25:34.14	3.25:34.11	renders	Preposition and its pronominal suffix.
+accept	3.25:35.7,3.25:35.8	3.25:35.7	renders	Hand noun and its possessive suffix.
+accept	3.25:35.9,3.25:35.10	3.25:35.6	renders	Together render the hand's failing.
+accept	3.25:35.11	3.25:35.9	renders	Introduces the consequence.
+accept	3.25:35.12	3.25:35.10	renders	Renders the support verb.
+accept	3.25:35.13	3.25:35.11	renders	Renders the suffixed object.
+accept	3.25:35.16	3.25:35.13	renders	Renders the conjunction as an alternative.
+accept	3.25:35.20	3.25:35.16	renders	Subject of the living verb.
+accept	3.25:35.21,3.25:35.22	3.25:35.17	renders	Preposition and its pronominal suffix.
+accept	3.25:36.4	3.25:36.4	renders	Renders the pronominal suffix.
+accept	3.25:36.7	3.25:36.7	renders	Renders the second interest term.
+accept	3.25:36.9	3.25:36.9	renders	Future auxiliary of fearing.
+accept	3.25:36.18	3.25:36.15	renders	Renders the pronominal suffix.
+accept	3.25:37.5	3.25:37.5	renders	Renders the suffixed recipient.
+accept	3.25:37.6	3.25:37.6	renders	Prefix in the first interest phrase.
+accept	3.25:37.9	3.25:37.9	renders	Prefix in the second interest phrase.
+accept	3.25:37.10	3.25:37.10	renders	Renders the second interest term.
+accept	3.25:37.12	3.25:37.12	renders	Second occurrence of the giving verb.
+accept	3.25:37.13	3.25:37.13	renders	Renders the food noun.
+accept	3.25:38.13	3.25:38.12	renders	Recipient of the gift.
+accept	3.25:38.18	3.25:38.18	renders	Renders ‘to you’ as a possessive.
+accept	3.25:38.19	3.25:38.19	renders	Instrumental renders the predicative prefix.
+accept	3.25:39.6,3.25:39.7	3.25:39.5	renders	Preposition and its pronominal suffix.
+accept	3.25:39.14,3.25:39.15	3.25:39.10	renders	Auxiliary and verb express the work action.
+accept	3.25:39.16	3.25:39.11	renders	Renders the suffixed object in the instrumental.
+accept	3.25:39.17	3.25:39.12	renders	Renders the noun for labor.
+accept	3.25:40.5	3.25:40.5	renders	Subject of the first predicate.
+accept	3.25:40.6,3.25:40.7	3.25:40.6	renders	First accompaniment phrase and suffix.
+accept	3.25:40.8	3.25:40.7	renders	Part of the phrase marking the terminal limit.
+accept	3.25:40.12,3.25:40.13	3.25:40.11	renders	Auxiliary and subject of the work verb.
+accept	3.25:40.15	3.25:40.12	renders	Renders the second suffixed preposition as a dative.
+accept	3.25:41.1	3.25:41.2	renders	Renders the exit verb.
+accept	3.25:41.3	3.25:41.4	renders	Renders the suffix in the departure phrase.
+accept	3.25:41.9	3.25:41.8	renders	Renders the suffix in the accompaniment phrase.
+accept	3.25:41.12	3.25:41.10	renders	Subject of the first return verb.
+accept	3.25:41.22	3.25:41.17	renders	Subject of the second return verb.
+accept	3.25:42.8	3.25:42.6	renders	Renders the written object pronoun.
+accept	3.25:42.14,3.25:42.15	3.25:42.11	renders	Subject and participle of the passive.
+accept	3.25:43.2,3.25:43.3	3.25:43.2	renders	Auxiliary and verb express ruling.
+accept	3.25:43.4	3.25:43.3	renders	Renders the suffixed object in the instrumental.
+accept	3.25:43.5	3.25:43.4	renders	The adverb incorporates the manner prefix.
+accept	3.25:44.8	3.25:44.6	renders	Written verb in the relative clause.
+accept	3.25:44.9	3.25:44.7	renders	Renders the suffixed preposition as a possessive.
+accept	3.25:44.15	3.25:44.13	renders	Renders the suffix of the surrounding expression.
+accept	3.25:44.16,3.25:44.17	3.25:44.14	renders	Renders both parts of ‘from them.’
+accept	3.25:45.6	3.25:45.8	renders	Relative word renders the participial form.
+accept	3.25:45.8,3.25:45.9	3.25:45.9	renders	First accompaniment phrase and suffix.
+accept	3.25:45.10,3.25:45.11	3.25:45.10	renders	Renders both parts of ‘from them.’
+accept	3.25:45.14	3.25:45.13	renders	Prefix before the family noun.
+accept	3.25:45.15,3.25:45.16	3.25:45.14	renders	Family noun and its possessive suffix.
+accept	3.25:45.19	3.25:45.16	renders	Suffix of the second accompaniment phrase.
+accept	3.25:45.27	3.25:45.22	renders	Subject of the verb of being.
+accept	3.25:45.28	3.25:45.23	renders	Renders the suffixed beneficiary.
+accept	3.25:45.29	3.25:45.24	renders	Prefix before the possession noun.
+accept	3.25:46.4,3.25:46.5	3.25:46.2	renders	Express the inheritance sense of the verb.
+accept	3.25:46.7	3.25:46.4	renders	The dative renders the recipient prefix.
+accept	3.25:46.9	3.25:46.6	renders	Renders the suffix of ‘after you.’
+accept	3.25:46.10	3.25:46.7	renders	Renders the purpose prefix.
+accept	3.25:46.11	3.25:46.8	renders	Renders taking possession as inheritance.
+accept	3.25:46.12	3.25:46.9	renders	Renders the possession noun.
+accept	3.25:46.13	3.25:46.10,3.25:46.11	renders	Renders the whole expression for perpetuity.
+accept	3.25:46.14	3.25:46.12	renders	Renders the suffixed object in the instrumental.
+accept	3.25:46.16	3.25:46.13	renders	Renders the service verb.
+accept	3.25:46.18	3.25:46.15	renders	Instrumental renders the prefix before ‘brothers.’
+accept	3.25:46.23	3.25:46.20	renders	Instrumental renders the prefix in the reciprocal phrase.
+accept	3.25:46.25	3.25:46.23	renders	Future auxiliary of ruling.
+accept	3.25:46.27	3.25:46.25	renders	The adverb incorporates the manner prefix.
+accept	3.25:47.3	3.25:47.4	renders	Renders the hand noun.
+accept	3.25:47.5	3.25:47.6	renders	Renders the first conjunction as an alternative.
+accept	3.25:47.6	3.25:47.7	renders	First occurrence of the resident noun.
+accept	3.25:47.7,3.25:47.8	3.25:47.8	renders	First accompaniment phrase and suffix.
+accept	3.25:47.9	3.25:47.3	renders	Renders attaining sufficient means.
+accept	3.25:47.13	3.25:47.10	renders	Renders the verb of becoming poor.
+accept	3.25:47.14,3.25:47.15	3.25:47.12	renders	Renders both parts of ‘with him.’
+accept	3.25:47.17,3.25:47.18	3.25:47.14	renders	Auxiliary and participle render the passive.
+accept	3.25:47.19	3.25:47.15,3.25:47.16	renders	Dative noun renders the recipient prefix and sojourner.
+accept	3.25:47.22,3.25:47.23	3.25:47.18	renders	Final accompaniment phrase and suffix.
+accept	3.25:47.25	3.25:47.20,3.25:47.21	renders	Dative noun renders the recipient prefix and descendant.
+accept	3.25:47.26	3.25:47.22	renders	Renders the clan noun.
+accept	3.25:48.3	3.25:48.1	renders	Completes the temporal expression ‘after.’
+accept	3.25:48.4	3.25:48.2	renders	Auxiliary of the passive sale verb.
+accept	3.25:48.8	3.25:48.5	renders	Renders the suffixed beneficiary.
+accept	3.25:49.8,3.25:49.9	3.25:49.6	renders	First redemption verb and its object suffix.
+accept	3.25:49.11	3.25:49.8	renders	Prefix before the blood relatives.
+accept	3.25:49.12	3.25:49.9,3.25:49.10	renders	Renders the compound expression for blood kin.
+accept	3.25:49.13	3.25:49.10	renders	Renders the suffix in the blood-kin phrase.
+accept	3.25:49.21,3.25:49.22	3.25:49.16	renders	Hand noun and its possessive suffix.
+accept	3.25:49.24	3.25:49.18	renders	Auxiliary of the final passive.
+accept	3.25:50.3	3.25:50.2	renders	Subject of the reckoning verb.
+accept	3.25:50.4	3.25:50.3	renders	Renders the accompaniment preposition.
+accept	3.25:50.5,3.25:50.6,3.25:50.7,3.25:50.8	3.25:50.4	renders	Unpacks the buying participle and its object suffix.
+accept	3.25:50.13	3.25:50.9	renders	Part of the phrase marking the terminal limit.
+accept	3.25:50.18	3.25:50.14	renders	Written verb governing the sale price.
+accept	3.25:50.22	3.25:50.17	renders	Renders the prefix introducing the calculation basis.
+accept	3.25:50.25	3.25:50.20	renders	Renders the comparison prefix.
+accept	3.25:50.27	3.25:50.21	renders	Renders the days noun.
+accept	3.25:50.31	3.25:50.24	renders	Renders the final suffixed preposition as a dative.
+accept	3.25:51.7	3.25:51.7	renders	Part of the proportional prepositional phrase.
+accept	3.25:51.8	3.25:51.8	renders	Renders the suffix referring to the years.
+accept	3.25:51.9	3.25:51.9	renders	Subject of the repayment verb.
+accept	3.25:52.11	3.25:52.14	renders	Renders the suffixed recipient.
+accept	3.25:52.12	3.25:52.16	renders	Renders the lexical part of the proportional idiom.
+accept	3.25:52.13	3.25:52.15	renders	Completes the Ukrainian proportional preposition.
+accept	3.25:52.14	3.25:52.17	renders	Renders the suffixed years noun.
+accept	3.25:53.1	3.25:53.1	renders	Renders the comparison prefix.
+accept	3.25:53.2	3.25:53.4,3.25:53.5	renders	The adjective also renders the rest of ‘year by year.’
+accept	3.25:53.4	3.25:53.6	renders	Subject of the verb of being.
+accept	3.25:53.6,3.25:53.7	3.25:53.7	renders	Preposition and its pronominal suffix.
+accept	3.25:53.8,3.25:53.10,3.25:53.12,3.25:53.13,3.25:53.14	3.25:53.9	renders	Unpacks the finite verb and its suffixed object.
+accept	3.25:53.11	3.25:53.10	renders	The adverb incorporates the manner prefix.
+accept	3.25:53.15	3.25:53.12	renders	Prefix introducing the sight expression.
+accept	3.25:54.3,3.25:54.5	3.25:54.4	renders	Subject and auxiliary of the passive.
+accept	3.25:54.13	3.25:54.9	renders	The temporal genitive renders the prefix.
+accept	3.25:54.19	3.25:54.16	renders	Renders the suffix in the accompaniment phrase.
+accept	3.25:55.4	3.25:55.2	renders	Renders ‘to me’ as the first possessive.
+accept	3.25:55.12	3.25:55.10	renders	Renders the written object pronoun.

@@ -1,0 +1,165 @@
+kind	from	to	relation	reason
+fixed	3.26:24			Corrected the opening particles and restored missing verb and pronoun links.
+fixed	3.26:25			Restored the passives, relative, and prepositional phrases.
+unsure	3.26:26			Restored verb and case links. The repeated possessive вашу is uncertain.
+fixed	3.26:27			Restored the instrumental demonstrative, verb forms, and object pronoun.
+fixed	3.26:28			Corrected the apodotic conjunction and restored missing clause links.
+fixed	3.26:29			Completed both occurrences of the eating verb.
+fixed	3.26:30			Restored the solar pillars phrase and the suffixed object pronoun.
+fixed	3.26:31			Corrected the adjective target and restored both missing verbs.
+fixed	3.26:32			Restored the opening verb and both suffixed prepositions.
+fixed	3.26:33			Restored two pronouns, the locative preposition, and the copula.
+unsure	3.26:34			Restored the Sabbath and duration phrases. The supplied locative copula has an uncertain target.
+fixed	3.26:35			Restored both rest verbs, the relative, and the temporal and locative links.
+fixed	3.26:36			Restored the remnant, pursuit, and flight phrases.
+fixed	3.26:37			Restored the stumbling and standing phrases and their prepositions.
+ok	3.26:38			
+fixed	3.26:39			Corrected the repeated preposition and restored the remnant and accompaniment links.
+unsure	3.26:40			Restored the subject, auxiliary, and prepositional links. The nominal target of ними remains uncertain.
+fixed	3.26:41			Restored the movement, conditional, and punishment phrases.
+fixed	3.26:42			Restored the Isaac covenant and all three covenant relations.
+fixed	3.26:43			Completed the passive, Sabbath, punishment, and causal phrases.
+fixed	3.26:44			Restored the concessive opening, verb forms, and suffixed pronouns.
+fixed	3.26:45			Restored the covenant relation, pronouns, and purpose phrase.
+fixed	3.26:46			Restored the ordinances, giving verb, and relational links.
+refuse	3.26:24.2	3.26:24.1		Additive particle renders אַף.
+refuse	3.26:28.2	3.26:28.1		То renders the apodotic conjunction.
+refuse	3.26:31.15	3.26:31.14		Pleasantness comes from the following noun.
+refuse	3.26:39.6	3.26:39.6		Causal prefix belongs with гріх.
+accept	3.26:24.1	3.26:24.1	renders	Apodotic conjunction.
+accept	3.26:24.2	3.26:24.3	renders	First additive particle.
+accept	3.26:24.3	3.26:24.4	renders	First explicit subject pronoun.
+accept	3.26:24.4	3.26:24.2	renders	Verb of going.
+accept	3.26:24.6	3.26:24.5	renders	Pronoun on the suffixed preposition.
+accept	3.26:24.8	3.26:24.9	renders	Verb of striking.
+accept	3.26:24.9	3.26:24.10	renders	Suffixed direct object.
+accept	3.26:24.10	3.26:24.11	renders	Second additive particle.
+accept	3.26:24.12	3.26:24.13	renders	Sevenfold measure.
+accept	3.26:24.13	3.26:24.14	renders	Preposition marking the cause.
+accept	3.26:25.3,3.26:25.4	3.26:25.3	renders	Preposition and its pronoun.
+accept	3.26:25.6	3.26:25.5	renders	Relative introduces the participial action.
+accept	3.26:25.9	3.26:25.6	renders	Expresses the vengeance construct relation.
+accept	3.26:25.13	3.26:25.9	renders	Future passive auxiliary.
+accept	3.26:25.22	3.26:25.15	renders	Preposition locating the pestilence.
+accept	3.26:25.23	3.26:25.16	renders	Pronoun carried by the word for midst.
+accept	3.26:25.25,3.26:25.26,3.26:25.27	3.26:25.18	renders	Passive verb with its subject and auxiliary.
+accept	3.26:26.3	3.26:26.2	renders	Verb of breaking.
+accept	3.26:26.4	3.26:26.3	renders	Suffixed dative preposition.
+accept	3.26:26.8	3.26:26.6	renders	Introduces the consequence.
+accept	3.26:26.11,3.26:26.12	3.26:26.7	renders	Future form of the baking verb.
+accept	3.26:26.13,3.26:26.14	3.26:26.10	renders	Bread and its possessive suffix.
+accept	3.26:26.22	3.26:26.17	renders	Instrumental case renders the manner prefix.
+accept	3.26:27.4	3.26:27.3,3.26:27.4	renders	Instrumental demonstrative renders prefix and noun substitute.
+accept	3.26:27.6,3.26:27.7	3.26:27.6	renders	Periphrastic verb of obeying.
+accept	3.26:27.10	3.26:27.9	renders	Future auxiliary.
+accept	3.26:27.13	3.26:27.10	renders	Pronoun on the suffixed preposition.
+accept	3.26:28.1	3.26:28.1	renders	Apodotic conjunction.
+accept	3.26:28.4	3.26:28.4	renders	Preposition of manner.
+accept	3.26:28.6	3.26:28.2	renders	Verb of going.
+accept	3.26:28.8	3.26:28.3	renders	Pronoun on the suffixed preposition.
+accept	3.26:28.10	3.26:28.10	renders	Additive particle before the explicit subject.
+accept	3.26:28.12	3.26:28.12	renders	Sevenfold measure.
+accept	3.26:28.14	3.26:28.9	renders	Suffixed direct object.
+accept	3.26:28.15	3.26:28.13	renders	Preposition marking the cause.
+accept	3.26:29.6,3.26:29.7	3.26:29.2	renders	First future form of eating.
+accept	3.26:29.13	3.26:29.8	renders	Second verb of eating.
+accept	3.26:30.7,3.26:30.8,3.26:30.9	3.26:30.8	renders	Solar pillars and their possessive suffix.
+accept	3.26:30.22	3.26:30.19	renders	Suffixed direct object.
+accept	3.26:31.2	3.26:31.2	renders	Verb of making the cities a ruin.
+accept	3.26:31.12	3.26:31.12	renders	Accepting the scent renders smelling it.
+accept	3.26:31.13,3.26:31.15	3.26:31.15	renders	Pleasant quality and possessive suffix.
+accept	3.26:31.14	3.26:31.14	renders	Noun for scent.
+accept	3.26:32.2	3.26:32.2	renders	Causative verb of desolation.
+accept	3.26:32.9,3.26:32.10	3.26:32.9	renders	Preposition and pronoun after the reaction.
+accept	3.26:32.15,3.26:32.16	3.26:32.13	renders	Locative preposition and pronoun.
+accept	3.26:33.2	3.26:33.2	renders	Suffixed direct object.
+accept	3.26:33.4	3.26:33.4	renders	Preposition meaning among.
+accept	3.26:33.9	3.26:33.9	renders	Pronoun on the preposition for behind.
+accept	3.26:33.19	3.26:33.17	renders	Explicit verb of being.
+accept	3.26:34.4,3.26:34.5,3.26:34.6	3.26:34.2	renders	First expression for making up the Sabbaths.
+accept	3.26:34.7,3.26:34.8	3.26:34.6	renders	First occurrence of the Sabbath years.
+accept	3.26:34.11	3.26:34.8	renders	Noun for days.
+accept	3.26:34.13	3.26:34.9	renders	Land as subject of the desolation infinitive.
+accept	3.26:34.14	3.26:34.10	renders	Temporal rendering of the circumstantial conjunction.
+accept	3.26:34.23,3.26:34.24	3.26:34.16	renders	Periphrastic expression for taking rest.
+accept	3.26:34.26,3.26:34.27,3.26:34.28	3.26:34.20	renders	Second expression for making up the Sabbaths.
+accept	3.26:34.31	3.26:34.22	renders	Completes the second Sabbath years phrase.
+accept	3.26:35.3	3.26:35.2	renders	Noun for days.
+accept	3.26:35.5,3.26:35.6,3.26:35.7	3.26:35.4	renders	Rest verb with its third-person subject.
+accept	3.26:35.8	3.26:35.6	renders	Relative pronoun.
+accept	3.26:35.10	3.26:35.8	renders	Second occurrence of the rest verb.
+accept	3.26:35.12,3.26:35.13	3.26:35.10	renders	Sabbath years.
+accept	3.26:35.14	3.26:35.11	renders	Temporal prefix on the dwelling infinitive.
+accept	3.26:35.17,3.26:35.18	3.26:35.13	renders	Locative preposition and pronoun.
+accept	3.26:36.3	3.26:36.3	renders	Participle naming the survivors.
+accept	3.26:36.4,3.26:36.5	3.26:36.4	renders	Preposition meaning among and its pronoun.
+accept	3.26:36.8	3.26:36.8	renders	Locative prefix before hearts.
+accept	3.26:36.11	3.26:36.7	renders	Noun for timidity.
+accept	3.26:36.17	3.26:36.14	renders	Future auxiliary of pursuit.
+accept	3.26:36.18	3.26:36.15	renders	Suffixed direct object.
+accept	3.26:36.23	3.26:36.18	renders	Expresses the wind-driven sense of the participle.
+accept	3.26:36.24	3.26:36.17	renders	Noun for leaf.
+accept	3.26:36.26,3.26:36.27,3.26:36.28	3.26:36.20	renders	Flight verb with its subject and auxiliary.
+accept	3.26:36.29,3.26:36.30,3.26:36.31	3.26:36.21	renders	Manner of flight and its construct relation.
+accept	3.26:36.34	3.26:36.23	renders	Completes the compound conjunction та й.
+accept	3.26:36.36	3.26:36.25	renders	Concessive conjunction before the negative clause.
+accept	3.26:37.2,3.26:37.3,3.26:37.4	3.26:37.2	renders	Stumbling verb with its subject and auxiliary.
+accept	3.26:37.6	3.26:37.4	renders	Preposition governing the person stumbled against.
+accept	3.26:37.7	3.26:37.5	renders	Second member of the reciprocal expression.
+accept	3.26:37.9	3.26:37.7,3.26:37.8	renders	Compound preposition meaning from before.
+accept	3.26:37.11	3.26:37.10	renders	Concessive conjunction before the negative clause.
+accept	3.26:37.18	3.26:37.16	renders	Suffixed experiencer becomes the subject.
+accept	3.26:37.20	3.26:37.15,3.26:37.17	renders	Future existence of the ability to stand.
+accept	3.26:37.21	3.26:37.17	renders	Standing expressed by the ability noun.
+accept	3.26:37.22	3.26:37.18,3.26:37.19	renders	Compound preposition meaning before or against.
+accept	3.26:39.2	3.26:39.3	renders	Participle naming the survivors.
+accept	3.26:39.3,3.26:39.4	3.26:39.4	renders	Preposition meaning among and its pronoun.
+accept	3.26:39.6	3.26:39.8	renders	Locative prefix before lands.
+accept	3.26:39.10	3.26:39.6	renders	Causal prefix before their own sin.
+accept	3.26:39.20,3.26:39.21	3.26:39.16	renders	Accompaniment preposition and pronoun.
+accept	3.26:40.3	3.26:40.2	renders	Subject expressed by the verb form.
+accept	3.26:40.11	3.26:40.9	renders	Instrumental case expresses the prepositional relation.
+accept	3.26:40.13	3.26:40.12	renders	Past auxiliary of the unfaithfulness verb.
+accept	3.26:40.14	3.26:40.13	renders	Suffixed preposition marking the offended party.
+accept	3.26:40.20	3.26:40.18	renders	Pronoun on the suffixed preposition.
+accept	3.26:41.2	3.26:41.1	renders	Completes the additive emphasis також і.
+accept	3.26:41.4	3.26:41.3	renders	Verb of going.
+accept	3.26:41.6	3.26:41.4	renders	Pronoun on the suffixed preposition.
+accept	3.26:41.8	3.26:41.8	renders	Causative verb of bringing.
+accept	3.26:41.9	3.26:41.9	renders	Suffixed direct object.
+accept	3.26:41.10	3.26:41.10	renders	Destination preposition after bringing.
+accept	3.26:41.14	3.26:41.13	renders	Introduces the conditional alternative.
+accept	3.26:41.17	3.26:41.16	renders	Possessive suffix on heart.
+accept	3.26:41.22,3.26:41.23,3.26:41.24	3.26:41.21	renders	Periphrasis for paying the penalty for sin.
+accept	3.26:41.25,3.26:41.26	3.26:41.23	renders	Sin and its possessive suffix.
+accept	3.26:42.6	3.26:42.4	renders	Covenant relation with Jacob.
+accept	3.26:42.10,3.26:42.11,3.26:42.12	3.26:42.9	renders	Isaac covenant, possessive, and relation.
+accept	3.26:42.18	3.26:42.14	renders	Covenant relation with Abraham.
+accept	3.26:43.5	3.26:43.4	renders	Lexical part of the passive.
+accept	3.26:43.6	3.26:43.5	renders	Pronoun of the first separation phrase.
+accept	3.26:43.8,3.26:43.9	3.26:43.7	renders	Expression for making up the Sabbaths.
+accept	3.26:43.12	3.26:43.9	renders	Completes the Sabbath years phrase.
+accept	3.26:43.14	3.26:43.12	renders	Preposition of the second separation phrase.
+accept	3.26:43.19,3.26:43.20	3.26:43.15	renders	Completes the periphrasis for paying the penalty.
+accept	3.26:43.21,3.26:43.22	3.26:43.17	renders	Sin and its possessive suffix.
+accept	3.26:43.25,3.26:43.26,3.26:43.27	3.26:43.18,3.26:43.20,3.26:43.21	renders	Causal connective renders the repeated causal expression.
+accept	3.26:43.28	3.26:43.22,3.26:43.23	renders	Laws with the instrumental case rendering the prefix.
+accept	3.26:43.35	3.26:43.28	renders	Past auxiliary of the abhorring verb.
+accept	3.26:44.2	3.26:44.2,3.26:44.3,3.26:44.4	renders	Concessive rendering of the emphatic phrase.
+accept	3.26:44.5	3.26:44.6	renders	Verb of staying in the land.
+accept	3.26:44.11,3.26:44.13	3.26:44.11	renders	Rejection verb and its first-person subject.
+accept	3.26:44.17,3.26:44.18	3.26:44.14	renders	Abhorring verb and its object suffix.
+accept	3.26:44.19	3.26:44.15	renders	First purpose prefix.
+accept	3.26:44.26,3.26:44.27	3.26:44.20	renders	Accompaniment preposition and pronoun.
+accept	3.26:45.4	3.26:45.3	renders	First suffixed dative preposition.
+accept	3.26:45.6	3.26:45.4	renders	Construct relation with the ancestors.
+accept	3.26:45.11	3.26:45.8	renders	Suffixed direct object.
+accept	3.26:45.15	3.26:45.12	renders	Preposition of the expression before their eyes.
+accept	3.26:45.18	3.26:45.16	renders	Purpose prefix on the infinitive.
+accept	3.26:45.20	3.26:45.18	renders	Second suffixed dative preposition.
+accept	3.26:45.21	3.26:45.19	renders	Predicative instrumental renders the prefix.
+accept	3.26:46.4	3.26:46.6	renders	Noun for ordinances.
+accept	3.26:46.8	3.26:46.11	renders	Verb of giving.
+accept	3.26:46.11	3.26:46.13	renders	Reflexive renders the suffix on between.
+accept	3.26:46.13	3.26:46.15	renders	Second occurrence of between.
+accept	3.26:46.19	3.26:46.22	renders	Through also renders hand in the agency idiom.

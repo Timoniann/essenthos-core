@@ -1,0 +1,140 @@
+kind	from	to	relation	reason
+ok	3.18:1			
+fixed	3.18:2			Missing pronoun on a suffixed preposition.
+fixed	3.18:3			Missing prefixes, pronouns, relative marker, and destination.
+fixed	3.18:4			Missing subject, object phrase, auxiliary, and instrumental pronoun.
+fixed	3.18:5			Missing verbs, noun, and pronouns.
+fixed	3.18:6			Missing distributive subject and kinship phrase.
+fixed	3.18:7			Missing explicit subject pronoun.
+fixed	3.18:8			Missing explicit subject pronoun.
+fixed	3.18:9			Missing relative and locative links.
+fixed	3.18:10			Missing son and explicit subject pronoun.
+fixed	3.18:11			Missing preposition expressing parentage.
+fixed	3.18:12			Missing explicit subject pronoun.
+ok	3.18:13			
+fixed	3.18:14			Missing explicit subject pronoun.
+fixed	3.18:15			Missing explicit subject pronoun.
+fixed	3.18:16			Missing explicit subject pronoun.
+unsure	3.18:17			The possessive in the kinship clause is uncertain.
+fixed	3.18:18			Missing prepositions, purpose marker, and pronoun.
+fixed	3.18:19			Missing temporal component of the preposition.
+fixed	3.18:20			Missing prepositions, auxiliary, and parts of the defilement phrase.
+fixed	3.18:21			Missing giving verb, offering phrase, and dative prefix.
+fixed	3.18:22			Missing accompaniment, auxiliary, comparison, and pronoun.
+fixed	3.18:23			Missing copulation phrase, prepositions, verb, and pronoun.
+fixed	3.18:24			Missing negation, instrumental phrases, and pronouns.
+fixed	3.18:25			Missing verbs, prepositional phrase, and guilt phrase.
+fixed	3.18:26			Misplaced conjunction and missing noun, verb, and relative phrase.
+fixed	3.18:27			Missing demonstrative, compound preposition component, pronoun, and verb.
+fixed	3.18:28			Missing verb, comparison, relative marker, and pronouns.
+fixed	3.18:29			Missing verbs, relative marker, demonstrative, and partitive component.
+fixed	3.18:30			Missing verb, charge phrase, purpose, prepositions, and pronouns.
+refuse	3.18:26.19	3.18:26.20		The Hebrew conjunction coordinates the two nouns, as чи does.
+accept	3.18:2.7	3.18:2.7	renders	Dative renders the suffixed preposition.
+accept	3.18:3.1	3.18:3.1	renders	First manner prefix.
+accept	3.18:3.7	3.18:3.6	renders	Subject marked by the verb ending.
+accept	3.18:3.8,3.18:3.9	3.18:3.7	renders	Preposition and its pronoun suffix.
+accept	3.18:3.13	3.18:3.11	renders	Second manner prefix.
+accept	3.18:3.17	3.18:3.15	renders	Second relative marker.
+accept	3.18:3.20	3.18:3.18	renders	Second-person plural object suffix.
+accept	3.18:3.21	3.18:3.19	renders	Directional adverb.
+accept	3.18:3.25	3.18:3.23	renders	Instrumental case renders the manner prefix.
+accept	3.18:4.1	3.18:4.3	renders	Subject marked by the verb ending.
+accept	3.18:4.3,3.18:4.4	3.18:4.2	renders	Ordinances and their possessive suffix.
+accept	3.18:4.6	3.18:4.7	renders	Future auxiliary for keeping.
+accept	3.18:4.11	3.18:4.10	renders	Instrumental pronoun renders the suffixed preposition.
+accept	3.18:5.3	3.18:5.2	renders	Lexical verb of the future phrase.
+accept	3.18:5.7	3.18:5.7	renders	Ordinances.
+accept	3.18:5.11	3.18:5.10	renders	Third-person plural object suffix.
+accept	3.18:5.12	3.18:5.9	renders	Verb of doing.
+accept	3.18:5.14	3.18:5.15	renders	Instrumental pronoun renders the suffixed preposition.
+accept	3.18:6.1,3.18:6.2	3.18:6.1,3.18:6.2	renders	Distributive repetition under negation.
+accept	3.18:6.7	3.18:6.5,3.18:6.6	renders	The two nouns together express blood kinship.
+accept	3.18:6.8	3.18:6.6	renders	Possessive suffix on flesh.
+accept	3.18:7.10	3.18:7.9	renders	Explicit feminine subject pronoun.
+accept	3.18:8.7	3.18:8.8	renders	Explicit feminine subject pronoun.
+accept	3.18:9.11	3.18:9.8	renders	Relative introduces the expression for being born.
+accept	3.18:9.13	3.18:9.9	renders	The house noun supplies the place of birth.
+accept	3.18:10.3	3.18:10.3	renders	Son in the first kinship phrase.
+accept	3.18:10.14	3.18:10.12	renders	Explicit feminine plural pronoun.
+accept	3.18:11.7	3.18:11.5	renders	The construct head expresses birth from a parent.
+accept	3.18:12.7	3.18:12.8	renders	Explicit feminine subject pronoun.
+accept	3.18:14.12	3.18:14.11	renders	Explicit feminine subject pronoun.
+accept	3.18:15.6	3.18:15.7	renders	Explicit feminine subject pronoun.
+accept	3.18:16.7	3.18:16.8	renders	Explicit feminine subject pronoun.
+accept	3.18:17.13,3.18:17.14	3.18:17.13	renders	Second daughter noun and its possessive suffix.
+accept	3.18:17.21	3.18:17.20	renders	Explicit feminine plural pronoun.
+accept	3.18:17.24	3.18:17.22	renders	Pronoun in the final predicate clause.
+accept	3.18:18.3	3.18:18.3	renders	Preposition joining the woman to her sister.
+accept	3.18:18.8	3.18:18.7	renders	Purpose prefix for rivalry.
+accept	3.18:18.10	3.18:18.9	renders	Purpose prefix for uncovering.
+accept	3.18:18.14,3.18:18.15	3.18:18.12	renders	Preposition and its feminine suffix.
+accept	3.18:18.16	3.18:18.13	renders	Temporal prefix on lifetime.
+accept	3.18:19.5	3.18:19.4	renders	Part of the phrase rendering temporal ב.
+accept	3.18:20.2	3.18:20.2	renders	Preposition identifying the partner.
+accept	3.18:20.7	3.18:20.6	renders	Auxiliary carries the finite form of the Hebrew expression.
+accept	3.18:20.9	3.18:20.8	renders	Prefix before seed.
+accept	3.18:20.10	3.18:20.9	renders	Seed.
+accept	3.18:20.12	3.18:20.12	renders	Instrumental pronoun renders the suffixed preposition.
+accept	3.18:20.14	3.18:20.11	renders	Expresses becoming unclean.
+accept	3.18:21.6	3.18:21.5	renders	Giving verb.
+accept	3.18:21.7	3.18:21.6	renders	Purpose prefix for the offering.
+accept	3.18:21.8	3.18:21.7	renders	Offering renders the act of passing over.
+accept	3.18:21.9	3.18:21.8	renders	Dative case renders the recipient prefix.
+accept	3.18:22.2	3.18:22.2	renders	Accompaniment preposition.
+accept	3.18:22.5	3.18:22.5	renders	Future auxiliary for lying.
+accept	3.18:22.7,3.18:22.8	3.18:22.6	renders	The construct phrase expresses manner and the partner relation.
+accept	3.18:22.11	3.18:22.9	renders	Pronoun in the final predicate clause.
+accept	3.18:23.2	3.18:23.2	renders	Prefix introducing the animal.
+accept	3.18:23.6	3.18:23.6,3.18:23.7	renders	One verb renders the copulation expression.
+accept	3.18:23.7	3.18:23.8	renders	Purpose prefix before the defilement verb.
+accept	3.18:23.9	3.18:23.9	renders	Expresses becoming unclean.
+accept	3.18:23.10	3.18:23.10	renders	Instrumental pronoun renders the suffixed preposition.
+accept	3.18:23.15	3.18:23.14	renders	Standing verb.
+accept	3.18:23.16	3.18:23.15	renders	Prefix is part of the compound preposition.
+accept	3.18:23.18	3.18:23.18	renders	Purpose prefix for copulation.
+accept	3.18:23.20	3.18:23.21	renders	Pronoun in the final predicate clause.
+accept	3.18:24.1	3.18:24.1	renders	Prohibitive negation.
+accept	3.18:24.3	3.18:24.5	renders	First demonstrative.
+accept	3.18:24.3,3.18:24.4	3.18:24.3	renders	Instrumental phrase renders the first prepositional relation.
+accept	3.18:24.7	3.18:24.9	renders	Second demonstrative.
+accept	3.18:24.6,3.18:24.7	3.18:24.7	renders	Instrumental phrase renders the second prepositional relation.
+accept	3.18:24.11	3.18:24.13	renders	Relative marker.
+accept	3.18:24.15	3.18:24.17	renders	Second-person plural suffix.
+accept	3.18:25.2	3.18:25.2	renders	Expresses the change of state.
+accept	3.18:25.8	3.18:25.6	renders	Verb of reckoning.
+accept	3.18:25.9,3.18:25.10	3.18:25.8	renders	Preposition and its feminine suffix.
+accept	3.18:25.11,3.18:25.12	3.18:25.7	renders	Guilt and its possessive suffix.
+accept	3.18:26.8	3.18:26.8	renders	Ordinances.
+accept	3.18:26.12	3.18:26.11	renders	Verb of doing.
+accept	3.18:26.16	3.18:26.17	renders	Demonstrative modifying abominations.
+accept	3.18:26.21	3.18:26.20	renders	Coordinates the native and the sojourner.
+accept	3.18:26.23	3.18:26.24	renders	Relative renders the attributive participle.
+accept	3.18:26.25	3.18:26.25,3.18:26.26	renders	Renders the phrase meaning in the midst.
+accept	3.18:26.26	3.18:26.26	renders	Second-person plural suffix on midst.
+accept	3.18:27.3	3.18:27.7	renders	Demonstrative modifying abominations.
+accept	3.18:27.10	3.18:27.13	renders	Prefix is part of the compound preposition.
+accept	3.18:27.11	3.18:27.14	renders	Second-person plural suffix.
+accept	3.18:27.13	3.18:27.16	renders	Expresses the change of state.
+accept	3.18:28.6	3.18:28.3	renders	Vomiting verb in the first clause.
+accept	3.18:28.7	3.18:28.6	renders	Second-person plural object suffix.
+accept	3.18:28.8	3.18:28.7	renders	Renders the circumstance introducing defilement.
+accept	3.18:28.11	3.18:28.9	renders	Feminine object suffix.
+accept	3.18:28.12	3.18:28.10,3.18:28.11	renders	The prefix and relative form the comparative conjunction.
+accept	3.18:28.13	3.18:28.12	renders	Feminine subject marked by the verb.
+accept	3.18:28.16	3.18:28.16	renders	Relative marker modifying the people.
+accept	3.18:28.17	3.18:28.17	renders	Prefix is part of the compound preposition.
+accept	3.18:28.18	3.18:28.18	renders	Second-person plural suffix.
+accept	3.18:29.4	3.18:29.4	renders	Finite verb of doing.
+accept	3.18:29.8	3.18:29.10	renders	Demonstrative modifying abominations.
+accept	3.18:29.12,3.18:29.13	3.18:29.16	renders	Relative clause renders the participle.
+accept	3.18:29.16	3.18:29.18	renders	Renders the midst component of the compound preposition.
+accept	3.18:30.4	3.18:30.2	renders	Lexical verb of the future phrase.
+accept	3.18:30.5,3.18:30.6	3.18:30.4	renders	Charge and its possessive suffix.
+accept	3.18:30.7	3.18:30.5	renders	Purpose prefix.
+accept	3.18:30.11	3.18:30.8	renders	Partitive prefix.
+accept	3.18:30.13	3.18:30.11	renders	Adjective renders the genitive noun for abominations.
+accept	3.18:30.14	3.18:30.9	renders	Regulations.
+accept	3.18:30.17	3.18:30.14	renders	Prefix is part of the compound preposition.
+accept	3.18:30.18	3.18:30.15	renders	Second-person plural suffix.
+accept	3.18:30.22	3.18:30.19	renders	Instrumental pronoun renders the suffixed preposition.

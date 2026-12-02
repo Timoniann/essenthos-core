@@ -1,0 +1,133 @@
+kind	from	to	relation	reason
+fixed	3.14:30			Restored the subject, partitive and relative links, and missing noun components.
+fixed	3.14:31			Corrected the links for «перед лицем» and restored offering and relative links.
+fixed	3.14:32			Restored the construct relation, relative clause, and negated predicate.
+ok	3.14:33			
+fixed	3.14:34			Restored the recipient, purpose prefix, and verb.
+fixed	3.14:35			Restored the owner, reporting clause, and comparison links.
+fixed	3.14:36			Restored the temporal and purpose constructions and the change-of-state verb.
+fixed	3.14:37			Restored the verbal subject and the suffixed appearance noun.
+fixed	3.14:38			Restored the source preposition, doorway, and duration links.
+fixed	3.14:39			Restored the temporal prefix and compound conjunction.
+fixed	3.14:40			Restored the suffixed pronouns, compound conjunction, and destination phrase.
+fixed	3.14:41			Moved «висиплють» to the pouring verb and restored the clay and location links.
+fixed	3.14:42			Restored the placement verb and substitution phrase.
+fixed	3.14:43			Restored the link for the removal of the stones.
+fixed	3.14:44			Restored the descriptive adjective and explicit feminine pronoun.
+fixed	3.14:45			Completed the directional phrase for removal outside the city.
+fixed	3.14:46			Restored the temporal construction, relative subject, and verbal pronouns.
+fixed	3.14:47			Restored both relative constructions and the first washing verb.
+fixed	3.14:48			Restored the infinitive absolute and the full declaration of cleanness.
+fixed	3.14:49			Restored the verbal subject, purpose phrase, and scarlet compound.
+fixed	3.14:50			Restored the vessel noun and the adjective modifying the water.
+fixed	3.14:51			Restored the dipping object, the slaughter modifier, and several function-word links.
+fixed	3.14:52			Corrected the bird adjective and restored the instrumental prefixes and cleansing verb.
+fixed	3.14:53			Restored the verbal subjects and destination phrases.
+ok	3.14:54			
+ok	3.14:55			
+ok	3.14:56			
+fixed	3.14:57			Restored both day expressions and the final construct relation.
+refuse	3.14:31.20	3.14:31.25		«Лицем» renders the face noun.
+refuse	3.14:41.12	3.14:41.13		Pouring verb linked to the clay noun.
+refuse	3.14:52.6	3.14:52.6		The bird adjective agrees with the instrumental head «кров'ю».
+accept	3.14:30.2	3.14:30.2	renders	Subject expressed by the verb.
+accept	3.14:30.9	3.14:30.11	renders	The diminutive also renders the young of the dove.
+accept	3.14:30.10	3.14:30.14	renders	Partitive source prefix.
+accept	3.14:30.11	3.14:30.15	renders	Antecedent expressed by the free relative.
+accept	3.14:30.15,3.14:30.16	3.14:30.17	renders	Hand noun and its possessive suffix.
+accept	3.14:31.2	3.14:31.2	renders	Relative marker.
+accept	3.14:31.4,3.14:31.5	3.14:31.4	renders	Hand noun and its possessive suffix.
+accept	3.14:31.8	3.14:31.8	renders	Part of the expression for a sin offering.
+accept	3.14:31.11	3.14:31.12	renders	Second occurrence of the numeral.
+accept	3.14:31.13	3.14:31.14	renders	Preposition meaning in addition to.
+accept	3.14:31.14	3.14:31.16	renders	Head of the grain-offering expression.
+accept	3.14:31.20	3.14:31.24	renders	Prepositional component of «перед лицем».
+accept	3.14:31.22	3.14:31.25	renders	Renders the face noun.
+accept	3.14:32.3	3.14:32.2	renders	Expresses the relation of the construct noun.
+accept	3.14:32.4,3.14:32.5	3.14:32.3	renders	Together express the first Hebrew relative.
+accept	3.14:32.6,3.14:32.7	3.14:32.4	renders	Preposition and its pronominal suffix.
+accept	3.14:32.13	3.14:32.8,3.14:32.9	renders	One adjective renders the negated verb.
+accept	3.14:32.14	3.14:32.11	renders	Preposition marking the circumstances of purification.
+accept	3.14:34.10	3.14:34.9	renders	Second-person plural recipient.
+accept	3.14:34.11	3.14:34.10	renders	Preposition of purpose.
+accept	3.14:34.14	3.14:34.13	renders	Renders the giving or inflicting verb.
+accept	3.14:35.3	3.14:35.3	renders	Antecedent expressed by the free relative.
+accept	3.14:35.5	3.14:35.4	renders	Renders the suffix in the possessive construction.
+accept	3.14:35.9	3.14:35.7	renders	Part of the sequential conjunction «та й».
+accept	3.14:35.10	3.14:35.8	renders	Renders the reporting verb.
+accept	3.14:35.11	3.14:35.9	renders	Dative ending renders the recipient prefix.
+accept	3.14:35.13	3.14:35.14	renders	Renders the comparison prefix.
+accept	3.14:35.15	3.14:35.16	renders	Renders the verb of appearing.
+accept	3.14:36.8	3.14:36.10	renders	Prefix forms part of the temporal conjunction.
+accept	3.14:36.9	3.14:36.12	renders	Renders the first verb of coming.
+accept	3.14:36.11	3.14:36.15	renders	First purpose prefix before the inspection verb.
+accept	3.14:36.14	3.14:36.20	renders	Renders the conjunction introducing the intended result.
+accept	3.14:36.16	3.14:36.22	renders	Expresses the change of state in the verb.
+accept	3.14:36.23	3.14:36.29,3.14:36.30	renders	Renders the expression meaning afterward.
+accept	3.14:37.2	3.14:37.2	renders	Subject expressed by the inspection verb.
+accept	3.14:37.15,3.14:37.16	3.14:37.19	renders	Appearance noun and its possessive suffix.
+accept	3.14:38.4	3.14:38.5	renders	Preposition of departure.
+accept	3.14:38.8	3.14:38.9	renders	Renders the doorway noun.
+accept	3.14:38.15	3.14:38.18	renders	Preposition expresses the duration marked by the Hebrew noun phrase.
+accept	3.14:39.5	3.14:39.5	renders	Temporal genitive renders the prefix on day.
+accept	3.14:39.7	3.14:39.10	renders	Part of the sequential conjunction «та й».
+accept	3.14:40.8,3.14:40.9	3.14:40.11	renders	Preposition and its pronominal suffix.
+accept	3.14:40.13	3.14:40.14	renders	Part of the sequential conjunction «та й».
+accept	3.14:40.15	3.14:40.16	renders	Renders the object marker's pronominal suffix.
+accept	3.14:40.16	3.14:40.17,3.14:40.18,3.14:40.20	renders	Directional «поза» renders the prepositional components of going outside the city.
+accept	3.14:41.4	3.14:41.5	renders	Subject expressed by the scraping verb.
+accept	3.14:41.6	3.14:41.6,3.14:41.7	renders	Renders the expression meaning from the inside.
+accept	3.14:41.9	3.14:41.13	renders	Renders the scraped material.
+accept	3.14:41.10	3.14:41.14	renders	Relative marker.
+accept	3.14:41.12	3.14:41.10	renders	Renders the pouring verb.
+accept	3.14:41.13	3.14:41.17,3.14:41.19	renders	Locative «поза» renders the prepositional components of outside the city.
+accept	3.14:42.6	3.14:42.6	renders	Renders bringing the replacement stones into place.
+accept	3.14:42.7	3.14:42.7,3.14:42.8	renders	Renders the phrase meaning in place of.
+accept	3.14:43.11	3.14:43.12	renders	Renders the verb of removing the stones.
+accept	3.14:44.15	3.14:44.16	renders	Renders the adjective describing the disease.
+accept	3.14:44.16	3.14:44.17	renders	Explicit feminine pronoun.
+accept	3.14:45.17	3.14:45.19,3.14:45.20,3.14:45.22	renders	Directional «поза» renders the prepositional components of going outside the city.
+accept	3.14:46.2	3.14:46.3	renders	Expresses the generic subject of the substantival participle.
+accept	3.14:46.8	3.14:46.8	renders	Renders the temporal noun.
+accept	3.14:46.9	3.14:46.8	renders	Expresses the construct relation between the days and the closing.
+accept	3.14:46.10	3.14:46.9	renders	Expresses the agent of shutting the house.
+accept	3.14:46.12	3.14:46.10	renders	Renders the object marker's pronominal suffix.
+accept	3.14:46.13	3.14:46.11	renders	Resumptive subject of becoming unclean.
+accept	3.14:47.2	3.14:47.3	renders	Expresses the subject of the first substantival participle.
+accept	3.14:47.7,3.14:47.8	3.14:47.7	renders	First washing verb and its resumptive subject.
+accept	3.14:47.12	3.14:47.12	renders	Expresses the subject of the second substantival participle.
+accept	3.14:47.17	3.14:47.16	renders	Resumptive subject of the second washing verb.
+accept	3.14:48.3	3.14:48.3	renders	Expresses the repeated visit through the infinitive absolute.
+accept	3.14:48.20,3.14:48.23	3.14:48.24	renders	Parts of the expression meaning declare clean.
+accept	3.14:49.3	3.14:49.2	renders	Subject expressed by the taking verb.
+accept	3.14:49.4	3.14:49.3	renders	Purpose prefix before the purification infinitive.
+accept	3.14:49.5	3.14:49.4	renders	Renders the infinitive of purification.
+accept	3.14:49.14	3.14:49.15	renders	Second component of the scarlet compound.
+accept	3.14:50.7	3.14:50.9	renders	Renders the vessel noun.
+accept	3.14:50.9	3.14:50.13	renders	Renders the adjective modifying water.
+accept	3.14:51.3	3.14:51.2	renders	Subject expressed by the taking verb.
+accept	3.14:51.9	3.14:51.13	renders	First component of the scarlet compound.
+accept	3.14:51.14	3.14:51.22	renders	Part of the sequential conjunction «та й».
+accept	3.14:51.16	3.14:51.24	renders	Renders the object marker's pronominal suffix.
+accept	3.14:51.19	3.14:51.30	renders	Renders the slaughter participle.
+accept	3.14:51.21	3.14:51.31	renders	Conjunction before the water phrase.
+accept	3.14:51.29	3.14:51.39	renders	Marks the target of sprinkling.
+accept	3.14:52.2,3.14:52.3	3.14:52.2	renders	Purification verb and its subject.
+accept	3.14:52.6	3.14:52.9	renders	Adjective renders the genitive bird noun.
+accept	3.14:52.7	3.14:52.6	renders	Instrumental ending on the blood noun.
+accept	3.14:52.9	3.14:52.15	renders	Renders the adjective modifying water.
+accept	3.14:52.10	3.14:52.11	renders	Instrumental ending on the water noun.
+accept	3.14:52.12	3.14:52.17	renders	Instrumental ending on the bird noun.
+accept	3.14:52.16	3.14:52.23	renders	Instrumental ending on the wood noun.
+accept	3.14:52.18	3.14:52.28	renders	Instrumental ending on the hyssop noun.
+accept	3.14:52.20	3.14:52.32,3.14:52.35	renders	Instrumental ending and second component of the scarlet compound.
+accept	3.14:53.3	3.14:53.2	renders	Subject expressed by the release verb.
+accept	3.14:53.6	3.14:53.8,3.14:53.9,3.14:53.11	renders	Directional «поза» renders the prepositional components of going outside the city.
+accept	3.14:53.8	3.14:53.14,3.14:53.15	renders	Renders the directional expression onto the open field.
+accept	3.14:53.15	3.14:53.24	renders	Subject expressed by the verb of becoming clean.
+accept	3.14:57.3	3.14:57.3	renders	First temporal prefix.
+accept	3.14:57.4	3.14:57.4	renders	First occurrence of day.
+accept	3.14:57.5	3.14:57.6	renders	Renders the state of uncleanness.
+accept	3.14:57.7	3.14:57.8	renders	Second temporal prefix.
+accept	3.14:57.8	3.14:57.9	renders	Second occurrence of day.
+accept	3.14:57.12	3.14:57.13	renders	Expresses the relation of the construct noun.

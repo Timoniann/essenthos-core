@@ -1,0 +1,133 @@
+kind	from	to	relation	reason
+ok	4.4:1			
+fixed	4.4:2			Restored the census idiom and both grouping prepositions.
+fixed	4.4:3			Restored the age limits and the eligibility phrase.
+fixed	4.4:4			Linked the second word of the superlative.
+fixed	4.4:5			Restored the departure clause and the curtain pronoun.
+fixed	4.4:6			Restored links for placement, cloth, and material.
+fixed	4.4:7			Restored the showbread, placement, and libation links.
+fixed	4.4:8			Completed the scarlet phrase and linked both pronoun expressions and the covering.
+fixed	4.4:9			Completed the coal-pan, oil-vessel, and relative-clause links.
+fixed	4.4:10			Restored the covering action, its objects, and the carrying pole.
+fixed	4.4:11			Linked the spreading action, the cloth, the object pronoun, and the covering.
+fixed	4.4:12			Restored the utensils, pronouns, and packing links.
+fixed	4.4:13			Linked the source of the ashes and the placement preposition.
+fixed	4.4:14			Moved the coal word from forks to fire pans and restored omitted links.
+fixed	4.4:15			Completed the timing phrase and linked the holy modifier and contrast.
+fixed	4.4:16			Restored both oversight terms, the continual offering modifier, and the suffix links.
+ok	4.4:17			
+fixed	4.4:18			Restored the prohibition and completed the compound preposition.
+fixed	4.4:19			Restored the demonstrative, auxiliary, suffixes, and individual assignments.
+unsure	4.4:20			Linked the subject and brief duration. The repeated negation in the seeing clause is uncertain.
+ok	4.4:21			
+fixed	4.4:22			Restored the census idiom and both grouping prepositions.
+fixed	4.4:23			Realigned the two service phrases and restored missing links.
+fixed	4.4:24			Linked the service term and both purpose prepositions.
+fixed	4.4:25			Restored the verb-form links, covering pronoun, and entrance screen.
+refuse	4.4:2.7	4.4:2.11		The preposition renders the preceding lamed.
+refuse	4.4:14.15	4.4:14.16		The coal phrase describes the fire pans.
+refuse	4.4:23.17	4.4:23.19		This preposition belongs to the first service phrase.
+refuse	4.4:23.18	4.4:23.21		This noun renders the first service phrase.
+accept	4.4:2.1	4.4:2.1,4.4:2.3	renders	The census verb renders the head-count idiom.
+accept	4.4:2.7	4.4:2.10	renders	Grouping by clan.
+accept	4.4:2.10	4.4:2.12	renders	Grouping by ancestral house.
+accept	4.4:3.1	4.4:3.1	renders	Lower age limit.
+accept	4.4:3.8,4.4:3.9	4.4:3.8	renders	Together express the upper age limit.
+accept	4.4:3.14,4.4:3.15	4.4:3.13	renders	The relative clause renders the entrant participle.
+accept	4.4:3.16	4.4:3.14	renders	Preposition introducing service.
+accept	4.4:4.10	4.4:4.10	renders	Second noun in the superlative.
+accept	4.4:5.1	4.4:5.6	renders	The prefix makes the infinitive temporal.
+accept	4.4:5.3	4.4:5.7	renders	The camp's departure.
+accept	4.4:5.17	4.4:5.18	renders	Instrumental pronoun renders the suffixed preposition.
+accept	4.4:6.3,4.4:6.4	4.4:6.3	renders	Preposition and its pronominal suffix.
+accept	4.4:6.10	4.4:6.12,4.4:6.14	renders	Renders the expression for placement from above.
+accept	4.4:6.11	4.4:6.9	renders	The cloth spread over the ark.
+accept	4.4:6.12,4.4:6.13	4.4:6.10	renders	Renders the construct expression for entirely of.
+accept	4.4:7.5	4.4:7.5	renders	Makes the bread of the Presence explicit.
+accept	4.4:7.6	4.4:7.6	renders	Spreading the cloth.
+accept	4.4:7.8	4.4:7.7	renders	The cloth itself.
+accept	4.4:7.10	4.4:7.10	renders	Placing the utensils.
+accept	4.4:7.11,4.4:7.12	4.4:7.11	renders	Placement of the utensils on the table.
+accept	4.4:7.20	4.4:7.25	renders	Expresses the jars' purpose through the construct.
+accept	4.4:7.21	4.4:7.27	renders	The libation.
+accept	4.4:7.26	4.4:7.32	renders	Location of the continual bread.
+accept	4.4:8.3,4.4:8.4	4.4:8.3	renders	Preposition and plural suffix.
+accept	4.4:8.6	4.4:8.4	renders	Expresses the cloth's material through the construct.
+accept	4.4:8.7	4.4:8.6	renders	Completes the compound scarlet dye term.
+accept	4.4:8.10	4.4:8.9	renders	The object pronoun.
+accept	4.4:8.13	4.4:8.10,4.4:8.11	renders	The instrumental covering renders beth and its noun.
+accept	4.4:9.16,4.4:9.17,4.4:9.18	4.4:9.19	renders	Complete the coal-pan expression and its possessive.
+accept	4.4:9.23	4.4:9.23	renders	Expresses the vessels' purpose through the construct.
+accept	4.4:9.24,4.4:9.25	4.4:9.24	renders	Oil and its possessive suffix.
+accept	4.4:9.26	4.4:9.28	renders	Instrumental relative also renders the resumptive pronoun.
+accept	4.4:9.28,4.4:9.29	4.4:9.27	renders	Preposition and suffix referring to the lampstand.
+accept	4.4:10.2	4.4:10.2	renders	Putting into the covering is rendered as covering.
+accept	4.4:10.3	4.4:10.3	renders	Object pronoun for the lampstand.
+accept	4.4:10.7	4.4:10.7	renders	Possessive suffix on the utensils.
+accept	4.4:10.10	4.4:10.9	renders	The covering itself.
+accept	4.4:10.14	4.4:10.16	renders	The carrying pole.
+accept	4.4:11.5	4.4:11.6	renders	Spreading the cloth.
+accept	4.4:11.7	4.4:11.7	renders	The cloth itself.
+accept	4.4:11.10	4.4:11.11	renders	Object pronoun for the altar.
+accept	4.4:11.13	4.4:11.12,4.4:11.13	renders	The instrumental covering renders beth and its noun.
+accept	4.4:12.4	4.4:12.5	renders	The utensils.
+accept	4.4:12.5	4.4:12.7	renders	The service for which the utensils are used.
+accept	4.4:12.7	4.4:12.10	renders	Instrumental pronoun renders the suffixed beth.
+accept	4.4:12.12	4.4:12.15	renders	Putting the utensils into the cloth.
+accept	4.4:12.15	4.4:12.17	renders	The cloth itself.
+accept	4.4:12.18	4.4:12.21	renders	Plural object pronoun.
+accept	4.4:12.21	4.4:12.22,4.4:12.23	renders	The instrumental covering renders beth and its noun.
+accept	4.4:12.25	4.4:12.30	renders	The carrying pole.
+accept	4.4:13.4	4.4:13.2	renders	Expresses the source implied by the ash-removal verb.
+accept	4.4:13.8	4.4:13.8	renders	Placement of the cloth on the altar.
+accept	4.4:14.3,4.4:14.4	4.4:14.3	renders	Placement of the utensils on the altar.
+accept	4.4:14.6,4.4:14.7	4.4:14.6	renders	The utensils and their possessive suffix.
+accept	4.4:14.9	4.4:14.10	renders	Instrumental pronoun referring to the utensils.
+accept	4.4:14.11,4.4:14.12	4.4:14.9	renders	The altar at which they serve.
+accept	4.4:14.13,4.4:14.14,4.4:14.15	4.4:14.13	renders	Together render the fire pans.
+accept	4.4:14.26,4.4:14.27	4.4:14.31	renders	Placement of the covering on the altar.
+accept	4.4:14.30	4.4:14.32	renders	The covering itself.
+accept	4.4:15.10	4.4:15.16	renders	Adjective renders the genitive of holiness.
+accept	4.4:15.12	4.4:15.17	renders	The prefix makes the infinitive temporal.
+accept	4.4:15.16	4.4:15.23	renders	Completes the expression meaning after that.
+accept	4.4:15.22	4.4:15.29	renders	Contrastive conjunction introducing the prohibition.
+accept	4.4:16.2	4.4:16.2	renders	Eleazar's first charge.
+accept	4.4:16.13	4.4:16.18	renders	Continuity of the grain offering.
+accept	4.4:16.19	4.4:16.23	renders	Eleazar's second charge.
+accept	4.4:16.25,4.4:16.26	4.4:16.30	renders	Preposition and suffix referring to the tabernacle.
+accept	4.4:16.32	4.4:16.35	renders	Possessive suffix on the equipment.
+accept	4.4:18.1	4.4:18.1	renders	Prohibitive particle.
+accept	4.4:18.6	4.4:18.9	renders	Completes the compound meaning from among.
+accept	4.4:19.2	4.4:19.2	renders	Demonstrative.
+accept	4.4:19.4	4.4:19.4	renders	Recipient expressed by suffixed lamed.
+accept	4.4:19.6	4.4:19.6	renders	Auxiliary renders the verb's future sense.
+accept	4.4:19.12,4.4:19.14	4.4:19.11	renders	Renders the suffix subject and direction of approach.
+accept	4.4:19.16	4.4:19.15	renders	Second noun in the superlative.
+accept	4.4:19.17	4.4:19.19	renders	Aaron and his sons enter.
+accept	4.4:19.24	4.4:19.22	renders	Plural object pronoun.
+accept	4.4:19.25	4.4:19.23	renders	First word of the distributive repetition.
+accept	4.4:19.26,4.4:19.27	4.4:19.24	renders	Second, distributive part of one by one.
+accept	4.4:19.28	4.4:19.25	renders	Assignment to the service.
+accept	4.4:19.32	4.4:19.28	renders	Assignment to the burden.
+accept	4.4:20.3	4.4:20.3	renders	Subject pronoun renders the plural verb ending.
+accept	4.4:20.8	4.4:20.6	renders	The prefix introduces the brief temporal measure.
+accept	4.4:20.9	4.4:20.7	renders	A moment renders the time of a swallow.
+accept	4.4:22.1	4.4:22.1,4.4:22.3	renders	The census verb renders the head-count idiom.
+accept	4.4:22.6	4.4:22.8	renders	Grouping by ancestral house.
+accept	4.4:22.10	4.4:22.11	renders	Grouping by clan.
+accept	4.4:23.1	4.4:23.1	renders	Lower age limit.
+accept	4.4:23.13	4.4:23.12	renders	Plural object pronoun.
+accept	4.4:23.15,4.4:23.16	4.4:23.15	renders	The relative clause renders the entrant participle.
+accept	4.4:23.17	4.4:23.16	renders	Lamed introducing the first service phrase.
+accept	4.4:23.18	4.4:23.17,4.4:23.18	renders	The noun condenses the cognate service phrase.
+accept	4.4:23.19	4.4:23.19	renders	Purpose marker introducing the second service phrase.
+accept	4.4:23.20	4.4:23.20,4.4:23.21	renders	The verb condenses the cognate work phrase.
+accept	4.4:24.5	4.4:24.6	renders	Purpose prefix for service.
+accept	4.4:24.6	4.4:24.7	renders	Serving expressed by a Ukrainian noun.
+accept	4.4:24.8	4.4:24.9	renders	Purpose prefix for carrying.
+accept	4.4:25.1,4.4:25.2	4.4:25.2	renders	Subject and auxiliary render the verb form.
+accept	4.4:25.10	4.4:25.11	renders	Possessive suffix on the first covering.
+accept	4.4:25.12	4.4:25.13	renders	The second covering.
+accept	4.4:25.15,4.4:25.16	4.4:25.17	renders	Preposition and suffix expressing position.
+accept	4.4:25.17	4.4:25.18	renders	The from component of the adverb.
+accept	4.4:25.19	4.4:25.23	renders	The entrance screen.

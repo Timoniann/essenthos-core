@@ -1,0 +1,191 @@
+kind	from	to	relation	reason
+fixed	4.7:46			Missing numeral, goat phrase, and sin-offering links
+fixed	4.7:47			Sacrifice noun, purpose prefix, and age phrase
+fixed	4.7:48			Missing temporal and leadership prefix links
+fixed	4.7:49			Measurement standard and offering purpose
+ok	4.7:50			
+fixed	4.7:51			Calf phrase, age phrase, and purpose prefix
+fixed	4.7:52			Missing numeral, goat phrase, and sin-offering links
+fixed	4.7:53			Sacrifice noun, purpose prefix, and age phrase
+fixed	4.7:54			Missing temporal and leadership prefix links
+fixed	4.7:55			Measurement standard and offering purpose
+ok	4.7:56			
+fixed	4.7:57			Calf phrase, age phrase, and purpose prefix
+fixed	4.7:58			Missing numeral, goat phrase, and sin-offering links
+fixed	4.7:59			Sacrifice noun, purpose prefix, and age phrase
+fixed	4.7:60			Missing temporal and leadership prefix links
+fixed	4.7:61			Measurement standard and offering purpose
+ok	4.7:62			
+fixed	4.7:63			Calf phrase, age phrase, and purpose prefix
+fixed	4.7:64			Missing numeral, goat phrase, and sin-offering links
+fixed	4.7:65			Sacrifice noun, purpose prefix, and age phrase
+fixed	4.7:66			Missing temporal and leadership prefix links
+fixed	4.7:67			Measurement standard and offering purpose
+ok	4.7:68			
+fixed	4.7:69			Calf phrase, age phrase, and purpose prefix
+fixed	4.7:70			Missing numeral, goat phrase, and sin-offering links
+fixed	4.7:71			Sacrifice noun, purpose prefix, and age phrase
+fixed	4.7:72			Temporal day occurrence, compound ordinal, and prefix links
+fixed	4.7:73			Measurement standard and offering purpose
+ok	4.7:74			
+fixed	4.7:75			Calf phrase, age phrase, and purpose prefix
+fixed	4.7:76			Missing numeral, goat phrase, and sin-offering links
+fixed	4.7:77			Sacrifice noun, purpose prefix, and age phrase
+fixed	4.7:78			Temporal day occurrence, compound ordinal, and prefix links
+fixed	4.7:79			Measurement standard and offering purpose
+ok	4.7:80			
+fixed	4.7:81			Calf phrase, age phrase, and purpose prefix
+fixed	4.7:82			Missing numeral, goat phrase, and sin-offering links
+fixed	4.7:83			Sacrifice noun, purpose prefix, and age phrase
+fixed	4.7:84			Anointing pronoun, source phrase, and three compound numerals
+fixed	4.7:85			Platter mislinked to supplied unit, compound numeral, and measurement standard
+fixed	4.7:86			Compound numeral, distributive repetition, vessel, and measurement standard
+fixed	4.7:87			Compound numerals, age phrase, goat phrase, and offering links
+fixed	4.7:88			Sacrifice noun, age phrase, and anointing pronoun
+fixed	4.7:89			Temporal clause, pronouns, participle, and compound prepositions
+refuse	4.7:47.4	4.7:47.5		Sacrifice renders the preceding noun
+refuse	4.7:49.18	4.7:49.15		Measure phrase expresses the standard relation
+refuse	4.7:53.4	4.7:53.5		Sacrifice renders the preceding noun
+refuse	4.7:55.18	4.7:55.15		Measure phrase expresses the standard relation
+refuse	4.7:59.4	4.7:59.5		Sacrifice renders the preceding noun
+refuse	4.7:61.18	4.7:61.15		Measure phrase expresses the standard relation
+refuse	4.7:65.4	4.7:65.5		Sacrifice renders the preceding noun
+refuse	4.7:67.18	4.7:67.15		Measure phrase expresses the standard relation
+refuse	4.7:71.4	4.7:71.5		Sacrifice renders the preceding noun
+refuse	4.7:72.2	4.7:72.5		Repeated day within the numeral phrase
+refuse	4.7:73.18	4.7:73.15		Measure phrase expresses the standard relation
+refuse	4.7:77.4	4.7:77.5		Sacrifice renders the preceding noun
+refuse	4.7:78.2	4.7:78.5		Repeated day within the numeral phrase
+refuse	4.7:79.18	4.7:79.15		Measure phrase expresses the standard relation
+refuse	4.7:83.4	4.7:83.5		Sacrifice renders the preceding noun
+refuse	4.7:85.4	4.7:85.5		Platter linked to a supplied unit
+refuse	4.7:85.21	4.7:85.24		Measure phrase expresses the standard relation
+refuse	4.7:86.11	4.7:86.12		Measure phrase expresses the standard relation
+refuse	4.7:88.5	4.7:88.6		Sacrifice renders the preceding noun
+accept	4.7:46.1	4.7:46.3	renders	Numeral one
+accept	4.7:46.2	4.7:46.2	renders	Goat species in the compound
+accept	4.7:46.3	4.7:46.4	renders	Purpose prefix
+accept	4.7:46.4,4.7:46.5	4.7:46.5	renders	Expanded sin-offering term
+accept	4.7:47.2	4.7:47.2	renders	Purpose prefix
+accept	4.7:47.4	4.7:47.3	renders	Sacrifice noun
+accept	4.7:47.13	4.7:47.14	renders	Year in the age expression
+accept	4.7:48.2	4.7:48.1	renders	Temporal genitive expresses the prefix
+accept	4.7:48.5	4.7:48.7	renders	Genitive expresses whom he leads
+accept	4.7:49.17,4.7:49.18	4.7:49.14	renders	According to the weight standard
+accept	4.7:49.28	4.7:49.25	renders	Purpose prefix
+accept	4.7:51.2	4.7:51.3,4.7:51.4	renders	Calf incorporates the cattle phrase
+accept	4.7:51.6	4.7:51.10	renders	Year in the age expression
+accept	4.7:51.8	4.7:51.11	renders	Purpose prefix
+accept	4.7:52.1	4.7:52.3	renders	Numeral one
+accept	4.7:52.2	4.7:52.2	renders	Goat species in the compound
+accept	4.7:52.3	4.7:52.4	renders	Purpose prefix
+accept	4.7:52.4,4.7:52.5	4.7:52.5	renders	Expanded sin-offering term
+accept	4.7:53.2	4.7:53.2	renders	Purpose prefix
+accept	4.7:53.4	4.7:53.3	renders	Sacrifice noun
+accept	4.7:53.13	4.7:53.14	renders	Year in the age expression
+accept	4.7:54.2	4.7:54.1	renders	Temporal genitive expresses the prefix
+accept	4.7:54.4	4.7:54.7	renders	Genitive expresses whom he leads
+accept	4.7:55.17,4.7:55.18	4.7:55.14	renders	According to the weight standard
+accept	4.7:55.28	4.7:55.25	renders	Purpose prefix
+accept	4.7:57.2	4.7:57.3,4.7:57.4	renders	Calf incorporates the cattle phrase
+accept	4.7:57.6	4.7:57.10	renders	Year in the age expression
+accept	4.7:57.8	4.7:57.11	renders	Purpose prefix
+accept	4.7:58.1	4.7:58.3	renders	Numeral one
+accept	4.7:58.2	4.7:58.2	renders	Goat species in the compound
+accept	4.7:58.3	4.7:58.4	renders	Purpose prefix
+accept	4.7:58.4,4.7:58.5	4.7:58.5	renders	Expanded sin-offering term
+accept	4.7:59.2	4.7:59.2	renders	Purpose prefix
+accept	4.7:59.4	4.7:59.3	renders	Sacrifice noun
+accept	4.7:59.13	4.7:59.14	renders	Year in the age expression
+accept	4.7:60.2	4.7:60.1	renders	Temporal genitive expresses the prefix
+accept	4.7:60.5	4.7:60.7	renders	Genitive expresses whom he leads
+accept	4.7:61.17,4.7:61.18	4.7:61.14	renders	According to the weight standard
+accept	4.7:61.28	4.7:61.25	renders	Purpose prefix
+accept	4.7:63.2	4.7:63.3,4.7:63.4	renders	Calf incorporates the cattle phrase
+accept	4.7:63.6	4.7:63.10	renders	Year in the age expression
+accept	4.7:63.8	4.7:63.11	renders	Purpose prefix
+accept	4.7:64.1	4.7:64.3	renders	Numeral one
+accept	4.7:64.2	4.7:64.2	renders	Goat species in the compound
+accept	4.7:64.3	4.7:64.4	renders	Purpose prefix
+accept	4.7:64.4,4.7:64.5	4.7:64.5	renders	Expanded sin-offering term
+accept	4.7:65.2	4.7:65.2	renders	Purpose prefix
+accept	4.7:65.4	4.7:65.3	renders	Sacrifice noun
+accept	4.7:65.13	4.7:65.14	renders	Year in the age expression
+accept	4.7:66.2	4.7:66.1	renders	Temporal genitive expresses the prefix
+accept	4.7:66.5	4.7:66.7	renders	Genitive expresses whom he leads
+accept	4.7:67.17,4.7:67.18	4.7:67.14	renders	According to the weight standard
+accept	4.7:67.28	4.7:67.25	renders	Purpose prefix
+accept	4.7:69.2	4.7:69.3,4.7:69.4	renders	Calf incorporates the cattle phrase
+accept	4.7:69.6	4.7:69.10	renders	Year in the age expression
+accept	4.7:69.8	4.7:69.11	renders	Purpose prefix
+accept	4.7:70.1	4.7:70.3	renders	Numeral one
+accept	4.7:70.2	4.7:70.2	renders	Goat species in the compound
+accept	4.7:70.3	4.7:70.4	renders	Purpose prefix
+accept	4.7:70.4,4.7:70.5	4.7:70.5	renders	Expanded sin-offering term
+accept	4.7:71.2	4.7:71.2	renders	Purpose prefix
+accept	4.7:71.4	4.7:71.3	renders	Sacrifice noun
+accept	4.7:71.13	4.7:71.14	renders	Year in the age expression
+accept	4.7:72.1	4.7:72.4	renders	Second component of eleven
+accept	4.7:72.2	4.7:72.1,4.7:72.2	renders	Temporal genitive renders the prefixed day
+accept	4.7:72.5	4.7:72.7	renders	Genitive expresses whom he leads
+accept	4.7:73.17,4.7:73.18	4.7:73.14	renders	According to the weight standard
+accept	4.7:73.28	4.7:73.25	renders	Purpose prefix
+accept	4.7:75.2	4.7:75.3,4.7:75.4	renders	Calf incorporates the cattle phrase
+accept	4.7:75.6	4.7:75.10	renders	Year in the age expression
+accept	4.7:75.8	4.7:75.11	renders	Purpose prefix
+accept	4.7:76.1	4.7:76.3	renders	Numeral one
+accept	4.7:76.2	4.7:76.2	renders	Goat species in the compound
+accept	4.7:76.3	4.7:76.4	renders	Purpose prefix
+accept	4.7:76.4,4.7:76.5	4.7:76.5	renders	Expanded sin-offering term
+accept	4.7:77.2	4.7:77.2	renders	Purpose prefix
+accept	4.7:77.4	4.7:77.3	renders	Sacrifice noun
+accept	4.7:77.13	4.7:77.14	renders	Year in the age expression
+accept	4.7:78.1	4.7:78.3	renders	Two component of twelve
+accept	4.7:78.2	4.7:78.1,4.7:78.2	renders	Temporal genitive renders the prefixed day
+accept	4.7:78.5	4.7:78.7	renders	Genitive expresses whom he leads
+accept	4.7:79.17,4.7:79.18	4.7:79.14	renders	According to the weight standard
+accept	4.7:79.28	4.7:79.25	renders	Purpose prefix
+accept	4.7:81.2	4.7:81.3,4.7:81.4	renders	Calf incorporates the cattle phrase
+accept	4.7:81.6	4.7:81.10	renders	Year in the age expression
+accept	4.7:81.8	4.7:81.11	renders	Purpose prefix
+accept	4.7:82.1	4.7:82.3	renders	Numeral one
+accept	4.7:82.2	4.7:82.2	renders	Goat species in the compound
+accept	4.7:82.3	4.7:82.4	renders	Purpose prefix
+accept	4.7:82.4,4.7:82.5	4.7:82.5	renders	Expanded sin-offering term
+accept	4.7:83.2	4.7:83.2	renders	Purpose prefix
+accept	4.7:83.4	4.7:83.3	renders	Sacrifice noun
+accept	4.7:83.13	4.7:83.14	renders	Year in the age expression
+accept	4.7:84.7	4.7:84.8	renders	Pronoun carried by the suffix
+accept	4.7:84.9	4.7:84.10	renders	Second element of the source preposition
+accept	4.7:84.14	4.7:84.15,4.7:84.16	renders	Twelve platters
+accept	4.7:84.17	4.7:84.19,4.7:84.20	renders	Twelve bowls
+accept	4.7:84.20	4.7:84.23,4.7:84.24	renders	Twelve incense vessels
+accept	4.7:85.7	4.7:85.5	renders	Platter noun
+accept	4.7:85.18	4.7:85.21	renders	Four component of four hundred
+accept	4.7:85.20,4.7:85.21	4.7:85.23	renders	According to the weight standard
+accept	4.7:86.3	4.7:86.3,4.7:86.4	renders	Compound numeral twelve
+accept	4.7:86.6	4.7:86.8	renders	Repeated ten expresses distribution
+accept	4.7:86.9	4.7:86.10	renders	Singular incense vessel
+accept	4.7:86.10,4.7:86.11	4.7:86.11	renders	According to the weight standard
+accept	4.7:87.4	4.7:87.4	renders	Burnt-offering purpose prefix
+accept	4.7:87.6	4.7:87.7,4.7:87.8	renders	Twelve calves
+accept	4.7:87.9	4.7:87.11,4.7:87.12	renders	Twelve rams
+accept	4.7:87.11	4.7:87.15	renders	Year in the age expression
+accept	4.7:87.12	4.7:87.16,4.7:87.17	renders	Twelve lambs
+accept	4.7:87.18	4.7:87.22	renders	Goat species in the compound
+accept	4.7:87.19	4.7:87.23,4.7:87.24	renders	Twelve goats
+accept	4.7:87.20	4.7:87.25	renders	Sin-offering purpose prefix
+accept	4.7:87.21,4.7:87.22	4.7:87.26	renders	Expanded sin-offering term
+accept	4.7:88.5	4.7:88.4	renders	Sacrifice noun
+accept	4.7:88.15	4.7:88.17	renders	Year in the age expression
+accept	4.7:88.23	4.7:88.25	renders	Pronoun carried by the suffix
+accept	4.7:89.2	4.7:89.2	renders	Prefix marks the temporal clause
+accept	4.7:89.4	4.7:89.3	renders	Verb of entering
+accept	4.7:89.10,4.7:89.11	4.7:89.10	renders	Preposition with its pronominal suffix
+accept	4.7:89.13	4.7:89.12	renders	Subject expressed by verb form
+accept	4.7:89.16,4.7:89.17	4.7:89.16	renders	Relative clause renders the participle
+accept	4.7:89.19	4.7:89.17	renders	Pronoun of the first addressee
+accept	4.7:89.20	4.7:89.18,4.7:89.19	renders	Compound preposition from above
+accept	4.7:89.26	4.7:89.28	renders	Between element of the compound
+accept	4.7:89.30	4.7:89.33	renders	Subject expressed by verb form
+accept	4.7:89.32	4.7:89.34	renders	Pronoun of the final addressee

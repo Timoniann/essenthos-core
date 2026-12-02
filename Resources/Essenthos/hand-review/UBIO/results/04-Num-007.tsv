@@ -1,0 +1,184 @@
+kind	from	to	relation	reason
+unsure	4.7:1			Added pronoun and verb links. The exact target of коли is uncertain.
+fixed	4.7:2			Restored the presentation verb, participial phrase, and muster.
+fixed	4.7:3			Corrected the covering and face links. Restored the full numeral and other missing links.
+fixed	4.7:4			Restored the first speech verb.
+fixed	4.7:5			Restored pronoun, purpose, recipient, and measure links.
+fixed	4.7:6			Completed the connective, object pronoun, and recipient links.
+fixed	4.7:7			Completed the recipient and measure links.
+fixed	4.7:8			Completed the recipient, measure, and supervision links.
+fixed	4.7:9			Restored the recipient, obligation, and carrying links.
+unsure	4.7:10			The exact target of на in the first dedication phrase is uncertain.
+unsure	4.7:11			The exact target of distributive По in the repeated formula is uncertain.
+fixed	4.7:12			Restored the written verb, participial phrase, offering, and case relations.
+fixed	4.7:13			Restored the measure and purpose prefixes.
+ok	4.7:14			
+fixed	4.7:15			Completed the calf, age, and purpose links.
+fixed	4.7:16			Completed the animal, numeral, and sin offering links.
+fixed	4.7:17			Corrected the sacrifice noun and completed the purpose, age, and offering links.
+fixed	4.7:18			Restored the temporal prefix and presentation verb.
+fixed	4.7:19			Restored the subject, offering, and preposition links.
+ok	4.7:20			
+fixed	4.7:21			Completed the calf, age, and purpose links.
+fixed	4.7:22			Completed the animal, numeral, and sin offering links.
+fixed	4.7:23			Corrected the sacrifice noun and completed the purpose and age links.
+fixed	4.7:24			Restored the temporal and affiliation prefixes.
+fixed	4.7:25			Restored the measure and purpose prefixes.
+ok	4.7:26			
+fixed	4.7:27			Completed the calf, age, and purpose links.
+fixed	4.7:28			Completed the animal, numeral, and sin offering links.
+fixed	4.7:29			Corrected the sacrifice noun and completed the purpose and age links.
+fixed	4.7:30			Restored the temporal and affiliation prefixes.
+fixed	4.7:31			Restored the measure and purpose prefixes.
+ok	4.7:32			
+fixed	4.7:33			Completed the calf, age, and purpose links.
+fixed	4.7:34			Completed the animal, numeral, and sin offering links.
+fixed	4.7:35			Corrected the sacrifice noun and completed the purpose and age links.
+fixed	4.7:36			Restored the temporal and affiliation prefixes.
+fixed	4.7:37			Restored the measure and purpose prefixes.
+ok	4.7:38			
+fixed	4.7:39			Completed the calf, age, and purpose links.
+fixed	4.7:40			Completed the animal, numeral, and sin offering links.
+fixed	4.7:41			Corrected the sacrifice noun and completed the purpose and age links.
+fixed	4.7:42			Restored the temporal and affiliation prefixes.
+fixed	4.7:43			Restored the measure and purpose prefixes.
+ok	4.7:44			
+fixed	4.7:45			Completed the calf, age, and purpose links.
+refuse	4.7:3.5	4.7:3.6		Лице renders the face noun.
+refuse	4.7:3.9	4.7:3.9		The noun denotes the wagons.
+refuse	4.7:17.4	4.7:17.5		Мирну renders the offering type.
+refuse	4.7:23.4	4.7:23.5		Мирну renders the offering type.
+refuse	4.7:29.4	4.7:29.5		Мирну renders the offering type.
+refuse	4.7:35.3	4.7:35.5		Мирну renders the offering type.
+refuse	4.7:41.4	4.7:41.5		Мирну renders the offering type.
+accept	4.7:1.4	4.7:1.3	renders	Temporal genitive renders the prefix.
+accept	4.7:1.8	4.7:1.8	renders	Infinitive of setting up.
+accept	4.7:1.12	4.7:1.14	renders	Object of the first anointing.
+accept	4.7:1.15	4.7:1.17	renders	Object of the first consecration.
+accept	4.7:1.19	4.7:1.21	renders	Tabernacle possessive suffix.
+accept	4.7:1.31	4.7:1.34	renders	Plural object of consecration.
+accept	4.7:2.2	4.7:2.2	renders	Verb of bringing forward.
+accept	4.7:2.13,4.7:2.14,4.7:2.15	4.7:2.14	renders	Relative phrase renders the nominal participle.
+accept	4.7:2.17	4.7:2.17	renders	The muster or enrollment.
+accept	4.7:3.5	4.7:3.5	renders	Prefix of the face expression.
+accept	4.7:3.7	4.7:3.6	renders	Face noun.
+accept	4.7:3.9	4.7:3.10	renders	Modifier specifying covered wagons.
+accept	4.7:3.12	4.7:3.12	renders	Two component of twelve.
+accept	4.7:3.14	4.7:3.15	renders	Singular wagon.
+accept	4.7:3.15	4.7:3.16	renders	First allocation preposition.
+accept	4.7:3.20	4.7:3.22	renders	Second allocation prefix.
+accept	4.7:3.23	4.7:3.25	renders	Verb of presenting the items.
+accept	4.7:3.24	4.7:3.26	renders	Plural object pronoun.
+accept	4.7:3.25	4.7:3.27	renders	Prefix of the compound preposition.
+accept	4.7:4.2	4.7:4.2	renders	Main speech verb.
+accept	4.7:5.3	4.7:5.3	renders	Pronoun in the source expression.
+accept	4.7:5.6	4.7:5.5	renders	Plural subject of the verb.
+accept	4.7:5.7	4.7:5.6	renders	Purpose prefix on the infinitive.
+accept	4.7:5.14	4.7:5.14	renders	Plural object pronoun.
+accept	4.7:5.15	4.7:5.15	renders	Dative renders the recipient preposition.
+accept	4.7:5.17	4.7:5.20	renders	Completes the according-to expression.
+accept	4.7:6.8	4.7:6.11	renders	Part of the sequential connective та й.
+accept	4.7:6.10	4.7:6.13	renders	Plural object pronoun.
+accept	4.7:6.11	4.7:6.14	renders	Dative renders the recipient preposition.
+accept	4.7:7.8	4.7:7.11	renders	Dative renders the recipient prefix.
+accept	4.7:7.9	4.7:7.15	renders	Completes the according-to expression.
+accept	4.7:8.8	4.7:8.12	renders	Dative renders the recipient prefix.
+accept	4.7:8.10	4.7:8.16	renders	Completes the according-to expression.
+accept	4.7:8.13	4.7:8.18	renders	Prefix in the under-hand expression.
+accept	4.7:9.3	4.7:9.2	renders	Dative renders the recipient prefix.
+accept	4.7:9.7,4.7:9.8,4.7:9.9	4.7:9.11	renders	Expands the predicate meaning upon them.
+accept	4.7:9.12	4.7:9.12	renders	Prefix for carrying on the shoulder.
+accept	4.7:9.14,4.7:9.15	4.7:9.15	renders	Renders the carrying verb and its obligation.
+accept	4.7:10.2	4.7:10.2	renders	First presentation verb.
+accept	4.7:10.4	4.7:10.6	renders	Explicates the dedication offering.
+accept	4.7:10.10	4.7:10.12	renders	Pronoun for the altar being anointed.
+accept	4.7:10.17	4.7:10.19	renders	Prefix of the compound preposition.
+accept	4.7:11.3	4.7:11.2	renders	Main speech verb.
+accept	4.7:11.8	4.7:11.6	renders	Chief in the first daily formula.
+accept	4.7:11.9	4.7:11.8	renders	Prefix in the first daily formula.
+accept	4.7:11.11	4.7:11.16	renders	Renders the verb's directive force.
+accept	4.7:11.14	4.7:11.18	renders	Offering noun.
+accept	4.7:11.15	4.7:11.19	renders	Dedication purpose prefix.
+accept	4.7:12.2	4.7:12.2	renders	Written verb of being.
+accept	4.7:12.3,4.7:12.4,4.7:12.7	4.7:12.4	renders	Relative phrase renders the nominal participle.
+accept	4.7:12.6	4.7:12.5	renders	Temporal genitive renders the prefix.
+accept	4.7:12.8,4.7:12.9	4.7:12.11	renders	Offering noun and possessive suffix.
+accept	4.7:12.14	4.7:12.15	renders	Genitive renders tribal affiliation.
+accept	4.7:13.18	4.7:13.15	renders	Prefix marking the standard of measure.
+accept	4.7:13.29	4.7:13.26	renders	Grain offering purpose prefix.
+accept	4.7:15.2	4.7:15.3,4.7:15.4	renders	Calf also renders offspring of cattle.
+accept	4.7:15.6	4.7:15.10	renders	Year component of the age expression.
+accept	4.7:15.8	4.7:15.11	renders	Burnt offering purpose prefix.
+accept	4.7:16.1	4.7:16.3	renders	Numeral one.
+accept	4.7:16.2	4.7:16.2	renders	Goat component of the animal designation.
+accept	4.7:16.3	4.7:16.4	renders	Sin offering purpose prefix.
+accept	4.7:16.4,4.7:16.5	4.7:16.5	renders	Expands the noun's sin offering sense.
+accept	4.7:17.2	4.7:17.2	renders	Peace offering purpose prefix.
+accept	4.7:17.4	4.7:17.3	renders	Explicit sacrifice noun.
+accept	4.7:17.13	4.7:17.14	renders	Year component of the age expression.
+accept	4.7:17.15	4.7:17.17	renders	Offering noun in the closing formula.
+accept	4.7:18.2	4.7:18.1	renders	Temporal genitive renders the prefix.
+accept	4.7:18.3	4.7:18.6	renders	Verb of bringing forward.
+accept	4.7:19.2	4.7:19.1	renders	Subject person of the verb.
+accept	4.7:19.3,4.7:19.4	4.7:19.3	renders	Offering noun and possessive suffix.
+accept	4.7:19.19	4.7:19.16	renders	Prefix marking the standard of measure.
+accept	4.7:19.30	4.7:19.27	renders	Grain offering purpose prefix.
+accept	4.7:21.2	4.7:21.3,4.7:21.4	renders	Calf also renders offspring of cattle.
+accept	4.7:21.6	4.7:21.10	renders	Year component of the age expression.
+accept	4.7:21.8	4.7:21.11	renders	Burnt offering purpose prefix.
+accept	4.7:22.1	4.7:22.3	renders	Numeral one.
+accept	4.7:22.2	4.7:22.2	renders	Goat component of the animal designation.
+accept	4.7:22.3	4.7:22.4	renders	Sin offering purpose prefix.
+accept	4.7:22.4,4.7:22.5	4.7:22.5	renders	Expands the noun's sin offering sense.
+accept	4.7:23.2	4.7:23.2	renders	Peace offering purpose prefix.
+accept	4.7:23.4	4.7:23.3	renders	Explicit sacrifice noun.
+accept	4.7:23.13	4.7:23.14	renders	Year component of the age expression.
+accept	4.7:24.2	4.7:24.1	renders	Temporal genitive renders the prefix.
+accept	4.7:24.5	4.7:24.7	renders	Genitive renders the chief's affiliation.
+accept	4.7:25.17	4.7:25.14	renders	Prefix marking the standard of measure.
+accept	4.7:25.28	4.7:25.25	renders	Grain offering purpose prefix.
+accept	4.7:27.2	4.7:27.3,4.7:27.4	renders	Calf also renders offspring of cattle.
+accept	4.7:27.6	4.7:27.10	renders	Year component of the age expression.
+accept	4.7:27.8	4.7:27.11	renders	Burnt offering purpose prefix.
+accept	4.7:28.1	4.7:28.3	renders	Numeral one.
+accept	4.7:28.2	4.7:28.2	renders	Goat component of the animal designation.
+accept	4.7:28.3	4.7:28.4	renders	Sin offering purpose prefix.
+accept	4.7:28.4,4.7:28.5	4.7:28.5	renders	Expands the noun's sin offering sense.
+accept	4.7:29.2	4.7:29.2	renders	Peace offering purpose prefix.
+accept	4.7:29.4	4.7:29.3	renders	Explicit sacrifice noun.
+accept	4.7:29.13	4.7:29.14	renders	Year component of the age expression.
+accept	4.7:30.2	4.7:30.1	renders	Temporal genitive renders the prefix.
+accept	4.7:30.5	4.7:30.7	renders	Genitive renders the chief's affiliation.
+accept	4.7:31.17	4.7:31.14	renders	Prefix marking the standard of measure.
+accept	4.7:31.28	4.7:31.25	renders	Grain offering purpose prefix.
+accept	4.7:33.2	4.7:33.3,4.7:33.4	renders	Calf also renders offspring of cattle.
+accept	4.7:33.6	4.7:33.10	renders	Year component of the age expression.
+accept	4.7:33.8	4.7:33.11	renders	Burnt offering purpose prefix.
+accept	4.7:34.1	4.7:34.3	renders	Numeral one.
+accept	4.7:34.2	4.7:34.2	renders	Goat component of the animal designation.
+accept	4.7:34.3	4.7:34.4	renders	Sin offering purpose prefix.
+accept	4.7:34.4,4.7:34.5	4.7:34.5	renders	Expands the noun's sin offering sense.
+accept	4.7:35.1	4.7:35.2	renders	Peace offering purpose prefix.
+accept	4.7:35.3	4.7:35.3	renders	Explicit sacrifice noun.
+accept	4.7:35.12	4.7:35.14	renders	Year component of the age expression.
+accept	4.7:36.2	4.7:36.1	renders	Temporal genitive renders the prefix.
+accept	4.7:36.5	4.7:36.7	renders	Genitive renders the chief's affiliation.
+accept	4.7:37.17	4.7:37.14	renders	Prefix marking the standard of measure.
+accept	4.7:37.28	4.7:37.25	renders	Grain offering purpose prefix.
+accept	4.7:39.2	4.7:39.3,4.7:39.4	renders	Calf also renders offspring of cattle.
+accept	4.7:39.6	4.7:39.10	renders	Year component of the age expression.
+accept	4.7:39.8	4.7:39.11	renders	Burnt offering purpose prefix.
+accept	4.7:40.1	4.7:40.3	renders	Numeral one.
+accept	4.7:40.2	4.7:40.2	renders	Goat component of the animal designation.
+accept	4.7:40.3	4.7:40.4	renders	Sin offering purpose prefix.
+accept	4.7:40.4,4.7:40.5	4.7:40.5	renders	Expands the noun's sin offering sense.
+accept	4.7:41.2	4.7:41.2	renders	Peace offering purpose prefix.
+accept	4.7:41.4	4.7:41.3	renders	Explicit sacrifice noun.
+accept	4.7:41.13	4.7:41.14	renders	Year component of the age expression.
+accept	4.7:42.2	4.7:42.1	renders	Temporal genitive renders the prefix.
+accept	4.7:42.5	4.7:42.7	renders	Genitive renders the chief's affiliation.
+accept	4.7:43.17	4.7:43.14	renders	Prefix marking the standard of measure.
+accept	4.7:43.28	4.7:43.25	renders	Grain offering purpose prefix.
+accept	4.7:45.2	4.7:45.3,4.7:45.4	renders	Calf also renders offspring of cattle.
+accept	4.7:45.6	4.7:45.10	renders	Year component of the age expression.
+accept	4.7:45.8	4.7:45.11	renders	Burnt offering purpose prefix.

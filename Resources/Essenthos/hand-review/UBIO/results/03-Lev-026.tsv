@@ -1,0 +1,146 @@
+kind	from	to	relation	reason
+fixed	3.26:1			Restored missing links. Ними is plural where the Hebrew suffix is singular.
+fixed	3.26:2			Added the second future auxiliary.
+fixed	3.26:3			Added the compound preposition, auxiliaries, and object pronoun.
+ok	3.26:4			
+fixed	3.26:5			Moved threshing off the verb and restored missing links.
+fixed	3.26:6			Linked the causative paraphrase and missing links in the livestock clause.
+fixed	3.26:7			Added the subject pronoun and completed both prepositional phrases.
+fixed	3.26:8			Completed the number, pursuit, and prepositional phrases.
+fixed	3.26:9			Added pronouns, the covenant verb, and the final preposition.
+fixed	3.26:10			Completed the compound adjective and linked the removal verb and preposition.
+fixed	3.26:11			Linked the dwelling clause and the final object pronoun.
+fixed	3.26:12			Added the walking auxiliary and completed the prepositional and predicate phrases.
+fixed	3.26:13			Linked the negative purpose clause and the final manner phrase.
+fixed	3.26:14			Linked the obedience paraphrase and the demonstrative.
+fixed	3.26:15			Restored the governed prefix, nouns, possessive, and purpose links.
+fixed	3.26:16			Restored the relative, suffix pronouns, and verb links.
+fixed	3.26:17			Completed the passive, ruling, and concessive clauses.
+fixed	3.26:18			Restored links for the condition and the sevenfold punishment.
+fixed	3.26:19			Added the verb governing the comparisons.
+fixed	3.26:20			Restored the verb links and completed the land and tree phrases.
+fixed	3.26:21			Moved семикратно to the numeral and restored missing clause links.
+fixed	3.26:22			Linked the bereavement paraphrase and completed the reduction clause.
+fixed	3.26:23			Completed the instrumental phrase and linked auxiliaries and pronoun.
+refuse	3.26:5.2	3.26:5.2		Threshing is the subject noun.
+refuse	3.26:21.16	3.26:21.13		Sevenfold renders the numeral.
+accept	3.26:1.3	3.26:1.3	renders	First reflexive beneficiary.
+accept	3.26:1.8,3.26:1.9	3.26:1.8	renders	Standing stone rendered as a stone pillar.
+accept	3.26:1.12	3.26:1.11	renders	Second reflexive beneficiary.
+accept	3.26:1.15	3.26:1.13	renders	With renders the stone's construct relation.
+accept	3.26:1.18	3.26:1.16	renders	Place or set the stone.
+accept	3.26:1.24	3.26:1.21	renders	Preposition in the bowing phrase.
+accept	3.26:2.8	3.26:2.6	renders	Future auxiliary for revering.
+accept	3.26:3.4,3.26:3.5	3.26:3.2	renders	Compound preposition expressing conformity.
+accept	3.26:3.11	3.26:3.8	renders	Future auxiliary for keeping.
+accept	3.26:3.14	3.26:3.10	renders	Future auxiliary for doing.
+accept	3.26:3.16	3.26:3.11	renders	Plural object suffix.
+accept	3.26:5.2	3.26:5.4	renders	Threshing noun.
+accept	3.26:5.4	3.26:5.3	renders	Dative pronoun renders the suffixed preposition.
+accept	3.26:5.5	3.26:5.6	renders	Vintage in the first clause.
+accept	3.26:5.8	3.26:5.9	renders	Overtake in the second clause.
+accept	3.26:5.9	3.26:5.11	renders	Seed rendered as sowing.
+accept	3.26:5.16	3.26:5.15,3.26:5.16	renders	Adverb renders to satiety.
+accept	3.26:5.18	3.26:5.18	renders	Future auxiliary for dwelling.
+accept	3.26:5.20	3.26:5.19	renders	Adverb also renders the manner prefix.
+accept	3.26:6.13,3.26:6.14,3.26:6.15,3.26:6.16	3.26:6.11	renders	Causative participle rendered as making the addressees tremble.
+accept	3.26:6.17	3.26:6.12	renders	Connective rendered as explanatory.
+accept	3.26:6.18	3.26:6.15	renders	Adjective describing the animals.
+accept	3.26:6.20	3.26:6.13	renders	Removal of harmful animals.
+accept	3.26:7.8	3.26:7.6	renders	Plural subject of falling.
+accept	3.26:7.10	3.26:7.7	renders	Prefix in the compound for before.
+accept	3.26:7.11	3.26:7.8	renders	Second-person plural suffix.
+accept	3.26:7.12	3.26:7.9	renders	Preposition in by the sword.
+accept	3.26:8.2	3.26:8.4	renders	Five.
+accept	3.26:8.3,3.26:8.4	3.26:8.3	renders	First occurrence of from you.
+accept	3.26:8.5	3.26:8.2	renders	Pursue in the first clause.
+accept	3.26:8.9,3.26:8.10	3.26:8.8	renders	Second occurrence of from you.
+accept	3.26:8.12	3.26:8.9	renders	Ten is part of ten thousand.
+accept	3.26:8.18	3.26:8.14	renders	Prefix in the compound for before.
+accept	3.26:8.19	3.26:8.15	renders	Second-person plural suffix.
+accept	3.26:8.20	3.26:8.16	renders	Preposition in by the sword.
+accept	3.26:9.3	3.26:9.2	renders	First-person subject of turning.
+accept	3.26:9.5	3.26:9.3	renders	Suffix of toward you.
+accept	3.26:9.11	3.26:9.9	renders	Object pronoun of multiplying.
+accept	3.26:9.13	3.26:9.11	renders	Carry out or establish the covenant.
+accept	3.26:9.16,3.26:9.17	3.26:9.14	renders	With you, preposition and suffix.
+accept	3.26:10.5	3.26:10.3	renders	First element of the compound.
+accept	3.26:10.7	3.26:10.10	renders	Cause the old supplies to go out.
+accept	3.26:10.9	3.26:10.7,3.26:10.8	renders	Renders the compound preposition before.
+accept	3.26:11.2	3.26:11.2	renders	Set the dwelling place.
+accept	3.26:11.3,3.26:11.4,3.26:11.5	3.26:11.3	renders	Dwelling place and first-person suffix.
+accept	3.26:11.6	3.26:11.4,3.26:11.5	renders	Among renders in the midst.
+accept	3.26:11.7	3.26:11.5	renders	Suffix of in your midst.
+accept	3.26:11.13	3.26:11.10	renders	Object pronoun of abhorring.
+accept	3.26:12.3	3.26:12.2	renders	Future auxiliary for walking.
+accept	3.26:12.5	3.26:12.3,3.26:12.4	renders	Among renders in the midst.
+accept	3.26:12.6	3.26:12.4	renders	Suffix of in your midst.
+accept	3.26:12.9	3.26:12.7	renders	Dative renders to you.
+accept	3.26:12.10	3.26:12.8	renders	Predicative instrumental renders the prefix.
+accept	3.26:12.15	3.26:12.14	renders	Predicative instrumental renders the prefix.
+accept	3.26:13.11,3.26:13.13	3.26:13.10	renders	Privative prefix rendered as negative purpose.
+accept	3.26:13.12,3.26:13.14	3.26:13.11	renders	Infinitive of being with its understood subject.
+accept	3.26:13.15	3.26:13.12	renders	Dative renders to them.
+accept	3.26:13.24	3.26:13.19	renders	Caused to walk, rendered as led out.
+accept	3.26:13.26,3.26:13.27,3.26:13.28	3.26:13.21	renders	Upright manner rendered as with head held high.
+accept	3.26:14.3,3.26:14.5,3.26:14.6	3.26:14.4	renders	Plural verb rendered as you will be obedient.
+accept	3.26:14.12	3.26:14.14	renders	Demonstrative modifying commandments.
+accept	3.26:15.3	3.26:15.3	renders	Instrumental renders the complement prefix.
+accept	3.26:15.9	3.26:15.11	renders	Soul, the subject of abhorring.
+accept	3.26:15.12,3.26:15.13	3.26:15.9	renders	Judgments and first-person suffix.
+accept	3.26:15.14	3.26:15.12	renders	First purpose prefix.
+accept	3.26:15.20	3.26:15.18	renders	Second purpose prefix.
+accept	3.26:15.22	3.26:15.19	renders	Suffix marking the subject of breaking.
+accept	3.26:16.2	3.26:16.1	renders	Additive particle in I too.
+accept	3.26:16.5	3.26:16.5	renders	Dative renders to you.
+accept	3.26:16.9	3.26:16.8	renders	Suffix of over you.
+accept	3.26:16.14	3.26:16.17	renders	Relative introduces the first participle.
+accept	3.26:16.19	3.26:16.21	renders	Soul, the object of weakening.
+accept	3.26:16.22	3.26:16.24	renders	Adverb also renders the manner prefix.
+accept	3.26:16.23	3.26:16.23	renders	Verb of sowing.
+accept	3.26:16.26	3.26:16.28	renders	Connective rendered as causal.
+accept	3.26:16.27,3.26:16.28	3.26:16.29	renders	Eating verb and its object suffix.
+accept	3.26:17.6,3.26:17.7	3.26:17.4	renders	Against you, preposition and suffix.
+accept	3.26:17.11	3.26:17.6	renders	Passive verb of being struck.
+accept	3.26:17.12	3.26:17.7	renders	Prefix in the compound for before.
+accept	3.26:17.16,3.26:17.17	3.26:17.11	renders	Future paraphrase of ruling.
+accept	3.26:17.18,3.26:17.19	3.26:17.12	renders	Over you, preposition and suffix.
+accept	3.26:17.20,3.26:17.21	3.26:17.13	renders	Those who hate you and the suffix.
+accept	3.26:17.26	3.26:17.16	renders	Connective rendered as concessive.
+accept	3.26:17.28	3.26:17.19	renders	Object pronoun of pursuing.
+accept	3.26:17.29	3.26:17.17	renders	Negative existential rendered with negative concord.
+accept	3.26:17.30	3.26:17.18	renders	Pursuing participle.
+accept	3.26:18.3,3.26:18.4	3.26:18.3	renders	Even at this point renders the preposition.
+accept	3.26:18.5	3.26:18.4	renders	Demonstrative referring to the preceding measures.
+accept	3.26:18.7,3.26:18.8	3.26:18.6	renders	Future paraphrase of obeying.
+accept	3.26:18.10	3.26:18.8	renders	Connective introducing the consequence.
+accept	3.26:18.11,3.26:18.13	3.26:18.9	renders	Verb of increasing and its subject.
+accept	3.26:18.12	3.26:18.13	renders	Seven rendered as sevenfold.
+accept	3.26:18.16	3.26:18.12	renders	Object pronoun of chastising.
+accept	3.26:18.17	3.26:18.14	renders	Preposition giving the reason for punishment.
+accept	3.26:19.7	3.26:19.7	renders	Make, governing both comparisons.
+accept	3.26:20.2	3.26:20.3	renders	Adverb also renders the manner prefix.
+accept	3.26:20.3,3.26:20.4	3.26:20.2	renders	Future paraphrase of being exhausted.
+accept	3.26:20.6	3.26:20.6	renders	Strength noun.
+accept	3.26:20.7,3.26:20.8	3.26:20.10	renders	Land and its possessive suffix.
+accept	3.26:20.10	3.26:20.9	renders	Give in the land clause.
+accept	3.26:20.15	3.26:20.14	renders	On renders the tree's construct relation to the land.
+accept	3.26:20.18	3.26:20.18	renders	Give in the tree clause.
+accept	3.26:21.7	3.26:21.4	renders	First-person suffix in the opposition phrase.
+accept	3.26:21.11,3.26:21.12	3.26:21.10	renders	Infinitive rendered as be obedient.
+accept	3.26:21.13	3.26:21.11	renders	Dative renders to me.
+accept	3.26:21.14	3.26:21.12	renders	Connective introducing the consequence.
+accept	3.26:21.16	3.26:21.16	renders	Seven rendered as sevenfold.
+accept	3.26:21.17	3.26:21.13	renders	Verb of increasing.
+accept	3.26:21.18,3.26:21.19	3.26:21.14	renders	Upon you, preposition and suffix.
+accept	3.26:21.20	3.26:21.15	renders	Blow or stroke.
+accept	3.26:21.23	3.26:21.17	renders	Second part of the compound preposition.
+accept	3.26:22.3,3.26:22.4	3.26:22.3	renders	Against you, preposition and suffix.
+accept	3.26:22.5	3.26:22.7	renders	Adjective renders the field noun.
+accept	3.26:22.8,3.26:22.9,3.26:22.11	3.26:22.9	renders	Feminine subject and verb meaning deprive of children.
+accept	3.26:22.17	3.26:22.16	renders	Verb of reducing the number.
+accept	3.26:22.19	3.26:22.17	renders	Reduce you rendered as reduce your number.
+accept	3.26:23.4	3.26:23.3,3.26:23.4	renders	Instrumental noun spells out by these punishments.
+accept	3.26:23.6	3.26:23.6	renders	Future auxiliary of the passive verb.
+accept	3.26:23.9	3.26:23.9	renders	Future auxiliary for walking.
+accept	3.26:23.12	3.26:23.10	renders	First-person suffix in the opposition phrase.

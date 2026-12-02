@@ -1,0 +1,87 @@
+kind	from	to	relation	reason
+fixed	4.12:1			Completed the causal phrase and linked the missing verb forms.
+fixed	4.12:2			Linked both question markers, the prepositions, and the pronouns.
+fixed	4.12:3			Completed the predicate and comparative links.
+fixed	4.12:4			Linked the pronoun in the second group of three.
+fixed	4.12:5			Linked the locative preposition and completed the connective.
+fixed	4.12:6			Linked missing pronouns, prepositions, the appeal particle, and the auxiliary.
+fixed	4.12:7			Linked the explicit pronoun and its predicate.
+fixed	4.12:8			Moved the negation to its clause and restored missing links.
+fixed	4.12:9			Linked the suffixed preposition and the subject of the final verb.
+fixed	4.12:10			Corrected the whiteness link and completed the spatial and verbal links.
+fixed	4.12:11			Linked the plea, imperative, suffixed preposition, and verb forms.
+fixed	4.12:12			Corrected the jussive and linked the appeal, comparison, and subordinate clause.
+fixed	4.12:13			Linked the divine address, the imperative particle, and the object pronoun.
+fixed	4.12:14			Distinguished the finite verb from its emphatic infinitive and completed missing links.
+fixed	4.12:15			Completed both compound prepositional expressions.
+ok	4.12:16			
+refuse	4.12:8.9	4.12:8.9		This Hebrew negation governs the following riddle phrase.
+refuse	4.12:10.10	4.12:10.23		The second leprosy predicate has no snow comparison.
+refuse	4.12:12.1	4.12:12.2		The Ukrainian mood marker renders the jussive verb.
+refuse	4.12:14.12	4.12:14.8		This occurrence is the emphatic infinitive absolute.
+accept	4.12:1.2	4.12:1.2	renders	Renders speaking against Moses.
+accept	4.12:1.8	4.12:1.8	renders	Completes the compound causal preposition.
+accept	4.12:1.12	4.12:1.15	renders	Renders the verb in the relative clause.
+accept	4.12:1.14,4.12:1.15,4.12:1.16	4.12:1.19	renders	Subject and past verb phrase render the second taking verb.
+accept	4.12:2.4	4.12:2.3	renders	Renders the first interrogative particle.
+accept	4.12:2.5	4.12:2.5	renders	Completes the rendering of the paired restrictive particles.
+accept	4.12:2.6	4.12:2.6	renders	Renders the preposition with Moses.
+accept	4.12:2.10	4.12:2.10	renders	Renders the second interrogative particle.
+accept	4.12:2.14	4.12:2.14	renders	Renders the subject of the second speaking verb.
+accept	4.12:2.16,4.12:2.17	4.12:2.13	renders	Render the preposition and its first-person plural suffix.
+accept	4.12:3.5	4.12:3.5	renders	Supplied copula expresses the adjectival predication.
+accept	4.12:3.6	4.12:3.5	renders	Renders the predicate adjective.
+accept	4.12:3.7	4.12:3.7	renders	Renders the comparative preposition.
+accept	4.12:3.9	4.12:3.10	renders	Renders the noun for a human being.
+accept	4.12:4.20	4.12:4.20	renders	Renders the suffix in the second expression for the three.
+accept	4.12:5.9	4.12:5.9	renders	Expresses the locative sense of the bare noun.
+accept	4.12:5.13	4.12:5.12	renders	Completes the two-word connective before the call.
+accept	4.12:6.3	4.12:6.2	renders	Renders the subject of the introductory verb.
+accept	4.12:6.5	4.12:6.4	renders	Renders the appeal particle with the imperative.
+accept	4.12:6.6	4.12:6.3	renders	Renders the plural subject of the imperative.
+accept	4.12:6.11,4.12:6.12,4.12:6.13	4.12:6.8	renders	Render the prophet and the relationship expressed by the plural suffix.
+accept	4.12:6.15	4.12:6.14	renders	Renders the first-person subject of making oneself known.
+accept	4.12:6.19	4.12:6.10	renders	Renders the preposition before vision.
+accept	4.12:6.21	4.12:6.13	renders	The dative pronoun renders the suffixed preposition.
+accept	4.12:6.25,4.12:6.26	4.12:6.19	renders	Render the preposition and its pronoun suffix.
+accept	4.12:6.27	4.12:6.18	renders	Future auxiliary belongs to the speaking verb.
+accept	4.12:7.10	4.12:7.9	renders	Renders the explicit Hebrew pronoun.
+accept	4.12:7.11	4.12:7.8	renders	Renders the predicate of trustworthiness.
+accept	4.12:8.3,4.12:8.4	4.12:8.5	renders	Render the preposition and its pronoun suffix.
+accept	4.12:8.12	4.12:8.9	renders	Renders the negation before riddles.
+accept	4.12:8.13	4.12:8.10	renders	The instrumental ending renders the Hebrew prefix.
+accept	4.12:8.17	4.12:8.15	renders	Renders the subject of the verb for seeing.
+accept	4.12:8.24	4.12:8.21	renders	Renders the infinitive for speaking against Moses.
+accept	4.12:8.25	4.12:8.24	renders	Renders the preposition directly governing Moses.
+accept	4.12:8.27	4.12:8.23	renders	Renders the first-person possessive suffix on servant.
+accept	4.12:9.5,4.12:9.6	4.12:9.5	renders	Render the preposition and its plural suffix.
+accept	4.12:9.8	4.12:9.7	renders	Renders the subject of the departure verb.
+accept	4.12:10.4	4.12:10.6	renders	Completes the compound preposition with the sense of over.
+accept	4.12:10.10	4.12:10.15	renders	Makes explicit the whiteness conveyed by the snow comparison.
+accept	4.12:10.11	4.12:10.13	renders	Renders the comparative prefix.
+accept	4.12:10.14	4.12:10.17	renders	Renders Aaron's turning.
+accept	4.12:10.20	4.12:10.23	renders	Expresses the implied subject of the feminine participle.
+accept	4.12:11.6,4.12:11.7	4.12:11.6	renders	Render the conventional Hebrew plea.
+accept	4.12:11.11	4.12:11.10	renders	Renders the verb for laying sin upon them.
+accept	4.12:11.12	4.12:11.9	renders	Renders the appeal particle in the prohibition.
+accept	4.12:11.13,4.12:11.14	4.12:11.11	renders	Render the preposition and its first-person plural suffix.
+accept	4.12:11.17,4.12:11.18	4.12:11.14	renders	Render the past predication and plural subject of being foolish.
+accept	4.12:12.1,4.12:12.5	4.12:12.3	renders	Render the jussive mood and feminine subject.
+accept	4.12:12.2	4.12:12.2	renders	Renders the appeal particle.
+accept	4.12:12.3	4.12:12.1	renders	Renders the jussive negation.
+accept	4.12:12.9	4.12:12.6	renders	Expresses the referent of the substantival participle.
+accept	4.12:12.11	4.12:12.8	renders	Renders the temporal prefix before the infinitive.
+accept	4.12:12.13	4.12:12.10	renders	Renders the preposition of origin.
+accept	4.12:12.21	4.12:12.16	renders	Renders the possessive suffix on flesh.
+accept	4.12:13.7	4.12:13.8	renders	Renders the divine vocative.
+accept	4.12:13.9	4.12:13.11	renders	Renders the appeal particle following the healing imperative.
+accept	4.12:13.10	4.12:13.12	renders	Renders the feminine suffix on the preposition.
+accept	4.12:14.11	4.12:14.8	renders	Renders the emphasis of the infinitive absolute.
+accept	4.12:14.12	4.12:14.9	renders	Renders the finite spitting verb.
+accept	4.12:14.16	4.12:14.12	renders	Renders the interrogative particle.
+accept	4.12:14.19,4.12:14.22	4.12:14.14	renders	Render the feminine subject and the passive predicate.
+accept	4.12:14.23	4.12:14.17	renders	Renders the subject of the confinement verb.
+accept	4.12:14.28	4.12:14.20,4.12:14.21,4.12:14.22	renders	Renders the compound preposition meaning outside of.
+accept	4.12:14.32	4.12:14.27	renders	Renders being gathered back into the camp.
+accept	4.12:15.5	4.12:15.4,4.12:15.5,4.12:15.6	renders	Renders the compound preposition meaning outside of.
+accept	4.12:15.14	4.12:15.16	renders	Completes the two-word expression meaning until.

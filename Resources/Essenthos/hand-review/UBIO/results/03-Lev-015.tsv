@@ -1,0 +1,187 @@
+kind	from	to	relation	reason
+ok	3.15:1			
+fixed	3.15:2			Missing speech, recipient, distributive, and verb links
+fixed	3.15:3			Mislinked blockage verb and missing discharge verb and pronoun
+fixed	3.15:4			Missing relative, prepositional, pronoun, and predicate links
+unsure	3.15:5			Relative link restored. Genitive coverage of the contact prefix is uncertain
+fixed	3.15:6			Missing participial, prepositional, and subject links
+fixed	3.15:7			Missing participial, contact, and subject links
+fixed	3.15:8			Missing target preposition and subject pronoun
+fixed	3.15:9			Missing quantifier, mount, relative, preposition, and riding links
+fixed	3.15:10			First evening limit linked to the second occurrence. Missing participial and pronoun links
+fixed	3.15:11			Missing quantifier, suffix, subject, and instrumental links
+fixed	3.15:12			Missing object suffix and instrumental links
+fixed	3.15:13			Missing purification predicate, prepositions, and subject pronoun
+fixed	3.15:14			Missing temporal, pronoun, offspring, conjunction, and prepositional links
+fixed	3.15:15			Missing object pronouns, offering words, conjunction, and prepositions
+fixed	3.15:16			Missing pronoun carried by the source preposition
+fixed	3.15:17			Result connective on a noun. Missing locative and passive links
+unsure	3.15:18			Result connective corrected. The scope of the intercourse paraphrase is uncertain
+fixed	3.15:19			Missing copulas, suffixed nouns, participial relative, and object pronoun
+fixed	3.15:20			Missing relative phrases, lying verb, impurity, and predicate links
+fixed	3.15:21			Missing participial relative, contact preposition, couch, and subject links
+fixed	3.15:22			Missing participial relative, contact, locative, and subject links
+unsure	3.15:23			Pronouns restored. Target of the conditional locative copula is uncertain
+fixed	3.15:24			Lying verb moved to the finite form. Missing predicate and pronoun links
+fixed	3.15:25			Missing flow verbs, prepositions, subject, and menstruation nouns
+fixed	3.15:26			Missing relative phrases, recipient, comparison, object, and menstruation links
+fixed	3.15:27			Missing participial relative and suffixed contact preposition
+fixed	3.15:28			Missing reflexive recipient
+fixed	3.15:29			Missing temporal, taking, reflexive, offspring, conjunction, and object links
+fixed	3.15:30			Missing offering, conjunction, pronoun, and prepositional links
+fixed	3.15:31			Missing impurity noun, purpose connective, causal prefix, and dwelling phrase
+unsure	3.15:32			Clear links restored. The final relative connective is uncertain
+fixed	3.15:33			Missing menstruation wording, possessive suffix, and future auxiliary
+refuse	3.15:3.21	3.15:3.14		Blockage is expressed by the verb
+refuse	3.15:10.14	3.15:10.27		Second evening limit
+refuse	3.15:17.13	3.15:17.10		Result connective on a noun
+refuse	3.15:18.10	3.15:18.7		Result connective on a noun
+refuse	3.15:24.4	3.15:24.3		Finite verb carries the unmarked action
+accept	3.15:2.6	3.15:2.6	renders	Command to say
+accept	3.15:2.7	3.15:2.7	renders	Suffixed recipient
+accept	3.15:2.8	3.15:2.8	renders	Distributive repetition
+accept	3.15:2.14	3.15:2.11,3.15:2.12	renders	Flow predicate with its auxiliary
+accept	3.15:3.13	3.15:3.7	renders	Discharge verb
+accept	3.15:3.21	3.15:3.12	renders	Blockage verb
+accept	3.15:3.24	3.15:3.17	renders	Explicit pronoun
+accept	3.15:4.3	3.15:4.4	renders	First relative marker
+accept	3.15:4.6,3.15:4.7	3.15:4.6	renders	Preposition with its suffix
+accept	3.15:4.8,3.15:4.9	3.15:4.9	renders	First uncleanness predicate
+accept	3.15:4.14	3.15:4.15	renders	Subject of sitting
+accept	3.15:4.16,3.15:4.17	3.15:4.16	renders	Second preposition with its suffix
+accept	3.15:5.3	3.15:5.3	renders	Relative marker
+accept	3.15:6.2	3.15:6.3	renders	Relative from the sitting participle
+accept	3.15:6.7,3.15:6.8	3.15:6.9	renders	Preposition with its suffix
+accept	3.15:6.11	3.15:6.12	renders	Subject of washing clothes
+accept	3.15:7.2	3.15:7.3	renders	Relative from the touching participle
+accept	3.15:7.4	3.15:7.4	renders	Contact preposition
+accept	3.15:7.7	3.15:7.8	renders	Subject of washing clothes
+accept	3.15:8.5	3.15:8.6	renders	Target of spitting
+accept	3.15:8.9	3.15:8.10	renders	Subject of washing clothes
+accept	3.15:9.2	3.15:9.2	renders	Quantifier
+accept	3.15:9.3	3.15:9.4	renders	Thing ridden on
+accept	3.15:9.4	3.15:9.5	renders	Relative marker
+accept	3.15:9.5,3.15:9.6	3.15:9.7	renders	Preposition with its suffix
+accept	3.15:9.7	3.15:9.6	renders	Manner expressed by the riding verb
+accept	3.15:10.3	3.15:10.4	renders	Relative from the touching participle
+accept	3.15:10.5	3.15:10.5	renders	Contact preposition
+accept	3.15:10.9,3.15:10.10	3.15:10.9	renders	Under with its suffix
+accept	3.15:10.14	3.15:10.11	renders	First evening limit
+accept	3.15:10.17	3.15:10.16	renders	Relative from the carrying participle
+accept	3.15:10.18	3.15:10.17	renders	Plural object suffix
+accept	3.15:10.20	3.15:10.18	renders	Subject of washing clothes
+accept	3.15:11.2	3.15:11.2	renders	Quantifier
+accept	3.15:11.3	3.15:11.5	renders	Relative incorporates the object suffix
+accept	3.15:11.9	3.15:11.11	renders	Subject of rinsing
+accept	3.15:11.12	3.15:11.12	renders	Instrumental renders the water prefix
+accept	3.15:11.15	3.15:11.16	renders	Subject of washing clothes
+accept	3.15:12.5	3.15:12.6	renders	Object suffix of the contact preposition
+accept	3.15:12.16	3.15:12.15	renders	Instrumental renders the water prefix
+accept	3.15:13.4,3.15:13.5	3.15:13.3	renders	First purification predicate
+accept	3.15:13.6	3.15:13.6	renders	Source preposition
+accept	3.15:13.10	3.15:13.9	renders	Subject of counting
+accept	3.15:13.14	3.15:13.13	renders	Purpose of counting the days
+accept	3.15:14.3	3.15:14.2	renders	Temporal genitive expresses the day relation
+accept	3.15:14.4	3.15:14.7	renders	Subject of taking
+accept	3.15:14.6	3.15:14.8	renders	Reflexive recipient
+accept	3.15:14.11	3.15:14.13	renders	Diminutive expresses offspring
+accept	3.15:14.13	3.15:14.15	renders	Part of the compound conjunction
+accept	3.15:14.15	3.15:14.17	renders	Prefix in the presence phrase
+accept	3.15:14.25	3.15:14.26	renders	Dative expresses the recipient relation
+accept	3.15:15.3	3.15:15.3	renders	Plural object suffix
+accept	3.15:15.7	3.15:15.7	renders	Part of the sin offering phrase
+accept	3.15:15.10	3.15:15.10	renders	Second occurrence of one
+accept	3.15:15.13	3.15:15.12	renders	Part of the compound conjunction
+accept	3.15:15.16	3.15:15.14	renders	Pronoun carried by the preposition
+accept	3.15:15.17	3.15:15.17	renders	Prefix in the presence phrase
+accept	3.15:15.19	3.15:15.18	renders	Face in the presence phrase
+accept	3.15:15.20	3.15:15.20	renders	Source preposition
+accept	3.15:16.6	3.15:16.5	renders	Pronoun carried by the source preposition
+accept	3.15:17.8,3.15:17.9	3.15:17.9	renders	Preposition with its suffix
+accept	3.15:17.13	3.15:17.12	renders	Conjunction introducing the result
+accept	3.15:17.14,3.15:17.15	3.15:17.13	renders	Passive verb supplies subject and auxiliary
+accept	3.15:18.7	3.15:18.6	renders	Feminine object suffix
+accept	3.15:18.10	3.15:18.9	renders	Conjunction introducing the result
+accept	3.15:18.12	3.15:18.10	renders	Plural subject of washing
+accept	3.15:18.16	3.15:18.15	renders	Auxiliary of the uncleanness predicate
+accept	3.15:19.4	3.15:19.4	renders	First written copula
+accept	3.15:19.11,3.15:19.12	3.15:19.10	renders	Body with its possessive suffix
+accept	3.15:19.16	3.15:19.13	renders	Copula for the seven-day state
+accept	3.15:19.18,3.15:19.19	3.15:19.15	renders	Menstruation with its possessive suffix
+accept	3.15:19.22	3.15:19.19	renders	Relative from the touching participle
+accept	3.15:19.24	3.15:19.20	renders	Feminine object suffix
+accept	3.15:20.3	3.15:20.5	renders	First locative preposition
+accept	3.15:20.4	3.15:20.3,3.15:20.5	renders	Relative incorporates the resumptive suffix
+accept	3.15:20.6	3.15:20.4	renders	Lying verb
+accept	3.15:20.8,3.15:20.9	3.15:20.7	renders	Menstruation with its possessive suffix
+accept	3.15:20.11	3.15:20.8	renders	First uncleanness predicate
+accept	3.15:20.14	3.15:20.13	renders	Second locative preposition
+accept	3.15:20.15	3.15:20.11,3.15:20.13	renders	Relative incorporates the resumptive suffix
+accept	3.15:21.3	3.15:21.4	renders	Relative from the touching participle
+accept	3.15:21.5	3.15:21.5	renders	Contact preposition
+accept	3.15:21.6	3.15:21.6	renders	Part of the couch paraphrase
+accept	3.15:21.9	3.15:21.7	renders	Subject of washing clothes
+accept	3.15:22.3	3.15:22.4	renders	Relative from the touching participle
+accept	3.15:22.5	3.15:22.5	renders	Contact preposition
+accept	3.15:22.8	3.15:22.10	renders	Preposition governing the relative
+accept	3.15:22.9	3.15:22.10	renders	Relative incorporates the resumptive suffix
+accept	3.15:22.12	3.15:22.11	renders	Subject of washing clothes
+accept	3.15:23.5	3.15:23.6	renders	Indefinite rendering of the subject pronoun
+accept	3.15:23.15,3.15:23.16	3.15:23.14	renders	Preposition with its suffix
+accept	3.15:23.18	3.15:23.16	renders	Subject suffix on the touching verb
+accept	3.15:23.20	3.15:23.17	renders	Object suffix of the contact preposition
+accept	3.15:24.3,3.15:24.4	3.15:24.4	renders	Finite lying verb with future auxiliary
+accept	3.15:24.7	3.15:24.6	renders	Feminine object suffix
+accept	3.15:24.8	3.15:24.7	renders	Conjunction introducing the result
+accept	3.15:24.9	3.15:24.9	renders	Menstrual impurity noun
+accept	3.15:24.11	3.15:24.8	renders	Written copula
+accept	3.15:24.12,3.15:24.13	3.15:24.10	renders	Preposition with its suffix
+accept	3.15:24.15,3.15:24.16	3.15:24.12	renders	Auxiliary and subject of the uncleanness predicate
+accept	3.15:25.4,3.15:25.5	3.15:25.4	renders	First flow verb with future auxiliary
+accept	3.15:25.12	3.15:25.9	renders	Temporal preposition
+accept	3.15:25.18,3.15:25.19	3.15:25.15	renders	Second flow verb with future auxiliary
+accept	3.15:25.20	3.15:25.16	renders	Preposition expressing extension beyond
+accept	3.15:25.21	3.15:25.17	renders	Menstruation extended beyond
+accept	3.15:25.30	3.15:25.25	renders	Subject of the written copula
+accept	3.15:25.34	3.15:25.24	renders	Menstruation in the comparison
+accept	3.15:26.3	3.15:26.6	renders	First locative preposition
+accept	3.15:26.4	3.15:26.4,3.15:26.6	renders	Relative incorporates the resumptive suffix
+accept	3.15:26.6	3.15:26.5	renders	Lying verb
+accept	3.15:26.12,3.15:26.13	3.15:26.14	renders	Recipient preposition with its suffix
+accept	3.15:26.14	3.15:26.10	renders	First comparison prefix
+accept	3.15:26.20	3.15:26.18	renders	Object sat on
+accept	3.15:26.21	3.15:26.21	renders	Second locative preposition
+accept	3.15:26.22	3.15:26.21	renders	Relative incorporates the resumptive suffix
+accept	3.15:26.29,3.15:26.30	3.15:26.26	renders	Two-word rendering of menstruation
+accept	3.15:27.3	3.15:27.4	renders	Relative from the touching participle
+accept	3.15:27.5,3.15:27.6	3.15:27.5	renders	Contact preposition with its suffix
+accept	3.15:28.10	3.15:28.8	renders	Reflexive recipient
+accept	3.15:29.3	3.15:29.2	renders	Temporal genitive expresses the day relation
+accept	3.15:29.4	3.15:29.7	renders	Taking verb
+accept	3.15:29.5	3.15:29.8	renders	Reflexive recipient
+accept	3.15:29.10	3.15:29.13	renders	Diminutive expresses offspring
+accept	3.15:29.12	3.15:29.15	renders	Part of the compound conjunction
+accept	3.15:29.14	3.15:29.17	renders	Plural object suffix
+accept	3.15:30.6	3.15:30.8	renders	Part of the sin offering phrase
+accept	3.15:30.9	3.15:30.12	renders	Second occurrence of one
+accept	3.15:30.12	3.15:30.14	renders	Part of the compound conjunction
+accept	3.15:30.15	3.15:30.16	renders	Pronoun carried by the preposition
+accept	3.15:30.16	3.15:30.19	renders	Prefix in the presence phrase
+accept	3.15:30.18	3.15:30.20	renders	Face in the presence phrase
+accept	3.15:30.19	3.15:30.22	renders	Source preposition
+accept	3.15:31.7	3.15:31.7	renders	First impurity noun
+accept	3.15:31.8	3.15:31.8	renders	Conjunction introducing the preventive clause
+accept	3.15:31.15	3.15:31.13	renders	Prefix expressing the cause
+accept	3.15:31.18,3.15:31.19	3.15:31.16	renders	Dwelling with its possessive suffix
+accept	3.15:31.20	3.15:31.17	renders	Relative marker
+accept	3.15:31.21	3.15:31.18,3.15:31.19	renders	Preposition and midst rendered together
+accept	3.15:31.22	3.15:31.19	renders	Pronoun carried by midst
+accept	3.15:32.3,3.15:32.6	3.15:32.2	renders	Both phrases express the law's construct relation
+accept	3.15:32.7,3.15:32.8	3.15:32.6	renders	Two-word rendering of the headless relative
+accept	3.15:32.9,3.15:32.10	3.15:32.8	renders	Source preposition with its suffix
+accept	3.15:32.11	3.15:32.7	renders	Going out verb
+accept	3.15:32.13	3.15:32.9	renders	Lying noun
+accept	3.15:32.15	3.15:32.13	renders	Instrumental pronoun renders the suffixed preposition
+accept	3.15:32.16	3.15:32.12	renders	Becoming unclean
+accept	3.15:33.6,3.15:33.7	3.15:33.5	renders	Menstruation wording and possessive suffix
+accept	3.15:33.23	3.15:33.22	renders	Future auxiliary of the lying verb

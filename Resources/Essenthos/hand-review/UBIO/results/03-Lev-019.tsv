@@ -1,0 +1,203 @@
+kind	from	to	relation	reason
+ok	3.19:1			
+fixed	3.19:2			Missing conjunction and recipient links
+fixed	3.19:3			Missing future auxiliaries
+fixed	3.19:4			Missing links in the second prohibition
+fixed	3.19:5			Sacrifice noun mislinked. Verb and suffix links missing.
+fixed	3.19:6			Missing auxiliaries, patient, and preposition links
+fixed	3.19:7			Missing pronouns, predicate, and temporal prefix
+fixed	3.19:8			Missing participle, pronouns, and nouns
+unsure	3.19:9			Corrected the reaping verb. The spatial до is uncertain.
+fixed	3.19:10			Missing harvesting and leaving links
+fixed	3.19:11			Missing auxiliaries, verbs, and preposition
+fixed	3.19:12			Missing future auxiliary and two prefixes
+fixed	3.19:13			Missing auxiliaries, overnight meaning, and personal phrase
+fixed	3.19:14			Missing auxiliary, locative prefix, and verb
+fixed	3.19:15			Missing injustice, auxiliary, and rank links
+fixed	3.19:16			Missing auxiliary, hostile action, and life links
+fixed	3.19:17			Missing auxiliary, emphatic rebuke, and liability links
+fixed	3.19:18			Missing prohibition verbs, auxiliaries, and comparison
+fixed	3.19:19			Mixed fabric mislinked. Causative and final clause links missing.
+fixed	3.19:20			Missing conditional, passive, and penalty links
+fixed	3.19:21			Missing subject, offering phrase, and dative prefix
+fixed	3.19:22			Presence phrase misaligned. Personal and verbal links missing.
+fixed	3.19:23			Missing uncircumcision and predication links
+fixed	3.19:24			Missing temporal prefix and consecration links
+fixed	3.19:25			Missing temporal, purpose, and beneficiary links
+fixed	3.19:26			Missing auxiliaries, preposition, and divination verbs
+unsure	3.19:27			Added trimming and edge links. The target of волосся is uncertain.
+fixed	3.19:28			Missing cutting, tattooing, and prepositional links
+unsure	3.19:29			Removed displaced conjunction. The scope of two repeated negatives is uncertain.
+fixed	3.19:30			Missing future auxiliary
+unsure	3.19:31			Added clear links. The alignment of доводьте себе is uncertain.
+fixed	3.19:32			Presence phrase misaligned. Future auxiliary missing.
+fixed	3.19:33			Missing pronouns and future auxiliary
+fixed	3.19:34			Missing comparison, personal phrases, and participle links
+fixed	3.19:35			Missing verb, injustice, and measurement links
+fixed	3.19:36			Missing balances, four justice links, and prepositional links
+fixed	3.19:37			Missing keeping verb, ordinances, and object pronoun
+refuse	3.19:5.6	3.19:5.5		Sacrifice has its own noun
+refuse	3.19:9.11	3.19:9.8		Reaping renders the separate infinitive
+refuse	3.19:19.21	3.19:19.14		Apposition renders the mixed fabric term
+refuse	3.19:22.9	3.19:22.11		Лицем renders the face noun
+refuse	3.19:29.5	3.19:29.7		Conjunction belongs to the following result clause
+refuse	3.19:32.1	3.19:32.2		Лицем renders the face noun
+accept	3.19:2.8	3.19:2.7	renders	Part of the compound conjunction
+accept	3.19:2.10	3.19:2.9	renders	Suffixed recipient
+accept	3.19:3.2	3.19:3.5	renders	Future of fearing
+accept	3.19:3.12	3.19:3.9	renders	Future of keeping
+accept	3.19:4.7	3.19:4.10	renders	Making verb
+accept	3.19:4.8	3.19:4.11	renders	Suffixed beneficiary
+accept	3.19:4.10	3.19:4.7	renders	Gods in the molten image phrase
+accept	3.19:5.3,3.19:5.4	3.19:5.3	renders	First sacrifice verb and its subject
+accept	3.19:5.6	3.19:5.4	renders	Sacrifice noun
+accept	3.19:5.9	3.19:5.8	renders	Prefix introducing acceptance
+accept	3.19:5.11	3.19:5.9	renders	Second person suffix
+accept	3.19:5.13	3.19:5.10	renders	Suffixed object
+accept	3.19:6.2,3.19:6.4	3.19:6.4	renders	Future auxiliary and patient of eating
+accept	3.19:6.10	3.19:6.6	renders	Temporal prefix in the next day expression
+accept	3.19:6.16	3.19:6.15	renders	Instrumental case renders the prefix
+accept	3.19:6.17	3.19:6.18	renders	Future of burning
+accept	3.19:7.6	3.19:7.4	renders	Implicit subject of the passive
+accept	3.19:7.8	3.19:7.5	renders	Temporal genitive renders the prefix
+accept	3.19:7.9	3.19:7.10	renders	Predicate of uncleanness
+accept	3.19:7.10	3.19:7.11	renders	Explicit pronoun
+accept	3.19:8.2,3.19:8.3,3.19:8.4	3.19:8.2	renders	Participle with its object suffix
+accept	3.19:8.6	3.19:8.4	renders	Subject of bearing
+accept	3.19:8.7,3.19:8.8	3.19:8.3	renders	Guilt noun with its possessive suffix
+accept	3.19:8.11	3.19:8.9	renders	Subject of defiling
+accept	3.19:8.12	3.19:8.7	renders	Holiness noun
+accept	3.19:8.18	3.19:8.15	renders	Demonstrative pronoun
+accept	3.19:9.3,3.19:9.4	3.19:9.3	renders	Subject and auxiliary of the reaping clause
+accept	3.19:9.10	3.19:9.8	renders	Verb of finishing
+accept	3.19:9.11	3.19:9.12	renders	Reaping infinitive
+accept	3.19:9.13	3.19:9.9	renders	Edge of the field
+accept	3.19:10.5	3.19:10.4	renders	Picking the vineyard bare
+accept	3.19:10.8	3.19:10.6	renders	Fallen quality of the grapes
+accept	3.19:10.13	3.19:10.9	renders	Future of gathering
+accept	3.19:10.20	3.19:10.17	renders	Leaving verb
+accept	3.19:10.21	3.19:10.18	renders	Suffixed object marker
+accept	3.19:11.2	3.19:11.2	renders	Future of stealing
+accept	3.19:11.6,3.19:11.8	3.19:11.5	renders	Auxiliary and verb of false denial
+accept	3.19:11.11,3.19:11.12	3.19:11.8	renders	Auxiliary and verb of speaking falsely
+accept	3.19:11.15	3.19:11.10	renders	Prefix introducing the other party
+accept	3.19:12.3	3.19:12.3	renders	Future of swearing
+accept	3.19:12.6	3.19:12.4	renders	Instrumental case renders the prefix
+accept	3.19:12.7	3.19:12.6	renders	Prefix introducing falsehood
+accept	3.19:13.2	3.19:13.2	renders	Future of oppressing
+accept	3.19:13.8	3.19:13.7	renders	Future of robbing
+accept	3.19:13.13,3.19:13.14	3.19:13.12	renders	With you phrase
+accept	3.19:13.15,3.19:13.16	3.19:13.9	renders	Overnight meaning of the verb
+accept	3.19:14.2	3.19:14.2	renders	Future of cursing
+accept	3.19:14.6	3.19:14.5	renders	Prefix within the compound preposition
+accept	3.19:14.9	3.19:14.9	renders	Placing the obstacle
+accept	3.19:15.3	3.19:15.3	renders	Injustice noun
+accept	3.19:15.7	3.19:15.8	renders	Future of showing favor
+accept	3.19:15.17	3.19:15.15	renders	Person of high rank
+accept	3.19:16.2	3.19:16.2	renders	Future of walking
+accept	3.19:16.10	3.19:16.7	renders	Hostile action in context
+accept	3.19:16.12	3.19:16.9	renders	Life rendered through blood
+accept	3.19:17.2	3.19:17.2	renders	Future of hating
+accept	3.19:17.9	3.19:17.7	renders	Emphasis of the infinitive absolute
+accept	3.19:17.10,3.19:17.11	3.19:17.8	renders	Rebuke expressed as exposing wrongdoing
+accept	3.19:17.16	3.19:17.13	renders	Bearing guilt
+accept	3.19:17.18,3.19:17.19	3.19:17.14	renders	Preposition with pronominal suffix
+accept	3.19:18.2,3.19:18.3	3.19:18.2	renders	Future of taking vengeance
+accept	3.19:18.6,3.19:18.7	3.19:18.5	renders	Future of bearing a grudge
+accept	3.19:18.12	3.19:18.10	renders	Future of loving
+accept	3.19:18.16,3.19:18.17,3.19:18.18	3.19:18.13	renders	Comparison with suffixed second person
+accept	3.19:19.6,3.19:19.7,3.19:19.10	3.19:19.6	renders	Causative mating expressed as a clause
+accept	3.19:19.15	3.19:19.10	renders	Future of sowing
+accept	3.19:19.17	3.19:19.11	renders	Mixed kinds in the sowing clause
+accept	3.19:19.21,3.19:19.22	3.19:19.15	renders	Mixed fabric as a phrase
+accept	3.19:19.24	3.19:19.17	renders	Garment coming upon someone
+accept	3.19:19.25,3.19:19.26	3.19:19.18	renders	Preposition with its personal suffix
+accept	3.19:20.2	3.19:20.2	renders	Man in the opening condition
+accept	3.19:20.3	3.19:20.3	renders	Conditional conjunction
+accept	3.19:20.4,3.19:20.5	3.19:20.4	renders	Future of lying with someone
+accept	3.19:20.6	3.19:20.5	renders	Comitative preposition
+accept	3.19:20.9	3.19:20.10	renders	Explicit third person pronoun
+accept	3.19:20.12	3.19:20.13,3.19:20.14	renders	Dative renders prefix and noun
+accept	3.19:20.14	3.19:20.16	renders	Infinitive absolute adds emphasis
+accept	3.19:20.16,3.19:20.17,3.19:20.18	3.19:20.18	renders	Passive redemption and its subject
+accept	3.19:20.20	3.19:20.20	renders	Freedom noun
+accept	3.19:20.22	3.19:20.22	renders	Auxiliary of passive giving
+accept	3.19:20.24	3.19:20.23	renders	Suffixed recipient
+accept	3.19:20.26,3.19:20.27	3.19:20.25	renders	Modal be construction
+accept	3.19:20.28	3.19:20.24	renders	Penalty noun
+accept	3.19:20.31,3.19:20.32	3.19:20.27	renders	Passive auxiliary and plural subject
+accept	3.19:20.36,3.19:20.37	3.19:20.30	renders	Passive release and its subject
+accept	3.19:21.3	3.19:21.2	renders	Subject of bringing
+accept	3.19:21.5	3.19:21.4	renders	Part of the guilt offering phrase
+accept	3.19:21.8	3.19:21.5	renders	Dative case renders the prefix
+accept	3.19:22.3	3.19:22.3	renders	Pronoun carried by the preposition
+accept	3.19:22.5	3.19:22.6	renders	Instrumental case renders the prefix
+accept	3.19:22.9	3.19:22.10	renders	Prefix of the presence phrase
+accept	3.19:22.11	3.19:22.11	renders	Face noun
+accept	3.19:22.16,3.19:22.17,3.19:22.18	3.19:22.16	renders	First sinning verb with subject and auxiliary
+accept	3.19:22.21	3.19:22.19	renders	Suffixed recipient
+accept	3.19:22.25,3.19:22.26,3.19:22.27	3.19:22.23	renders	Second sinning verb with subject and auxiliary
+accept	3.19:23.16,3.19:23.17	3.19:23.13	renders	Treating something as uncircumcised
+accept	3.19:23.18	3.19:23.14	renders	Uncircumcision expressed adjectivally
+accept	3.19:23.22	3.19:23.19	renders	Subject of the written be verb
+accept	3.19:23.23,3.19:23.24	3.19:23.20	renders	Beneficiary preposition with suffix
+accept	3.19:23.25	3.19:23.21	renders	Uncircumcised predicate
+accept	3.19:24.2	3.19:24.2	renders	Temporal genitive renders the prefix
+accept	3.19:24.7	3.19:24.7,3.19:24.10	renders	Consecration renders becoming holy
+accept	3.19:25.2	3.19:25.2	renders	Temporal genitive renders the prefix
+accept	3.19:25.8	3.19:25.10	renders	Purpose prefix
+accept	3.19:25.10,3.19:25.11	3.19:25.12	renders	Beneficiary preposition with suffix
+accept	3.19:26.2	3.19:26.2	renders	Future of eating
+accept	3.19:26.4	3.19:26.3	renders	Preposition in the blood prohibition
+accept	3.19:26.8	3.19:26.7	renders	First divination verb
+accept	3.19:26.11,3.19:26.12	3.19:26.10	renders	Future of the second divination verb
+accept	3.19:27.2,3.19:27.3	3.19:27.2	renders	Future of rounding off by cutting
+accept	3.19:27.5	3.19:27.3	renders	Periphery expressed as a spatial relation
+accept	3.19:27.11	3.19:27.7	renders	Destroying verb
+accept	3.19:27.12	3.19:27.9	renders	Edge of the beard
+accept	3.19:28.3	3.19:28.6	renders	Making the cut
+accept	3.19:28.4	3.19:28.7	renders	Location prefix on the flesh
+accept	3.19:28.7	3.19:28.2	renders	Incision noun
+accept	3.19:28.9,3.19:28.10	3.19:28.4	renders	Dead person expressed by the soul noun
+accept	3.19:28.13	3.19:28.13	renders	Making the inscription
+accept	3.19:28.14,3.19:28.15	3.19:28.14	renders	Location prefix with its personal suffix
+accept	3.19:28.16	3.19:28.11	renders	Tattooing expressed adjectivally
+accept	3.19:28.17	3.19:28.10	renders	Inscription noun
+accept	3.19:29.7,3.19:29.8,3.19:29.9	3.19:29.6	renders	Causative infinitive with object suffix
+accept	3.19:29.10	3.19:29.7	renders	Conjunction introducing the preventive result
+accept	3.19:29.12,3.19:29.13	3.19:29.9	renders	Land becoming promiscuous
+accept	3.19:29.18	3.19:29.13	renders	Becoming full
+accept	3.19:29.20	3.19:29.16	renders	Depravity noun
+accept	3.19:30.8	3.19:30.6	renders	Future of revering
+accept	3.19:31.5	3.19:31.5	renders	Dead persons in the spirit expression
+accept	3.19:31.8	3.19:31.9	renders	Soothsayers noun
+accept	3.19:31.13	3.19:31.12	renders	Prefix introducing the defilement infinitive
+accept	3.19:31.15	3.19:31.14	renders	Instrumental pronoun renders the suffixed prefix
+accept	3.19:32.1	3.19:32.1	renders	Prefix of the presence phrase
+accept	3.19:32.2	3.19:32.2	renders	Face noun
+accept	3.19:32.10	3.19:32.10	renders	Future of fearing
+accept	3.19:33.5	3.19:33.4	renders	Pronoun carried by the comitative preposition
+accept	3.19:33.12	3.19:33.9	renders	Future of oppressing
+accept	3.19:33.14	3.19:33.10	renders	Suffixed object marker
+accept	3.19:34.1	3.19:34.1	renders	Comparative prefix
+accept	3.19:34.3,3.19:34.4	3.19:34.3	renders	Source preposition with personal suffix
+accept	3.19:34.6,3.19:34.7	3.19:34.5	renders	Beneficiary preposition with personal suffix
+accept	3.19:34.9,3.19:34.10	3.19:34.9	renders	Relative clause renders the participle
+accept	3.19:34.11,3.19:34.12	3.19:34.10	renders	Comitative preposition with personal suffix
+accept	3.19:34.15	3.19:34.12	renders	Future of loving
+accept	3.19:34.17	3.19:34.13	renders	Pronoun carried by the suffixed prefix
+accept	3.19:34.18,3.19:34.19,3.19:34.20	3.19:34.14	renders	Comparison with suffixed second person
+accept	3.19:35.3	3.19:35.2	renders	Doing verb
+accept	3.19:35.4	3.19:35.3	renders	Injustice noun
+accept	3.19:35.8	3.19:35.9	renders	First measure noun
+accept	3.19:35.10	3.19:35.12	renders	Weight noun
+accept	3.19:36.1	3.19:36.1	renders	Balances noun
+accept	3.19:36.2	3.19:36.2	renders	Justice adjective for the balances
+accept	3.19:36.4	3.19:36.4	renders	Justice adjective for the weights
+accept	3.19:36.6	3.19:36.6	renders	Justice adjective for the ephah
+accept	3.19:36.8	3.19:36.9	renders	Justice adjective for the hin
+accept	3.19:36.10,3.19:36.11	3.19:36.11	renders	Possessive construction renders suffixed dative
+accept	3.19:36.19	3.19:36.18	renders	Source prefix
+accept	3.19:37.4	3.19:37.2	renders	Keeping verb
+accept	3.19:37.10	3.19:37.9	renders	Ordinances noun
+accept	3.19:37.14	3.19:37.12	renders	Suffixed object marker

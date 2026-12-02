@@ -1,0 +1,149 @@
+kind	from	to	relation	reason
+fixed	2.2:1			Restored the indefinite modifier and the marriage idiom.
+fixed	2.2:2			Restored the suffixed object of seeing.
+fixed	2.2:3			Restored the chest, pronouns, and prepositional links.
+fixed	2.2:4			Completed the distance phrase and restored the final clause links.
+unsure	2.2:5			Restored the missing content and prepositional links. The purpose marker щоб is uncertain.
+fixed	2.2:6			Moved the conjunction and preposition to their proper targets and restored missing words.
+fixed	2.2:7			Restored the question marker, verbs, and both dative pronouns.
+fixed	2.2:8			Restored the dative pronoun.
+fixed	2.2:9			Corrected the demonstrative and restored the commands, pronouns, and nursing verb.
+fixed	2.2:10			Restored the destination and the links in the clause about becoming her son.
+fixed	2.2:11			Restored the time phrase, verbal subjects, and missing clause links.
+fixed	2.2:12			Restored the turning, direction, negation, and striking links.
+fixed	2.2:13			Restored the time expression, quarrel, addressee, and verbal subjects.
+fixed	2.2:14			Restored pronouns, role markers, and links in the question and final clause.
+fixed	2.2:15			Restored the demonstrative.
+fixed	2.2:16			Restored the possessive construction and the water expressed by the drawing verb.
+fixed	2.2:17			Restored the rescue verb and its object suffix.
+fixed	2.2:18			Restored both narrative subjects and the question about arriving quickly.
+fixed	2.2:19			Restored the indefinite description, rescue, and drawing emphasis.
+fixed	2.2:20			Restored the pronouns and the jussive marker.
+fixed	2.2:21			Restored the infinitive marker, prepositions, and giving verb with its subject.
+fixed	2.2:22			Restored the naming subject and the verb of becoming.
+fixed	2.2:23			Removed the article link and restored the time, labor, and outcry links.
+fixed	2.2:24			Restored the preposition before Abraham.
+unsure	2.2:25			Restored the seeing verb. Alignment of the implicit complement над ними is uncertain.
+refuse	2.2:6.3	2.2:6.8		Conjunction belongs to the seeing clause.
+refuse	2.2:6.13	2.2:6.13		The following preposition carries this relation.
+refuse	2.2:9.9	2.2:9.7		The object marker cannot render a demonstrative.
+refuse	2.2:23.15	2.2:23.19		The Hebrew article has no Ukrainian counterpart.
+accept	2.2:1.3	2.2:1.3	renders	Indefinite introduction of the man.
+accept	2.2:1.10,2.2:1.11,2.2:1.12	2.2:1.8	renders	Taking a wife for oneself.
+accept	2.2:2.11	2.2:2.10	renders	Object pronoun on the suffixed marker.
+accept	2.2:3.4	2.2:3.5	renders	Object suffix on the hiding verb.
+accept	2.2:3.9	2.2:3.8	renders	Suffixed dative preposition.
+accept	2.2:3.11	2.2:3.9	renders	The chest.
+accept	2.2:3.15	2.2:3.13,2.2:3.15	renders	Bitumen with the instrumental relation.
+accept	2.2:3.17	2.2:3.17	renders	Instrumental case renders the second prefix.
+accept	2.2:3.20,2.2:3.21	2.2:3.22	renders	Preposition and its pronominal suffix.
+accept	2.2:3.28	2.2:3.31	renders	Preposition before the riverbank.
+accept	2.2:4.5	2.2:4.5	renders	Distance within the compound adverb.
+accept	2.2:4.7	2.2:4.7	renders	Verb of finding out.
+accept	2.2:4.9	2.2:4.10	renders	Suffixed dative preposition.
+accept	2.2:4.10	2.2:4.9	renders	What would happen to him.
+accept	2.2:5.5	2.2:5.5,2.2:5.6	renders	Bathing as the purpose of descending.
+accept	2.2:5.6	2.2:5.7	renders	Preposition in the bathing clause.
+accept	2.2:5.12	2.2:5.13,2.2:5.14	renders	Compound expression meaning alongside.
+accept	2.2:5.13	2.2:5.16	renders	River in the walking clause.
+accept	2.2:5.18	2.2:5.21	renders	The chest she saw.
+accept	2.2:5.19	2.2:5.22,2.2:5.23	renders	Compound expression meaning in the midst of.
+accept	2.2:5.26,2.2:5.27	2.2:5.31	renders	Taking verb and its object suffix.
+accept	2.2:6.2	2.2:6.2	renders	Opening verb.
+accept	2.2:6.3	2.2:6.3	renders	Conjunction introducing the seeing clause.
+accept	2.2:6.9	2.2:6.11	renders	Weeping participle.
+accept	2.2:6.11	2.2:6.13	renders	Subject of the compassion verb.
+accept	2.2:6.13,2.2:6.14	2.2:6.14	renders	Preposition and its pronominal suffix.
+accept	2.2:6.18	2.2:6.21	renders	Independent demonstrative.
+accept	2.2:7.8	2.2:7.7	renders	Interrogative particle.
+accept	2.2:7.10	2.2:7.8	renders	Verb of going.
+accept	2.2:7.13	2.2:7.10	renders	Verb of calling.
+accept	2.2:7.14	2.2:7.11	renders	Dative pronoun in the calling clause.
+accept	2.2:7.15	2.2:7.12	renders	Woman component of the compound noun.
+accept	2.2:7.16	2.2:7.14	renders	Preposition identifying the group.
+accept	2.2:7.20	2.2:7.18	renders	Nursing verb.
+accept	2.2:7.21	2.2:7.19	renders	Dative pronoun in the nursing clause.
+accept	2.2:8.3	2.2:8.3	renders	Suffixed dative preposition.
+accept	2.2:9.5,2.2:9.6	2.2:9.3	renders	Preposition and its pronominal suffix.
+accept	2.2:9.7,2.2:9.8	2.2:9.6	renders	Taking imperative expressed by the presentative phrase.
+accept	2.2:9.9	2.2:9.11	renders	Demonstrative modifying the child.
+accept	2.2:9.13,2.2:9.14	2.2:9.13	renders	Nursing imperative and its object suffix.
+accept	2.2:9.15,2.2:9.16	2.2:9.14	renders	Benefactive preposition and its suffix.
+accept	2.2:9.20	2.2:9.19	renders	Possessive suffix on wages rendered as a recipient.
+accept	2.2:9.28,2.2:9.29	2.2:9.27	renders	Final nursing verb and its object suffix.
+accept	2.2:10.9	2.2:10.7	renders	Destination prefix.
+accept	2.2:10.13	2.2:10.11	renders	Subject encoded in the verb of becoming.
+accept	2.2:10.15	2.2:10.12	renders	Suffixed dative preposition.
+accept	2.2:10.16	2.2:10.13	renders	Prefix marking the resulting role.
+accept	2.2:11.3	2.2:11.3	renders	Temporal preposition.
+accept	2.2:11.4	2.2:11.7	renders	Demonstrative modifying days.
+accept	2.2:11.11	2.2:11.12	renders	Subject of the going-out verb.
+accept	2.2:11.17	2.2:11.16	renders	First seeing verb.
+accept	2.2:11.18	2.2:11.17	renders	Preposition introducing the burdens.
+accept	2.2:11.20	2.2:11.18	renders	Burdens rendered as sufferings.
+accept	2.2:11.23	2.2:11.20	renders	Subject of the second seeing verb.
+accept	2.2:11.24	2.2:11.21	renders	Man component of the substantive ethnonym.
+accept	2.2:11.25,2.2:11.26	2.2:11.23	renders	Relative clause rendering the striking participle.
+accept	2.2:11.27	2.2:11.24	renders	Man component of the substantive ethnonym.
+accept	2.2:11.28	2.2:11.26	renders	Partitive preposition.
+accept	2.2:12.2,2.2:12.3	2.2:12.2	renders	Turning verb and its subject.
+accept	2.2:12.4	2.2:12.3	renders	First directional adverb.
+accept	2.2:12.6	2.2:12.5	renders	Second directional adverb.
+accept	2.2:12.11	2.2:12.9	renders	Negative existential.
+accept	2.2:12.14	2.2:12.12	renders	Striking verb rendered as killing.
+accept	2.2:13.3	2.2:13.2	renders	Subject of the going-out verb.
+accept	2.2:13.4	2.2:13.7	renders	Ordinal modifying day.
+accept	2.2:13.5	2.2:13.3	renders	Temporal genitive renders the preposition.
+accept	2.2:13.6	2.2:13.8	renders	Conjunction introducing the sudden encounter.
+accept	2.2:13.8	2.2:13.13	renders	Quarreling participle.
+accept	2.2:13.10	2.2:13.11	renders	Men expressed by the substantive ethnonym.
+accept	2.2:13.13	2.2:13.15	renders	Subject encoded in the speech verb.
+accept	2.2:13.14	2.2:13.16,2.2:13.18	renders	Substantive adjective with dative case.
+accept	2.2:13.16	2.2:13.20	renders	Second-person subject of the striking verb.
+accept	2.2:13.19	2.2:13.21	renders	The fellow being struck.
+accept	2.2:14.2	2.2:14.2	renders	Subject encoded in the reply verb.
+accept	2.2:14.5	2.2:14.4	renders	Object suffix on the appointing verb.
+accept	2.2:14.7,2.2:14.10	2.2:14.5	renders	Shared prefix marking the appointed roles.
+accept	2.2:14.13	2.2:14.10	renders	Pronoun suffix on the preposition.
+accept	2.2:14.14	2.2:14.11	renders	Interrogative particle.
+accept	2.2:14.16	2.2:14.15	renders	Speech verb expressing intention.
+accept	2.2:14.17	2.2:14.12,2.2:14.13	renders	Infinitival complement of intention.
+accept	2.2:14.18	2.2:14.13	renders	First-person object suffix.
+accept	2.2:14.19	2.2:14.16,2.2:14.17	renders	Compound comparative conjunction.
+accept	2.2:14.22	2.2:14.18	renders	Auxiliary marking the earlier killing.
+accept	2.2:14.34	2.2:14.28	renders	Change of state expressed by the passive verb.
+accept	2.2:15.5	2.2:15.8	renders	Demonstrative modifying the matter.
+accept	2.2:16.2,2.2:16.5	2.2:16.2	renders	Possession expressed by the nominal predicate.
+accept	2.2:16.13	2.2:16.10	renders	Water implicit in the drawing verb.
+accept	2.2:17.12,2.2:17.13	2.2:17.11	renders	Rescue verb and its object suffix.
+accept	2.2:18.3	2.2:18.2	renders	Subject encoded in the arrival verb.
+accept	2.2:18.9	2.2:18.7	renders	Subject encoded in the speech verb.
+accept	2.2:18.11	2.2:18.8	renders	Interrogative of cause.
+accept	2.2:18.12,2.2:18.14,2.2:18.15	2.2:18.9	renders	Subject and speed expressed by the finite verb.
+accept	2.2:18.16	2.2:18.10	renders	Coming expressed by the Hebrew infinitive.
+accept	2.2:19.4	2.2:19.3	renders	Indefinite introduction of an unidentified man.
+accept	2.2:19.5	2.2:19.3	renders	Man component of the substantive ethnonym.
+accept	2.2:19.6,2.2:19.7	2.2:19.5	renders	Rescue verb and its object suffix.
+accept	2.2:19.8	2.2:19.6	renders	Preposition expressing release from the shepherds.
+accept	2.2:19.13	2.2:19.12	renders	Emphasis from the infinitive absolute.
+accept	2.2:19.16	2.2:19.13	renders	Water implicit in the finite drawing verb.
+accept	2.2:20.3	2.2:20.2	renders	Subject encoded in the speech verb.
+accept	2.2:20.9	2.2:20.6	renders	Pronoun suffix in the question of location.
+accept	2.2:20.16	2.2:20.14	renders	Suffixed preposition marking the person called.
+accept	2.2:20.18,2.2:20.19	2.2:20.16	renders	Jussive force and third-person subject.
+accept	2.2:21.4	2.2:21.4	renders	Prefix introducing the infinitival complement.
+accept	2.2:21.5	2.2:21.6	renders	Preposition of accompaniment.
+accept	2.2:21.9,2.2:21.10	2.2:21.10	renders	Giving in marriage and the verb's subject.
+accept	2.2:21.11	2.2:21.14	renders	Preposition marking the marriage recipient.
+accept	2.2:22.6	2.2:22.5	renders	Subject encoded in the naming verb.
+accept	2.2:22.14	2.2:22.12	renders	Verb of becoming.
+accept	2.2:23.3	2.2:23.3	renders	Prefix introducing the time phrase.
+accept	2.2:23.4	2.2:23.7	renders	Many days rendered as a long duration.
+accept	2.2:23.5	2.2:23.5	renders	Days in the time phrase.
+accept	2.2:23.16	2.2:23.20	renders	First occurrence of labor.
+accept	2.2:23.18	2.2:23.22	renders	Verb of crying out.
+accept	2.2:23.22	2.2:23.29	renders	Causal preposition at the second mention of labor.
+accept	2.2:23.24	2.2:23.31	renders	Second occurrence of labor.
+accept	2.2:23.25	2.2:23.24	renders	The outcry reaching God.
+accept	2.2:24.11	2.2:24.11	renders	Preposition of accompaniment before Abraham.
+accept	2.2:25.3	2.2:25.2	renders	First verb of seeing.

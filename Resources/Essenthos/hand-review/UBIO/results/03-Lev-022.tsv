@@ -1,0 +1,210 @@
+kind	from	to	relation	reason
+ok	3.22:1			
+fixed	3.22:2			Missing mood, subject, and manner links.
+fixed	3.22:3			Missing predicate, pronoun, and preposition links.
+fixed	3.22:4			Missing distributive, verbal, and preposition links.
+fixed	3.22:5			Second impurity predicate linked to the noun. Several links were missing.
+fixed	3.22:6			Missing verbal, pronominal, and conditional links.
+fixed	3.22:7			Missing sunset verb, auxiliaries, pronouns, and partitive preposition.
+fixed	3.22:8			Missing carrion noun, verbal forms, and instrumental pronoun.
+unsure	3.22:9			The reflexive expansion and the plural defilement object are uncertain.
+fixed	3.22:10			Missing quantifier, verbal forms, and construct relation.
+unsure	3.22:11			The eating object is plural in Ukrainian and singular in Hebrew.
+fixed	3.22:12			Missing marriage, conditional, and auxiliary links.
+fixed	3.22:13			Missing possession, return, and eating links.
+fixed	3.22:14			Missing links for the error phrase, added fifth, and recipient.
+fixed	3.22:15			Missing subject pronoun and dative prefix.
+unsure	3.22:16			The reflexive rendering of the causative clause is uncertain.
+ok	3.22:17			
+fixed	3.22:18			Missing distributive, recipient, offering, and preposition links.
+fixed	3.22:19			A source preposition pointed to the sheep noun.
+fixed	3.22:20			Missing quantifier, pronouns, and acceptance phrase.
+fixed	3.22:21			Missing sacrifice, vow, livestock, and preposition links.
+fixed	3.22:22			Missing recipient prefix, offering noun, verb, and pronoun.
+fixed	3.22:23			Missing bull, deformity, freewill offering, and vow links.
+unsure	3.22:24			The anatomical and relative expansion is uncertain.
+fixed	3.22:25			Missing compound noun, pronouns, and verbal forms. «нашого» differs from the Hebrew second-person possessive.
+ok	3.22:26			
+fixed	3.22:27			Missing birth, maternal possessive, and offering links.
+fixed	3.22:28			Missing coordination, object pronouns, slaughter verb, and temporal prefix.
+fixed	3.22:29			Missing sacrifice noun, repeated verb, and purpose phrase.
+fixed	3.22:30			The demonstrative pointed to an elided article.
+fixed	3.22:31			Missing second auxiliary and object pronoun.
+fixed	3.22:32			Missing passive subject, location, and sanctification links.
+fixed	3.22:33			Missing participial relative, source, and dative links.
+refuse	3.22:5.18	3.22:5.19		Adjective renders the preceding verb.
+refuse	3.22:19.12	3.22:19.10		Source relation belongs to the prefix.
+refuse	3.22:24.5	3.22:24.2		The participle denotes crushing.
+refuse	3.22:30.1	3.22:30.2		Demonstrative renders the written pronoun.
+accept	3.22:2.9,3.22:2.10,3.22:2.11	3.22:2.8	renders	Jussive, subject ending, and cautious conduct.
+accept	3.22:2.22	3.22:2.15	renders	Jussive auxiliary.
+accept	3.22:3.2	3.22:3.2	renders	Recipient pronoun.
+accept	3.22:3.3	3.22:3.3	renders	Generational preposition.
+accept	3.22:3.6	3.22:3.5	renders	Distributive quantifier.
+accept	3.22:3.7	3.22:3.6	renders	Man.
+accept	3.22:3.9	3.22:3.8	renders	Approach verb.
+accept	3.22:3.20	3.22:3.19	renders	Dative renders the recipient prefix.
+accept	3.22:3.24,3.22:3.25	3.22:3.23	renders	Preposition and its pronoun.
+accept	3.22:3.30	3.22:3.29	renders	Demonstrative modifying soul.
+accept	3.22:3.31	3.22:3.31	renders	Before component of the compound preposition.
+accept	3.22:4.1	3.22:4.1	renders	First noun in the distributive repetition.
+accept	3.22:4.3	3.22:4.3	renders	Source prefix.
+accept	3.22:4.6	3.22:4.6	renders	Conjunction introduces the circumstance.
+accept	3.22:4.12	3.22:4.15	renders	Future auxiliary.
+accept	3.22:4.14	3.22:4.11	renders	Partitive preposition.
+accept	3.22:4.18	3.22:4.18	renders	Becoming clean.
+accept	3.22:4.22	3.22:4.23	renders	Quantifier.
+accept	3.22:4.24	3.22:4.24	renders	Source relation of the construct adjective.
+accept	3.22:4.26	3.22:4.25	renders	Body in the corpse expression.
+accept	3.22:4.31	3.22:4.30	renders	Pronoun carried by the preposition.
+accept	3.22:4.32	3.22:4.29	renders	Emission verb.
+accept	3.22:4.34	3.22:4.31	renders	Lying down.
+accept	3.22:5.2	3.22:5.2,3.22:5.3	renders	Personal relative renders man who.
+accept	3.22:5.4	3.22:5.5	renders	Preposition governed by touching.
+accept	3.22:5.7,3.22:5.8	3.22:5.10	renders	Causal relation and resumptive pronoun.
+accept	3.22:5.9	3.22:5.9	renders	Subject of the impurity verb.
+accept	3.22:5.13	3.22:5.12	renders	Preposition of the second contact.
+accept	3.22:5.15,3.22:5.16	3.22:5.16	renders	Second causal relation and resumptive pronoun.
+accept	3.22:5.17,3.22:5.18	3.22:5.15	renders	Second becoming-unclean predicate.
+accept	3.22:5.19	3.22:5.17	renders	Causal relation to the impurity.
+accept	3.22:5.22	3.22:5.19	renders	Possessive suffix on impurity.
+accept	3.22:6.4,3.22:6.5	3.22:6.4	renders	Preposition with its pronoun.
+accept	3.22:6.7	3.22:6.6	renders	Auxiliary of becoming unclean.
+accept	3.22:6.10	3.22:6.7	renders	Temporal endpoint.
+accept	3.22:6.14	3.22:6.12	renders	Future auxiliary.
+accept	3.22:6.16	3.22:6.13	renders	Partitive preposition.
+accept	3.22:6.18,3.22:6.19	3.22:6.16,3.22:6.17	renders	Conjunction expressing the washing condition.
+accept	3.22:7.3	3.22:7.2	renders	Sunset verb.
+accept	3.22:7.5	3.22:7.5	renders	Conjunction introducing the result.
+accept	3.22:7.6,3.22:7.7	3.22:7.6	renders	Change of state and subject.
+accept	3.22:7.11	3.22:7.9	renders	Future auxiliary.
+accept	3.22:7.13	3.22:7.10	renders	Partitive preposition.
+accept	3.22:7.16	3.22:7.15	renders	Written pronoun in the bread clause.
+accept	3.22:8.1	3.22:8.1	renders	Carrion noun.
+accept	3.22:8.5,3.22:8.6	3.22:8.5	renders	Future auxiliary and verbal subject.
+accept	3.22:8.11	3.22:8.8	renders	Instrumental renders the suffixed preposition.
+accept	3.22:9.4	3.22:9.2	renders	Keeping verb.
+accept	3.22:9.7	3.22:9.5	renders	Conjunction introducing the preventive clause.
+accept	3.22:9.10,3.22:9.11	3.22:9.8	renders	Causal preposition with its pronoun.
+accept	3.22:9.19,3.22:9.20	3.22:9.12	renders	Causal preposition with its pronoun.
+accept	3.22:9.22,3.22:9.23	3.22:9.14	renders	Conditional defilement verb.
+accept	3.22:9.27	3.22:9.17	renders	Relative renders the participle.
+accept	3.22:10.2	3.22:10.2	renders	Universal quantifier.
+accept	3.22:10.5,3.22:10.6	3.22:10.5	renders	First eating verb and auxiliary.
+accept	3.22:10.9	3.22:10.7	renders	Construct relation to the priest.
+accept	3.22:10.14	3.22:10.12	renders	Second future auxiliary.
+accept	3.22:11.5	3.22:11.5	renders	Purchased person.
+accept	3.22:11.6	3.22:11.6	renders	Purchase noun.
+accept	3.22:11.10	3.22:11.8	renders	Written subject pronoun.
+accept	3.22:11.14	3.22:11.11	renders	Additive conjunction.
+accept	3.22:11.21,3.22:11.22	3.22:11.17	renders	Bread with its possessive suffix.
+accept	3.22:12.4	3.22:12.4	renders	Conditional conjunction.
+accept	3.22:12.6	3.22:12.5	renders	Marriage sense of the verbal construction.
+accept	3.22:12.7	3.22:12.8	renders	Outsider adjective.
+accept	3.22:12.8	3.22:12.6,3.22:12.7	renders	Man with the dative relation.
+accept	3.22:12.11	3.22:12.15	renders	Future auxiliary.
+accept	3.22:13.7	3.22:13.7	renders	Conjunction between alternative statuses.
+accept	3.22:13.10	3.22:13.10	renders	Offspring.
+accept	3.22:13.12	3.22:13.12	renders	Dative possessor expressed by have.
+accept	3.22:13.14	3.22:13.14	renders	Return verb.
+accept	3.22:13.17,3.22:13.18	3.22:13.17	renders	First father noun and its possessive.
+accept	3.22:13.20	3.22:13.19	renders	Temporal sense of youth.
+accept	3.22:13.23	3.22:13.23	renders	First future auxiliary.
+accept	3.22:13.30	3.22:13.25	renders	Quantifier in the final clause.
+accept	3.22:13.33	3.22:13.28	renders	Second future auxiliary.
+accept	3.22:13.35	3.22:13.29	renders	Pronoun referring to the bread.
+accept	3.22:14.6	3.22:14.6	renders	Preposition of inadvertence.
+accept	3.22:14.10,3.22:14.11	3.22:14.11	renders	Preposition and pronoun of addition.
+accept	3.22:14.13,3.22:14.14	3.22:14.10	renders	Fraction noun and possessive suffix.
+accept	3.22:14.17	3.22:14.14	renders	Dative renders the recipient prefix.
+accept	3.22:15.9	3.22:15.10	renders	Subject of the offering verb.
+accept	3.22:15.11	3.22:15.11	renders	Dative renders the recipient prefix.
+accept	3.22:16.6	3.22:16.4	renders	Guilt noun.
+accept	3.22:16.7	3.22:16.4	renders	Construct relation between guilt and offense.
+accept	3.22:16.8	3.22:16.5	renders	Offense noun.
+accept	3.22:16.9	3.22:16.7	renders	Eating rendered as a verbal noun.
+accept	3.22:16.15	3.22:16.13	renders	Relative renders the participle.
+accept	3.22:18.15	3.22:18.14	renders	Recipient pronoun.
+accept	3.22:18.16	3.22:18.15	renders	First noun in the distributive repetition.
+accept	3.22:18.24	3.22:18.24	renders	Preposition meaning among.
+accept	3.22:18.40	3.22:18.37	renders	Second offering verb.
+accept	3.22:18.41	3.22:18.38	renders	Dative renders the recipient prefix.
+accept	3.22:18.42	3.22:18.40	renders	Offering purpose prefix.
+accept	3.22:19.4	3.22:19.1	renders	Acceptance preposition.
+accept	3.22:19.9	3.22:19.5	renders	Cattle class preposition.
+accept	3.22:19.12	3.22:19.8	renders	Sheep class preposition.
+accept	3.22:19.15	3.22:19.12	renders	Goat class preposition.
+accept	3.22:20.1	3.22:20.1	renders	Universal under negation.
+accept	3.22:20.3,3.22:20.4	3.22:20.3	renders	Locative preposition with its pronoun.
+accept	3.22:20.11	3.22:20.11	renders	Subject in the verb form.
+accept	3.22:20.12	3.22:20.9	renders	Acceptance preposition.
+accept	3.22:20.13	3.22:20.10	renders	Acceptance noun.
+accept	3.22:20.14	3.22:20.12	renders	Second-person plural suffix.
+accept	3.22:21.2	3.22:21.2	renders	Man noun.
+accept	3.22:21.3	3.22:21.3	renders	Conditional conjunction.
+accept	3.22:21.5	3.22:21.7	renders	Dative renders the recipient prefix.
+accept	3.22:21.7	3.22:21.5	renders	Sacrifice noun.
+accept	3.22:21.8	3.22:21.9	renders	Vow purpose prefix.
+accept	3.22:21.9	3.22:21.10	renders	Manner of explicitly making the vow.
+accept	3.22:21.13	3.22:21.13	renders	Freewill offering purpose prefix.
+accept	3.22:21.14	3.22:21.14	renders	Freewill offering noun.
+accept	3.22:21.15	3.22:21.15	renders	Cattle class preposition.
+accept	3.22:21.19	3.22:21.19	renders	Flock class preposition.
+accept	3.22:21.20	3.22:21.21	renders	Livestock noun in the flock expression.
+accept	3.22:21.24	3.22:21.24	renders	Acceptance preposition.
+accept	3.22:21.30,3.22:21.31	3.22:21.30	renders	Locative preposition with its pronoun.
+accept	3.22:22.15	3.22:22.15	renders	Dative renders the first recipient prefix.
+accept	3.22:22.17	3.22:22.18	renders	Offering component of fire offering.
+accept	3.22:22.20	3.22:22.20	renders	Giving verb.
+accept	3.22:22.22	3.22:22.21	renders	Pronoun carried by the source preposition.
+accept	3.22:23.2	3.22:23.2	renders	Bull noun.
+accept	3.22:23.7	3.22:23.5	renders	Overlong member.
+accept	3.22:23.8	3.22:23.6	renders	Coordination of alternative deformities.
+accept	3.22:23.9,3.22:23.10	3.22:23.7	renders	Stunted member expressed analytically.
+accept	3.22:23.5,3.22:23.11,3.22:23.12	3.22:23.5,3.22:23.7	renders	Shared expression for the affected member.
+accept	3.22:23.15,3.22:23.16	3.22:23.8	renders	Offering role of the freewill gift.
+accept	3.22:23.18	3.22:23.12	renders	Vow purpose prefix.
+accept	3.22:23.20	3.22:23.15	renders	Subject of the acceptance predicate.
+accept	3.22:24.6	3.22:24.2	renders	First injury participle.
+accept	3.22:24.7	3.22:24.3	renders	First conjunction within the injury list.
+accept	3.22:24.9	3.22:24.5	renders	Second conjunction within the injury list.
+accept	3.22:24.10	3.22:24.6	renders	Torn-off injury participle.
+accept	3.22:24.11	3.22:24.7	renders	Third conjunction within the injury list.
+accept	3.22:24.14	3.22:24.10	renders	Offering verb.
+accept	3.22:24.15	3.22:24.11	renders	Dative renders the recipient prefix.
+accept	3.22:25.4	3.22:25.4,3.22:25.5	renders	Idiom naming a foreigner.
+accept	3.22:25.12	3.22:25.13	renders	Demonstrative in the source phrase.
+accept	3.22:25.14,3.22:25.15	3.22:25.16	renders	First locative preposition with pronoun.
+accept	3.22:25.16,3.22:25.17	3.22:25.15	renders	Corruption noun and possessive suffix.
+accept	3.22:25.19,3.22:25.20	3.22:25.18	renders	Second locative preposition with pronoun.
+accept	3.22:25.21,3.22:25.23	3.22:25.20	renders	Verbal subject and future auxiliary.
+accept	3.22:25.25,3.22:25.26	3.22:25.21	renders	Preposition with second-person plural suffix.
+accept	3.22:27.7	3.22:27.7	renders	Birth verb.
+accept	3.22:27.13	3.22:27.13	renders	Possessive suffix on mother.
+accept	3.22:27.20	3.22:27.20	renders	Onward adverb.
+accept	3.22:27.22	3.22:27.21	renders	Acceptance predicate.
+accept	3.22:27.23	3.22:27.22	renders	Offering purpose prefix.
+accept	3.22:28.3	3.22:28.3	renders	Coordination of the animal species.
+accept	3.22:28.5	3.22:28.5	renders	Pronoun for the parent animal.
+accept	3.22:28.7,3.22:28.8	3.22:28.8	renders	Offspring noun with its possessive.
+accept	3.22:28.10	3.22:28.10	renders	Slaughter verb.
+accept	3.22:28.12	3.22:28.11	renders	Temporal case renders the preposition.
+accept	3.22:29.6	3.22:29.4	renders	Sacrifice noun.
+accept	3.22:29.10	3.22:29.10	renders	Second sacrifice verb.
+accept	3.22:29.12	3.22:29.8	renders	Purpose prefix.
+accept	3.22:29.14,3.22:29.15	3.22:29.9	renders	Acceptance rendered as a predicate.
+accept	3.22:30.1	3.22:30.5	renders	Demonstrative modifying day.
+accept	3.22:30.2	3.22:30.1	renders	Temporal case renders the preposition.
+accept	3.22:30.4	3.22:30.6	renders	Subject of the passive eating verb.
+accept	3.22:30.7	3.22:30.8	renders	Leaving verb.
+accept	3.22:30.9	3.22:30.9	renders	Pronoun carried by the source preposition.
+accept	3.22:30.10,3.22:30.11	3.22:30.10	renders	Temporal endpoint.
+accept	3.22:31.7	3.22:31.5	renders	Second future auxiliary.
+accept	3.22:31.9	3.22:31.6	renders	Suffixed object pronoun.
+accept	3.22:32.9,3.22:32.11	3.22:32.8	renders	First-person subject and passive predicate.
+accept	3.22:32.12	3.22:32.9,3.22:32.10	renders	Compound expression meaning among.
+accept	3.22:32.18,3.22:32.19	3.22:32.15	renders	Sanctifying participle and object suffix.
+accept	3.22:33.1	3.22:33.2	renders	Relative renders the participle.
+accept	3.22:33.4	3.22:33.4	renders	Source prefix.
+accept	3.22:33.9	3.22:33.9	renders	Dative pronoun rendered as possessive.
+accept	3.22:33.10	3.22:33.10	renders	Predicative instrumental renders the prefix.

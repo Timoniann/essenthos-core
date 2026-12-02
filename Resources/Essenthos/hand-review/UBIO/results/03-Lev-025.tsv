@@ -1,0 +1,167 @@
+kind	from	to	relation	reason
+fixed	3.25:1			Missing link for the quotative infinitive marker.
+fixed	3.25:2			Missing links for the conjunction, recipients, and verb.
+fixed	3.25:3			Missing possessive suffix link.
+unsure	3.25:4			Ordinal, time marking, and auxiliary are clear. The repeated 'повний відпочинок' is uncertain.
+fixed	3.25:5			Missing links for volunteer growth, grape clusters, and the future auxiliary.
+fixed	3.25:6			One recipient prefix was on the wrong occurrence. Several recipient and Sabbath links were missing.
+fixed	3.25:7			Missing cattle, verb, possessive, and purpose links.
+fixed	3.25:8			Missing beneficiary and day links.
+fixed	3.25:9			Missing trumpet verbs and date and location links.
+fixed	3.25:10			Missing year component, suffixes, and second return verb.
+unsure	3.25:11			Corrected the links around the prohibitions. Printed 'на' appears to be a typo for 'не'.
+fixed	3.25:12			Missing subject, copula, recipient, and possessive links.
+fixed	3.25:13			Missing demonstrative and return verb.
+fixed	3.25:14			Missing sale object, prepositions, and reciprocal object.
+fixed	3.25:15			Missing prepositions, year noun, and pronoun links.
+fixed	3.25:16			Missing proportional phrases, possessive references, and harvest-year link.
+fixed	3.25:17			Missing oppression verb and the marker of the object feared.
+fixed	3.25:18			Missing statute noun, verb forms, object pronoun, and manner marker.
+fixed	3.25:19			Missing satiety, manner, dwelling, and preposition links.
+fixed	3.25:20			Missing ordinal, time prefix, and future verb forms.
+fixed	3.25:21			Missing recipient, time marking, and production verb.
+fixed	3.25:22			Harvest noun was linked to the adjective. Several verb and time links were missing.
+fixed	3.25:23			Missing permanence, possession, and accompaniment links.
+fixed	3.25:24			Missing subject, permission verb, and redemption target marker.
+fixed	3.25:25			Missing apodosis marker, redeemer phrase, and redemption verb.
+fixed	3.25:26			Missing recipient, hand, ability, and sufficiency links.
+fixed	3.25:27			Missing subject, balance, recipients, and return links.
+fixed	3.25:28			Missing sufficiency, repayment, purchase object, and Jubilee links.
+refuse	3.25:6.22	3.25:6.20		This prefix belongs to the sojourner.
+refuse	3.25:11.12	3.25:11.9		This negation belongs to sowing.
+refuse	3.25:11.26	3.25:11.20		Ukrainian plural disagrees with the singular suffix.
+refuse	3.25:22.12	3.25:22.13		Harvests renders the noun beside this adjective.
+accept	3.25:1.9	3.25:1.9	renders	The Ukrainian participle carries the quotative subordination.
+accept	3.25:2.6	3.25:2.5	renders	Part of the compound conjunction 'та й'.
+accept	3.25:2.8	3.25:2.7	renders	Recipient pronoun on the preposition.
+accept	3.25:2.17	3.25:2.16	renders	Second-person plural recipient.
+accept	3.25:2.19	3.25:2.18	renders	Verb for observing the Sabbath.
+accept	3.25:3.16	3.25:3.13	renders	Possessive suffix on yield.
+accept	3.25:4.2	3.25:4.6	renders	Seventh.
+accept	3.25:4.3	3.25:4.2	renders	Temporal genitive renders the time prefix.
+accept	3.25:4.5	3.25:4.8	renders	Degree of rest expressed by the noun.
+accept	3.25:4.18	3.25:4.18	renders	Future auxiliary for sowing.
+accept	3.25:5.2	3.25:5.2	renders	Stalks are the volunteer growth.
+accept	3.25:5.6	3.25:5.5	renders	Future auxiliary for reaping.
+accept	3.25:5.9,3.25:5.10	3.25:5.8	renders	Grape clusters and their construct relation.
+accept	3.25:5.11	3.25:5.9	renders	Unpruned character of the vines.
+accept	3.25:5.17	3.25:5.13	renders	Degree of rest expressed by the noun.
+accept	3.25:6.2,3.25:6.3,3.25:6.4,3.25:6.5,3.25:6.6,3.25:6.8	3.25:6.3	renders	Unpacks the Sabbath as what grows during it.
+accept	3.25:6.11,3.25:6.12	3.25:6.6	renders	Plural beneficiary and its pronoun.
+accept	3.25:6.13	3.25:6.7	renders	Purpose prefix before food.
+accept	3.25:6.15,3.25:6.16	3.25:6.9	renders	Singular beneficiary and its pronoun.
+accept	3.25:6.18	3.25:6.11	renders	Prefix before the male servant.
+accept	3.25:6.22	3.25:6.14	renders	Prefix before the female servant.
+accept	3.25:6.26	3.25:6.17	renders	Prefix before the hired worker.
+accept	3.25:6.30	3.25:6.20	renders	Prefix before the sojourner.
+accept	3.25:6.31,3.25:6.32	3.25:6.21	renders	Sojourner and its possessive suffix.
+accept	3.25:6.33	3.25:6.23	renders	Relative word for the dwelling participle.
+accept	3.25:6.36	3.25:6.24	renders	Pronoun suffixed to 'with'.
+accept	3.25:7.3	3.25:7.3	renders	Cattle.
+accept	3.25:7.12	3.25:7.11	renders	Written verb 'be'.
+accept	3.25:7.15	3.25:7.13	renders	Possessive suffix on yield.
+accept	3.25:7.16	3.25:7.14	renders	Purpose prefix before eating.
+accept	3.25:8.3	3.25:8.3	renders	Reflexive beneficiary of counting.
+accept	3.25:8.14	3.25:8.13	renders	Prefix of the second beneficiary.
+accept	3.25:8.16	3.25:8.14	renders	Days.
+accept	3.25:9.2	3.25:9.2,3.25:9.4	renders	Causing the first trumpet blast to sound.
+accept	3.25:9.6	3.25:9.5	renders	Temporal genitive renders 'in' the month.
+accept	3.25:9.8	3.25:9.10,3.25:9.12	renders	Supplies 'day' for the substantival tenth in a temporal genitive.
+accept	3.25:9.9	3.25:9.13	renders	Genitive renders the day-of-month relation.
+accept	3.25:9.13	3.25:9.20	renders	Second trumpet-sounding verb.
+accept	3.25:9.16	3.25:9.22	renders	Preposition for location throughout the land.
+accept	3.25:10.4	3.25:10.7	renders	Year component of the numeral compound.
+accept	3.25:10.13	3.25:10.16	renders	Suffix referring to the land.
+accept	3.25:10.17,3.25:10.18	3.25:10.20	renders	Beneficiary prefix and plural suffix.
+accept	3.25:10.30	3.25:10.30	renders	Return to the family.
+accept	3.25:11.2	3.25:11.2	renders	Demonstrative renders the written subject pronoun.
+accept	3.25:11.4	3.25:11.6	renders	Year component of the numeral compound.
+accept	3.25:11.6,3.25:11.7	3.25:11.8	renders	Beneficiary prefix and plural suffix.
+accept	3.25:11.9	3.25:11.10	renders	Future auxiliary for sowing.
+accept	3.25:11.12	3.25:11.12	renders	Negation of reaping.
+accept	3.25:11.13	3.25:11.13	renders	Future auxiliary for reaping.
+accept	3.25:11.15,3.25:11.16,3.25:11.17	3.25:11.15	renders	Volunteer stalks and their possessive suffix.
+accept	3.25:11.20,3.25:11.22	3.25:11.18	renders	Future auxiliary and clusters in the grape-gathering verb.
+accept	3.25:12.2	3.25:12.3	renders	Written subject pronoun.
+accept	3.25:12.5	3.25:12.5	renders	Written verb 'be'.
+accept	3.25:12.6,3.25:12.7	3.25:12.6	renders	Beneficiary prefix and plural suffix.
+accept	3.25:12.13	3.25:12.12	renders	Possessive suffix on yield.
+accept	3.25:13.3	3.25:13.6	renders	Written demonstrative.
+accept	3.25:13.5	3.25:13.7	renders	Return verb.
+accept	3.25:14.4	3.25:14.4	renders	Indefinite object for what is sold.
+accept	3.25:14.6	3.25:14.5	renders	Dative renders the recipient prefix.
+accept	3.25:14.9	3.25:14.9	renders	Source preposition before hand.
+accept	3.25:14.16	3.25:14.16	renders	Reciprocal object renders 'his brother'.
+accept	3.25:15.1	3.25:15.1	renders	First prefix meaning 'according to'.
+accept	3.25:15.7	3.25:15.9	renders	Second element of the compound source preposition.
+accept	3.25:15.10	3.25:15.11	renders	Second prefix meaning 'according to'.
+accept	3.25:15.12	3.25:15.13	renders	Years of harvest.
+accept	3.25:15.14	3.25:15.15	renders	Subject carried by the selling verb.
+accept	3.25:15.16	3.25:15.16	renders	Suffixed recipient preposition.
+accept	3.25:16.1	3.25:16.1,3.25:16.2	renders	Compound expression meaning 'in proportion to'.
+accept	3.25:16.6	3.25:16.7	renders	Demonstrative conveys the first purchase suffix.
+accept	3.25:16.9	3.25:16.9,3.25:16.10	renders	Second expression meaning 'in proportion to'.
+accept	3.25:16.14	3.25:16.15	renders	Demonstrative conveys the second purchase suffix.
+accept	3.25:16.19	3.25:16.21	renders	Suffixed recipient preposition.
+accept	3.25:16.21	3.25:16.18	renders	The harvests are counted as years of yield.
+accept	3.25:17.3	3.25:17.3	renders	Verb for wronging one another.
+accept	3.25:17.9	3.25:17.9	renders	Genitive renders the marker of the object feared.
+accept	3.25:18.3	3.25:18.2	renders	First verb for carrying out the laws.
+accept	3.25:18.7	3.25:18.7	renders	Ordinances.
+accept	3.25:18.9	3.25:18.8	renders	Future auxiliary for keeping.
+accept	3.25:18.12	3.25:18.10	renders	Future auxiliary for carrying out.
+accept	3.25:18.14	3.25:18.11	renders	Plural object suffix.
+accept	3.25:18.16	3.25:18.17	renders	Adverb renders the prefixed manner construction.
+accept	3.25:18.17	3.25:18.13	renders	Dwelling verb.
+accept	3.25:19.10	3.25:19.8,3.25:19.9	renders	Conveys 'to satiety'.
+accept	3.25:19.12	3.25:19.12	renders	Adverb renders the prefixed manner construction.
+accept	3.25:19.13	3.25:19.11	renders	Dwelling verb.
+accept	3.25:19.14	3.25:19.14	renders	Preposition in 'upon it'.
+accept	3.25:20.8	3.25:20.10	renders	Seventh.
+accept	3.25:20.9	3.25:20.6	renders	Temporal genitive renders the time prefix.
+accept	3.25:20.12	3.25:20.13	renders	Future auxiliary for sowing.
+accept	3.25:20.15,3.25:20.16	3.25:20.16	renders	Periphrastic future of gathering.
+accept	3.25:21.6,3.25:21.7	3.25:21.5	renders	Recipient relation and plural pronoun.
+accept	3.25:21.9	3.25:21.6	renders	Temporal genitive renders the time prefix.
+accept	3.25:21.11	3.25:21.12	renders	Verb for producing the yield.
+accept	3.25:21.13	3.25:21.16	renders	Prefix for the three-year provision.
+accept	3.25:22.3	3.25:22.2	renders	Sowing verb.
+accept	3.25:22.8	3.25:22.9	renders	Future auxiliary for the first eating verb.
+accept	3.25:22.11	3.25:22.13	renders	First adjective 'old'.
+accept	3.25:22.12	3.25:22.12	renders	Harvest noun.
+accept	3.25:22.14	3.25:22.14	renders	Part of the first 'аж до'.
+accept	3.25:22.19	3.25:22.20	renders	Arrival of the new harvest.
+accept	3.25:22.21	3.25:22.21	renders	Possessive suffix on the new yield.
+accept	3.25:23.6	3.25:23.6	renders	Adverb renders the prefixed permanence construction.
+accept	3.25:23.8	3.25:23.9	renders	Possessive predicate renders 'to me'.
+accept	3.25:23.16,3.25:23.17	3.25:23.17	renders	Accompaniment and first-person suffix.
+accept	3.25:24.2,3.25:24.8	3.25:24.7	renders	Plural subject and verb granting redemption.
+accept	3.25:24.10	3.25:24.8	renders	Case marks the land as the redemption target.
+accept	3.25:25.10	3.25:25.8	renders	Conjunction introduces the consequence.
+accept	3.25:25.12,3.25:25.13	3.25:25.10	renders	Redeemer and possessive suffix.
+accept	3.25:25.14	3.25:25.12	renders	Near relative.
+accept	3.25:25.15	3.25:25.13	renders	Suffixed complement of 'near'.
+accept	3.25:25.17	3.25:25.15	renders	Redeeming verb.
+accept	3.25:26.6	3.25:26.6	renders	Suffixed preposition in the possessive construction.
+accept	3.25:26.9,3.25:26.10	3.25:26.10	renders	Hand and possessive suffix.
+accept	3.25:26.11,3.25:26.12	3.25:26.9	renders	Together render becoming able.
+accept	3.25:26.14	3.25:26.12	renders	Finding verb.
+accept	3.25:26.15	3.25:26.13,3.25:26.14	renders	What amounts to enough.
+accept	3.25:26.16	3.25:26.14	renders	Introduces what the amount suffices for.
+accept	3.25:27.3	3.25:27.2	renders	Subject carried by the reckoning verb.
+accept	3.25:27.9	3.25:27.10	renders	Remaining balance.
+accept	3.25:27.10	3.25:27.11	renders	Dative renders the recipient prefix.
+accept	3.25:27.13	3.25:27.16	renders	Suffixed recipient of the sale.
+accept	3.25:27.15	3.25:27.17	renders	Part of the compound conjunction 'та й'.
+accept	3.25:27.17	3.25:27.19	renders	Destination prefix before the holding.
+accept	3.25:28.3,3.25:28.4	3.25:28.5	renders	Hand and possessive suffix.
+accept	3.25:28.6	3.25:28.4	renders	Finding verb.
+accept	3.25:28.7,3.25:28.8	3.25:28.6	renders	Sufficiency and its relation to repayment.
+accept	3.25:28.9	3.25:28.7	renders	Repayment renders giving back.
+accept	3.25:28.10	3.25:28.8	renders	Recipient of the repayment.
+accept	3.25:28.18	3.25:28.16	renders	Renders what the purchaser bought.
+accept	3.25:28.19,3.25:28.20	3.25:28.17	renders	Compound temporal limit 'аж до'.
+accept	3.25:28.21	3.25:28.20	renders	Jubilee noun rendered as an adjective.
+accept	3.25:28.25	3.25:28.22	renders	Subject carried by the going-out verb.
+accept	3.25:28.29	3.25:28.26	renders	Part of the compound conjunction 'та й'.
+accept	3.25:28.31	3.25:28.28	renders	Destination prefix before the holding.

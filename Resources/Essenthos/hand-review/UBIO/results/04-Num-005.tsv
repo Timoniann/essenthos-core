@@ -1,0 +1,232 @@
+kind	from	to	relation	reason
+ok	4.5:1			
+fixed	4.5:2			Missing jussive, source, quantifier, and corpse impurity links.
+fixed	4.5:3			Missing subject, auxiliary, and locative links.
+fixed	4.5:4			Missing comparison, tense auxiliary, and dative links.
+ok	4.5:5			
+fixed	4.5:6			Missing verb, quantifier, and demonstrative links.
+fixed	4.5:7			Missing restitution and recipient links.
+fixed	4.5:8			Demonstrative wrongly linked to an article, with several phrases incomplete.
+fixed	4.5:9			Missing partitive and recipient links.
+fixed	4.5:10			Missing consecration, giver, and recipient links.
+ok	4.5:11			
+fixed	4.5:12			Betrayal verb linked to its cognate noun.
+unsure	4.5:13			Added the finite verb link. The existing cognate noun link is uncertain.
+fixed	4.5:14			Wrong subject pronoun target and missing parallel verb links.
+fixed	4.5:15			Wrong possessive target and missing offering phrase links.
+fixed	4.5:16			Preposition and face noun needed separate targets.
+fixed	4.5:17			Missing vessel, partitive, and final verb links.
+fixed	4.5:18			Wrong preposition target and missing offering and water phrase links.
+fixed	4.5:19			Missing pronouns, marriage relation, and cleansing command.
+fixed	4.5:20			Partner preposition linked to the exception phrase.
+fixed	4.5:21			Missing oath formula, case, and body part links.
+fixed	4.5:22			First Amen linked to the second occurrence.
+fixed	4.5:23			Missing demonstrative, scroll, and washing verb.
+fixed	4.5:24			Missing participle, entry, and result phrase links.
+fixed	4.5:25			Wrong preposition target and missing offering and object links.
+fixed	4.5:26			Missing handful, offering modifier, and altar relation.
+fixed	4.5:27			Wrong betrayal and conjunction targets, with several missing predicate links.
+fixed	4.5:28			Missing auxiliary, subject, and fertility links.
+fixed	4.5:29			Missing construct relation, clause marker, and verb.
+fixed	4.5:30			Wrong preposition target and missing clause and pronoun links.
+fixed	4.5:31			Missing cleansing predicate, demonstrative, and bearing verb.
+refuse	4.5:8.4	4.5:8.5		Definite article carries no demonstrative.
+refuse	4.5:12.15	4.5:12.16		The finite verb carries the rendered action.
+refuse	4.5:14.8	4.5:14.11		This pronoun is the husband's subject.
+refuse	4.5:15.14	4.5:15.15		Possessive belongs to the offering.
+refuse	4.5:16.7	4.5:16.9		The face noun is rendered separately.
+refuse	4.5:18.6	4.5:18.9		The face noun is rendered separately.
+refuse	4.5:20.17	4.5:20.16		This preposition introduces the partner.
+refuse	4.5:22.24	4.5:22.23		Wrong occurrence of Amen.
+refuse	4.5:25.18	4.5:25.19		The face noun is rendered separately.
+refuse	4.5:27.11	4.5:27.12		The finite verb carries the rendered action.
+refuse	4.5:27.23	4.5:27.24		This waw introduces the swelling clause.
+refuse	4.5:30.19	4.5:30.18		The face noun is rendered separately.
+accept	4.5:2.5	4.5:2.6	renders	Jussive auxiliary.
+accept	4.5:2.7	4.5:2.7	renders	Source preposition.
+accept	4.5:2.15	4.5:2.16	renders	Third quantifier.
+accept	4.5:2.17,4.5:2.18,4.5:2.19	4.5:2.18	renders	The phrase expresses the relation causing impurity.
+accept	4.5:2.21	4.5:2.19	renders	The noun denotes a corpse here.
+accept	4.5:3.2	4.5:3.2	renders	Male member of the pair.
+accept	4.5:3.5	4.5:3.5	renders	First sending auxiliary.
+accept	4.5:3.13	4.5:3.15	renders	Plural subject of the verb.
+accept	4.5:3.20	4.5:3.21,4.5:3.22	renders	Renders the compound locative.
+accept	4.5:3.21	4.5:3.22	renders	Plural suffix on midst.
+accept	4.5:4.11	4.5:4.15,4.5:4.16	renders	Renders the compound comparative marker.
+accept	4.5:4.14	4.5:4.17	renders	Past auxiliary of speaking.
+accept	4.5:4.15	4.5:4.19	renders	Dative marks the addressee.
+accept	4.5:6.9	4.5:6.9	renders	Verb of committing.
+accept	4.5:6.10	4.5:6.11	renders	Quantifier rendered as any.
+accept	4.5:6.13	4.5:6.16	renders	Verb of acting unfaithfully.
+accept	4.5:6.14	4.5:6.15	renders	Thereby renders the infinitive clause relation.
+accept	4.5:6.15	4.5:6.17	renders	Noun for the breach of faith.
+accept	4.5:6.21	4.5:6.25	renders	Written demonstrative.
+accept	4.5:7.2	4.5:7.2	renders	Plural subject of confessing.
+accept	4.5:7.9,4.5:7.10	4.5:7.8	renders	Restitution verb and its distributive subject.
+accept	4.5:7.11	4.5:7.12	renders	The principal comes first.
+accept	4.5:7.12	4.5:7.10	renders	Expresses the amount owed for the guilt.
+accept	4.5:7.17,4.5:7.18	4.5:7.16	renders	Suffixed preposition for the amount added to.
+accept	4.5:7.20	4.5:7.14	renders	Possessive suffix on fifth part.
+accept	4.5:7.24	4.5:7.19	renders	Dative of the recipient.
+accept	4.5:7.25	4.5:7.22	renders	Dative relative also renders the resumptive pronoun.
+accept	4.5:7.26,4.5:7.27	4.5:7.21	renders	Guilt verb and its singular subject.
+accept	4.5:8.3	4.5:8.4	renders	Preposition in the possession construction.
+accept	4.5:8.9	4.5:8.12	renders	Suffixed recipient preposition.
+accept	4.5:8.10	4.5:8.9	renders	Infinitive of returning.
+accept	4.5:8.12	4.5:8.11	renders	Expresses the restitution amount.
+accept	4.5:8.18	4.5:8.16	renders	Passive predicate of returning.
+accept	4.5:8.19	4.5:8.17	renders	Dative marks the recipient.
+accept	4.5:8.21	4.5:8.19,4.5:8.21	renders	Copula expresses the priest's entitlement.
+accept	4.5:8.23	4.5:8.19	renders	Dative marks the priest as recipient.
+accept	4.5:8.24	4.5:8.22,4.5:8.23,4.5:8.24	renders	Renders the compound exceptive preposition.
+accept	4.5:8.28	4.5:8.30	renders	Instrumental renders the suffixed preposition.
+accept	4.5:8.29	4.5:8.29	renders	Verb of making atonement.
+accept	4.5:8.30	4.5:8.31	renders	Suffixed preposition identifies who is cleansed.
+accept	4.5:9.4	4.5:9.4	renders	Preposition relates the offering to the sacred gifts.
+accept	4.5:9.11	4.5:9.11	renders	Dative marks the recipient.
+accept	4.5:9.13	4.5:9.14	renders	Suffixed preposition denotes possession.
+accept	4.5:10.2,4.5:10.4	4.5:10.4	renders	What one consecrates renders the sacred possessions.
+accept	4.5:10.3	4.5:10.2	renders	Indefinite subject in the first clause.
+accept	4.5:10.5	4.5:10.6	renders	First written copula.
+accept	4.5:10.6	4.5:10.5	renders	First possessive dative.
+accept	4.5:10.8	4.5:10.7	renders	Indefinite giver in the second clause.
+accept	4.5:10.10	4.5:10.10	renders	Dative marks the recipient.
+accept	4.5:10.12	4.5:10.13	renders	Second possessive dative.
+accept	4.5:12.7	4.5:12.7	renders	Suffixed addressee preposition.
+accept	4.5:12.8	4.5:12.8	renders	First repeated noun marks distribution.
+accept	4.5:12.10	4.5:12.10	renders	Conditional conjunction.
+accept	4.5:12.13	4.5:12.11	renders	Verb of going astray.
+accept	4.5:12.15	4.5:12.14	renders	Finite verb of betrayal.
+accept	4.5:12.16	4.5:12.15	renders	Suffix identifies the betrayed husband.
+accept	4.5:13.2,4.5:13.4	4.5:13.2	renders	Auxiliary and verb render the finite predicate.
+accept	4.5:13.3	4.5:13.3	renders	Indefinite masculine subject.
+accept	4.5:13.6	4.5:13.4	renders	Object marker carries her pronoun.
+accept	4.5:13.15,4.5:13.16	4.5:13.13	renders	Auxiliary and participle render the hiding verb.
+accept	4.5:13.22,4.5:13.23	4.5:13.20	renders	Suffixed preposition marks whom the witness is against.
+accept	4.5:13.24	4.5:13.19	renders	Negative existential.
+accept	4.5:13.29	4.5:13.24	renders	Passive predicate of being caught.
+accept	4.5:14.2,4.5:14.3	4.5:14.3	renders	First suffixed preposition meaning upon him.
+accept	4.5:14.4	4.5:14.2	renders	First passing verb.
+accept	4.5:14.8,4.5:14.9	4.5:14.7	renders	Subject and auxiliary of the first jealousy verb.
+accept	4.5:14.14	4.5:14.10	renders	Subordinated rendering of the clause connector.
+accept	4.5:14.18	4.5:14.14	renders	Second passing verb.
+accept	4.5:14.19,4.5:14.20	4.5:14.15	renders	Second suffixed preposition meaning upon him.
+accept	4.5:14.24,4.5:14.25	4.5:14.19	renders	Subject and auxiliary of the second jealousy verb.
+accept	4.5:14.33	4.5:14.25	renders	Auxiliary of the second defilement verb.
+accept	4.5:15.11,4.5:15.12	4.5:15.14	renders	Suffixed preposition means on her behalf.
+accept	4.5:15.14	4.5:15.13	renders	Possessive suffix on offering.
+accept	4.5:15.16	4.5:15.15	renders	Fraction noun renders tenth part.
+accept	4.5:15.21,4.5:15.22	4.5:15.22	renders	First preposition and suffix referring to the offering.
+accept	4.5:15.26	4.5:15.26	renders	Verb of putting incense.
+accept	4.5:15.27,4.5:15.28	4.5:15.27	renders	Second preposition and suffix referring to the offering.
+accept	4.5:15.31	4.5:15.32	renders	Explicit pronoun in the nominal clause.
+accept	4.5:15.32,4.5:15.33	4.5:15.30	renders	Grain offering is rendered by two words.
+accept	4.5:15.36	4.5:15.34	renders	Adjective renders the genitive noun remembrance.
+accept	4.5:15.37	4.5:15.35	renders	Relative introduces the rendered participle.
+accept	4.5:16.7	4.5:16.8	renders	Prepositional element of before the face.
+accept	4.5:16.9	4.5:16.9	renders	Face noun.
+accept	4.5:17.6	4.5:17.7	renders	Preposition for the vessel.
+accept	4.5:17.8	4.5:17.8	renders	Vessel noun.
+accept	4.5:17.10	4.5:17.11	renders	Partitive genitive renders taking some of the dust.
+accept	4.5:17.20	4.5:17.24	renders	Verb of putting into the water.
+accept	4.5:18.6	4.5:18.8	renders	Prepositional element of before the face.
+accept	4.5:18.15	4.5:18.18	renders	Verb of placing the offering.
+accept	4.5:18.19,4.5:18.20	4.5:18.22	renders	First grain offering expression.
+accept	4.5:18.21	4.5:18.24	renders	Adjective renders the noun remembrance.
+accept	4.5:18.22	4.5:18.27	renders	Explicit pronoun in the nominal clause.
+accept	4.5:18.23	4.5:18.25	renders	Modifier is part of the second grain offering term.
+accept	4.5:18.30	4.5:18.33	renders	Written verb of being.
+accept	4.5:18.31	4.5:18.36	renders	Adjective describing the water.
+accept	4.5:18.33	4.5:18.38	renders	Relative introduces the rendered participle.
+accept	4.5:19.15	4.5:19.15	renders	Object marker carries the addressed woman's pronoun.
+accept	4.5:19.18	4.5:19.19	renders	Second-person subject of going astray.
+accept	4.5:19.22	4.5:19.20	renders	Noun in the rendering of impurity.
+accept	4.5:19.23,4.5:19.24	4.5:19.21	renders	Phrase renders the existing marriage relation.
+accept	4.5:19.25,4.5:19.26	4.5:19.22	renders	Husband noun and possessive suffix.
+accept	4.5:19.27	4.5:19.23	renders	Imperative of being clear.
+accept	4.5:19.28	4.5:19.24	renders	Preposition meaning from.
+accept	4.5:19.31	4.5:19.29	renders	Relative introduces the rendered participle.
+accept	4.5:20.4	4.5:20.2	renders	Explicit second-person pronoun.
+accept	4.5:20.6,4.5:20.7	4.5:20.5	renders	Phrase renders the existing marriage relation.
+accept	4.5:20.8,4.5:20.9	4.5:20.6	renders	First husband noun and possessive suffix.
+accept	4.5:20.15	4.5:20.12	renders	Indefinite subject of the sexual act.
+accept	4.5:20.16	4.5:20.11	renders	Verb of the recast sexual idiom.
+accept	4.5:20.17,4.5:20.18	4.5:20.13	renders	Suffixed preposition identifies the partner.
+accept	4.5:20.19	4.5:20.16	renders	Prefix is part of the compound exception marker.
+accept	4.5:21.6	4.5:21.8	renders	Instrumental renders the oath preposition.
+accept	4.5:21.12	4.5:21.16	renders	Dative marks the addressee.
+accept	4.5:21.13,4.5:21.14	4.5:21.19	renders	Jussive particle and giving verb.
+accept	4.5:21.15	4.5:21.21	renders	Object marker carries the second-person suffix.
+accept	4.5:21.17	4.5:21.22,4.5:21.25	renders	Shared preposition covers both coordinated outcomes.
+accept	4.5:21.21	4.5:21.27,4.5:21.28	renders	Renders the compound locative.
+accept	4.5:21.24,4.5:21.25	4.5:21.30	renders	Phrase introduces the means expressed by the prefix.
+accept	4.5:21.27	4.5:21.31	renders	Giving verb rendered causatively.
+accept	4.5:21.28,4.5:21.29	4.5:21.34	renders	Thigh noun and possessive suffix.
+accept	4.5:21.30	4.5:21.35	renders	Predicate of the thigh falling.
+accept	4.5:21.32,4.5:21.33	4.5:21.38	renders	Belly noun and possessive suffix.
+accept	4.5:21.34	4.5:21.39	renders	Predicate of the belly swelling.
+accept	4.5:22.2	4.5:22.2	renders	Verb of entering.
+accept	4.5:22.3	4.5:22.8	renders	Written demonstrative.
+accept	4.5:22.5	4.5:22.6	renders	Relative introduces the rendered participle.
+accept	4.5:22.8	4.5:22.9	renders	Preposition marks the place entered.
+accept	4.5:22.11	4.5:22.11	renders	First purpose marker.
+accept	4.5:22.12	4.5:22.12	renders	Renders causation of swelling.
+accept	4.5:22.13	4.5:22.13	renders	Belly noun.
+accept	4.5:22.17	4.5:22.16	renders	Renders causation of falling.
+accept	4.5:22.23	4.5:22.19	renders	Verb of speaking.
+accept	4.5:22.24	4.5:22.22	renders	First occurrence of Amen.
+accept	4.5:23.4	4.5:23.7	renders	Written demonstrative.
+accept	4.5:23.7	4.5:23.12	renders	Scroll noun.
+accept	4.5:23.9	4.5:23.14	renders	Verb of wiping off.
+accept	4.5:24.7,4.5:24.9	4.5:24.11	renders	First cursing participle supplies the relative and object.
+accept	4.5:24.11	4.5:24.13	renders	Verb of entering.
+accept	4.5:24.12,4.5:24.13	4.5:24.14	renders	Suffixed preposition means into her.
+accept	4.5:24.16	4.5:24.18	renders	Relative introduces the second cursing participle.
+accept	4.5:24.20	4.5:24.19	renders	Verb expresses the result marked by the prefix.
+accept	4.5:24.22	4.5:24.20	renders	Pain is part of the rendering of bitterness.
+accept	4.5:25.4	4.5:25.5	renders	Source preposition.
+accept	4.5:25.9	4.5:25.10	renders	Modifier is part of the first grain offering term.
+accept	4.5:25.16	4.5:25.17	renders	Modifier is part of the second grain offering term.
+accept	4.5:25.18	4.5:25.18	renders	Prepositional element of before the face.
+accept	4.5:25.20	4.5:25.19	renders	Face noun.
+accept	4.5:25.24	4.5:25.23	renders	Object marker carries the offering's pronoun.
+accept	4.5:26.4	4.5:26.2	renders	Handful is part of the verb's meaning.
+accept	4.5:26.6	4.5:26.7	renders	Modifier is part of the grain offering term.
+accept	4.5:26.14	4.5:26.13	renders	Preposition renders the altar noun's directional ending.
+accept	4.5:27.5	4.5:27.7	renders	Written verb of coming to pass.
+accept	4.5:27.7	4.5:27.9	renders	Past auxiliary of defilement.
+accept	4.5:27.11	4.5:27.11	renders	Finite verb of betrayal.
+accept	4.5:27.13	4.5:27.13	renders	Dative expresses the person wronged.
+accept	4.5:27.14	4.5:27.15	renders	Waw introduces the conditional outcome.
+accept	4.5:27.15	4.5:27.16	renders	Verb of entering.
+accept	4.5:27.16,4.5:27.17	4.5:27.17	renders	Suffixed preposition means into her.
+accept	4.5:27.20	4.5:27.21	renders	Relative introduces the rendered participle.
+accept	4.5:27.24	4.5:27.22	renders	Verb expresses the result marked by the prefix.
+accept	4.5:27.26	4.5:27.23	renders	Pain is part of the rendering of bitterness.
+accept	4.5:27.27	4.5:27.24	renders	Waw introduces the swelling clause.
+accept	4.5:27.28	4.5:27.25	renders	Swelling verb.
+accept	4.5:27.29,4.5:27.30	4.5:27.26	renders	Belly noun and possessive suffix.
+accept	4.5:27.32	4.5:27.28	renders	Verb of the thigh falling.
+accept	4.5:27.33,4.5:27.34	4.5:27.29	renders	Thigh noun and possessive suffix.
+accept	4.5:27.36	4.5:27.31	renders	Verb of becoming.
+accept	4.5:27.39	4.5:27.34	renders	Predicate instrumental renders the resulting state.
+accept	4.5:27.40	4.5:27.36,4.5:27.37	renders	Renders the compound locative.
+accept	4.5:28.6	4.5:28.4	renders	Past auxiliary of defilement.
+accept	4.5:28.10	4.5:28.9	renders	Explicit subject pronoun.
+accept	4.5:28.17	4.5:28.13	renders	Childbearing renders the fertility verb.
+accept	4.5:28.18	4.5:28.14	renders	Children render seed in the fertility expression.
+accept	4.5:29.3	4.5:29.2	renders	Preposition expresses the law's construct relation.
+accept	4.5:29.5	4.5:29.5	renders	Relative marker recast as a case introduction.
+accept	4.5:29.6	4.5:29.6	renders	Verb of going astray.
+accept	4.5:30.2	4.5:30.3	renders	Relative marker recast as a case introduction.
+accept	4.5:30.3	4.5:30.5	renders	Preposition means upon.
+accept	4.5:30.4	4.5:30.2,4.5:30.5	renders	Man renders the noun and its resumptive suffix.
+accept	4.5:30.9,4.5:30.10	4.5:30.9	renders	Subject and auxiliary of the jealousy verb.
+accept	4.5:30.19	4.5:30.17	renders	Prepositional element of before the face.
+accept	4.5:30.21	4.5:30.18	renders	Face noun.
+accept	4.5:30.24	4.5:30.21	renders	Verb of carrying out the law.
+accept	4.5:30.25,4.5:30.26	4.5:30.22	renders	Suffixed preposition marks whom the rite concerns.
+accept	4.5:30.28	4.5:30.30	renders	Written demonstrative.
+accept	4.5:31.3	4.5:31.2	renders	Predicate of being clear of guilt.
+accept	4.5:31.10	4.5:31.11	renders	Written demonstrative modifying the woman.
+accept	4.5:31.11	4.5:31.12	renders	Verb of bearing guilt.

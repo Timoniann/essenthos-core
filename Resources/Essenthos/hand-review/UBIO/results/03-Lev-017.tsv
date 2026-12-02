@@ -1,0 +1,113 @@
+kind	from	to	relation	reason
+ok	3.17:1			
+fixed	3.17:2			Missing connective, recipient, and past auxiliary links.
+fixed	3.17:3			An indefinite object was linked to a relative. Both slaughter verbs lacked links.
+fixed	3.17:4			The subject was linked to a demonstrative. Several verb, pronoun, and preposition links were missing.
+fixed	3.17:5			Missing links in the purpose, field, and sacrifice clauses.
+fixed	3.17:6			A demonstrative was linked to an article. The location and fragrance phrases lacked links.
+fixed	3.17:7			The beneficiary preposition was linked to the generations phrase. Verb, pronoun, and dative links were missing.
+fixed	3.17:8			Missing recipient, distributive, residence, and offering links.
+fixed	3.17:9			Missing object pronouns, purpose verb, and demonstrative.
+fixed	3.17:10			Missing relative-clause links, future auxiliary, prepositions, and object pronoun.
+fixed	3.17:11			Missing links for both written subjects, the object suffix, and the recipient.
+fixed	3.17:12			Missing causal, dative, relative, and future auxiliary links.
+fixed	3.17:13			The hunting verb was linked to the noun. Several relative, verb, and case links were missing.
+fixed	3.17:14			Missing subject pronouns, dative, quantifiers, and the final predicate.
+fixed	3.17:15			Missing carrion, group prepositions, native, and modal particle links.
+fixed	3.17:16			The subject pronoun lacked its verb link.
+refuse	3.17:3.16	3.17:3.17		The Hebrew relative introduces the subject clause.
+refuse	3.17:4.23	3.17:4.23		This demonstrative modifies the earlier man.
+refuse	3.17:6.4	3.17:6.6		The Hebrew article has no demonstrative counterpart.
+refuse	3.17:7.16	3.17:7.19		This prefix belongs to the generations phrase.
+refuse	3.17:13.15	3.17:13.17		The adjacent noun means game.
+accept	3.17:2.14	3.17:2.12	renders	Part of the compound conjunction.
+accept	3.17:2.16	3.17:2.14	renders	Suffixed recipient preposition.
+accept	3.17:2.23	3.17:2.19	renders	Past auxiliary for commanded.
+accept	3.17:3.7	3.17:3.7	renders	First slaughter verb.
+accept	3.17:3.17	3.17:3.18	renders	Second slaughter verb.
+accept	3.17:3.18	3.17:3.19,3.17:3.21	renders	Prefixes in the compound preposition for outside.
+accept	3.17:4.7,3.17:4.8	3.17:4.7	renders	Bringing verb and object suffix.
+accept	3.17:4.9	3.17:4.8	renders	Purpose prefix.
+accept	3.17:4.10	3.17:4.9	renders	Verb of presenting the offering.
+accept	3.17:4.14	3.17:4.13	renders	Prefix in the compound preposition for before.
+accept	3.17:4.20	3.17:4.18	renders	Passive verb meaning reckoned.
+accept	3.17:4.21	3.17:4.23	renders	Demonstrative modifying the first man.
+accept	3.17:4.22	3.17:4.19	renders	Dative ending renders the prefix.
+accept	3.17:4.23	3.17:4.25	renders	Subject carried by the verb.
+accept	3.17:4.30	3.17:4.31	renders	Demonstrative modifying the second man.
+accept	3.17:4.31	3.17:4.33	renders	Renders the midst component.
+accept	3.17:5.1	3.17:5.2	renders	Completes the Hebrew purpose conjunction.
+accept	3.17:5.2	3.17:5.3	renders	First verb of bringing.
+accept	3.17:5.9	3.17:5.10	renders	Slaughtering participle.
+accept	3.17:5.10	3.17:5.12	renders	Part of the compound preposition.
+accept	3.17:5.11	3.17:5.14	renders	Expresses the sense of open country.
+accept	3.17:5.24	3.17:5.27	renders	Final slaughter verb.
+accept	3.17:5.25	3.17:5.32	renders	Written object pronoun.
+accept	3.17:5.26,3.17:5.28	3.17:5.28	renders	Renders the cognate object as the kind of sacrifice.
+accept	3.17:6.9	3.17:6.11	renders	Preposition expresses the bare noun’s locative sense.
+accept	3.17:6.14	3.17:6.14	renders	Part of the compound conjunction.
+accept	3.17:6.17	3.17:6.18	renders	Prefix introducing the fragrance phrase.
+accept	3.17:6.19	3.17:6.19	renders	Noun meaning fragrance.
+accept	3.17:7.3,3.17:7.6	3.17:7.3	renders	Slaughter verb and its plural subject.
+accept	3.17:7.7,3.17:7.8	3.17:7.6	renders	Sacrifices and their possessive suffix.
+accept	3.17:7.9	3.17:7.7	renders	Dative ending renders the prefix.
+accept	3.17:7.11	3.17:7.13	renders	The relative also renders the resumptive suffix.
+accept	3.17:7.16,3.17:7.17	3.17:7.18	renders	Beneficiary preposition and its suffix.
+accept	3.17:7.20	3.17:7.19	renders	Prefix governing generations.
+accept	3.17:8.2	3.17:8.2	renders	Suffixed recipient preposition.
+accept	3.17:8.4	3.17:8.4	renders	Distributive force of the repeated noun.
+accept	3.17:8.13	3.17:8.14	renders	Future auxiliary for dwelling.
+accept	3.17:8.15	3.17:8.15	renders	Prefix in the compound preposition for among.
+accept	3.17:8.16	3.17:8.16	renders	Second-person plural suffix.
+accept	3.17:8.17	3.17:8.17	renders	Relative introducing the offering clause.
+accept	3.17:8.18	3.17:8.18	renders	Verb of offering.
+accept	3.17:9.8	3.17:9.7	renders	Object suffix on the bringing verb.
+accept	3.17:9.10	3.17:9.9	renders	Verb of doing the offering.
+accept	3.17:9.11	3.17:9.10	renders	Written object pronoun.
+accept	3.17:9.18	3.17:9.18	renders	Demonstrative modifying man.
+accept	3.17:10.2	3.17:10.2	renders	Distributive force of the repeated noun.
+accept	3.17:10.10	3.17:10.12	renders	Relative introducing the dwelling participle.
+accept	3.17:10.12	3.17:10.13,3.17:10.14	renders	Compound preposition meaning among.
+accept	3.17:10.13	3.17:10.14	renders	Third-person plural suffix.
+accept	3.17:10.14	3.17:10.15	renders	Relative introducing the first eating clause.
+accept	3.17:10.15	3.17:10.16	renders	Future auxiliary for eating.
+accept	3.17:10.23	3.17:10.22	renders	Prefix marking whom the face is set against.
+accept	3.17:10.26,3.17:10.28	3.17:10.26	renders	Relative and feminine subject express the participle.
+accept	3.17:10.33	3.17:10.32	renders	Written feminine object pronoun.
+accept	3.17:10.34	3.17:10.34	renders	Renders the midst component.
+accept	3.17:11.6	3.17:11.8	renders	First written subject pronoun.
+accept	3.17:11.10	3.17:11.11	renders	Object suffix on gave.
+accept	3.17:11.11,3.17:11.12	3.17:11.12	renders	Recipient preposition and its suffix.
+accept	3.17:11.23	3.17:11.23	renders	Written subject pronoun referring to blood.
+accept	3.17:12.1	3.17:12.1	renders	Part of the compound causal expression.
+accept	3.17:12.5	3.17:12.4	renders	Dative ending renders the prefix.
+accept	3.17:12.8,3.17:12.9	3.17:12.9	renders	Preposition and second-person plural suffix.
+accept	3.17:12.11	3.17:12.11	renders	Auxiliary of the first eating verb.
+accept	3.17:12.16	3.17:12.17	renders	Relative introducing the dwelling participle.
+accept	3.17:12.18	3.17:12.18,3.17:12.19	renders	Compound preposition meaning among.
+accept	3.17:12.19	3.17:12.19	renders	Second-person plural suffix.
+accept	3.17:12.21	3.17:12.21	renders	Auxiliary of the second eating verb.
+accept	3.17:13.10	3.17:13.12	renders	Relative introducing the dwelling participle.
+accept	3.17:13.12	3.17:13.13,3.17:13.14	renders	Compound preposition meaning among.
+accept	3.17:13.13	3.17:13.14	renders	Third-person plural suffix.
+accept	3.17:13.15	3.17:13.16	renders	Finite hunting verb.
+accept	3.17:13.16	3.17:13.17	renders	Cognate noun meaning game.
+accept	3.17:13.23	3.17:13.24	renders	Subject carried by the pouring verb.
+accept	3.17:13.26	3.17:13.26	renders	Possessive suffix on blood.
+accept	3.17:13.28	3.17:13.28	renders	Verb meaning cover.
+accept	3.17:13.30	3.17:13.29,3.17:13.31	renders	Material noun and prefix rendered by the instrumental.
+accept	3.17:14.10	3.17:14.8	renders	First written subject pronoun.
+accept	3.17:14.13	3.17:14.10	renders	First-person subject carried by said.
+accept	3.17:14.15	3.17:14.11	renders	Dative ending renders the prefix.
+accept	3.17:14.17	3.17:14.15	renders	Quantifier in the prohibition.
+accept	3.17:14.19	3.17:14.18	renders	Second-person plural subject carried by the verb.
+accept	3.17:14.29	3.17:14.24	renders	Second written subject pronoun.
+accept	3.17:14.30	3.17:14.25	renders	Quantifier governing those who eat.
+accept	3.17:14.31,3.17:14.32,3.17:14.33	3.17:14.26	renders	Relative clause renders the participle and object suffix.
+accept	3.17:14.34,3.17:14.35	3.17:14.27	renders	Future passive of being cut off.
+accept	3.17:15.6	3.17:15.6	renders	Noun meaning carrion.
+accept	3.17:15.9	3.17:15.9	renders	Prefix governing the native.
+accept	3.17:15.10	3.17:15.11	renders	Noun meaning native.
+accept	3.17:15.12	3.17:15.13	renders	Prefix governing the sojourner.
+accept	3.17:15.14	3.17:15.17	renders	Modal particle expresses the prescribed washing.
+accept	3.17:16.3	3.17:16.4	renders	Subject carried by the first washing verb.

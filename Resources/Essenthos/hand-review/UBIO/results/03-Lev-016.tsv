@@ -1,0 +1,239 @@
+kind	from	to	relation	reason
+fixed	3.16:1			Restored the approach and death verbs and separated the preposition from face.
+fixed	3.16:2			Restored the prohibition, spatial phrases, and verbal subjects.
+fixed	3.16:3			Restored the opening phrase, animal designation, and offering links.
+fixed	3.16:4			Unswapped the wrapping verb and turban and restored grammatical links.
+fixed	3.16:5			Restored the source phrase, subject, and offering links.
+fixed	3.16:6			Restored the possession clause and reflexive beneficiary.
+fixed	3.16:7			Restored the pronouns and entrance phrase and corrected before.
+fixed	3.16:8			Linked the second occurrence of one.
+fixed	3.16:9			Restored both verb links, the suffixed pronouns, and the offering phrase.
+fixed	3.16:10			Restored the passive verb, purpose clause, pronouns, and directional phrases.
+fixed	3.16:11			Restored both possession clauses and the reflexive beneficiary.
+fixed	3.16:12			Corrected burning and before and completed the compound spatial phrases.
+fixed	3.16:13			Restored the placement verb and final purpose clause and corrected before.
+fixed	3.16:14			Restored the subject and the partitive, instrumental, and spatial links.
+fixed	3.16:15			Restored the blood phrase and its possessive, the comparison, and other grammatical links.
+fixed	3.16:16			Restored the subjects and the clause describing where the tent dwells.
+fixed	3.16:17			Corrected the reflexive occurrence and restored the opening subject and entry clause.
+fixed	3.16:18			Restored the pronouns, partitives, and putting verb and corrected before.
+fixed	3.16:19			Restored the suffixed preposition, partitive, and instrumental links.
+fixed	3.16:20			Restored the temporal connective, verbal subject, and atonement verb.
+fixed	3.16:21			Restored the placement verb and object, the suffixed preposition, and the sending phrases.
+fixed	3.16:22			Linked both words of the reflexive prepositional phrase.
+fixed	3.16:23			Restored linen, the past auxiliary, the entry phrase, and the final verb and object.
+fixed	3.16:24			Restored the washing subject, offering verb, construct relation, and reflexive.
+fixed	3.16:25			Completed the sin-offering phrase and linked the altar direction.
+fixed	3.16:26			Restored the participial phrase, Azazel preposition, and full temporal expression.
+fixed	3.16:27			Completed both offering phrases and restored the relative, purpose, and location links.
+fixed	3.16:28			Restored the participial phrase, its object, and the full temporal expression.
+fixed	3.16:29			Restored the recipients, calendar relations, verbal forms, and negative coordination.
+fixed	3.16:30			Moved the demonstrative off the article and restored atonement, purpose, and suffix links.
+unsure	3.16:31			Restored the rest modifier and pronouns. Whether «від праці» renders the rest noun or expands it is uncertain.
+fixed	3.16:32			Restored the anointing object, consecration idiom, priestly verb, and holy modifier.
+fixed	3.16:33			Restored the sanctuary head and completed the compound conjunction.
+fixed	3.16:34			Restored the recipients, purpose, final verb, comparison, and past auxiliary.
+refuse	3.16:1.15	3.16:1.14		Face is rendered by лице.
+refuse	3.16:4.19	3.16:4.18		Wrapping verb linked to turban.
+refuse	3.16:4.21	3.16:4.20		Turban linked to wrapping verb.
+refuse	3.16:7.11	3.16:7.11		Face is rendered by лицем.
+refuse	3.16:10.13	3.16:10.14		Face is rendered by лице.
+refuse	3.16:12.5	3.16:12.6		Burning renders fire, not charcoal.
+refuse	3.16:12.9	3.16:12.14		Face is rendered by лицем.
+refuse	3.16:13.8	3.16:13.10		Face is rendered by лицем.
+refuse	3.16:17.23	3.16:17.22		This occurrence governs the household.
+refuse	3.16:18.7	3.16:18.8		Face is rendered by лицем.
+refuse	3.16:30.2	3.16:30.3		Demonstrative linked to an elided article.
+accept	3.16:1.13,3.16:1.14	3.16:1.12	renders	Compound rendering of approach.
+accept	3.16:1.15	3.16:1.13	renders	Preposition before the face.
+accept	3.16:1.17	3.16:1.14	renders	Face noun.
+accept	3.16:1.19	3.16:1.17	renders	Death verb.
+accept	3.16:2.12,3.16:2.13,3.16:2.15	3.16:2.12	renders	Jussive verb with auxiliary and subject.
+accept	3.16:2.20	3.16:2.19,3.16:2.20,3.16:2.21	renders	Compound relation inside the curtain.
+accept	3.16:2.22	3.16:2.24	renders	Directional component of before.
+accept	3.16:2.27	3.16:2.32	renders	Conjunction expressed as negative purpose.
+accept	3.16:2.30	3.16:2.34	renders	Subject of the death verb.
+accept	3.16:2.32	3.16:2.39	renders	First-person subject of appear.
+accept	3.16:3.1	3.16:3.1	renders	Opening preposition.
+accept	3.16:3.2	3.16:3.2	renders	Opening demonstrative.
+accept	3.16:3.7,3.16:3.14	3.16:3.8	renders	Shared preposition repeated before both animals.
+accept	3.16:3.8	3.16:3.10,3.16:3.11	renders	Calf condenses the compound animal designation.
+accept	3.16:3.9	3.16:3.12	renders	Sin-offering purpose prefix.
+accept	3.16:3.11	3.16:3.13	renders	Relation within sin offering.
+accept	3.16:3.16	3.16:3.16	renders	Burnt-offering purpose prefix.
+accept	3.16:4.1	3.16:4.4	renders	Subject of the first clothing verb.
+accept	3.16:4.10	3.16:4.8	renders	Written verb of being.
+accept	3.16:4.17	3.16:4.12	renders	Instrumental ending renders the prefix.
+accept	3.16:4.19	3.16:4.20	renders	Wrapping verb.
+accept	3.16:4.21	3.16:4.18	renders	Turban noun.
+accept	3.16:4.21	3.16:4.17	renders	Instrumental ending renders the prefix.
+accept	3.16:4.32	3.16:4.31	renders	Part of the compound conjunction.
+accept	3.16:4.34,3.16:4.35	3.16:4.32	renders	Subject ending and object suffix.
+accept	3.16:5.2	3.16:5.3	renders	Second component of the compound source preposition.
+accept	3.16:5.7	3.16:5.7	renders	Subject of take.
+accept	3.16:5.9	3.16:5.10	renders	One noun renders the compound goat designation.
+accept	3.16:5.10	3.16:5.11	renders	Sin-offering purpose prefix.
+accept	3.16:5.11,3.16:5.12	3.16:5.12	renders	Sin-offering meaning and internal relation.
+accept	3.16:5.17	3.16:5.16	renders	Burnt-offering purpose prefix.
+accept	3.16:6.6	3.16:6.7	renders	Relation within sin offering.
+accept	3.16:6.9,3.16:6.10	3.16:6.9	renders	Possession and possessor in the suffixed preposition.
+accept	3.16:6.12	3.16:6.10	renders	Part of the compound conjunction.
+accept	3.16:6.14	3.16:6.12	renders	Reflexive beneficiary in the suffix.
+accept	3.16:7.3	3.16:7.2	renders	Subject of take.
+accept	3.16:7.8	3.16:7.7	renders	Part of the compound conjunction.
+accept	3.16:7.10	3.16:7.9	renders	Suffixed object pronoun.
+accept	3.16:7.11	3.16:7.10	renders	Preposition before the face.
+accept	3.16:7.13	3.16:7.11	renders	Face noun.
+accept	3.16:7.14	3.16:7.13	renders	Locative sense of the bare entrance noun.
+accept	3.16:8.14	3.16:8.15	renders	Second occurrence of one.
+accept	3.16:9.6,3.16:9.7	3.16:9.9	renders	Preposition and its pronoun suffix.
+accept	3.16:9.8	3.16:9.8	renders	Verb describing the lot's outcome.
+accept	3.16:9.13,3.16:9.14	3.16:9.15	renders	Making verb and object suffix.
+accept	3.16:9.16	3.16:9.16	renders	Relation within sin offering.
+accept	3.16:10.4,3.16:10.5	3.16:10.6	renders	Preposition and its pronoun suffix.
+accept	3.16:10.10,3.16:10.11	3.16:10.11	renders	Passive verb and tense auxiliary.
+accept	3.16:10.13	3.16:10.13	renders	Preposition before the face.
+accept	3.16:10.15	3.16:10.14	renders	Face noun.
+accept	3.16:10.18	3.16:10.18	renders	Pronoun in the atonement preposition.
+accept	3.16:10.20	3.16:10.19	renders	Second purpose prefix.
+accept	3.16:10.21	3.16:10.20	renders	Sending infinitive.
+accept	3.16:10.23	3.16:10.22	renders	Directional prefix before Azazel.
+accept	3.16:10.25	3.16:10.25	renders	Directional ending on wilderness.
+accept	3.16:11.6	3.16:11.7	renders	Relation within the first sin offering.
+accept	3.16:11.9,3.16:11.10	3.16:11.9	renders	First suffixed possession preposition.
+accept	3.16:11.12	3.16:11.10	renders	Part of the compound conjunction.
+accept	3.16:11.14	3.16:11.12	renders	Reflexive beneficiary in the suffix.
+accept	3.16:11.22	3.16:11.21	renders	Relation within the second sin offering.
+accept	3.16:11.25,3.16:11.26	3.16:11.23	renders	Second suffixed possession preposition.
+accept	3.16:12.5	3.16:12.7	renders	Adjective renders the fire genitive.
+accept	3.16:12.7	3.16:12.9	renders	Upon component of з-над.
+accept	3.16:12.9	3.16:12.13	renders	Preposition before the face.
+accept	3.16:12.11	3.16:12.14	renders	Face noun.
+accept	3.16:12.21	3.16:12.22	renders	Part of the compound conjunction.
+accept	3.16:12.23	3.16:12.24,3.16:12.25,3.16:12.26	renders	Compound relation inside the curtain.
+accept	3.16:13.2,3.16:13.3	3.16:13.2	renders	Placement verb and its subject.
+accept	3.16:13.8	3.16:13.9	renders	Preposition before the face.
+accept	3.16:13.10	3.16:13.10	renders	Face noun.
+accept	3.16:13.19	3.16:13.24	renders	Conjunction expressed as negative purpose.
+accept	3.16:13.20,3.16:13.22	3.16:13.26	renders	Death verb and its subject.
+accept	3.16:14.3	3.16:14.2	renders	Subject of take.
+accept	3.16:14.4	3.16:14.3	renders	Partitive genitive renders the prefix.
+accept	3.16:14.7	3.16:14.7	renders	Part of the compound conjunction.
+accept	3.16:14.9	3.16:14.9	renders	Instrumental ending renders the first prefix.
+accept	3.16:14.14	3.16:14.15	renders	Direction expressed by eastward.
+accept	3.16:14.17	3.16:14.17	renders	Prefix component of before.
+accept	3.16:14.20	3.16:14.24	renders	Explicit partitive preposition.
+accept	3.16:14.25	3.16:14.27	renders	Instrumental ending renders the second prefix.
+accept	3.16:15.4,3.16:15.5	3.16:15.6	renders	Sin-offering meaning and internal relation.
+accept	3.16:15.9	3.16:15.8	renders	Dative ending expresses the possession relation.
+accept	3.16:15.14	3.16:15.15,3.16:15.16,3.16:15.17,3.16:15.18	renders	Directional phrase to the curtain's inner side.
+accept	3.16:15.17	3.16:15.21	renders	Part of the compound conjunction.
+accept	3.16:15.20,3.16:15.21	3.16:15.24	renders	Blood noun and its possessive suffix.
+accept	3.16:15.22	3.16:15.25,3.16:15.26	renders	Compound comparison marker.
+accept	3.16:15.24	3.16:15.27	renders	Auxiliary of the earlier completed action.
+accept	3.16:15.25	3.16:15.28	renders	Relation governing the bull's blood.
+accept	3.16:15.30	3.16:15.34	renders	Suffixed object pronoun.
+accept	3.16:15.34	3.16:15.39	renders	Prefix component of before.
+accept	3.16:16.3	3.16:16.2	renders	Subject of the atonement verb.
+accept	3.16:16.5	3.16:16.6	renders	Source prefix before uncleanness.
+accept	3.16:16.13	3.16:16.13	renders	Prefix relating offenses to all their sins.
+accept	3.16:16.19	3.16:16.18	renders	Subject of do.
+accept	3.16:16.24,3.16:16.25	3.16:16.23	renders	Relative clause renders the dwelling participle.
+accept	3.16:16.26,3.16:16.27	3.16:16.24	renders	With and its pronoun suffix.
+accept	3.16:16.28	3.16:16.25,3.16:16.26	renders	Compound in-the-midst relation.
+accept	3.16:17.2	3.16:17.2	renders	Universal quantifier under negation.
+accept	3.16:17.3	3.16:17.3	renders	Human subject noun.
+accept	3.16:17.10,3.16:17.11	3.16:17.10	renders	Entry infinitive and subject suffix.
+accept	3.16:17.12	3.16:17.11	renders	Purpose prefix before atonement.
+accept	3.16:17.14	3.16:17.13	renders	Sanctuary location expressed as the destination.
+accept	3.16:17.22	3.16:17.19	renders	Subject of the finite atonement verb.
+accept	3.16:17.23	3.16:17.20	renders	Suffix meaning for himself.
+accept	3.16:17.24	3.16:17.21	renders	Conjunction before the household.
+accept	3.16:18.3	3.16:18.2	renders	Subject of go out.
+accept	3.16:18.7	3.16:18.7	renders	Preposition before the face.
+accept	3.16:18.9	3.16:18.8	renders	Face noun.
+accept	3.16:18.11	3.16:18.10	renders	Part of the first compound conjunction.
+accept	3.16:18.13	3.16:18.12	renders	Altar pronoun in the preposition's suffix.
+accept	3.16:18.16	3.16:18.15	renders	First partitive genitive renders the prefix.
+accept	3.16:18.19	3.16:18.20	renders	Second partitive genitive renders the prefix.
+accept	3.16:18.22	3.16:18.24	renders	Part of the second compound conjunction.
+accept	3.16:18.23	3.16:18.25	renders	Putting verb.
+accept	3.16:19.3,3.16:19.4	3.16:19.3	renders	Preposition and its pronoun suffix.
+accept	3.16:19.5	3.16:19.4	renders	Partitive preposition.
+accept	3.16:19.7	3.16:19.7	renders	Instrumental ending renders the prefix.
+accept	3.16:19.12	3.16:19.11	renders	Part of the compound conjunction.
+accept	3.16:20.2	3.16:20.1	renders	Temporal component of the opening connective.
+accept	3.16:20.3	3.16:20.2	renders	Subject of finish.
+accept	3.16:20.5	3.16:20.4	renders	Atonement infinitive rendered as a noun.
+accept	3.16:21.13,3.16:21.14	3.16:21.15	renders	Preposition and its pronoun suffix.
+accept	3.16:21.23	3.16:21.25	renders	Prefix relating offenses to all their sins.
+accept	3.16:21.28	3.16:21.29	renders	Placement verb.
+accept	3.16:21.29	3.16:21.30	renders	Suffixed object pronoun.
+accept	3.16:21.34	3.16:21.35	renders	Part of the compound conjunction.
+accept	3.16:21.36	3.16:21.38	renders	Hand noun contributes agency to the idiom.
+accept	3.16:21.37	3.16:21.40	renders	Appointed man's qualifying adjective.
+accept	3.16:21.39	3.16:21.42	renders	Directional ending on wilderness.
+accept	3.16:22.5,3.16:22.6	3.16:22.5	renders	Preposition and its reflexive pronoun suffix.
+accept	3.16:23.9	3.16:23.12	renders	Linen qualifier.
+accept	3.16:23.13	3.16:23.14	renders	Auxiliary of the earlier completed action.
+accept	3.16:23.14	3.16:23.15	renders	Temporal prefix.
+accept	3.16:23.15,3.16:23.16	3.16:23.16	renders	Entry infinitive and subject suffix.
+accept	3.16:23.20,3.16:23.21	3.16:23.21	renders	Placement verb and object suffix.
+accept	3.16:24.3	3.16:24.2	renders	Subject of wash.
+accept	3.16:24.16	3.16:24.15	renders	Part of the compound conjunction.
+accept	3.16:24.19	3.16:24.18	renders	Verb of making the offerings.
+accept	3.16:24.24	3.16:24.23	renders	Construct relation to the people.
+accept	3.16:24.28	3.16:24.28	renders	Reflexive beneficiary in the suffix.
+accept	3.16:25.4	3.16:25.5	renders	Relation within sin offering.
+accept	3.16:25.7	3.16:25.8	renders	Locative ending on altar.
+accept	3.16:26.2,3.16:26.3	3.16:26.3	renders	Personal relative phrase renders the substantival participle.
+accept	3.16:26.6	3.16:26.7	renders	Directional prefix before Azazel.
+accept	3.16:26.18	3.16:26.20	renders	That component of afterward.
+accept	3.16:27.4	3.16:27.5	renders	Relation within the first sin offering.
+accept	3.16:27.8,3.16:27.9	3.16:27.10	renders	Second sin-offering meaning and relation.
+accept	3.16:27.11	3.16:27.11	renders	Relative marker.
+accept	3.16:27.15	3.16:27.15	renders	Purpose prefix before atonement.
+accept	3.16:27.20	3.16:27.21,3.16:27.22,3.16:27.24	renders	Other components of the compound outside relation.
+accept	3.16:27.23	3.16:27.27	renders	Part of the compound conjunction.
+accept	3.16:28.2,3.16:28.3	3.16:28.3	renders	Personal relative phrase renders the substantival participle.
+accept	3.16:28.4	3.16:28.4	renders	Suffixed object pronoun.
+accept	3.16:28.16	3.16:28.16	renders	That component of afterward.
+accept	3.16:29.2	3.16:29.2	renders	Explicit subject of the verb of being.
+accept	3.16:29.4,3.16:29.5	3.16:29.3	renders	Recipient preposition and pronoun suffix.
+accept	3.16:29.6	3.16:29.4	renders	Prefix introducing the statute.
+accept	3.16:29.10	3.16:29.7	renders	Temporal genitive renders the month prefix.
+accept	3.16:29.12	3.16:29.12,3.16:29.14	renders	Temporal genitive and day implicit in the date.
+accept	3.16:29.13	3.16:29.15	renders	Genitive renders the relation to the month.
+accept	3.16:29.15	3.16:29.18	renders	Main verb with the linked future auxiliary.
+accept	3.16:29.22,3.16:29.23	3.16:29.25	renders	Work verb and its subject.
+accept	3.16:29.24,3.16:29.26	3.16:29.24	renders	Shared negation expressed in both correlative particles.
+accept	3.16:29.26	3.16:29.28	renders	Conjunction introducing the second negative alternative.
+accept	3.16:29.28	3.16:29.32	renders	Relative word expresses the dwelling participle.
+accept	3.16:29.30	3.16:29.33,3.16:29.34	renders	Compound in-the-midst relation.
+accept	3.16:29.31	3.16:29.34	renders	Second-person plural suffix on midst.
+accept	3.16:30.2	3.16:30.6	renders	Written demonstrative.
+accept	3.16:30.3	3.16:30.2	renders	Temporal genitive renders the day prefix.
+accept	3.16:30.4,3.16:30.5	3.16:30.7	renders	Nominal rendering of the atonement verb.
+accept	3.16:30.6	3.16:30.8	renders	Beneficiary pronoun in the preposition's suffix.
+accept	3.16:30.7	3.16:30.9	renders	Purpose prefix.
+accept	3.16:30.8	3.16:30.10	renders	Cleansing infinitive rendered as a noun.
+accept	3.16:30.9	3.16:30.11	renders	Suffixed object rendered as a possessive.
+accept	3.16:30.12,3.16:30.13	3.16:30.14	renders	Sins noun and possessive suffix.
+accept	3.16:30.16	3.16:30.15	renders	Prefix component of before.
+accept	3.16:31.2	3.16:31.2	renders	Modifier expresses the solemn rest.
+accept	3.16:31.6	3.16:31.3	renders	Written feminine pronoun.
+accept	3.16:31.7,3.16:31.8	3.16:31.4	renders	Recipient preposition and pronoun suffix.
+accept	3.16:32.7	3.16:32.7	renders	Anointing object in the suffix.
+accept	3.16:32.10	3.16:32.10,3.16:32.12	renders	Consecration renders the fill-the-hand idiom.
+accept	3.16:32.11	3.16:32.12	renders	Person consecrated is expressed by the hand suffix.
+accept	3.16:32.12	3.16:32.14	renders	Be part of the priestly verb rendering.
+accept	3.16:32.19	3.16:32.18	renders	Subject of the clothing verb.
+accept	3.16:32.23	3.16:32.25	renders	Adjective renders the holiness genitive.
+accept	3.16:33.2	3.16:33.1	renders	Part of the compound conjunction.
+accept	3.16:33.4	3.16:33.4	renders	Sanctuary head of the title.
+accept	3.16:34.4,3.16:34.5	3.16:34.4	renders	Recipient preposition and pronoun suffix.
+accept	3.16:34.6	3.16:34.5	renders	Prefix introducing the statute.
+accept	3.16:34.9	3.16:34.8	renders	Purpose prefix before atonement.
+accept	3.16:34.21,3.16:34.22	3.16:34.21	renders	Doing verb and its subject.
+accept	3.16:34.23	3.16:34.22,3.16:34.23	renders	Compound comparison marker.
+accept	3.16:34.26	3.16:34.24	renders	Auxiliary of the earlier command.

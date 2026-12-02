@@ -1,0 +1,172 @@
+kind	from	to	relation	reason
+fixed	4.1:28			Corrected the clan preposition and added missing census phrase links.
+fixed	4.1:29			Added tribal affiliation and the four in four hundred.
+fixed	4.1:30			Corrected the clan preposition and added missing census phrase links.
+fixed	4.1:31			Added tribal affiliation and the four in four hundred.
+fixed	4.1:32			Corrected the household preposition and added missing census phrase links.
+fixed	4.1:33			Added tribal affiliation and the hundred in five hundred.
+fixed	4.1:34			Corrected the clan preposition and added missing census phrase links.
+fixed	4.1:35			Added the tribal affiliation preposition.
+fixed	4.1:36			Corrected the clan preposition and added missing census phrase links.
+fixed	4.1:37			Added tribal affiliation and the four in four hundred.
+fixed	4.1:38			Corrected the clan preposition and added missing census phrase links.
+fixed	4.1:39			Added tribal affiliation and the hundred in seven hundred.
+fixed	4.1:40			Corrected the clan preposition and added missing census phrase links.
+fixed	4.1:41			Added tribal affiliation and the hundred in five hundred.
+fixed	4.1:42			Corrected the clan preposition and added missing census phrase links.
+fixed	4.1:43			Added tribal affiliation and the four in four hundred.
+fixed	4.1:44			Completed twelve, the relative clause, and the distributive clause.
+fixed	4.1:45			Added partitive, household, age, and military eligibility links.
+fixed	4.1:46			Added the verb and completed the compound hundreds.
+fixed	4.1:47			Added the passive auxiliary, prepositions, and pronoun.
+fixed	4.1:48			Added the speech verb and completed the quotation formula.
+fixed	4.1:49			Restored the counting verbs to their clauses and linked the suffix.
+fixed	4.1:50			Added appointment, carrying, pronoun, and spatial phrase links.
+fixed	4.1:51			Added temporal, verbal, pronominal, and conditional links.
+fixed	4.1:52			Corrected the repeated preposition and completed the unit phrase.
+fixed	4.1:53			Added the spatial relation, purpose connective, and verbs.
+fixed	4.1:54			Completed the compound preposition, relative, auxiliary, and subject links.
+refuse	4.1:28.6	4.1:28.6		This preposition renders the preceding lamed.
+refuse	4.1:30.6	4.1:30.6		This preposition renders the preceding lamed.
+refuse	4.1:32.12	4.1:32.9		This preposition belongs to the household phrase.
+refuse	4.1:34.6	4.1:34.6		This preposition renders the preceding lamed.
+refuse	4.1:36.6	4.1:36.6		This preposition renders the preceding lamed.
+refuse	4.1:38.6	4.1:38.6		This preposition renders the preceding lamed.
+refuse	4.1:40.6	4.1:40.6		This preposition renders the preceding lamed.
+refuse	4.1:42.6	4.1:42.5		This preposition renders the preceding lamed.
+refuse	4.1:49.5	4.1:49.9		The head count belongs to the second clause.
+refuse	4.1:49.8	4.1:49.6		This verb belongs to the second counting clause.
+refuse	4.1:52.11	4.1:52.6		This preposition belongs to the banner phrase.
+accept	4.1:28.1	4.1:28.1	renders	Lamed introduces the tribal group.
+accept	4.1:28.6	4.1:28.5	renders	Lamed marks classification by clan.
+accept	4.1:28.9	4.1:28.7	renders	Lamed marks classification by household.
+accept	4.1:28.13	4.1:28.10	renders	The instrumental renders the beth of enumeration.
+accept	4.1:28.15	4.1:28.13	renders	Min marks the lower age limit.
+accept	4.1:28.21	4.1:28.19	renders	Each renders the universal quantifier.
+accept	4.1:28.22	4.1:28.20	renders	The relative renders the participle.
+accept	4.1:28.24	4.1:28.21	renders	The bare noun supplies the military goal.
+accept	4.1:29.3	4.1:29.2	renders	Lamed marks tribal affiliation.
+accept	4.1:29.11	4.1:29.10	renders	Four is part of four hundred.
+accept	4.1:30.1	4.1:30.1	renders	Lamed introduces the tribal group.
+accept	4.1:30.6	4.1:30.5	renders	Lamed marks classification by clan.
+accept	4.1:30.9	4.1:30.7	renders	Lamed marks classification by household.
+accept	4.1:30.13	4.1:30.10	renders	The instrumental renders the beth of enumeration.
+accept	4.1:30.15	4.1:30.13	renders	Min marks the lower age limit.
+accept	4.1:30.21	4.1:30.19	renders	Each renders the universal quantifier.
+accept	4.1:30.22	4.1:30.20	renders	The relative renders the participle.
+accept	4.1:30.24	4.1:30.21	renders	The bare noun supplies the military goal.
+accept	4.1:31.3	4.1:31.2	renders	Lamed marks tribal affiliation.
+accept	4.1:31.11	4.1:31.10	renders	Four is part of four hundred.
+accept	4.1:32.1	4.1:32.1	renders	Lamed introduces Joseph's descendants.
+accept	4.1:32.4	4.1:32.4	renders	The second lamed introduces Ephraim's descendants.
+accept	4.1:32.9	4.1:32.8	renders	Lamed marks classification by clan.
+accept	4.1:32.12	4.1:32.10	renders	Lamed marks classification by household.
+accept	4.1:32.16	4.1:32.13	renders	The instrumental renders the beth of enumeration.
+accept	4.1:32.18	4.1:32.16	renders	Min marks the lower age limit.
+accept	4.1:32.24	4.1:32.22	renders	Each renders the universal quantifier.
+accept	4.1:32.25	4.1:32.23	renders	The relative renders the participle.
+accept	4.1:32.27	4.1:32.24	renders	The bare noun supplies the military goal.
+accept	4.1:33.3	4.1:33.2	renders	Lamed marks tribal affiliation.
+accept	4.1:33.9	4.1:33.9	renders	Hundred is part of five hundred.
+accept	4.1:34.1	4.1:34.1	renders	Lamed introduces the tribal group.
+accept	4.1:34.6	4.1:34.5	renders	Lamed marks classification by clan.
+accept	4.1:34.9	4.1:34.7	renders	Lamed marks classification by household.
+accept	4.1:34.13	4.1:34.10	renders	The instrumental renders the beth of enumeration.
+accept	4.1:34.15	4.1:34.13	renders	Min marks the lower age limit.
+accept	4.1:34.21	4.1:34.19	renders	Each renders the universal quantifier.
+accept	4.1:34.22	4.1:34.20	renders	The relative renders the participle.
+accept	4.1:34.24	4.1:34.21	renders	The bare noun supplies the military goal.
+accept	4.1:35.3	4.1:35.2	renders	Lamed marks tribal affiliation.
+accept	4.1:36.1	4.1:36.1	renders	Lamed introduces the tribal group.
+accept	4.1:36.6	4.1:36.5	renders	Lamed marks classification by clan.
+accept	4.1:36.9	4.1:36.7	renders	Lamed marks classification by household.
+accept	4.1:36.13	4.1:36.10	renders	The instrumental renders the beth of enumeration.
+accept	4.1:36.15	4.1:36.13	renders	Min marks the lower age limit.
+accept	4.1:36.21	4.1:36.19	renders	Each renders the universal quantifier.
+accept	4.1:36.22	4.1:36.20	renders	The relative renders the participle.
+accept	4.1:36.24	4.1:36.21	renders	The bare noun supplies the military goal.
+accept	4.1:37.3	4.1:37.2	renders	Lamed marks tribal affiliation.
+accept	4.1:37.11	4.1:37.10	renders	Four is part of four hundred.
+accept	4.1:38.1	4.1:38.1	renders	Lamed introduces the tribal group.
+accept	4.1:38.6	4.1:38.5	renders	Lamed marks classification by clan.
+accept	4.1:38.9	4.1:38.7	renders	Lamed marks classification by household.
+accept	4.1:38.13	4.1:38.10	renders	The instrumental renders the beth of enumeration.
+accept	4.1:38.15	4.1:38.13	renders	Min marks the lower age limit.
+accept	4.1:38.21	4.1:38.19	renders	Each renders the universal quantifier.
+accept	4.1:38.22	4.1:38.20	renders	The relative renders the participle.
+accept	4.1:38.24	4.1:38.21	renders	The bare noun supplies the military goal.
+accept	4.1:39.3	4.1:39.2	renders	Lamed marks tribal affiliation.
+accept	4.1:39.11	4.1:39.11	renders	Hundred is part of seven hundred.
+accept	4.1:40.1	4.1:40.1	renders	Lamed introduces the tribal group.
+accept	4.1:40.6	4.1:40.5	renders	Lamed marks classification by clan.
+accept	4.1:40.9	4.1:40.7	renders	Lamed marks classification by household.
+accept	4.1:40.13	4.1:40.10	renders	The instrumental renders the beth of enumeration.
+accept	4.1:40.15	4.1:40.13	renders	Min marks the lower age limit.
+accept	4.1:40.21	4.1:40.19	renders	Each renders the universal quantifier.
+accept	4.1:40.22	4.1:40.20	renders	The relative renders the participle.
+accept	4.1:40.24	4.1:40.21	renders	The bare noun supplies the military goal.
+accept	4.1:41.3	4.1:41.2	renders	Lamed marks tribal affiliation.
+accept	4.1:41.11	4.1:41.11	renders	Hundred is part of five hundred.
+accept	4.1:42.6	4.1:42.4	renders	Lamed marks classification by clan.
+accept	4.1:42.9	4.1:42.6	renders	Lamed marks classification by household.
+accept	4.1:42.13	4.1:42.9	renders	The instrumental renders the beth of enumeration.
+accept	4.1:42.15	4.1:42.12	renders	Min marks the lower age limit.
+accept	4.1:42.21	4.1:42.18	renders	Each renders the universal quantifier.
+accept	4.1:42.22	4.1:42.19	renders	The relative renders the participle.
+accept	4.1:42.24	4.1:42.20	renders	The bare noun supplies the military goal.
+accept	4.1:43.3	4.1:43.2	renders	Lamed marks tribal affiliation.
+accept	4.1:43.11	4.1:43.10	renders	Four is part of four hundred.
+accept	4.1:44.4	4.1:44.4	renders	Relative pronoun.
+accept	4.1:44.5	4.1:44.5	renders	Finite verb for counting.
+accept	4.1:44.12	4.1:44.12	renders	Two is part of twelve.
+accept	4.1:44.14,4.1:44.15	4.1:44.20	renders	Copula and its plural subject.
+accept	4.1:44.16	4.1:44.16	renders	One in the distributive expression.
+accept	4.1:44.18	4.1:44.15	renders	Man in the distributive clause.
+accept	4.1:45.5	4.1:45.4	renders	The preposition renders the partitive construct.
+accept	4.1:45.8	4.1:45.7	renders	Lamed marks classification by household.
+accept	4.1:45.12	4.1:45.10	renders	Min marks the lower age limit.
+accept	4.1:45.18	4.1:45.16	renders	Each renders the second quantifier.
+accept	4.1:45.19	4.1:45.17	renders	The relative renders the participle.
+accept	4.1:45.21	4.1:45.18	renders	The bare noun supplies the military goal.
+accept	4.1:46.2	4.1:46.2	renders	Written finite copula.
+accept	4.1:46.5	4.1:46.6,4.1:46.7	renders	Compound six hundred.
+accept	4.1:46.11	4.1:46.14	renders	Hundred is part of five hundred.
+accept	4.1:47.4	4.1:47.8	renders	Auxiliary of the passive counting verb.
+accept	4.1:47.6	4.1:47.9,4.1:47.10	renders	In the midst of.
+accept	4.1:47.7	4.1:47.10	renders	Pronoun on the noun for midst.
+accept	4.1:47.8	4.1:47.4	renders	Lamed marks classification by tribe.
+accept	4.1:48.3	4.1:48.2	renders	Finite speech verb.
+accept	4.1:48.6	4.1:48.6	renders	The participial form renders the introductory infinitive construction.
+accept	4.1:49.5	4.1:49.6	renders	Muster verb in the first clause.
+accept	4.1:49.8	4.1:49.9,4.1:49.11	renders	Idiom for taking a head count.
+accept	4.1:49.9	4.1:49.9	renders	Their suffix in the head count idiom.
+accept	4.1:49.10	4.1:49.12,4.1:49.13	renders	In the midst of.
+accept	4.1:50.3,4.1:50.5	4.1:50.3	renders	Appoint to oversee.
+accept	4.1:50.13	4.1:50.14	renders	Possessive suffix on the first utensils.
+accept	4.1:50.18	4.1:50.19	renders	Suffixed lamed expresses possession.
+accept	4.1:50.20,4.1:50.21	4.1:50.21	renders	Future carrying verb.
+accept	4.1:50.25	4.1:50.28	renders	Possessive suffix on the second utensils.
+accept	4.1:50.31	4.1:50.31	renders	Object suffix of the service verb.
+accept	4.1:50.34	4.1:50.34	renders	Lamed completes the compound spatial preposition.
+accept	4.1:51.2	4.1:51.2	renders	Temporal beth introduces the breaking of camp.
+accept	4.1:51.4	4.1:51.3	renders	Auxiliary of the temporal departure clause.
+accept	4.1:51.7	4.1:51.6	renders	Causative verb for taking down.
+accept	4.1:51.8	4.1:51.7	renders	Object pronoun of taking down.
+accept	4.1:51.10	4.1:51.11	renders	Temporal beth introduces the pitching of camp.
+accept	4.1:51.11,4.1:51.12	4.1:51.12	renders	Future rendering of the encamping infinitive.
+accept	4.1:51.15	4.1:51.15	renders	Causative verb for setting up.
+accept	4.1:51.16	4.1:51.16	renders	Object pronoun of setting up.
+accept	4.1:51.18	4.1:51.23	renders	The conditional renders the approaching participle.
+accept	4.1:51.21,4.1:51.22	4.1:51.24	renders	Subject and directive force of the passive verb.
+accept	4.1:52.6	4.1:52.6	renders	First spatial preposition governs camp.
+accept	4.1:52.11	4.1:52.10	renders	Second spatial preposition governs banner.
+accept	4.1:52.14	4.1:52.12	renders	Lamed marks grouping by military unit.
+accept	4.1:52.16,4.1:52.17	4.1:52.13	renders	Military units render the plural noun.
+accept	4.1:53.4	4.1:53.6	renders	Lamed completes the compound spatial preposition.
+accept	4.1:53.7	4.1:53.10	renders	Waw introduces the intended consequence.
+accept	4.1:53.9	4.1:53.12	renders	Written existential verb.
+accept	4.1:53.18	4.1:53.19	renders	Verb for carrying out the guard duty.
+accept	4.1:54.6	4.1:54.5	renders	Part of the compound preposition of conformity.
+accept	4.1:54.8	4.1:54.7	renders	Relative introducing the command.
+accept	4.1:54.10	4.1:54.8	renders	Past tense auxiliary of the command verb.
+accept	4.1:54.15	4.1:54.13	renders	Subject of the final plural verb.

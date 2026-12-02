@@ -1,0 +1,134 @@
+kind	from	to	relation	reason
+ok	3.24:1			
+fixed	3.24:2			Missing verb, recipient, and lamp links.
+fixed	3.24:3			Missing object pronoun and duration. Split the before phrase.
+fixed	3.24:4			Missing adjective, subject pronoun, and duration. Split the before phrase.
+fixed	3.24:5			Missing object pronoun, compound number, and singular loaf.
+fixed	3.24:6			Missing object pronoun and row prepositions. Split the before phrase.
+fixed	3.24:7			Missing placement verb, subject pronoun, and offering noun.
+fixed	3.24:8			Missing Sabbath phrase and verb links. Split the before phrase.
+fixed	3.24:9			Missing pronouns, part of the superlative, and source preposition.
+fixed	3.24:10			Missing predicate copula, fighting verb, and parts of compound expressions.
+fixed	3.24:11			Missing woman, object pronoun, and tribal affiliation links.
+fixed	3.24:12			Guard preposition linked to its noun. Several links missing.
+ok	3.24:13			
+fixed	3.24:14			Missing participial links, actions, and stoning details.
+fixed	3.24:15			Missing conditional connective, result particle, and subject pronoun.
+fixed	3.24:16			Mislinked alternative marker. Missing passive and stoning links.
+fixed	3.24:17			Missing conditional subject, killing verb, and passive auxiliary.
+fixed	3.24:18			Missing subject links and both occurrences of life in the repayment formula.
+fixed	3.24:19			Missing verb, comparison, and recipient links.
+fixed	3.24:20			Missing comparison, verb, and affected-person links.
+fixed	3.24:21			Missing links to both killing participles and the final subject.
+fixed	3.24:22			Missing judgment noun, recipient phrase, and second verb.
+fixed	3.24:23			Missing participial, conjunction, object, comparison, and auxiliary links.
+refuse	3.24:3.15	3.24:3.18		The face noun renders лицем.
+refuse	3.24:4.8	3.24:4.11		The face noun renders лицем.
+refuse	3.24:6.13	3.24:6.15		The face noun renders лицем.
+refuse	3.24:8.5	3.24:8.11		The face noun renders лицем.
+refuse	3.24:12.4	3.24:12.5		The preposition renders the preceding prefix.
+refuse	3.24:16.17	3.24:16.18		The alternative marker renders the comparative prefix.
+accept	3.24:2.6	3.24:2.6	renders	Verb of bringing.
+accept	3.24:2.7	3.24:2.7	renders	Preposition carries the recipient suffix.
+accept	3.24:2.11	3.24:2.8	renders	Source relation of the oil construct.
+accept	3.24:2.13	3.24:2.9	renders	Olive tree expressed as two words.
+accept	3.24:2.14	3.24:2.12	renders	Prefix marking purpose.
+accept	3.24:2.16	3.24:2.15	renders	Prefix introducing the purpose infinitive.
+accept	3.24:2.18	3.24:2.18	renders	Continuity expressed as an adjective.
+accept	3.24:2.19	3.24:2.17	renders	Lamp noun.
+accept	3.24:3.1	3.24:3.1,3.24:3.3	renders	Prefixes complete the compound outside preposition.
+accept	3.24:3.8	3.24:3.11	renders	Suffixed object pronoun.
+accept	3.24:3.15	3.24:3.17	renders	Prepositional element of the before phrase.
+accept	3.24:3.17	3.24:3.18	renders	Face noun.
+accept	3.24:3.18	3.24:3.20	renders	Continuity adverb.
+accept	3.24:4.2	3.24:4.5	renders	Adjective modifying the lampstand.
+accept	3.24:4.5	3.24:4.6	renders	Subject expressed by the verb form.
+accept	3.24:4.8	3.24:4.10	renders	Prepositional element of the before phrase.
+accept	3.24:4.10	3.24:4.11	renders	Face noun.
+accept	3.24:4.11	3.24:4.13	renders	Continuity adverb.
+accept	3.24:5.8	3.24:5.6	renders	Suffixed pronoun referring to the flour.
+accept	3.24:5.9	3.24:5.7,3.24:5.8	renders	Compound number twelve.
+accept	3.24:5.17	3.24:5.14	renders	Singular loaf noun.
+accept	3.24:6.3	3.24:6.3	renders	Suffixed object pronoun.
+accept	3.24:6.4	3.24:6.5	renders	Preposition expresses arrangement in rows.
+accept	3.24:6.8	3.24:6.8	renders	Preposition expresses grouping per row.
+accept	3.24:6.13	3.24:6.14	renders	Prepositional element of the before phrase.
+accept	3.24:6.15	3.24:6.15	renders	Face noun.
+accept	3.24:7.2	3.24:7.2	renders	Verb of placing.
+accept	3.24:7.8	3.24:7.9	renders	Subject expressed by the verb form.
+accept	3.24:7.16	3.24:7.15	renders	Offering noun in the fire-offering expression.
+accept	3.24:8.1	3.24:8.1,3.24:8.2,3.24:8.4,3.24:8.5,3.24:8.6,3.24:8.8	renders	Repeated Sabbath-day phrase expresses recurrence.
+accept	3.24:8.2,3.24:8.3,3.24:8.4	3.24:8.9	renders	Verb carries the subject and object.
+accept	3.24:8.5	3.24:8.10	renders	Prepositional element of the before phrase.
+accept	3.24:8.7	3.24:8.11	renders	Face noun.
+accept	3.24:8.9	3.24:8.15	renders	Second element of the compound source preposition.
+accept	3.24:9.2	3.24:9.2	renders	Subject expressed by the verb form.
+accept	3.24:9.11	3.24:9.9	renders	Plural subject expressed by the verb form.
+accept	3.24:9.19	3.24:9.16	renders	Explicit subject pronoun.
+accept	3.24:9.20	3.24:9.14	renders	First noun of the compound superlative.
+accept	3.24:9.21	3.24:9.18	renders	Prefix marking source.
+accept	3.24:10.4	3.24:10.4	renders	The Ukrainian noun includes woman.
+accept	3.24:10.7	3.24:10.8	renders	Copula of the nominal son predicate.
+accept	3.24:10.9	3.24:10.9	renders	The Ukrainian noun includes man.
+accept	3.24:10.10	3.24:10.11,3.24:10.12	renders	Compound preposition meaning among.
+accept	3.24:10.14	3.24:10.16	renders	Verb of quarreling.
+accept	3.24:10.22	3.24:10.24	renders	The Ukrainian noun includes man.
+accept	3.24:11.4	3.24:11.5	renders	The Ukrainian noun includes woman.
+accept	3.24:11.12	3.24:11.15	renders	Suffixed object pronoun.
+accept	3.24:11.22	3.24:11.24	renders	Prefix expressing tribal affiliation.
+accept	3.24:12.2,3.24:12.3	3.24:12.2	renders	Verb carries the object suffix.
+accept	3.24:12.4	3.24:12.3	renders	Prefix marking custody.
+accept	3.24:12.7	3.24:12.6	renders	Infinitival relation expressed as until.
+accept	3.24:12.8	3.24:12.7	renders	Clarifying action expressed as a noun.
+accept	3.24:12.9	3.24:12.9	renders	Preposition of means in the mouth phrase.
+accept	3.24:12.10	3.24:12.10	renders	Mouth noun.
+accept	3.24:14.2,3.24:14.3	3.24:14.4	renders	Participial subject expressed as a relative clause.
+accept	3.24:14.5	3.24:14.5,3.24:14.6,3.24:14.8	renders	Prepositions complete the directional outside phrase.
+accept	3.24:14.8	3.24:14.12	renders	Verb of laying on hands.
+accept	3.24:14.10	3.24:14.15	renders	Relative word renders the participle.
+accept	3.24:14.18,3.24:14.20	3.24:14.21	renders	The stoning verb includes the means.
+accept	3.24:14.19	3.24:14.22	renders	Suffixed object pronoun.
+accept	3.24:15.10	3.24:15.10	renders	Conditional conjunction.
+accept	3.24:15.14	3.24:15.13	renders	Conjunction introduces the conditional result.
+accept	3.24:15.16	3.24:15.14	renders	Subject expressed by the verb form.
+accept	3.24:16.3	3.24:16.2	renders	Relative word renders the participle.
+accept	3.24:16.5	3.24:16.4	renders	Explicit divine name in the first clause.
+accept	3.24:16.7	3.24:16.6	renders	Auxiliary renders the finite passive.
+accept	3.24:16.10	3.24:16.7	renders	Emphasis from the stoning infinitive absolute.
+accept	3.24:16.11	3.24:16.8	renders	Finite stoning verb.
+accept	3.24:16.12	3.24:16.9	renders	Preposition carries the object suffix.
+accept	3.24:16.15	3.24:16.13	renders	First comparative prefix rendered as an alternative.
+accept	3.24:16.17	3.24:16.16	renders	Second comparative prefix rendered as an alternative.
+accept	3.24:17.2	3.24:17.2	renders	Generic subject expressed as everyone.
+accept	3.24:17.3	3.24:17.3	renders	Relative clause expresses the Hebrew condition.
+accept	3.24:17.4	3.24:17.4	renders	Verb of striking lethally.
+accept	3.24:17.5	3.24:17.6	renders	The person renders the human-life expression.
+accept	3.24:17.6	3.24:17.9	renders	Auxiliary renders the finite passive.
+accept	3.24:18.2	3.24:18.2	renders	Relative word renders the participle.
+accept	3.24:18.5	3.24:18.3	renders	The animal renders the animal-life expression.
+accept	3.24:18.6	3.24:18.5	renders	Subject expressed by the repayment verb.
+accept	3.24:18.9	3.24:18.6	renders	First life in the repayment formula.
+accept	3.24:18.11	3.24:18.8	renders	Second life in the repayment formula.
+accept	3.24:19.4	3.24:19.4	renders	Verb of inflicting injury.
+accept	3.24:19.7	3.24:19.6	renders	Dative expresses the affected person marked by the prefix.
+accept	3.24:19.8	3.24:19.8,3.24:19.9	renders	Compound conjunction introduces the comparison.
+accept	3.24:19.9	3.24:19.10	renders	Indefinite subject expressed by the verb form.
+accept	3.24:19.13	3.24:19.12	renders	Participle renders the finite passive.
+accept	3.24:19.14	3.24:19.13	renders	Preposition carries the recipient suffix.
+accept	3.24:20.10	3.24:20.10,3.24:20.11	renders	Correlative adjective expresses the compound comparison.
+accept	3.24:20.12,3.24:20.13	3.24:20.12	renders	Verb of inflicting injury carries the subject.
+accept	3.24:20.14	3.24:20.14,3.24:20.16	renders	Dative pronoun renders the affected person and relation.
+accept	3.24:20.17	3.24:20.18	renders	Participle renders the finite passive.
+accept	3.24:20.18	3.24:20.19	renders	Preposition carries the affected-person suffix.
+accept	3.24:21.2,3.24:21.3	3.24:21.2	renders	First killing participle rendered as a relative clause.
+accept	3.24:21.9	3.24:21.6	renders	Relative word renders the second killing participle.
+accept	3.24:21.12	3.24:21.8	renders	Subject expressed by the passive verb.
+accept	3.24:22.1	3.24:22.1	renders	Judgment noun.
+accept	3.24:22.4,3.24:22.5	3.24:22.4	renders	Preposition carries the plural recipient suffix.
+accept	3.24:22.7	3.24:22.11	renders	Second occurrence of the verb be.
+accept	3.24:23.10,3.24:23.11	3.24:23.11	renders	Participial subject expressed as a relative clause.
+accept	3.24:23.13	3.24:23.12,3.24:23.13,3.24:23.15	renders	Prepositions complete the directional outside phrase.
+accept	3.24:23.16	3.24:23.18	renders	Second word of the compound conjunction та й.
+accept	3.24:23.18	3.24:23.20	renders	Suffixed object pronoun.
+accept	3.24:23.24	3.24:23.26,3.24:23.27	renders	Compound conjunction introduces the comparison.
+accept	3.24:23.27	3.24:23.28	renders	Past auxiliary belongs to the command verb.

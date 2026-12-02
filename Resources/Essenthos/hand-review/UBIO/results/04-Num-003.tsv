@@ -1,0 +1,108 @@
+kind	from	to	relation	reason
+fixed	4.3:1			Linked the temporal connective and speech preposition.
+ok	4.3:2			
+fixed	4.3:3			Linked the relative clause, ordination idiom, and infinitival complement.
+fixed	4.3:4			Corrected both presence phrases and linked the auxiliaries, possession, and lifetime phrase.
+ok	4.3:5			
+fixed	4.3:6			Linked Levi, the placement verb, the preposition, and the pronouns and auxiliary.
+fixed	4.3:7			Linked the subject pronoun, shared charge noun, possessive, and compound preposition.
+fixed	4.3:8			Linked the subject pronoun and main verb.
+fixed	4.3:9			Linked the datives, emphatic repetition, pronouns, and source preposition.
+fixed	4.3:10			Linked the appointment verb, purpose clause, and participial relative.
+ok	4.3:11			
+fixed	4.3:12			Linked the presentative, both source expressions, the relative, and possession.
+fixed	4.3:13			Linked the possessives, temporal clause, subject, auxiliary, and range endpoint.
+ok	4.3:14			
+fixed	4.3:15			Linked the two grouping prepositions and the age threshold.
+fixed	4.3:16			Linked the object, command idiom, comparison, and implicit recipient.
+fixed	4.3:17			Linked the preposition for listing by name.
+fixed	4.3:18			Linked the clan grouping preposition.
+fixed	4.3:19			Linked the clan grouping preposition.
+fixed	4.3:20			Linked both grouping prepositions.
+ok	4.3:21			
+fixed	4.3:22			Linked the instrumental, age threshold, and hundreds component.
+fixed	4.3:23			Linked the future auxiliary and directional preposition.
+fixed	4.3:24			Linked the ancestral modifier and the Gershonite genitive relation.
+fixed	4.3:25			Linked the inner and outer coverings, the final conjunction, and the screen.
+fixed	4.3:26			Linked the screen, both location prepositions, the possessive, and the purpose preposition.
+refuse	4.3:4.6	4.3:4.7		The noun is rendered by лицем.
+refuse	4.3:4.15	4.3:4.14		The noun is rendered by the second лицем.
+accept	4.3:1.9	4.3:1.8	renders	Temporal relation of the construct day.
+accept	4.3:1.12	4.3:1.11	renders	Preposition introducing the person addressed.
+accept	4.3:3.7	4.3:3.9	renders	Relative marker.
+accept	4.3:3.8	4.3:3.10	renders	Subject in the verb form.
+accept	4.3:3.9	4.3:3.10,4.3:3.11	renders	Ordination idiom.
+accept	4.3:3.10	4.3:3.11	renders	Pronoun carried by the suffix.
+accept	4.3:3.11	4.3:3.12,4.3:3.13	renders	Infinitival complement of ordination.
+accept	4.3:4.6	4.3:4.6	renders	Prefix in the first presence phrase.
+accept	4.3:4.8	4.3:4.7	renders	Face noun in the first phrase.
+accept	4.3:4.12	4.3:4.10	renders	Auxiliary of the offering verb.
+accept	4.3:4.15	4.3:4.13	renders	Prefix in the second presence phrase.
+accept	4.3:4.17	4.3:4.14	renders	Face noun in the second phrase.
+accept	4.3:4.23,4.3:4.24	4.3:4.23	renders	Pronominal expression of possession.
+accept	4.3:4.28,4.3:4.29	4.3:4.25	renders	Periphrastic rendering of priestly service.
+accept	4.3:4.33	4.3:4.29	renders	Preposition in the lifetime idiom.
+accept	4.3:4.34	4.3:4.30	renders	Lifetime sense of the presence idiom.
+accept	4.3:6.2	4.3:6.4	renders	Levi in the tribal designation.
+accept	4.3:6.5	4.3:6.6	renders	Placement verb.
+accept	4.3:6.6	4.3:6.7	renders	Object pronoun of the placement verb.
+accept	4.3:6.7	4.3:6.8	renders	Prefix of the compound preposition.
+accept	4.3:6.11,4.3:6.12	4.3:6.14	renders	Subject and auxiliary of the service verb.
+accept	4.3:6.14	4.3:6.15	renders	Object pronoun of the service verb.
+accept	4.3:7.3	4.3:7.2	renders	Subject in the verb form.
+accept	4.3:7.5	4.3:7.4,4.3:7.7	renders	One Ukrainian noun serves both charges.
+accept	4.3:7.6	4.3:7.4	renders	Possessive suffix of the first charge.
+accept	4.3:7.10	4.3:7.11	renders	Prefix of the compound preposition.
+accept	4.3:8.3,4.3:8.4	4.3:8.2	renders	Subject and main verb of the future construction.
+accept	4.3:9.4	4.3:9.6	renders	Dative recipient marked by the prefix.
+accept	4.3:9.6	4.3:9.9	renders	Dative recipient marked by the second prefix.
+accept	4.3:9.8	4.3:9.11	renders	Emphasis from the first repeated participle.
+accept	4.3:9.9	4.3:9.14	renders	Pronominal recipient.
+accept	4.3:9.10	4.3:9.13	renders	Explicit subject pronoun.
+accept	4.3:9.11	4.3:9.12	renders	Predicate of the emphatic repetition.
+accept	4.3:9.12	4.3:9.15,4.3:9.16	renders	Compound source preposition.
+accept	4.3:10.6	4.3:10.7	renders	Appointment verb.
+accept	4.3:10.7	4.3:10.8	renders	Connective introducing the intended result.
+accept	4.3:10.8,4.3:10.9	4.3:10.9	renders	Subject and verb of the guarding clause.
+accept	4.3:10.14	4.3:10.16	renders	Relative word rendering the participle.
+accept	4.3:12.3	4.3:12.3	renders	Presentative particle.
+accept	4.3:12.6	4.3:12.9	renders	Midst component of the compound preposition.
+accept	4.3:12.12	4.3:12.15	renders	Relative word in the womb-opening paraphrase.
+accept	4.3:12.15	4.3:12.17	renders	Source preposition for the firstborn.
+accept	4.3:12.21	4.3:12.22	renders	First-person pronominal possession.
+accept	4.3:13.2	4.3:13.2	renders	First-person pronominal possession.
+accept	4.3:13.3	4.3:13.3	renders	First distributive quantifier.
+accept	4.3:13.6	4.3:13.5	renders	Temporal genitive renders the prefix.
+accept	4.3:13.7	4.3:13.6	renders	Temporal relation of the construct day.
+accept	4.3:13.8,4.3:13.9	4.3:13.7	renders	Subject suffix and auxiliary of the striking verb.
+accept	4.3:13.18	4.3:13.14	renders	First-person recipient of the consecration.
+accept	4.3:13.26	4.3:13.21	renders	Endpoint preposition in аж до.
+accept	4.3:13.28	4.3:13.23	renders	First-person possession in the closing clause.
+accept	4.3:15.4	4.3:15.5	renders	Grouping by ancestral houses.
+accept	4.3:15.8	4.3:15.8	renders	Grouping by clans.
+accept	4.3:15.14	4.3:15.12	renders	Starting age preposition.
+accept	4.3:16.4	4.3:16.3	renders	Suffixed object pronoun.
+accept	4.3:16.7	4.3:16.6	renders	Word in the command idiom.
+accept	4.3:16.8	4.3:16.8,4.3:16.9	renders	Compound comparative connective.
+accept	4.3:16.9	4.3:16.10	renders	Recipient expressed by the passive subject.
+accept	4.3:17.3	4.3:17.6	renders	Preposition for listing by name.
+accept	4.3:18.6	4.3:18.6	renders	Grouping by clans.
+accept	4.3:19.4	4.3:19.4	renders	Grouping by clans.
+accept	4.3:20.4	4.3:20.4	renders	Grouping by clans.
+accept	4.3:20.14	4.3:20.14	renders	Grouping by ancestral houses.
+accept	4.3:22.3	4.3:22.2	renders	Instrumental renders the basis of enumeration.
+accept	4.3:22.7	4.3:22.6	renders	Starting age preposition.
+accept	4.3:22.17	4.3:22.16	renders	Hundreds component of the compound number.
+accept	4.3:23.3	4.3:23.7	renders	Future auxiliary of the encampment verb.
+accept	4.3:23.7	4.3:23.8	renders	Preposition renders the directional ending.
+accept	4.3:24.3	4.3:24.4	renders	Adjective renders the ancestral genitive noun.
+accept	4.3:24.5	4.3:24.5	renders	Genitive renders the Gershonite affiliation.
+accept	4.3:25.9	4.3:25.9	renders	Inner dwelling layer.
+accept	4.3:25.12	4.3:25.12	renders	Outer tent layer.
+accept	4.3:25.16	4.3:25.14	renders	Conjunction before the screen.
+accept	4.3:25.17	4.3:25.15	renders	Entrance screen.
+accept	4.3:26.5	4.3:26.7	renders	Courtyard entrance screen.
+accept	4.3:26.9	4.3:26.12	renders	Preposition governing the dwelling.
+accept	4.3:26.12	4.3:26.16	renders	Preposition governing the altar.
+accept	4.3:26.17	4.3:26.22	renders	Possessive suffix on the cords.
+accept	4.3:26.18	4.3:26.23	renders	Purpose preposition.

@@ -1,0 +1,253 @@
+kind	from	to	relation	reason
+ok	3.23:1			
+fixed	3.23:2			Added the addressee and the pronoun referring to the festivals.
+fixed	3.23:3			Added the temporal case, verb forms, rest expressions, and demonstrative.
+fixed	3.23:4			Added the object pronoun.
+fixed	3.23:5			Completed the date and evening expressions.
+fixed	3.23:6			Corrected the demonstrative and completed the date.
+fixed	3.23:7			Corrected the work phrase and added the date and addressee links.
+fixed	3.23:8			Corrected the work phrase and completed the offering and date links.
+ok	3.23:9			
+fixed	3.23:10			Added the addressees, harvest possessive, and bringing verb.
+unsure	3.23:11			Corrected the preposition and added missing pronoun, verb, and date links. The separate contribution of the Hebrew from-prefix is uncertain.
+fixed	3.23:12			Added the day, yearling expression, lamb, and purpose preposition.
+fixed	3.23:13			Completed the offering and aroma expressions.
+fixed	3.23:14			Corrected the demonstrative and added the grain, subject, and relational links.
+unsure	3.23:15			Added the counting and calendar links. The separate contribution of the first Hebrew from-prefix is uncertain.
+fixed	3.23:16			Corrected the day-after expression and completed the counting and offering links.
+fixed	3.23:17			Added the subject pronoun.
+fixed	3.23:18			Completed the addition, age, animal, and offering expressions.
+fixed	3.23:19			Completed the animal, age, and sacrifice expressions.
+fixed	3.23:20			Corrected the preposition and completed the wave-offering clause.
+fixed	3.23:21			Corrected the work phrase and completed the date and addressee links.
+fixed	3.23:22			Completed the reaping instruction and added the object pronoun.
+fixed	3.23:23			Added the speech verb.
+fixed	3.23:24			Completed the date, addressee, and rest expressions.
+fixed	3.23:25			Corrected the work phrase and completed the fire offering.
+ok	3.23:26			
+fixed	3.23:27			Added the opening particle, date, assembly, and offering links.
+fixed	3.23:28			Corrected the preposition and completed the date and atonement links.
+fixed	3.23:29			Completed the date, verb forms, and kinship expression.
+fixed	3.23:30			Completed the date, verb form, and demonstratives.
+ok	3.23:31			
+fixed	3.23:32			Corrected the evening occurrence and completed the date and rest expressions.
+ok	3.23:33			
+fixed	3.23:34			Corrected the demonstrative and completed the date.
+fixed	3.23:35			Corrected the construct phrase for ordinary work.
+fixed	3.23:36			Corrected the work phrase and completed the offering and assembly links.
+unsure	3.23:37			Corrected the sacrifice and libation links. The first list conjunction may have shifted in translation.
+fixed	3.23:38			Completed the four exclusion expressions and the dative.
+fixed	3.23:39			Completed the dates and both rest expressions.
+fixed	3.23:40			Corrected the streamside modifier and the preposition, and added missing content links.
+fixed	3.23:41			Added both object pronouns, the festival role, and the month’s temporal case.
+fixed	3.23:42			Added the distributive quantifier and the dwelling verb.
+fixed	3.23:43			Added the subject, causative verb form, and source preposition.
+fixed	3.23:44			Added the speech verb.
+refuse	3.23:6.4	3.23:6.7		A demonstrative cannot render the elided article.
+refuse	3.23:7.9	3.23:7.11		The modifier renders the genitive noun.
+refuse	3.23:8.14	3.23:8.16		The modifier renders the genitive noun.
+refuse	3.23:11.7	3.23:11.7		The preposition renders the preceding lamed.
+refuse	3.23:14.16	3.23:14.10		The demonstrative renders zeh.
+refuse	3.23:16.5	3.23:16.7		The preposition expresses succession, while this word is the ordinal.
+refuse	3.23:20.12	3.23:20.12		The preposition renders the preceding lamed.
+refuse	3.23:21.13	3.23:21.14		The modifier renders the genitive noun.
+refuse	3.23:25.2	3.23:25.2		The modifier renders the genitive noun.
+refuse	3.23:28.18	3.23:28.20		The preposition renders the preceding lamed.
+refuse	3.23:32.13	3.23:32.9		This prefix introduces the date. A later prefix introduces evening.
+refuse	3.23:34.8	3.23:34.12		A demonstrative cannot render the elided article.
+refuse	3.23:35.6	3.23:35.9		The modifier renders the genitive noun.
+refuse	3.23:36.26	3.23:36.24		The modifier renders the genitive noun.
+refuse	3.23:37.19	3.23:37.18		This conjunction belongs to the following libations.
+refuse	3.23:37.20	3.23:37.19		Slaughtered sacrifice renders the preceding noun.
+refuse	3.23:37.21	3.23:37.19		This offering is the slaughtered sacrifice.
+refuse	3.23:40.16	3.23:40.19		The streamside modifier renders the genitive noun.
+refuse	3.23:40.21	3.23:40.24		The preposition renders the preceding lamed.
+accept	3.23:2.7	3.23:2.7	renders	The suffixed preposition supplies the addressee.
+accept	3.23:2.12	3.23:2.12	renders	The suffix supplies the festival pronoun.
+accept	3.23:3.3	3.23:3.3	renders	The auxiliary renders the verb’s future form.
+accept	3.23:3.7	3.23:3.6	renders	The temporal genitive renders the date prefix.
+accept	3.23:3.10	3.23:3.12	renders	Complete rest expands the Sabbath-rest noun.
+accept	3.23:3.15	3.23:3.16	renders	Work in the prohibition.
+accept	3.23:3.18	3.23:3.18	renders	The infinitive completes the future verb.
+accept	3.23:3.19	3.23:3.20	renders	The demonstrative renders the written pronoun.
+accept	3.23:3.21	3.23:3.19	renders	Rest expresses the sense of this Sabbath occurrence.
+accept	3.23:4.8	3.23:4.8	renders	The object suffix supplies the pronoun.
+accept	3.23:5.2	3.23:5.3	renders	Month in the opening date.
+accept	3.23:5.4	3.23:5.8	renders	The teen element completes fourteen.
+accept	3.23:5.5	3.23:5.7,3.23:5.8	renders	The compound date numeral implies day.
+accept	3.23:5.5	3.23:5.6	renders	The temporal genitive renders the date prefix.
+accept	3.23:5.6	3.23:5.9	renders	The genitive marks the date’s relation to the month.
+accept	3.23:5.7	3.23:5.12	renders	The evening preposition renders the interval expression.
+accept	3.23:6.2	3.23:6.4	renders	The teen element completes fifteen.
+accept	3.23:6.3	3.23:6.2	renders	The temporal genitive renders the date prefix.
+accept	3.23:6.4	3.23:6.10	renders	The demonstrative renders zeh.
+accept	3.23:6.5	3.23:6.6	renders	The genitive marks the date’s relation to the month.
+accept	3.23:7.2	3.23:7.1	renders	The temporal genitive renders the date prefix.
+accept	3.23:7.6,3.23:7.7	3.23:7.9	renders	The suffixed preposition supplies both parts of for you.
+accept	3.23:7.9	3.23:7.12	renders	The genitive noun becomes the work modifier.
+accept	3.23:7.10	3.23:7.11	renders	Activity renders the head noun.
+accept	3.23:8.2,3.23:8.3	3.23:8.2	renders	Both words render the offering verb.
+accept	3.23:8.6	3.23:8.3	renders	Offering renders the fire-offering noun.
+accept	3.23:8.10	3.23:8.8	renders	The temporal genitive renders the date prefix.
+accept	3.23:8.14	3.23:8.17	renders	The genitive noun becomes the work modifier.
+accept	3.23:8.15	3.23:8.16	renders	Activity renders the head noun.
+accept	3.23:10.7	3.23:10.7	renders	The suffixed preposition supplies to them.
+accept	3.23:10.17	3.23:10.16	renders	The suffixed preposition supplies to you.
+accept	3.23:10.22	3.23:10.20	renders	The harvest noun carries the possessive suffix.
+accept	3.23:10.28	3.23:10.22	renders	The causative verb means bring.
+accept	3.23:11.2	3.23:11.2	renders	The first waving verb supplies its subject.
+accept	3.23:11.7	3.23:11.6	renders	Lamed supplies the preposition in before the face.
+accept	3.23:11.13	3.23:11.10	renders	The acceptance noun carries the second-person suffix.
+accept	3.23:11.14,3.23:11.15,3.23:11.16	3.23:11.12	renders	First day after renders the day-after noun and its construct relation.
+accept	3.23:11.17	3.23:11.14	renders	The feast day renders the Sabbath.
+accept	3.23:11.19	3.23:11.15	renders	The auxiliary belongs to the second waving verb.
+accept	3.23:12.5	3.23:12.4	renders	Day of the waving.
+accept	3.23:12.9	3.23:12.11,3.23:12.12	renders	Son of its year gives the age.
+accept	3.23:12.11	3.23:12.9	renders	Lamb renders the young ram.
+accept	3.23:12.12	3.23:12.13	renders	The preposition marks the intended offering.
+accept	3.23:13.4	3.23:13.2	renders	Offering completes the grain-offering noun.
+accept	3.23:13.14	3.23:13.10	renders	Offering completes the fire-offering noun.
+accept	3.23:13.17	3.23:13.13	renders	Aroma renders the scent noun.
+accept	3.23:14.7,3.23:14.8	3.23:14.6	renders	Both words render fresh grain.
+accept	3.23:14.9	3.23:14.8	renders	The eating verb supplies its subject.
+accept	3.23:14.14	3.23:14.9	renders	The preposition expresses the first temporal limit.
+accept	3.23:14.16	3.23:14.14	renders	The demonstrative renders zeh.
+accept	3.23:14.18,3.23:14.19	3.23:14.15	renders	The two words express the second temporal limit.
+accept	3.23:14.23	3.23:14.18	renders	The preposition expresses the offering’s construct relation.
+accept	3.23:15.2	3.23:15.2	renders	The counting verb is explicit.
+accept	3.23:15.4	3.23:15.3	renders	The suffixed preposition supplies the reflexive beneficiary.
+accept	3.23:15.5,3.23:15.7	3.23:15.5	renders	First and after complete the day-after expression.
+accept	3.23:15.8	3.23:15.7	renders	The feast day renders the Sabbath.
+accept	3.23:15.16	3.23:15.16	renders	The Sabbaths denote week-long periods.
+accept	3.23:15.17	3.23:15.17	renders	Full renders complete.
+accept	3.23:15.19	3.23:15.18	renders	The verb supplies its plural subject.
+accept	3.23:16.3,3.23:16.5	3.23:16.3	renders	First and after complete the day-after expression.
+accept	3.23:16.7	3.23:16.5	renders	The Sabbath denotes a week-long period.
+accept	3.23:16.10	3.23:16.10	renders	Days completes the fifty-day count.
+accept	3.23:16.12	3.23:16.11	renders	Both particles form the sequential connective.
+accept	3.23:16.16	3.23:16.13	renders	Offering completes the grain-offering noun.
+accept	3.23:17.14	3.23:17.10	renders	The first verb of being supplies its subject.
+accept	3.23:18.3	3.23:18.3	renders	The preposition expresses addition to the bread.
+accept	3.23:18.9	3.23:18.9	renders	The phrase in age renders the age construct.
+accept	3.23:18.14	3.23:18.13,3.23:18.14	renders	Young cattle is part of the bull-calf designation.
+accept	3.23:18.29,3.23:18.30	3.23:18.24,3.23:18.26	renders	The shared phrase expresses both offerings’ possessive suffixes.
+accept	3.23:18.32	3.23:18.27	renders	Offering completes the fire-offering noun.
+accept	3.23:18.33	3.23:18.28	renders	Aroma renders the scent noun.
+accept	3.23:19.4	3.23:19.4	renders	The goat designation includes the species noun.
+accept	3.23:19.5	3.23:19.6	renders	The first lamed marks sacrificial purpose.
+accept	3.23:19.6,3.23:19.7	3.23:19.7	renders	The noun denotes an offering for sin.
+accept	3.23:19.12	3.23:19.11	renders	The phrase in age renders the age construct.
+accept	3.23:19.15	3.23:19.13	renders	The second lamed marks sacrificial purpose.
+accept	3.23:20.5	3.23:20.5	renders	The object suffix supplies the pronoun.
+accept	3.23:20.6,3.23:20.7	3.23:20.6	renders	Together with renders the first al.
+accept	3.23:20.10	3.23:20.10	renders	As expresses the role of the wave offering.
+accept	3.23:20.12	3.23:20.11	renders	Lamed supplies the preposition in before the face.
+accept	3.23:20.14	3.23:20.12	renders	Face renders the face noun.
+accept	3.23:20.18	3.23:20.18	renders	The verb of being supplies its plural subject.
+accept	3.23:21.3	3.23:21.8	renders	The demonstrative renders zeh.
+accept	3.23:21.5	3.23:21.3	renders	The temporal genitive renders the date prefix.
+accept	3.23:21.10,3.23:21.11	3.23:21.12	renders	The suffixed preposition supplies both parts of for you.
+accept	3.23:21.13	3.23:21.15	renders	The genitive noun becomes the work modifier.
+accept	3.23:21.14	3.23:21.14	renders	Activity renders the head noun.
+accept	3.23:22.10	3.23:22.8,3.23:22.12	renders	The Ukrainian verb combines completing and reaping.
+accept	3.23:22.11	3.23:22.9	renders	Edge renders the corner noun.
+accept	3.23:22.12,3.23:22.13	3.23:22.10	renders	Field and its possessive suffix.
+accept	3.23:22.15,3.23:22.16	3.23:22.14	renders	Fallen ears render the gleanings.
+accept	3.23:22.28	3.23:22.26	renders	The object suffix supplies the pronoun.
+accept	3.23:23.2	3.23:23.2	renders	The speech verb is explicit.
+accept	3.23:24.7	3.23:24.7	renders	The temporal genitive renders the month prefix.
+accept	3.23:24.9	3.23:24.13	renders	The date numeral implies day.
+accept	3.23:24.9	3.23:24.12	renders	The temporal genitive renders the date prefix.
+accept	3.23:24.10	3.23:24.14	renders	The genitive marks the date’s relation to the month.
+accept	3.23:24.12	3.23:24.18	renders	The suffixed preposition supplies the addressee.
+accept	3.23:24.13,3.23:24.14	3.23:24.19	renders	Full rest renders the Sabbath-rest noun.
+accept	3.23:25.2	3.23:25.3	renders	The genitive noun becomes the work modifier.
+accept	3.23:25.3	3.23:25.2	renders	Activity renders the head noun.
+accept	3.23:25.10	3.23:25.8	renders	Offering completes the fire-offering noun.
+accept	3.23:27.1	3.23:27.1	renders	The opening connective renders the restrictive transition.
+accept	3.23:27.3	3.23:27.4	renders	The date numeral implies day.
+accept	3.23:27.3	3.23:27.2	renders	The temporal genitive renders the date prefix.
+accept	3.23:27.4	3.23:27.11	renders	Same month renders the demonstrative emphasis.
+accept	3.23:27.5	3.23:27.5	renders	The genitive marks the date’s relation to the month.
+accept	3.23:27.11	3.23:27.18	renders	The written verb of being supplies the future.
+accept	3.23:27.12,3.23:27.13	3.23:27.19	renders	The suffixed preposition supplies both parts of for you.
+accept	3.23:27.22	3.23:27.26	renders	Offering completes the fire-offering noun.
+accept	3.23:28.7	3.23:28.11	renders	The demonstrative renders zeh.
+accept	3.23:28.9	3.23:28.6	renders	The temporal genitive renders the date prefix.
+accept	3.23:28.11	3.23:28.15	renders	The subject renders the written pronoun.
+accept	3.23:28.16,3.23:28.17	3.23:28.18	renders	The suffixed preposition supplies on your behalf.
+accept	3.23:28.18	3.23:28.19	renders	Lamed supplies the preposition in before the face.
+accept	3.23:29.6	3.23:29.7	renders	The auxiliary completes the first verb.
+accept	3.23:29.8	3.23:29.13	renders	The demonstrative renders zeh.
+accept	3.23:29.10	3.23:29.8	renders	The temporal genitive renders the date prefix.
+accept	3.23:29.13	3.23:29.15	renders	The passive verb supplies its feminine subject.
+accept	3.23:29.16,3.23:29.17	3.23:29.17	renders	Her kin renders the people noun with its suffix.
+accept	3.23:30.5	3.23:30.6	renders	The auxiliary completes the future verb.
+accept	3.23:30.7	3.23:30.7	renders	The indefinite modifier renders the quantifier.
+accept	3.23:30.9	3.23:30.14	renders	The demonstrative renders zeh.
+accept	3.23:30.11	3.23:30.9	renders	The temporal genitive renders the date prefix.
+accept	3.23:30.15	3.23:30.21	renders	That renders the written demonstrative pronoun.
+accept	3.23:30.17	3.23:30.23	renders	The compound preposition includes midst.
+accept	3.23:32.1	3.23:32.3	renders	The subject renders the written pronoun.
+accept	3.23:32.3	3.23:32.2	renders	Full completes the Sabbath-rest expression.
+accept	3.23:32.5,3.23:32.6	3.23:32.4	renders	The suffixed preposition supplies both parts of for you.
+accept	3.23:32.13	3.23:32.14,3.23:32.16	renders	The Ukrainian adverb combines the evening prefix and noun.
+accept	3.23:32.15	3.23:32.10	renders	The date numeral implies day.
+accept	3.23:32.15	3.23:32.9	renders	The temporal genitive renders the date prefix.
+accept	3.23:32.16	3.23:32.11	renders	The genitive marks the date’s relation to the month.
+accept	3.23:32.19	3.23:32.19	renders	The particle joins до to express the endpoint.
+accept	3.23:34.6	3.23:34.9	renders	The teen element completes fifteen.
+accept	3.23:34.7	3.23:34.7	renders	The temporal genitive renders the date prefix.
+accept	3.23:34.8	3.23:34.17	renders	The demonstrative renders zeh.
+accept	3.23:34.10	3.23:34.11	renders	The genitive marks the date’s relation to the month.
+accept	3.23:35.2	3.23:35.1	renders	The temporal genitive renders the date prefix.
+accept	3.23:35.6	3.23:35.10	renders	The genitive noun becomes the work modifier.
+accept	3.23:35.7	3.23:35.9	renders	Activity renders the head noun.
+accept	3.23:36.3,3.23:36.4	3.23:36.3	renders	Both words render the first offering verb.
+accept	3.23:36.6	3.23:36.4	renders	Offering completes the first fire-offering noun.
+accept	3.23:36.10	3.23:36.7	renders	The temporal genitive renders the date prefix.
+accept	3.23:36.13	3.23:36.14	renders	The written verb of being supplies the future.
+accept	3.23:36.14,3.23:36.15	3.23:36.15	renders	The suffixed preposition supplies both parts of for you.
+accept	3.23:36.19	3.23:36.18	renders	Offering completes the second fire-offering noun.
+accept	3.23:36.22	3.23:36.22	renders	The demonstrative renders the written pronoun.
+accept	3.23:36.26	3.23:36.25	renders	The genitive noun becomes the work modifier.
+accept	3.23:36.27	3.23:36.24	renders	Activity renders the head noun.
+accept	3.23:37.7	3.23:37.6	renders	The suffix supplies the festival pronoun.
+accept	3.23:37.13	3.23:37.11	renders	Offering completes the fire-offering noun.
+accept	3.23:37.18	3.23:37.16	renders	Offering completes the grain-offering noun.
+accept	3.23:37.20,3.23:37.21	3.23:37.17	renders	Both words render the slaughtered sacrifice.
+accept	3.23:37.22	3.23:37.18	renders	This conjunction introduces the libations.
+accept	3.23:37.23,3.23:37.24	3.23:37.19	renders	Both words render the libations.
+accept	3.23:37.25	3.23:37.20	renders	What is due renders the provision in context.
+accept	3.23:37.26	3.23:37.21	renders	This is the first day noun in the closing expression.
+accept	3.23:37.27	3.23:37.22	renders	The preposition renders the bet prefix.
+accept	3.23:37.28,3.23:37.29	3.23:37.23	renders	Its day renders the day noun with its suffix.
+accept	3.23:38.1	3.23:38.2,3.23:38.3	renders	These words complete the first besides expression.
+accept	3.23:38.5	3.23:38.7,3.23:38.8,3.23:38.9	renders	Besides renders the second compound preposition.
+accept	3.23:38.9	3.23:38.12,3.23:38.13,3.23:38.14	renders	Besides renders the third compound preposition.
+accept	3.23:38.14	3.23:38.18,3.23:38.19,3.23:38.20	renders	Besides renders the fourth compound preposition.
+accept	3.23:38.20	3.23:38.25	renders	The dative ending renders lamed.
+accept	3.23:39.1	3.23:39.1	renders	The opening connective renders the restrictive transition.
+accept	3.23:39.2	3.23:39.4	renders	The teen element completes fifteen.
+accept	3.23:39.3	3.23:39.2	renders	The temporal genitive renders the date prefix.
+accept	3.23:39.5	3.23:39.6	renders	The genitive marks the date’s relation to the month.
+accept	3.23:39.18	3.23:39.23	renders	The temporal genitive renders the first day’s prefix.
+accept	3.23:39.19,3.23:39.20	3.23:39.28	renders	Full rest renders the first Sabbath-rest noun.
+accept	3.23:39.22	3.23:39.30,3.23:39.32	renders	The temporal genitive supplies on, and the ordinal stands for eighth day.
+accept	3.23:39.23,3.23:39.24	3.23:39.35	renders	Full rest renders the second Sabbath-rest noun.
+accept	3.23:40.3	3.23:40.3	renders	The suffixed preposition supplies the reflexive beneficiary.
+accept	3.23:40.5	3.23:40.4	renders	The temporal genitive renders the date prefix.
+accept	3.23:40.6	3.23:40.9	renders	Fruit renders the fruit noun.
+accept	3.23:40.7	3.23:40.11	renders	The adjective renders the noun for beauty.
+accept	3.23:40.13	3.23:40.17	renders	Leafy renders the description of dense growth.
+accept	3.23:40.16	3.23:40.20	renders	The streamside adjective renders the stream noun.
+accept	3.23:40.21	3.23:40.23	renders	Lamed supplies the preposition in before the face.
+accept	3.23:41.4	3.23:41.3	renders	The first object suffix supplies the pronoun.
+accept	3.23:41.5	3.23:41.4	renders	As expresses the predicative role of the festival noun.
+accept	3.23:41.19	3.23:41.16	renders	The temporal genitive renders the month prefix.
+accept	3.23:41.22	3.23:41.22	renders	The second object suffix supplies the pronoun.
+accept	3.23:42.7	3.23:42.7	renders	Each renders the distributive quantifier.
+accept	3.23:42.11	3.23:42.12	renders	The second dwelling verb supplies the future.
+accept	3.23:43.6,3.23:43.9,3.23:43.10	3.23:43.8	renders	The causative verb supplies the subject and past action.
+accept	3.23:43.16	3.23:43.15	renders	The source preposition renders min.
+accept	3.23:44.3	3.23:44.2	renders	The speech verb is explicit.

@@ -1,0 +1,162 @@
+kind	from	to	relation	reason
+ok	4.10:1			
+fixed	4.10:2			Restored manner, verb, pronoun, and preposition links.
+fixed	4.10:3			Restored assembly verb and prepositional phrases.
+fixed	4.10:4			Linked both words of the direction phrase.
+fixed	4.10:5			Restored the blowing verb, relative word, and location.
+fixed	4.10:6			Restored alarm, relative, auxiliary, and departure links.
+fixed	4.10:7			Linked the assembly preposition and the negation.
+unsure	4.10:8			Linked the auxiliary and prepositions. The expanded subject «ці сурмлення» is uncertain.
+fixed	4.10:9			Restored missing clause links and corrected the prefix for «перед».
+fixed	4.10:10			Restored time, offering, and remembrance links and corrected «перед».
+fixed	4.10:11			Restored date and spatial links. The twelfth differs from the Hebrew twentieth.
+fixed	4.10:12			Restored the journey preposition and the settling verb.
+fixed	4.10:13			Restored the subject and completed the first-time and agency expressions.
+fixed	4.10:14			Restored the departure verb and formation preposition.
+ok	4.10:15			
+ok	4.10:16			
+ok	4.10:17			
+fixed	4.10:18			Restored the departure verb and formation preposition.
+ok	4.10:19			
+ok	4.10:20			
+fixed	4.10:21			Completed the Kohathite phrase and restored connective and time links.
+fixed	4.10:22			Restored the departure verb and formation preposition.
+ok	4.10:23			
+ok	4.10:24			
+fixed	4.10:25			Restored departure, rear-guard, and formation links.
+ok	4.10:26			
+ok	4.10:27			
+fixed	4.10:28			Linked the demonstrative, formation preposition, and subject.
+fixed	4.10:29			Restored relative, pronominal, and verbal links.
+fixed	4.10:30			Completed the adversative and birthplace phrases and restored verb and pronoun links.
+fixed	4.10:31			Restored the object pronoun, causal phrase, and predicative prefix.
+fixed	4.10:32			Restored the companion phrase, demonstrative, and links for doing good.
+fixed	4.10:33			Completed both durations and restored travel, purpose, and beneficiary links.
+fixed	4.10:34			Linked the supplied copula, pronoun, and departure verb.
+fixed	4.10:35			Moved the second «хай» to its verb and restored other missing links.
+fixed	4.10:36			Restored settling, speech, vocative, and destination links.
+refuse	4.10:9.21	4.10:9.20		Preposition renders the preceding prefix.
+refuse	4.10:10.33	4.10:10.28		Preposition renders the preceding prefix.
+refuse	4.10:35.19	4.10:35.17		Jussive particle belongs with the fleeing verb.
+accept	4.10:2.2	4.10:2.2	renders	Reflexive dative renders suffixed lamed.
+accept	4.10:2.6	4.10:2.6	renders	Instrumental renders hammered work.
+accept	4.10:2.8	4.10:2.8	renders	Object pronoun renders the suffix.
+accept	4.10:2.10,4.10:2.11	4.10:2.10	renders	Verb and its plural subject.
+accept	4.10:2.12	4.10:2.11	renders	Dative renders suffixed lamed.
+accept	4.10:2.13	4.10:2.12	renders	Purpose prefix for assembly.
+accept	4.10:2.17	4.10:2.17	renders	Purpose prefix for departure.
+accept	4.10:3.3,4.10:3.4	4.10:3.3	renders	Preposition and its pronominal suffix.
+accept	4.10:3.6	4.10:3.5	renders	Renders the assembly verb.
+accept	4.10:3.7,4.10:3.8	4.10:3.6	renders	Direction preposition and its suffix.
+accept	4.10:3.10	4.10:3.10	renders	Preposition locates the assembly at the entrance.
+accept	4.10:4.8,4.10:4.9	4.10:4.8	renders	Direction preposition and its suffix.
+accept	4.10:5.2	4.10:5.2	renders	Renders the blowing verb.
+accept	4.10:5.3	4.10:5.3	renders	Part of the expression for sounding an alarm.
+accept	4.10:5.8	4.10:5.9	renders	Relative word unpacks the encamping participle.
+accept	4.10:5.11	4.10:5.10	renders	Renders the eastern location.
+accept	4.10:6.3	4.10:6.3	renders	Part of the first alarm expression.
+accept	4.10:6.9	4.10:6.10	renders	Relative word unpacks the encamping participle.
+accept	4.10:6.13	4.10:6.13	renders	Future auxiliary of the second blowing verb.
+accept	4.10:6.15,4.10:6.16	4.10:6.12	renders	Complete expression for the second alarm.
+accept	4.10:6.17	4.10:6.14	renders	Purpose conjunction renders lamed.
+accept	4.10:6.18,4.10:6.19	4.10:6.15	renders	Departure noun and suffix become verb and subject.
+accept	4.10:7.2	4.10:7.2	renders	Renders the prefix on the assembly infinitive.
+accept	4.10:7.7	4.10:7.9	renders	Without renders the negation.
+accept	4.10:8.5	4.10:8.6	renders	Future auxiliary of the blowing verb.
+accept	4.10:8.13,4.10:8.14	4.10:8.11	renders	Preposition and its pronominal suffix.
+accept	4.10:8.15	4.10:8.12	renders	Lamed introduces the statute.
+accept	4.10:9.3	4.10:9.3	renders	Renders going to war.
+accept	4.10:9.10	4.10:9.11	renders	Relative word unpacks the hostile participle.
+accept	4.10:9.12	4.10:9.12	renders	Object pronoun renders the suffix.
+accept	4.10:9.14	4.10:9.14,4.10:9.15,4.10:9.16	renders	The verb expresses sounding the trumpets.
+accept	4.10:9.15,4.10:9.16	4.10:9.14	renders	The alarm phrase unpacks the sounding verb.
+accept	4.10:9.17	4.10:9.17	renders	Marks the result clause introduced by waw.
+accept	4.10:9.21	4.10:9.19	renders	Renders lamed in the expression before the face.
+accept	4.10:10.11,4.10:10.12	4.10:10.10	renders	First day renders the head of the month.
+accept	4.10:10.12	4.10:10.9	renders	Temporal genitive renders the date prefix.
+accept	4.10:10.19	4.10:10.16	renders	Preposition for the burnt offerings.
+accept	4.10:10.23	4.10:10.19	renders	Preposition for the peace offerings.
+accept	4.10:10.24	4.10:10.21	renders	Adjective renders the peace offering noun.
+accept	4.10:10.28	4.10:10.23	renders	Subject pronoun renders the plural verb ending.
+accept	4.10:10.30	4.10:10.24	renders	Dative renders suffixed lamed.
+accept	4.10:10.31	4.10:10.25	renders	Lamed marks the memorial's function.
+accept	4.10:10.32	4.10:10.26	renders	Renders remembrance.
+accept	4.10:10.33	4.10:10.27	renders	Renders lamed in the expression before the face.
+accept	4.10:10.36	4.10:10.29	renders	God in the memorial clause.
+accept	4.10:11.3	4.10:11.7	renders	Ordinal modifies the year.
+accept	4.10:11.4	4.10:11.3	renders	Temporal genitive renders the year prefix.
+accept	4.10:11.5	4.10:11.12	renders	Ordinal modifies the month.
+accept	4.10:11.6	4.10:11.8	renders	Temporal genitive renders the month prefix.
+accept	4.10:11.8	4.10:11.13	renders	Temporal genitive marks the day of departure.
+accept	4.10:11.9	4.10:11.15	renders	Genitive places the day within the month.
+accept	4.10:11.12	4.10:11.22	renders	The second part renders the position above.
+accept	4.10:12.8	4.10:12.5	renders	Renders the prefix on journeys.
+accept	4.10:12.13	4.10:12.11	renders	Renders the cloud's settling verb.
+accept	4.10:13.3	4.10:13.2	renders	Subject pronoun renders the plural verb ending.
+accept	4.10:13.4	4.10:13.3	renders	The fused preposition renders bet.
+accept	4.10:13.8	4.10:13.10	renders	Through also renders the agency idiom's hand component.
+accept	4.10:14.3	4.10:14.2	renders	Renders Judah's departure verb.
+accept	4.10:14.8	4.10:14.10	renders	Formation preposition renders lamed.
+accept	4.10:18.2	4.10:18.2	renders	Renders Reuben's departure verb.
+accept	4.10:18.6	4.10:18.6	renders	Formation preposition renders lamed.
+accept	4.10:21.3	4.10:21.4	renders	Sons and Kohath together render Kohathites.
+accept	4.10:21.8	4.10:21.8	renders	Completes the connective «та й».
+accept	4.10:21.11	4.10:21.13	renders	Marks the time limit before their arrival.
+accept	4.10:22.2	4.10:22.2	renders	Renders Ephraim's departure verb.
+accept	4.10:22.7	4.10:22.7	renders	Formation preposition renders lamed.
+accept	4.10:25.2	4.10:25.2	renders	Renders Dan's departure verb.
+accept	4.10:25.7,4.10:25.8,4.10:25.9	4.10:25.7	renders	The phrase renders the participle's rear-guard role.
+accept	4.10:25.13	4.10:25.12	renders	Formation preposition renders lamed.
+accept	4.10:25.15,4.10:25.16	4.10:25.13	renders	Military divisions render the noun.
+accept	4.10:28.1	4.10:28.1	renders	Renders the demonstrative.
+accept	4.10:28.5	4.10:28.5	renders	Formation preposition renders lamed.
+accept	4.10:28.11	4.10:28.8	renders	Subject pronoun renders the plural verb ending.
+accept	4.10:29.4	4.10:29.4	renders	Lamed introduces the addressee.
+accept	4.10:29.17,4.10:29.18	4.10:29.17	renders	Completes the relative expression meaning about which.
+accept	4.10:29.20	4.10:29.18	renders	Past auxiliary belongs with said.
+accept	4.10:29.22	4.10:29.20	renders	Renders the object pronoun inside the quotation.
+accept	4.10:29.24	4.10:29.22	renders	Dative renders the plural recipient.
+accept	4.10:29.25	4.10:29.23	renders	Renders the imperative to come.
+accept	4.10:29.27,4.10:29.28	4.10:29.24	renders	Renders with and its first-person plural suffix.
+accept	4.10:29.32	4.10:29.27	renders	Dative renders the singular beneficiary.
+accept	4.10:29.33	4.10:29.26	renders	Good unpacks the verb meaning do good.
+accept	4.10:29.36,4.10:29.37	4.10:29.30	renders	Verb and auxiliary render the second divine speech verb.
+accept	4.10:30.2	4.10:30.2	renders	Pronominal subject renders the verb's person.
+accept	4.10:30.4	4.10:30.3	renders	Dative renders the suffixed direction preposition.
+accept	4.10:30.7	4.10:30.7	renders	Completes the two-word adversative idiom.
+accept	4.10:30.8	4.10:30.13	renders	Second occurrence of the going verb.
+accept	4.10:30.14,4.10:30.15,4.10:30.16	4.10:30.12	renders	Birthplace phrase renders the noun and possessive suffix.
+accept	4.10:31.6	4.10:31.6	renders	Object pronoun renders the suffix.
+accept	4.10:31.8	4.10:31.8	renders	Renders the preposition in the causal expression.
+accept	4.10:31.9	4.10:31.9	renders	Renders the reference in the causal expression.
+accept	4.10:31.20	4.10:31.18	renders	Predicative instrumental renders lamed.
+accept	4.10:32.5,4.10:32.6	4.10:32.5	renders	Preposition and suffix express going with us.
+accept	4.10:32.8	4.10:32.11	renders	Renders the demonstrative modifying good.
+accept	4.10:32.12	4.10:32.13	renders	Renders the LORD's act of doing good.
+accept	4.10:32.13	4.10:32.15	renders	Dative renders the recipients of the LORD's good.
+accept	4.10:32.14,4.10:32.16	4.10:32.17	renders	Verb and first-person plural subject.
+accept	4.10:32.17	4.10:32.18	renders	Dative renders the singular beneficiary.
+accept	4.10:33.3	4.10:33.2	renders	Subject pronoun renders the plural verb ending.
+accept	4.10:33.7	4.10:33.8	renders	Completes the first three-day expression.
+accept	4.10:33.14	4.10:33.14,4.10:33.15	renders	One preposition renders the compound meaning ahead of.
+accept	4.10:33.15	4.10:33.15	renders	Renders the pronoun in the compound preposition.
+accept	4.10:33.16	4.10:33.18	renders	Completes the second three-day expression.
+accept	4.10:33.19	4.10:33.20	renders	Renders scouting out.
+accept	4.10:33.20,4.10:33.21	4.10:33.21	renders	Benefactive preposition and its suffix.
+accept	4.10:33.23	4.10:33.22	renders	The infinitive unpacks the resting-place noun.
+accept	4.10:34.4	4.10:34.4	renders	Supplied copula links to the locative predicate.
+accept	4.10:34.6	4.10:34.4	renders	Renders the preposition's plural suffix.
+accept	4.10:34.10	4.10:34.7	renders	Renders the departure infinitive.
+accept	4.10:35.2	4.10:35.2	renders	Renders the occurrence verb.
+accept	4.10:35.3	4.10:35.3	renders	Temporal conjunction renders bet.
+accept	4.10:35.5	4.10:35.4	renders	Renders the ark's departure.
+accept	4.10:35.8	4.10:35.8	renders	Renders Moses' speech verb.
+accept	4.10:35.11	4.10:35.11	renders	Vocative particle goes with the name addressed.
+accept	4.10:35.14	4.10:35.13	renders	Marks the wish for dispersal.
+accept	4.10:35.19	4.10:35.16	renders	Marks the wish for flight.
+accept	4.10:35.23	4.10:35.18	renders	Renders the preposition meaning from.
+accept	4.10:35.24,4.10:35.25	4.10:35.19	renders	Face and its second-person possessive suffix.
+accept	4.10:36.3,4.10:36.4	4.10:36.3	renders	Settling infinitive and its subject suffix.
+accept	4.10:36.6	4.10:36.4	renders	Renders the habitual speech verb.
+accept	4.10:36.8	4.10:36.6	renders	Vocative particle goes with the name addressed.
+accept	4.10:36.10	4.10:36.7	renders	Expresses the destination carried by the bare noun.

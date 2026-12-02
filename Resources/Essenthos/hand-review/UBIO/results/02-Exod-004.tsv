@@ -1,0 +1,192 @@
+kind	from	to	relation	reason
+fixed	2.4:1			Missing conjunction, subject, verb, and pronoun links.
+fixed	2.4:2			Missing pronoun and interrogative links.
+fixed	2.4:3			Missing pronouns and directional and resultative links.
+fixed	2.4:4			Missing seizure verbs, pronouns, and prefix links.
+fixed	2.4:5			Missing purpose conjunction and pronoun links.
+fixed	2.4:6			Missing command, pronoun, prefix, and disease links.
+fixed	2.4:7			Wrong bosom occurrence and missing verb and phrase links.
+fixed	2.4:8			Missing hearing verb, signs, adjective, and dative links.
+fixed	2.4:9			Missing demonstrative, verb, pronoun, and preposition links.
+unsure	2.4:10			The temporal conjunction коли is uncertain.
+fixed	2.4:11			Missing verbs, alternatives, descriptors, and question marker.
+fixed	2.4:12			Missing auxiliary, object pronoun, and speech-form links.
+unsure	2.4:13			The rendering of the intermediary idiom is uncertain.
+fixed	2.4:14			Infinitive absolute and finite verb needed separate targets.
+fixed	2.4:15			Missing subject and object pronoun links.
+fixed	2.4:16			Missing auxiliary, benefactive, and role links.
+fixed	2.4:17			Missing subject, instrumental relative, and verb links.
+fixed	2.4:18			Missing pronouns, interrogative, and preposition links.
+fixed	2.4:19			Missing return verb, destination, and relative phrase links.
+fixed	2.4:20			Missing donkey, conjunction, and directional links.
+fixed	2.4:21			Wrong target for перед and missing action links.
+unsure	2.4:22			The predicate target for copular то is uncertain.
+unsure	2.4:23			The conditional markers коли and то are uncertain.
+fixed	2.4:24			Missing pluperfect, object pronoun, and infinitive links.
+unsure	2.4:25			The instrumental pronoun нею is implicit in the Hebrew.
+fixed	2.4:26			Missing object pronoun and causal preposition links.
+fixed	2.4:27			Missing purpose and location prefixes and pronouns.
+fixed	2.4:28			Missing dative prefix and command pronouns.
+fixed	2.4:29			Missing pluperfect auxiliary and plural subject link.
+fixed	2.4:30			Missing auxiliary, dative, action, and location links.
+fixed	2.4:31			Missing plural subject and prostration phrase links.
+refuse	2.4:7.18	2.4:7.15		Possessive belongs to the earlier bosom occurrence.
+refuse	2.4:7.19	2.4:7.15		Bosom in the destination phrase is the earlier occurrence.
+refuse	2.4:14.23	2.4:14.17		Speech verb renders the finite form.
+refuse	2.4:21.26	2.4:21.22		The prefix supplies the relation before.
+accept	2.4:1.5	2.4:1.4	renders	Part of the compound conjunction та й.
+accept	2.4:1.8	2.4:1.9	renders	Plural subject of believing.
+accept	2.4:1.14	2.4:1.13	renders	Renders the hearing verb.
+accept	2.4:1.22	2.4:1.20	renders	Suffixed addressee.
+accept	2.4:2.4	2.4:2.3	renders	Third-person suffix on the preposition.
+accept	2.4:2.6	2.4:2.5	renders	Interrogative what.
+accept	2.4:2.7	2.4:2.6	renders	Renders the demonstrative.
+accept	2.4:2.11	2.4:2.10	renders	Subject of the reply.
+accept	2.4:3.3	2.4:3.2	renders	Subject of the speaking verb.
+accept	2.4:3.5	2.4:3.3	renders	Object suffix on the imperative.
+accept	2.4:3.6	2.4:3.4	renders	Direction expressed by the noun form.
+accept	2.4:3.11	2.4:3.6	renders	Object suffix on the second throwing verb.
+accept	2.4:3.12	2.4:3.7	renders	Direction in the second throwing clause.
+accept	2.4:3.15	2.4:3.9	renders	Subject of the becoming verb.
+accept	2.4:3.17	2.4:3.10	renders	Instrumental expresses the resulting form.
+accept	2.4:3.22	2.4:3.16	renders	Renders the pronoun in the expression for fleeing from it.
+accept	2.4:4.10	2.4:4.9	renders	Renders the imperative to seize.
+accept	2.4:4.11	2.4:4.11	renders	Renders the tail's possessor as the object seized.
+accept	2.4:4.12	2.4:4.10	renders	Preposition introducing the point of grasping.
+accept	2.4:4.15	2.4:4.13	renders	Subject of the stretching verb.
+accept	2.4:4.20	2.4:4.16	renders	Renders the second grasping verb.
+accept	2.4:4.21	2.4:4.17	renders	Renders the suffix on the grasping complement.
+accept	2.4:4.23	2.4:4.19	renders	Subject of the becoming verb.
+accept	2.4:4.25	2.4:4.20	renders	Instrumental expresses the resulting form.
+accept	2.4:5.1	2.4:5.1	renders	Introduces the purpose clause.
+accept	2.4:5.5	2.4:5.5	renders	Renders the suffixed addressee.
+accept	2.4:6.4	2.4:6.4	renders	Renders the suffixed recipient.
+accept	2.4:6.5	2.4:6.5	renders	Renders the recurrence adverb.
+accept	2.4:6.6	2.4:6.6	renders	Renders the command to put the hand inside.
+accept	2.4:6.9	2.4:6.9	renders	Preposition in the command.
+accept	2.4:6.14	2.4:6.12	renders	Subject of the second insertion verb.
+accept	2.4:6.17	2.4:6.14	renders	Preposition in the second insertion clause.
+accept	2.4:6.23	2.4:6.18	renders	Introduces the discovery in аж ось.
+accept	2.4:6.28,2.4:6.29	2.4:6.21	renders	Names the disease expressed by the participle.
+accept	2.4:7.2	2.4:7.2	renders	Subject of the speaking verb.
+accept	2.4:7.4,2.4:7.5	2.4:7.3	renders	Together render the command to put back.
+accept	2.4:7.8	2.4:7.5	renders	Directional preposition in the command.
+accept	2.4:7.12,2.4:7.13,2.4:7.14	2.4:7.8	renders	Subject and verb phrase for putting back.
+accept	2.4:7.18,2.4:7.19	2.4:7.11	renders	Bosom and possessor in the destination phrase.
+accept	2.4:7.21	2.4:7.13	renders	Renders the verb of bringing out.
+accept	2.4:7.23	2.4:7.14	renders	Preposition marking the source.
+accept	2.4:7.24,2.4:7.25	2.4:7.15	renders	Bosom and possessor in the source phrase.
+accept	2.4:7.28,2.4:7.29	2.4:7.18	renders	Subject and verb expressing restoration.
+accept	2.4:8.6	2.4:8.6	renders	Suffixed complement of believing.
+accept	2.4:8.9	2.4:8.9	renders	Renders the hearing verb.
+accept	2.4:8.12	2.4:8.13	renders	First sign occurrence.
+accept	2.4:8.15	2.4:8.18	renders	Dative renders the prefix after believing.
+accept	2.4:8.16	2.4:8.21	renders	Second sign occurrence.
+accept	2.4:8.17	2.4:8.23	renders	Renders the adjective for the later sign.
+accept	2.4:9.4	2.4:9.5	renders	Plural subject of believing.
+accept	2.4:9.9	2.4:9.12	renders	Renders the demonstrative with the signs.
+accept	2.4:9.10	2.4:9.7	renders	Dative of signs renders the prefix.
+accept	2.4:9.13	2.4:9.15	renders	Renders the hearing verb.
+accept	2.4:9.17	2.4:9.19	renders	Subject of the first taking verb.
+accept	2.4:9.20	2.4:9.20	renders	Source preposition in the first taking clause.
+accept	2.4:9.24	2.4:9.27	renders	Bare destination noun expresses direction.
+accept	2.4:9.27	2.4:9.29	renders	First becoming verb in the water clause.
+accept	2.4:9.31	2.4:9.33	renders	Subject of the second taking verb.
+accept	2.4:9.36	2.4:9.38	renders	Second becoming verb in the water clause.
+accept	2.4:9.37	2.4:9.39	renders	Instrumental expresses the resulting substance.
+accept	2.4:9.38	2.4:9.41	renders	Location prefix in the final clause.
+accept	2.4:10.6	2.4:10.6	renders	Renders the interjection of entreaty.
+accept	2.4:10.10	2.4:10.9	renders	Speaker renders the whole expression man of words.
+accept	2.4:10.12	2.4:10.13	renders	First temporal source prefix.
+accept	2.4:10.13	2.4:10.14	renders	Renders yesterday.
+accept	2.4:10.14	2.4:10.15	renders	Second additive particle in the negated series.
+accept	2.4:10.15	2.4:10.16	renders	Second temporal source prefix.
+accept	2.4:10.16	2.4:10.17	renders	Renders the day before yesterday.
+accept	2.4:10.17	2.4:10.18	renders	Third additive particle in the negated series.
+accept	2.4:10.18	2.4:10.19	renders	The compound adverb includes the source relation.
+accept	2.4:10.20,2.4:10.21,2.4:10.22	2.4:10.21	renders	Subject suffix and verb rendered by a pluperfect clause.
+accept	2.4:10.24	2.4:10.23	renders	Possessive suffix on servant.
+accept	2.4:10.28	2.4:10.25	renders	Compound adjective includes heaviness.
+accept	2.4:10.30	2.4:10.28,2.4:10.29	renders	Compound adjective renders heavy of tongue.
+accept	2.4:11.3	2.4:11.4	renders	Suffixed addressee.
+accept	2.4:11.6	2.4:11.6	renders	Renders the first verb of assigning.
+accept	2.4:11.8	2.4:11.8	renders	Recipient dative renders the prefix.
+accept	2.4:11.11	2.4:11.13	renders	Renders the second verb of making.
+accept	2.4:11.13	2.4:11.15	renders	Alternative before deaf.
+accept	2.4:11.15	2.4:11.17	renders	Alternative before clear-sighted.
+accept	2.4:11.16	2.4:11.18	renders	Renders clear-sighted.
+accept	2.4:11.17	2.4:11.19	renders	Alternative before blind.
+accept	2.4:11.18	2.4:11.20	renders	Renders blind.
+accept	2.4:11.19	2.4:11.21	renders	Interrogative in the closing question.
+accept	2.4:12.11,2.4:12.13	2.4:12.10	renders	Future auxiliary and object suffix of teaching.
+accept	2.4:12.16,2.4:12.17	2.4:12.12	renders	Verb and modal auxiliary render the speech form.
+accept	2.4:13.2	2.4:13.2	renders	Subject of the reply.
+accept	2.4:13.4,2.4:13.5	2.4:13.3	renders	Together render the plea formula.
+accept	2.4:13.10	2.4:13.9	renders	Modal auxiliary of the second sending verb.
+accept	2.4:14.5	2.4:14.5	renders	Prefix marks the target of anger.
+accept	2.4:14.8	2.4:14.8	renders	Subject of the speaking verb.
+accept	2.4:14.10	2.4:14.9	renders	Rhetorical question marker.
+accept	2.4:14.21	2.4:14.17	renders	Adverb renders the emphasis of the infinitive absolute.
+accept	2.4:14.22,2.4:14.23	2.4:14.18	renders	Future verb phrase renders the finite speech verb.
+accept	2.4:14.28	2.4:14.25,2.4:14.26	renders	Renders the encounter expression with its directional prefix.
+accept	2.4:14.29	2.4:14.26	renders	Second-person suffix of the encounter expression.
+accept	2.4:14.31,2.4:14.32	2.4:14.28	renders	Seeing verb and its object suffix.
+accept	2.4:14.34,2.4:14.35	2.4:14.30	renders	Verb of rejoicing and its subject.
+accept	2.4:15.2	2.4:15.2	renders	Second-person subject of speaking.
+accept	2.4:15.6	2.4:15.3	renders	Third-person suffix of the preposition.
+accept	2.4:16.3	2.4:16.2	renders	Future auxiliary of speaking.
+accept	2.4:16.5,2.4:16.6	2.4:16.4	renders	Together render the suffixed benefactive.
+accept	2.4:16.13	2.4:16.12	renders	Suffixed dative beside the mouth predicate.
+accept	2.4:16.14	2.4:16.13	renders	Instrumental expresses the role of mouth.
+accept	2.4:16.18	2.4:16.18	renders	Suffixed dative beside the God predicate.
+accept	2.4:16.19	2.4:16.19	renders	Renders the prefix marking the role.
+accept	2.4:17.2	2.4:17.7	renders	Second-person subject of taking.
+accept	2.4:17.9	2.4:17.10,2.4:17.12	renders	Combines the relativizer and suffixed instrument.
+accept	2.4:17.11	2.4:17.11	renders	Renders the verb of performing signs.
+accept	2.4:18.12	2.4:18.11	renders	Suffixed recipient of the speech.
+accept	2.4:18.14	2.4:18.12	renders	First-person subject of going.
+accept	2.4:18.25	2.4:18.23	renders	Introduces the indirect question.
+accept	2.4:18.28	2.4:18.24	renders	Plural subject suffix on the duration word.
+accept	2.4:18.32	2.4:18.29	renders	Prefix introducing Moses as addressee.
+accept	2.4:18.35	2.4:18.32	renders	Prefix in the expression for going in peace.
+accept	2.4:19.9	2.4:19.9	renders	Imperative of returning.
+accept	2.4:19.10	2.4:19.10	renders	Bare place name expresses destination.
+accept	2.4:19.16,2.4:19.17	2.4:19.17	renders	Finite relative clause renders the seeking participle.
+accept	2.4:20.13	2.4:20.13	renders	Renders the donkey noun.
+accept	2.4:20.15	2.4:20.14	renders	Part of the compound conjunction та й.
+accept	2.4:20.17	2.4:20.16	renders	Renders the direction carried by the noun form.
+accept	2.4:21.14	2.4:21.19	renders	Renders the clause connection after гляди.
+accept	2.4:21.23,2.4:21.24,2.4:21.25	2.4:21.20	renders	Doing verb with its subject ending and object suffix.
+accept	2.4:21.26	2.4:21.21	renders	Prefix supplies the relation before the face.
+accept	2.4:21.35,2.4:21.37	2.4:21.31	renders	Subject and verb of releasing.
+accept	2.4:22.2	2.4:22.2	renders	Second-person subject of the first saying verb.
+accept	2.4:22.4	2.4:22.3	renders	Dative renders the preposition introducing the addressee.
+accept	2.4:22.6	2.4:22.6	renders	Saying verb in the quotation formula.
+accept	2.4:23.3	2.4:23.2	renders	First-person subject of saying.
+accept	2.4:23.4	2.4:23.3	renders	Suffixed addressee.
+accept	2.4:23.5	2.4:23.4	renders	Imperative to release.
+accept	2.4:23.10	2.4:23.8	renders	First-person object suffix of serving.
+accept	2.4:23.16,2.4:23.17	2.4:23.12	renders	Infinitive of releasing and its object suffix.
+accept	2.4:23.21	2.4:23.15	renders	Renders the killing participle.
+accept	2.4:24.8,2.4:24.9	2.4:24.10	renders	Pluperfect auxiliary and object suffix of meeting.
+accept	2.4:24.13	2.4:24.14	renders	Introduces the intended action expressed by the infinitive.
+accept	2.4:25.9,2.4:25.10	2.4:25.9	renders	Son noun and its possessive suffix.
+accept	2.4:25.12	2.4:25.11	renders	Renders the verb of touching.
+accept	2.4:25.14	2.4:25.12	renders	Prefix introducing the feet as point of contact.
+accept	2.4:25.18	2.4:25.14	renders	Part of the compound conjunction та й.
+accept	2.4:26.4	2.4:26.3	renders	Suffixed complement of letting go.
+accept	2.4:26.10	2.4:26.8	renders	Renders the causal relation of the prefix.
+accept	2.4:27.7	2.4:27.7	renders	Includes the directional prefix in the encounter expression.
+accept	2.4:27.12	2.4:27.13	renders	Subject of the going verb.
+accept	2.4:27.17	2.4:27.16	renders	Locative prefix before mountain.
+accept	2.4:27.22	2.4:27.22	renders	Suffixed complement of kissing.
+accept	2.4:28.4	2.4:28.4	renders	Recipient dative renders the prefix.
+accept	2.4:28.16,2.4:28.19	2.4:28.18	renders	Subject ending and object suffix of commanding.
+accept	2.4:29.3	2.4:29.2	renders	Auxiliary of the pluperfect going form.
+accept	2.4:29.9	2.4:29.7	renders	Plural subject of gathering.
+accept	2.4:30.9	2.4:30.9	renders	Auxiliary of the pluperfect speaking form.
+accept	2.4:30.10	2.4:30.11	renders	Dative renders the preposition introducing Moses.
+accept	2.4:30.12,2.4:30.15	2.4:30.14	renders	Subject and verb of performing signs.
+accept	2.4:30.16	2.4:30.17	renders	Prefix in the expression meaning in the sight of.
+accept	2.4:31.7	2.4:31.6	renders	Plural subject of hearing.
+accept	2.4:31.23,2.4:31.24	2.4:31.21	renders	The phrase specifies the downward extent of prostration.

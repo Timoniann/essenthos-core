@@ -1,0 +1,93 @@
+kind	from	to	relation	reason
+ok	4.2:1			
+fixed	4.2:2			Missing banner, sign, and positional links.
+fixed	4.2:3			Misplaced directional preposition and missing links.
+fixed	4.2:4			Missing numeral links. The singular possessive differs from the plural suffix.
+fixed	4.2:5			Missing preposition and its pronominal suffix.
+fixed	4.2:6			Incomplete compound numeral.
+ok	4.2:7			
+fixed	4.2:8			Incomplete compound numeral.
+fixed	4.2:9			Missing numeral component, preposition, and subject pronoun.
+fixed	4.2:10			Missing preposition before the divisions.
+fixed	4.2:11			Incomplete compound numeral.
+fixed	4.2:12			Missing preposition and its pronominal suffix.
+fixed	4.2:13			Missing compound numeral. The singular possessive differs from the plural suffix.
+ok	4.2:14			
+fixed	4.2:15			Missing compound numeral. The singular possessive differs from the plural suffix.
+fixed	4.2:16			Incomplete compound numeral and missing preposition.
+unsure	4.2:17			Several missing links restored. The locative copula in the recast clause is uncertain.
+fixed	4.2:18			Missing division and directional prepositions.
+fixed	4.2:19			Incomplete compound numeral.
+fixed	4.2:20			Missing preposition and its pronominal suffix.
+ok	4.2:21			
+ok	4.2:22			
+fixed	4.2:23			Incomplete compound numeral.
+fixed	4.2:24			Missing preposition before the divisions.
+fixed	4.2:25			Missing preposition before the divisions.
+fixed	4.2:26			Incomplete compound numeral.
+fixed	4.2:27			Missing preposition and its pronominal suffix.
+fixed	4.2:28			Incomplete compound numeral.
+ok	4.2:29			
+fixed	4.2:30			Incomplete compound numeral.
+fixed	4.2:31			Missing numeral, verb, subject, and preposition links.
+fixed	4.2:32			Missing preposition, division, and numeral links.
+fixed	4.2:33			Missing phrase links and past auxiliary.
+fixed	4.2:34			Missing auxiliary, subject pronoun, and prepositions.
+refuse	4.2:3.2	4.2:3.4		Preposition belongs to the eastward expression.
+accept	4.2:2.6	4.2:2.3	renders	Banner noun with possessive suffix.
+accept	4.2:2.8	4.2:2.4	renders	Preposition before the signs.
+accept	4.2:2.9	4.2:2.5	renders	Signs.
+accept	4.2:2.13	4.2:2.12,4.2:2.13	renders	Compound expression meaning opposite.
+accept	4.2:3.1	4.2:3.4	renders	Forward position.
+accept	4.2:3.2,4.2:3.3	4.2:3.5	renders	Eastward direction expressed by one Hebrew word.
+accept	4.2:3.4	4.2:3.3	renders	Encamping participle.
+accept	4.2:3.8	4.2:3.9	renders	Preposition meaning according to.
+accept	4.2:4.9	4.2:4.5	renders	Four in the thousands.
+accept	4.2:4.12	4.2:4.10,4.2:4.11	renders	Compound numeral six hundred.
+accept	4.2:5.2,4.2:5.3	4.2:5.4	renders	Beside him, including the pronominal suffix.
+accept	4.2:6.12	4.2:6.10,4.2:6.11	renders	Compound numeral four hundred.
+accept	4.2:8.12	4.2:8.10,4.2:8.11	renders	Compound numeral four hundred.
+accept	4.2:9.14	4.2:9.16,4.2:9.17	renders	Compound numeral four hundred.
+accept	4.2:9.15	4.2:9.18	renders	Preposition meaning according to.
+accept	4.2:9.19	4.2:9.21	renders	Plural subject carried by the verb.
+accept	4.2:10.6	4.2:10.5	renders	Preposition meaning according to.
+accept	4.2:11.12	4.2:11.10,4.2:11.11	renders	Compound numeral five hundred.
+accept	4.2:12.2,4.2:12.3	4.2:12.4	renders	Beside him, including the pronominal suffix.
+accept	4.2:13.12	4.2:13.10,4.2:13.11	renders	Compound numeral three hundred.
+accept	4.2:15.12	4.2:15.10,4.2:15.11	renders	Compound numeral six hundred.
+accept	4.2:16.13	4.2:16.15,4.2:16.16	renders	Compound numeral four hundred.
+accept	4.2:16.16	4.2:16.19	renders	Preposition meaning according to.
+accept	4.2:17.10	4.2:17.8,4.2:17.9	renders	Prepositional phrase meaning in the midst of.
+accept	4.2:17.12	4.2:17.12,4.2:17.13	renders	Comparative conjunction meaning as.
+accept	4.2:17.13	4.2:17.14	renders	Plural subject carried by the encamping verb.
+accept	4.2:17.16	4.2:17.16	renders	Setting out verb.
+accept	4.2:17.19,4.2:17.20	4.2:17.19	renders	One's own place, including the possessive suffix.
+accept	4.2:17.21	4.2:17.20	renders	Preposition meaning according to.
+accept	4.2:18.4	4.2:18.4	renders	Preposition meaning according to.
+accept	4.2:18.8	4.2:18.6	renders	Directional ending in westward.
+accept	4.2:19.10	4.2:19.8,4.2:19.9	renders	Compound numeral five hundred.
+accept	4.2:20.2,4.2:20.3	4.2:20.2	renders	Beside him, including the pronominal suffix.
+accept	4.2:23.12	4.2:23.10,4.2:23.11	renders	Compound numeral four hundred.
+accept	4.2:24.12	4.2:24.14	renders	Preposition meaning according to.
+accept	4.2:25.5	4.2:25.5	renders	Preposition meaning according to.
+accept	4.2:26.12	4.2:26.10,4.2:26.11	renders	Compound numeral seven hundred.
+accept	4.2:27.2,4.2:27.3	4.2:27.4	renders	Beside him, including the pronominal suffix.
+accept	4.2:28.12	4.2:28.10,4.2:28.11	renders	Compound numeral five hundred.
+accept	4.2:30.12	4.2:30.10,4.2:30.11	renders	Compound numeral four hundred.
+accept	4.2:31.13	4.2:31.15,4.2:31.16	renders	Compound numeral six hundred.
+accept	4.2:31.14,4.2:31.15	4.2:31.20	renders	Setting out verb with its plural subject.
+accept	4.2:31.16	4.2:31.17,4.2:31.19	renders	Fused adverb meaning in last place.
+accept	4.2:31.17	4.2:31.21	renders	Preposition meaning according to.
+accept	4.2:32.5	4.2:32.5	renders	Preposition before the ancestral houses.
+accept	4.2:32.13	4.2:32.12	renders	Preposition meaning according to.
+accept	4.2:32.15,4.2:32.16	4.2:32.13	renders	Both words express the military divisions.
+accept	4.2:32.17	4.2:32.14,4.2:32.15	renders	Compound numeral six hundred.
+accept	4.2:32.23	4.2:32.21,4.2:32.22	renders	Compound numeral five hundred.
+accept	4.2:33.5	4.2:33.6,4.2:33.7	renders	Prepositional phrase meaning in the midst of.
+accept	4.2:33.8	4.2:33.10,4.2:33.11	renders	Comparative conjunction meaning as.
+accept	4.2:33.11	4.2:33.12	renders	Past auxiliary of the command verb.
+accept	4.2:34.9	4.2:34.8	renders	Past auxiliary of the command verb.
+accept	4.2:34.12	4.2:34.13	renders	Plural subject carried by the encamping verb.
+accept	4.2:34.14	4.2:34.14	renders	Preposition before the banners.
+accept	4.2:34.21	4.2:34.20	renders	Preposition before the clans.
+accept	4.2:34.24	4.2:34.22	renders	Preposition before the ancestral house.

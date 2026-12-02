@@ -1,0 +1,129 @@
+kind	from	to	relation	reason
+fixed	2.1:1			Missing participial relative and accompaniment preposition.
+ok	2.1:2			
+ok	2.1:3			
+ok	2.1:4			
+fixed	2.1:5			Missing main verb and participial relative.
+fixed	2.1:6			Missing demonstrative.
+unsure	2.1:7			Corrected conjunctions and intensifier. The rendering of the swarming verb is uncertain.
+fixed	2.1:8			Missing verb of accession.
+fixed	2.1:9			Missing subject pronoun, adjective and comparison pronoun.
+fixed	2.1:10			Missing exhortation, negation, prepositions and verb components.
+fixed	2.1:11			Mislinked pronouns and overseers. Missing verb, storage phrase and case links.
+fixed	2.1:12			Missing correlative expressions, pronouns and verbs.
+fixed	2.1:13			Missing causative verb and manner prefix.
+fixed	2.1:14			Mislinked causative wording and missing noun, verb and prefix links.
+fixed	2.1:15			Missing speech verb, auxiliary, ethnicity and dative prefix.
+fixed	2.1:16			Missing speech verb, temporal prefix, copula, object and mood particle.
+fixed	2.1:17			Missing fear, reported speech and preservation links.
+fixed	2.1:18			Missing connective, addressee, question, demonstrative and preservation links.
+fixed	2.1:19			Wrong emphatic particle link. Missing comparison, midwife and temporal links.
+fixed	2.1:20			Missing verb components, intensifier and dative prefix.
+fixed	2.1:21			Missing causal marker, subject, building verb and recipient.
+fixed	2.1:22			Missing prefixes, directional form, throwing and preservation links. The supplied ethnicity stays unlinked.
+refuse	2.1:7.6	2.1:7.5		Conjoins the multiplication clause.
+refuse	2.1:7.8	2.1:7.7		Introduces the becoming strong clause.
+refuse	2.1:7.12	2.1:7.10		Renders the following intensified adverb.
+refuse	2.1:11.4	2.1:11.5		Renders the suffix of the preceding preposition.
+refuse	2.1:11.5	2.1:11.5		Renders the chiefs noun.
+refuse	2.1:11.10	2.1:11.7		Possessive belongs to the loads noun.
+refuse	2.1:14.23	2.1:14.27		Compulsion belongs to the labor predicate.
+refuse	2.1:19.25	2.1:19.25		Emphatic particle within the already phrase.
+accept	2.1:1.6	2.1:1.7	renders	Relative word renders the participle.
+accept	2.1:1.8	2.1:1.9	renders	Accompaniment preposition.
+accept	2.1:5.2	2.1:5.2	renders	Written verb of being.
+accept	2.1:5.5,2.1:5.6	2.1:5.5	renders	Finite relative renders the participle.
+accept	2.1:6.10	2.1:6.12	renders	Demonstrative modifying generation.
+accept	2.1:7.6	2.1:7.7	renders	Conjunction before multiplication.
+accept	2.1:7.7	2.1:7.8	renders	Verb of multiplying.
+accept	2.1:7.8	2.1:7.9	renders	Part of the connective before becoming strong.
+accept	2.1:7.10,2.1:7.11,2.1:7.13	2.1:7.10	renders	Becoming strong and its plural subject.
+accept	2.1:7.12	2.1:7.11,2.1:7.12,2.1:7.13	renders	Renders the full intensified adverbial phrase.
+accept	2.1:7.16	2.1:7.18	renders	Renders the plural pronoun suffix.
+accept	2.1:8.2	2.1:8.2	renders	King arose or took power.
+accept	2.1:9.3	2.1:9.2	renders	Subject of the speech verb.
+accept	2.1:9.11	2.1:9.9	renders	Adjective of numerical strength.
+accept	2.1:9.15	2.1:9.12	renders	Comparison preposition carries the pronoun.
+accept	2.1:10.1	2.1:10.2	renders	Hortative component of becoming wiser.
+accept	2.1:10.2	2.1:10.1	renders	Particle conveys the opening exhortation.
+accept	2.1:10.4,2.1:10.5	2.1:10.3	renders	Renders the relation and its pronominal target.
+accept	2.1:10.7	2.1:10.5	renders	Subject encoded in the verb.
+accept	2.1:10.8	2.1:10.4	renders	Negative component of lest.
+accept	2.1:10.11	2.1:10.7	renders	Written verb of being.
+accept	2.1:10.14	2.1:10.9	renders	Verb of war occurring.
+accept	2.1:10.20	2.1:10.15	renders	Preposition introducing those they join.
+accept	2.1:10.24	2.1:10.18	renders	Future auxiliary for fighting.
+accept	2.1:10.26,2.1:10.27	2.1:10.19	renders	Adversative preposition with pronoun suffix.
+accept	2.1:10.29	2.1:10.21	renders	Departure expressed by going up.
+accept	2.1:11.2	2.1:11.2	renders	Verb of appointing.
+accept	2.1:11.3,2.1:11.4	2.1:11.3	renders	Preposition and its pronoun suffix.
+accept	2.1:11.5	2.1:11.4	renders	Overseers or chiefs.
+accept	2.1:11.10	2.1:11.9	renders	Loads noun carries the possessive suffix.
+accept	2.1:11.11	2.1:11.8	renders	Instrumental case renders the prefix.
+accept	2.1:11.13	2.1:11.11	renders	Subject encoded in the building verb.
+accept	2.1:11.16,2.1:11.17	2.1:11.13	renders	Purpose phrase renders the storage designation.
+accept	2.1:11.18	2.1:11.14	renders	Dative renders the beneficiary prefix.
+accept	2.1:12.2,2.1:12.3	2.1:12.2,2.1:12.3	renders	Opening correlative expresses proportional degree.
+accept	2.1:12.4	2.1:12.5	renders	Suffix carries the object pronoun.
+accept	2.1:12.5	2.1:12.4	renders	Verb of oppression.
+accept	2.1:12.6,2.1:12.7	2.1:12.6	renders	First corresponding degree expression.
+accept	2.1:12.8	2.1:12.7	renders	Subject of the multiplication verb.
+accept	2.1:12.11	2.1:12.9	renders	Second corresponding degree expression.
+accept	2.1:12.12	2.1:12.10	renders	Verb of spreading.
+accept	2.1:12.14	2.1:12.12	renders	Verb of dread.
+accept	2.1:12.16	2.1:12.13,2.1:12.14	renders	Renders the causal prepositional expression.
+accept	2.1:13.3,2.1:13.7	2.1:13.2	renders	Both words render the causative labor verb.
+accept	2.1:13.6	2.1:13.7	renders	Manner adverb incorporates the prefix.
+accept	2.1:14.2	2.1:14.2	renders	Subject of the embittering verb.
+accept	2.1:14.5	2.1:14.4	renders	Noun meaning life.
+accept	2.1:14.7	2.1:14.5,2.1:14.6	renders	Instrumental labor noun renders prefix and noun.
+accept	2.1:14.8	2.1:14.8	renders	Preposition governing clay.
+accept	2.1:14.9	2.1:14.9	renders	Noun meaning clay.
+accept	2.1:14.11	2.1:14.11	renders	Preposition governing bricks.
+accept	2.1:14.14	2.1:14.14	renders	Preposition governing field work.
+accept	2.1:14.21	2.1:14.22	renders	Noun meaning their labor.
+accept	2.1:14.23,2.1:14.25	2.1:14.24	renders	Renders requiring them to perform the labor.
+accept	2.1:14.24	2.1:14.26	renders	Manner adverb incorporates the prefix.
+accept	2.1:15.2,2.1:15.3	2.1:15.2	renders	Speech verb and its auxiliary.
+accept	2.1:15.6	2.1:15.9	renders	Hebrew descriptor of the midwives.
+accept	2.1:15.7	2.1:15.5	renders	Dative renders the addressee prefix.
+accept	2.1:16.2	2.1:16.2	renders	Speech verb.
+accept	2.1:16.3	2.1:16.3	renders	Temporal marker on the infinitive.
+accept	2.1:16.5	2.1:16.4	renders	Verb of attending childbirth.
+accept	2.1:16.12	2.1:16.14	renders	Supplied copula links to the predicate.
+accept	2.1:16.16	2.1:16.18	renders	Suffix carries the object pronoun.
+accept	2.1:16.22	2.1:16.24	renders	Particle conveys the permissive mood.
+accept	2.1:17.3	2.1:17.2	renders	Verb of fearing.
+accept	2.1:17.8	2.1:17.12	renders	Correlative expresses what was ordered.
+accept	2.1:17.9	2.1:17.11	renders	Comparison prefix rendered by as.
+accept	2.1:17.10	2.1:17.13	renders	Verb of speaking.
+accept	2.1:17.11	2.1:17.14	renders	Dative pronoun renders the suffixed preposition.
+accept	2.1:17.15,2.1:17.16,2.1:17.18,2.1:17.19	2.1:17.18	renders	Subject and phrase for keeping alive.
+accept	2.1:17.17	2.1:17.21	renders	Noun meaning boys.
+accept	2.1:18.7	2.1:18.8	renders	Part of the connective introducing speech.
+accept	2.1:18.9	2.1:18.10	renders	Dative pronoun renders the suffixed preposition.
+accept	2.1:18.10	2.1:18.11	renders	Interrogative meaning why.
+accept	2.1:18.13	2.1:18.16	renders	Demonstrative modifying thing.
+accept	2.1:18.18,2.1:18.19	2.1:18.18	renders	Completes the idiom for keeping alive.
+accept	2.1:19.9,2.1:19.10	2.1:19.9	renders	Both words express the comparison.
+accept	2.1:19.11	2.1:19.13	renders	Egyptian descriptor.
+accept	2.1:19.14	2.1:19.18	renders	Explicit subject pronoun.
+accept	2.1:19.15,2.1:19.16	2.1:19.17	renders	Renders independent childbearing as self-midwifery.
+accept	2.1:19.17	2.1:19.19	renders	Includes the prefix of the temporal expression.
+accept	2.1:19.19,2.1:19.20	2.1:19.22	renders	Preposition and its pronoun suffix.
+accept	2.1:19.21	2.1:19.24	renders	Midwife in the temporal clause.
+accept	2.1:19.22	2.1:19.25	renders	Connective introducing the main clause.
+accept	2.1:19.23,2.1:19.24	2.1:19.26	renders	Plural subject and completion before arrival.
+accept	2.1:20.3	2.1:20.2	renders	Verb in the phrase for doing good.
+accept	2.1:20.5	2.1:20.4	renders	Dative renders the beneficiary prefix.
+accept	2.1:20.8	2.1:20.8	renders	Verb of multiplying.
+accept	2.1:20.10	2.1:20.13	renders	Degree adverb.
+accept	2.1:20.11	2.1:20.12	renders	Verb of growing strong.
+accept	2.1:21.3	2.1:21.3	renders	Causal component of because.
+accept	2.1:21.10,2.1:21.11	2.1:21.11	renders	Building verb and its encoded subject.
+accept	2.1:21.12	2.1:21.12	renders	Dative pronoun renders the suffixed preposition.
+accept	2.1:22.5	2.1:22.4	renders	Dative renders the addressee prefix.
+accept	2.1:22.7	2.1:22.7	renders	Converb incorporates the quotative prefix.
+accept	2.1:22.12,2.1:22.13	2.1:22.16	renders	Throwing verb and its object suffix.
+accept	2.1:22.14,2.1:22.15	2.1:22.15	renders	River noun includes the directional ending.
+accept	2.1:22.20,2.1:22.21	2.1:22.21	renders	Completes the idiom for keeping alive.

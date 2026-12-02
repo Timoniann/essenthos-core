@@ -1,0 +1,223 @@
+kind	from	to	relation	reason
+unsure	4.11:1			Added clause links. The source of голосно is uncertain.
+fixed	4.11:2			Linked the inceptive verb form.
+fixed	4.11:3			Linked the subject, demonstrative, and burning clause.
+fixed	4.11:4			Corrected the craving verb and completed the clause links.
+fixed	4.11:5			Corrected the list conjunctions and linked missing words.
+fixed	4.11:6			Linked the predicates, exception, and eye suffix.
+fixed	4.11:7			Linked the comparisons, pronoun, and appearance phrase.
+fixed	4.11:8			Corrected the oil and cake links and completed the clauses.
+fixed	4.11:9			Linked both occurrences of descending and the final prepositional phrase.
+fixed	4.11:10			Corrected the entrance preposition and linked the final predicate.
+fixed	4.11:11			Linked the complex predicate, dative, and burden clause.
+fixed	4.11:12			Linked question markers, the comparison, and prepositions.
+fixed	4.11:13			Linked the source question, dative, subject, and prepositional phrase.
+fixed	4.11:14			Completed the solitude expression and linked the demonstrative and comparison.
+unsure	4.11:15			Completed the predicates. The source of краще is uncertain.
+fixed	4.11:16			Linked the complementizer, commands, pronouns, and final preposition.
+fixed	4.11:17			Linked the verb forms and suffixed prepositions.
+fixed	4.11:18			Completed the speech, eating, feeding, and giving clauses.
+fixed	4.11:19			Linked the auxiliary and subject of the eating verb.
+fixed	4.11:20			Completed the duration, causal phrase, and clause links.
+fixed	4.11:21			Linked the compound number, pronouns, and duration.
+fixed	4.11:22			Linked the opening question marker and four recipient expressions.
+fixed	4.11:23			Linked the question markers and completed both predicates.
+fixed	4.11:24			Linked the speech verb, subject, and direct object.
+fixed	4.11:25			Linked the suffixed prepositions and the cessation phrase.
+fixed	4.11:26			Linked the resting phrase, nominal predicate, and directional ending.
+fixed	4.11:27			Linked the reporting verb and its preposition.
+fixed	4.11:28			Linked the youth expression and the command's object.
+fixed	4.11:29			Linked the question, wish, and prepositional phrases.
+fixed	4.11:30			Linked the verb of return.
+fixed	4.11:31			Completed the source phrase, distance comparisons, and dual measure.
+fixed	4.11:32			Linked the gathering clauses, measure, and reflexive dative.
+fixed	4.11:33			Linked the temporal expressions and first preposition for the people.
+fixed	4.11:34			Linked the demonstrative modifying the place.
+fixed	4.11:35			Linked the people, the destination, and the verb of being.
+refuse	4.11:4.8	4.11:4.8		Renders the verb in the cognate construction.
+refuse	4.11:5.12	4.11:5.13		This conjunction introduces the leeks.
+refuse	4.11:8.29	4.11:8.30		The adjective renders the oil genitive.
+refuse	4.11:10.11	4.11:10.12		The preposition renders the preceding lamed.
+accept	4.11:1.2	4.11:1.2	renders	Inceptive verb.
+accept	4.11:1.6	4.11:1.8	renders	Preposition before ears.
+accept	4.11:1.8	4.11:1.9	renders	Ears.
+accept	4.11:1.17	4.11:1.18	renders	Burning verb.
+accept	4.11:1.18,4.11:1.19	4.11:1.19	renders	Preposition and its suffix.
+accept	4.11:1.24	4.11:1.23	renders	Devouring verb.
+accept	4.11:2.3	4.11:2.2	renders	Inceptive crying form.
+accept	4.11:3.2	4.11:3.2	renders	Subject encoded by the verb.
+accept	4.11:3.5	4.11:3.7	renders	Demonstrative modifying place.
+accept	4.11:3.9,4.11:3.10	4.11:3.11	renders	Preposition and its suffix.
+accept	4.11:3.11,4.11:3.12	4.11:3.10	renders	Burning verb with past auxiliary.
+accept	4.11:4.4	4.11:4.6	renders	Copula for the locative predicate.
+accept	4.11:4.5	4.11:4.5,4.11:4.6	renders	In the midst of.
+accept	4.11:4.6	4.11:4.6	renders	Suffix on the locative noun.
+accept	4.11:4.7,4.11:4.8	4.11:4.7	renders	Craving expressed as an inceptive verb phrase.
+accept	4.11:4.13	4.11:4.12	renders	Inceptive weeping form.
+accept	4.11:4.18	4.11:4.17	renders	Speech verb.
+accept	4.11:4.20,4.11:4.21	4.11:4.19	renders	Causative feeding verb and object suffix.
+accept	4.11:5.8	4.11:5.9	renders	Without payment.
+accept	4.11:5.9	4.11:5.12	renders	Cucumbers.
+accept	4.11:5.10	4.11:5.13	renders	Conjunction introducing the melons.
+accept	4.11:5.12	4.11:5.17	renders	Conjunction introducing the leeks.
+accept	4.11:5.17	4.11:5.28	renders	Garlic.
+accept	4.11:6.5	4.11:6.4	renders	Withering predicate.
+accept	4.11:6.6	4.11:6.5	renders	Negative existential.
+accept	4.11:6.7	4.11:6.6	renders	Anything under negation.
+accept	4.11:6.8	4.11:6.7	renders	Exceptive particle.
+accept	4.11:6.10,4.11:6.12	4.11:6.11	renders	Eyes and their first-person suffix.
+accept	4.11:6.11	4.11:6.8	renders	Relation between the eyes and manna.
+accept	4.11:7.3	4.11:7.4	renders	Seed comparison prefix.
+accept	4.11:7.6	4.11:7.7	renders	Independent subject pronoun.
+accept	4.11:7.8,4.11:7.9	4.11:7.9	renders	Appearance and its possessive suffix.
+accept	4.11:7.10	4.11:7.10	renders	Appearance comparison prefix.
+accept	4.11:7.11	4.11:7.11	renders	Appearance in the comparison.
+accept	4.11:8.1	4.11:8.3	renders	People.
+accept	4.11:8.8	4.11:8.8	renders	Instrumental case renders the prefix.
+accept	4.11:8.19	4.11:8.22	renders	Making verb.
+accept	4.11:8.21	4.11:8.23	renders	Pronominal object of making.
+accept	4.11:8.25	4.11:8.27	renders	Possessive suffix on taste.
+accept	4.11:8.29	4.11:8.32	renders	Oil genitive rendered as an adjective.
+accept	4.11:8.30	4.11:8.30	renders	Cake in the taste comparison.
+accept	4.11:9.2	4.11:9.2	renders	Temporal prefix on the infinitive.
+accept	4.11:9.4	4.11:9.3	renders	Descending of the dew.
+accept	4.11:9.7	4.11:9.10	renders	Descending of the manna.
+accept	4.11:9.11,4.11:9.12	4.11:9.13	renders	Preposition and its suffix.
+accept	4.11:10.4	4.11:10.7	renders	Introduces the finite rendering of the participle.
+accept	4.11:10.7	4.11:10.8	renders	Distributive prefix before clans.
+accept	4.11:10.11	4.11:10.11	renders	Locative prefix before entrance.
+accept	4.11:10.16	4.11:10.18	renders	Intensity of the anger.
+accept	4.11:10.22	4.11:10.21	renders	Eyes.
+accept	4.11:10.25,4.11:10.26	4.11:10.23	renders	Adjectival predicate and its copula.
+accept	4.11:11.7,4.11:11.9	4.11:11.7	renders	One verb expresses doing harm.
+accept	4.11:11.11	4.11:11.8	renders	Dative case renders the prefix.
+accept	4.11:11.14	4.11:11.13	renders	First-person subject in the verb.
+accept	4.11:11.17	4.11:11.14	renders	Favor.
+accept	4.11:11.21	4.11:11.17	renders	Introduces the infinitive clause.
+accept	4.11:11.23	4.11:11.18	renders	Putting the burden.
+accept	4.11:11.27,4.11:11.28	4.11:11.26	renders	Preposition and its first-person suffix.
+accept	4.11:12.1	4.11:12.1	renders	Opening interrogative prefix.
+accept	4.11:12.3	4.11:12.3	renders	Auxiliary for the pregnancy verb.
+accept	4.11:12.5	4.11:12.5	renders	Whole people.
+accept	4.11:12.6	4.11:12.9	renders	Demonstrative modifying people.
+accept	4.11:12.8	4.11:12.10	renders	Second question marker.
+accept	4.11:12.13	4.11:12.14	renders	Subject encoded by the speech verb.
+accept	4.11:12.18	4.11:12.17	renders	Locative prefix before lap.
+accept	4.11:12.21	4.11:12.19,4.11:12.20	renders	Compound comparison marker.
+accept	4.11:12.22	4.11:12.23	renders	Nurse.
+accept	4.11:12.23	4.11:12.21	renders	The nurse's carrying verb.
+accept	4.11:12.25	4.11:12.27	renders	Preposition marking the destination.
+accept	4.11:12.30	4.11:12.32	renders	Dative case renders the prefix.
+accept	4.11:13.1	4.11:13.1,4.11:13.2	renders	Source prefix and interrogative.
+accept	4.11:13.9	4.11:13.7	renders	Dative case renders the recipient prefix.
+accept	4.11:13.11	4.11:13.14	renders	Plural subject encoded by the verb.
+accept	4.11:13.13,4.11:13.14	4.11:13.15	renders	Preposition and its first-person suffix.
+accept	4.11:14.4	4.11:14.4	renders	Prefix of the expression meaning alone.
+accept	4.11:14.7	4.11:14.13	renders	Demonstrative modifying people.
+accept	4.11:14.12,4.11:14.13	4.11:14.16	renders	Comparative preposition and its suffix.
+accept	4.11:15.3	4.11:15.4	renders	Independent subject pronoun.
+accept	4.11:15.6	4.11:15.5	renders	Doing verb.
+accept	4.11:15.9,4.11:15.10	4.11:15.7	renders	Finite imperative and object suffix.
+accept	4.11:15.18	4.11:15.15	renders	Introduces the intended consequence.
+accept	4.11:15.19	4.11:15.17	renders	First-person subject in the verb.
+accept	4.11:15.22,4.11:15.23	4.11:15.19	renders	Misfortune and its possessive suffix.
+accept	4.11:16.16	4.11:16.15	renders	Complementizer after knowing.
+accept	4.11:16.24	4.11:16.23	renders	Taking verb.
+accept	4.11:16.25	4.11:16.24	renders	Suffixed direct object pronoun.
+accept	4.11:16.30,4.11:16.31	4.11:16.29	renders	Standing verb and its subject.
+accept	4.11:16.33,4.11:16.34	4.11:16.31	renders	Preposition and its suffix.
+accept	4.11:17.5,4.11:17.6	4.11:17.4	renders	Future auxiliary and speaking verb.
+accept	4.11:17.8,4.11:17.9	4.11:17.5	renders	Suffixed preposition with speaking.
+accept	4.11:17.15,4.11:17.16	4.11:17.13	renders	Suffixed preposition describing the Spirit.
+accept	4.11:17.19,4.11:17.20	4.11:17.16	renders	Suffixed preposition after putting.
+accept	4.11:17.24,4.11:17.25	4.11:17.19	renders	Suffixed preposition with bearing.
+accept	4.11:17.31,4.11:17.32	4.11:17.26	renders	Future auxiliary and carrying verb.
+accept	4.11:17.34	4.11:17.28	renders	Prefix of the expression meaning alone.
+accept	4.11:18.4	4.11:18.5	renders	Command to speak.
+accept	4.11:18.6	4.11:18.7	renders	Temporal prefix within назавтра.
+accept	4.11:18.9	4.11:18.10	renders	First eating verb.
+accept	4.11:18.14	4.11:18.14	renders	Preposition before ears.
+accept	4.11:18.19,4.11:18.20	4.11:18.20	renders	Feeding causative and its object suffix.
+accept	4.11:18.25	4.11:18.23	renders	Copula of the good predicate.
+accept	4.11:18.32	4.11:18.30	renders	Recipient preposition with plural suffix.
+accept	4.11:19.4,4.11:19.5	4.11:19.4	renders	Future auxiliary and plural subject.
+accept	4.11:20.2	4.11:20.3	renders	Days complete the full-month idiom.
+accept	4.11:20.8	4.11:20.6	renders	Subject encoded by the verb.
+accept	4.11:20.9	4.11:20.7	renders	Source prefix before nostrils.
+accept	4.11:20.14	4.11:20.11	renders	Experiencer preposition and suffix.
+accept	4.11:20.15	4.11:20.12	renders	Resultative prefix before disgust.
+accept	4.11:20.17	4.11:20.14	renders	First part of the compound causal marker.
+accept	4.11:20.23	4.11:20.20,4.11:20.21	renders	In the midst of.
+accept	4.11:20.24	4.11:20.21	renders	Plural suffix on midst.
+accept	4.11:20.27	4.11:20.24	renders	Prefix in the expression before his face.
+accept	4.11:20.32	4.11:20.29	renders	Demonstrative in the question.
+accept	4.11:20.34	4.11:20.30	renders	Departure verb.
+accept	4.11:21.4	4.11:21.4,4.11:21.5	renders	Six hundred as one word.
+accept	4.11:21.11	4.11:21.12,4.11:21.13	renders	In the midst of.
+accept	4.11:21.12	4.11:21.13	renders	Suffix on midst.
+accept	4.11:21.16	4.11:21.18	renders	First-person subject in the giving verb.
+accept	4.11:21.18	4.11:21.19	renders	Recipient preposition and suffix.
+accept	4.11:21.21,4.11:21.22	4.11:21.21	renders	Plural subject and future auxiliary.
+accept	4.11:21.25	4.11:21.23	renders	Genitive of time in the duration idiom.
+accept	4.11:22.1	4.11:22.1	renders	Opening interrogative prefix.
+accept	4.11:22.8,4.11:22.9	4.11:22.6	renders	Recipient of the slaughter.
+accept	4.11:22.12	4.11:22.9	renders	Recipient in the first sufficiency clause.
+accept	4.11:22.16,4.11:22.17	4.11:22.17	renders	Recipient of the gathering.
+accept	4.11:22.23	4.11:22.20	renders	Recipient in the second sufficiency clause.
+accept	4.11:23.6	4.11:23.6	renders	First interrogative prefix.
+accept	4.11:23.9	4.11:23.9	renders	Verbal part of the shortness predicate.
+accept	4.11:23.14	4.11:23.12	renders	Second interrogative prefix.
+accept	4.11:23.15,4.11:23.16	4.11:23.13	renders	Fulfillment verb and second-person suffix.
+accept	4.11:24.5	4.11:24.5	renders	Speaking verb.
+accept	4.11:24.13	4.11:24.13	renders	Subject encoded by the gathering verb.
+accept	4.11:24.21	4.11:24.22	renders	Suffixed direct object pronoun.
+accept	4.11:25.10	4.11:25.9	renders	Suffix on the preposition after speaking.
+accept	4.11:25.16,4.11:25.17	4.11:25.16	renders	Suffixed preposition describing the Spirit.
+accept	4.11:25.20	4.11:25.19	renders	Preposition before the seventy.
+accept	4.11:25.26	4.11:25.26	renders	Temporal prefix on the infinitive.
+accept	4.11:25.28,4.11:25.29	4.11:25.28	renders	Preposition and suffix after settling.
+accept	4.11:25.34	4.11:25.32	renders	Inceptive prophesying form.
+accept	4.11:25.38	4.11:25.34,4.11:25.35	renders	Cessation renders negated continuation.
+accept	4.11:26.16,4.11:26.17	4.11:26.19	renders	Preposition and suffix after settling.
+accept	4.11:26.21,4.11:26.22	4.11:26.24	renders	Copula and preposition express group membership.
+accept	4.11:26.23	4.11:26.26	renders	Recorded participle.
+accept	4.11:26.27	4.11:26.31	renders	Preposition renders the directional ending.
+accept	4.11:27.5	4.11:27.6	renders	Reporting verb.
+accept	4.11:27.6	4.11:27.7	renders	Recipient prefix before Moses.
+accept	4.11:28.8	4.11:28.8	renders	Source prefix before youth.
+accept	4.11:28.10	4.11:28.9	renders	Youth.
+accept	4.11:28.18	4.11:28.14	renders	Object suffix on the command.
+accept	4.11:29.3	4.11:29.3	renders	Recipient preposition and suffix.
+accept	4.11:29.5	4.11:29.5	renders	Interrogative prefix.
+accept	4.11:29.8	4.11:29.8	renders	Prepositional relation of the jealousy.
+accept	4.11:29.10,4.11:29.11,4.11:29.12	4.11:29.10,4.11:29.11	renders	The two-word Hebrew wish idiom.
+accept	4.11:29.16	4.11:29.15	renders	Copula of the wished-for predicate.
+accept	4.11:29.18	4.11:29.16	renders	Connector introducing the condition.
+accept	4.11:29.25,4.11:29.26	4.11:29.21	renders	Preposition and its plural suffix.
+accept	4.11:30.2	4.11:30.2	renders	Return to camp.
+accept	4.11:31.2	4.11:31.3	renders	The wind's departure verb.
+accept	4.11:31.4	4.11:31.5	renders	Second part of the compound source preposition.
+accept	4.11:31.12	4.11:31.14	renders	Dropping the quail.
+accept	4.11:31.16	4.11:31.18	renders	First distance comparison prefix.
+accept	4.11:31.19	4.11:31.21	renders	First directional adverb.
+accept	4.11:31.21	4.11:31.23	renders	Second distance comparison prefix.
+accept	4.11:31.23	4.11:31.24	renders	Second occurrence of way.
+accept	4.11:31.24	4.11:31.26	renders	Second directional adverb.
+accept	4.11:31.28	4.11:31.31	renders	Approximation prefix before the measure.
+accept	4.11:31.29	4.11:31.32	renders	Number encoded by the dual.
+accept	4.11:31.32	4.11:31.34	renders	Surface of the earth.
+accept	4.11:32.4	4.11:32.19	renders	Conjunction introducing the gathering clause.
+accept	4.11:32.6	4.11:32.9	renders	Demonstrative modifying day.
+accept	4.11:32.16	4.11:32.20	renders	Gathering by the people.
+accept	4.11:32.18,4.11:32.19,4.11:32.20	4.11:32.25	renders	Relative clause renders the nominalized participle.
+accept	4.11:32.22	4.11:32.26	renders	Gathering by the individual.
+accept	4.11:32.24	4.11:32.28	renders	Homer measure.
+accept	4.11:32.28	4.11:32.31	renders	Reflexive dative renders the suffixed preposition.
+accept	4.11:33.3	4.11:33.3	renders	Copular force of the suffixed temporal predicate.
+accept	4.11:33.8	4.11:33.6	renders	Temporal subordinator before chewing.
+accept	4.11:33.9	4.11:33.7	renders	Auxiliary of the passive verb.
+accept	4.11:33.15	4.11:33.12	renders	Preposition marking the target of anger.
+accept	4.11:34.4	4.11:34.8	renders	Demonstrative modifying place.
+accept	4.11:35.4	4.11:35.5	renders	People.
+accept	4.11:35.5	4.11:35.6	renders	Preposition renders the unmarked destination.
+accept	4.11:35.8	4.11:35.8	renders	Written verb of being.

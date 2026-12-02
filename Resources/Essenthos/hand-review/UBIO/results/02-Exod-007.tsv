@@ -1,0 +1,134 @@
+kind	from	to	relation	reason
+fixed	2.7:1			Restored the appointment clause and its predicate.
+fixed	2.7:2			Restored pronouns, verbal forms, and the addressee relation.
+ok	2.7:3			
+fixed	2.7:4			Moved the possessive off the object marker and restored missing links.
+fixed	2.7:5			Corrected the hand possessive and linked the pronoun in the source phrase.
+fixed	2.7:6			Restored both action verbs, the comparison, and the pronouns.
+fixed	2.7:7			Linked the copula and the subject of speaking.
+fixed	2.7:8			Linked the main speech verb.
+fixed	2.7:9			Corrected the preposition before Pharaoh and restored verbal and grammatical links.
+fixed	2.7:10			Corrected the repeated prepositional phrases and restored missing clause links.
+fixed	2.7:11			Restored the action, the manner phrase, and the instrumental relation.
+fixed	2.7:12			Linked the transformation, the result marker, and the swallowing clause.
+fixed	2.7:13			Restored the pronouns, comparison, and past auxiliary.
+fixed	2.7:14			Linked Pharaoh’s implied subject and the release infinitive.
+fixed	2.7:15			Restored the command, subject pronoun, and spatial and result relations.
+fixed	2.7:16			Restored the command, pronouns, locative, and time phrase.
+fixed	2.7:17			Restored the speech verb, instrumental, target, subject, and result links.
+fixed	2.7:18			Linked the verb describing the fish dying.
+unsure	2.7:19			Restored clear omissions. The vessel noun is interpretive, and its link is uncertain.
+fixed	2.7:20			Restored the comparison, auxiliary, subject, and prepositional links.
+ok	2.7:21			
+fixed	2.7:22			Restored the manner, instrumental, verbal, and pronoun links.
+fixed	2.7:23			Linked the implied subject and the preposition before the demonstrative.
+fixed	2.7:24			Restored the location, purpose, and source links.
+fixed	2.7:25			Restored the elapsed-time verb, temporal connective, and striking verb.
+refuse	2.7:4.16	2.7:4.16		The object marker carries no possessive.
+refuse	2.7:5.9	2.7:5.8		The possessive belongs to the hand.
+refuse	2.7:9.20	2.7:9.20		The following noun renders face.
+refuse	2.7:10.21	2.7:10.21		The following noun renders face.
+refuse	2.7:10.22	2.7:10.25		This face belongs to the servants’ phrase.
+accept	2.7:1.7,2.7:1.8,2.7:1.9	2.7:1.7	renders	Appointment verb with its subject and object.
+accept	2.7:1.10	2.7:1.8	renders	Marks the role expressed by the predicate.
+accept	2.7:2.6,2.7:2.8	2.7:2.6	renders	Subject and object encoded in the command verb.
+accept	2.7:2.13	2.7:2.10	renders	Future auxiliary for the second speech verb.
+accept	2.7:2.15	2.7:2.11	renders	Dative expresses the addressee preposition.
+accept	2.7:2.17,2.7:2.18,2.7:2.19	2.7:2.14	renders	Release verb with its subject and desired outcome.
+accept	2.7:4.4	2.7:4.4	renders	Second-person plural pronominal suffix.
+accept	2.7:4.8	2.7:4.7	renders	Renders placing the hand.
+accept	2.7:4.11	2.7:4.10	renders	Preposition governing Egypt.
+accept	2.7:4.16	2.7:4.15	renders	The troops noun carries the possessive suffix.
+accept	2.7:4.25	2.7:4.23	renders	Instrumental case renders the prefix.
+accept	2.7:5.9	2.7:5.10	renders	The hand noun carries the possessive suffix.
+accept	2.7:5.16	2.7:5.19	renders	Renders the suffix in their midst.
+accept	2.7:6.2	2.7:6.2	renders	First occurrence of doing.
+accept	2.7:6.6	2.7:6.6,2.7:6.7	renders	Renders the compound comparative connective.
+accept	2.7:6.8	2.7:6.10	renders	Renders the suffixed object pronoun.
+accept	2.7:6.11,2.7:6.12	2.7:6.12	renders	Second action verb and its plural subject.
+accept	2.7:7.3	2.7:7.3	renders	Copula of the first age predicate.
+accept	2.7:7.14	2.7:7.14	renders	Plural subject of the infinitive.
+accept	2.7:8.2	2.7:8.2	renders	Main speech verb.
+accept	2.7:9.2	2.7:9.2	renders	Future auxiliary for the speech verb.
+accept	2.7:9.3,2.7:9.4	2.7:9.3	renders	Addressee preposition and its suffix.
+accept	2.7:9.9	2.7:9.8	renders	Expresses the reflexive sense of the suffixed dative.
+accept	2.7:9.13	2.7:9.12	renders	Dative expresses the addressee preposition.
+accept	2.7:9.18	2.7:9.17	renders	Part of the compound conjunction.
+accept	2.7:9.20	2.7:9.19	renders	Prepositional part of before the face.
+accept	2.7:9.23,2.7:9.24	2.7:9.22	renders	Jussive verb and its mood particle.
+accept	2.7:9.25	2.7:9.23	renders	Predicative instrumental expresses the result marker.
+accept	2.7:10.9	2.7:10.8	renders	Part of the compound conjunction.
+accept	2.7:10.10	2.7:10.9	renders	Renders the verb of doing.
+accept	2.7:10.12	2.7:10.11,2.7:10.12	renders	Renders the compound comparative connective.
+accept	2.7:10.21	2.7:10.20	renders	Prepositional part of the first phrase.
+accept	2.7:10.22	2.7:10.21	renders	Face in the phrase referring to Pharaoh.
+accept	2.7:10.25	2.7:10.24	renders	Part of the compound preposition before the servants.
+accept	2.7:10.29	2.7:10.28	renders	Subject encoded in the transformation verb.
+accept	2.7:10.31	2.7:10.29	renders	Predicative instrumental expresses the result marker.
+accept	2.7:11.9	2.7:11.13	renders	Renders the magicians’ action.
+accept	2.7:11.11	2.7:11.20	renders	Part of the phrase meaning likewise.
+accept	2.7:11.12	2.7:11.14	renders	Renders also in the magicians’ clause.
+accept	2.7:11.17	2.7:11.18	renders	Instrumental case expresses the means.
+accept	2.7:12.8	2.7:12.6	renders	Renders the plural transformation verb.
+accept	2.7:12.9	2.7:12.7	renders	Predicative instrumental expresses the result marker.
+accept	2.7:12.12	2.7:12.11	renders	Renders Aaron’s staff.
+accept	2.7:12.13	2.7:12.10	renders	Renders the swallowing verb.
+accept	2.7:13.6	2.7:13.7	renders	Subject encoded in the verb of listening.
+accept	2.7:13.9	2.7:13.8	renders	Renders the plural pronominal suffix.
+accept	2.7:13.10	2.7:13.9,2.7:13.10	renders	Renders the compound comparative connective.
+accept	2.7:13.12	2.7:13.11	renders	Past auxiliary for the speech verb.
+accept	2.7:14.9	2.7:14.9	renders	Subject encoded in the refusal verb.
+accept	2.7:14.11	2.7:14.11	renders	Renders the release infinitive.
+accept	2.7:15.1	2.7:15.1	renders	Renders the command to go.
+accept	2.7:15.5	2.7:15.4	renders	The time adverb expresses the prefixed relation.
+accept	2.7:15.7	2.7:15.8	renders	Subject of the going-out participle.
+accept	2.7:15.9	2.7:15.10	renders	Renders the directional suffix on water.
+accept	2.7:15.14	2.7:15.13,2.7:15.14	renders	Renders the compound facing relation.
+accept	2.7:15.15	2.7:15.14	renders	Renders the suffix referring to Pharaoh.
+accept	2.7:15.16	2.7:15.15	renders	Renders the preposition governing the bank.
+accept	2.7:15.22	2.7:15.23	renders	Past auxiliary for the passive verb.
+accept	2.7:15.24	2.7:15.24	renders	Renders the transformation’s result marker.
+accept	2.7:16.3	2.7:16.3	renders	Dative pronoun renders the suffixed preposition.
+accept	2.7:16.8	2.7:16.8	renders	Renders the sending verb’s object suffix.
+accept	2.7:16.9,2.7:16.10	2.7:16.9	renders	Renders the preposition and its second-person suffix.
+accept	2.7:16.12	2.7:16.12	renders	Renders the release command.
+accept	2.7:16.16,2.7:16.19	2.7:16.16	renders	Expresses the desired service and its object suffix.
+accept	2.7:16.20	2.7:16.17	renders	Renders the wilderness locative prefix.
+accept	2.7:16.24,2.7:16.25	2.7:16.23	renders	Listening verb and its second-person subject.
+accept	2.7:16.26	2.7:16.24,2.7:16.25	renders	Renders the whole expression meaning until now.
+accept	2.7:17.2	2.7:17.2	renders	Renders the introductory speech verb.
+accept	2.7:17.13	2.7:17.13	renders	Instrumental case renders the prefix.
+accept	2.7:17.18	2.7:17.19	renders	Renders the preposition marking the strike’s target.
+accept	2.7:17.24	2.7:17.27	renders	Subject of transformation agrees with Ukrainian вода.
+accept	2.7:17.26	2.7:17.28	renders	Renders the transformation’s result marker.
+accept	2.7:18.6	2.7:18.8	renders	Renders the verb of dying.
+accept	2.7:19.7	2.7:19.7	renders	Dative expresses the addressee preposition.
+accept	2.7:19.20	2.7:19.18	renders	Renders the first group of streams.
+accept	2.7:19.26,2.7:19.27	2.7:19.23	renders	Renders the pools and their possessive suffix.
+accept	2.7:19.31	2.7:19.27,2.7:19.28	renders	Compound renders collection of water.
+accept	2.7:19.32	2.7:19.28	renders	The water noun carries the possessive suffix.
+accept	2.7:19.35	2.7:19.30	renders	Renders becoming blood.
+accept	2.7:19.40	2.7:19.35	renders	Renders the prefix marking extent across Egypt.
+accept	2.7:20.7	2.7:20.7,2.7:20.8	renders	Renders the compound comparative connective.
+accept	2.7:20.9	2.7:20.9	renders	Past auxiliary for the command verb.
+accept	2.7:20.13	2.7:20.12	renders	Subject encoded in the lifting verb.
+accept	2.7:20.16	2.7:20.16	renders	Part of the compound conjunction.
+accept	2.7:20.22	2.7:20.25	renders	Prefix in the phrase about Pharaoh’s eyes.
+accept	2.7:20.26	2.7:20.29	renders	Prefix in the phrase about the servants’ eyes.
+accept	2.7:20.37	2.7:20.41	renders	Renders the transformation’s result marker.
+accept	2.7:22.3	2.7:22.3	renders	Part of the phrase meaning likewise.
+accept	2.7:22.8	2.7:22.6	renders	Instrumental case expresses the means.
+accept	2.7:22.10	2.7:22.9	renders	Expresses the change in the hardening verb.
+accept	2.7:22.15	2.7:22.14	renders	Subject encoded in the verb of listening.
+accept	2.7:22.18	2.7:22.15	renders	Renders the plural pronominal suffix.
+accept	2.7:22.19	2.7:22.16,2.7:22.17	renders	Renders the compound comparative connective.
+accept	2.7:22.21	2.7:22.18	renders	Past auxiliary for the speech verb.
+accept	2.7:23.12	2.7:23.10	renders	Subject encoded in the verb of placing.
+accept	2.7:23.16	2.7:23.13	renders	Renders the prefix before the demonstrative.
+accept	2.7:24.5	2.7:24.5	renders	Renders the location around the river.
+accept	2.7:24.7,2.7:24.8	2.7:24.2	renders	Expresses the aim of digging for water.
+accept	2.7:24.10	2.7:24.9	renders	Renders the prefix marking water for drinking.
+accept	2.7:24.17	2.7:24.16	renders	Renders the source prefix on water.
+accept	2.7:25.2	2.7:25.2	renders	Renders the completion of the seven days.
+accept	2.7:25.6,2.7:25.7	2.7:25.5	renders	Completes the compound temporal connective.
+accept	2.7:25.9	2.7:25.6	renders	Renders the striking infinitive as a finite verb.

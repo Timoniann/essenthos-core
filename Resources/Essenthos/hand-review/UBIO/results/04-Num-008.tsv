@@ -1,0 +1,155 @@
+kind	from	to	relation	reason
+ok	4.8:1			
+fixed	4.8:2			Missing coordinator, recipient, temporal marker, and verb links.
+fixed	4.8:3			Missing front relation, lighting verb, possessive, comparison, and auxiliary.
+fixed	4.8:4			Missing extent markers, suffixes, comparison, auxiliary, and subject pronoun.
+ok	4.8:5			
+fixed	4.8:6			Missing part of the source phrase, coordinator, and object pronoun.
+fixed	4.8:7			Missing pronouns, purpose marker, purification phrase, razor, and result verb.
+fixed	4.8:8			Missing subject, parts of both animal terms, ordinal, and offering links.
+fixed	4.8:9			Missing destination prefix and quantifier.
+fixed	4.8:10			The preposition and face noun needed separate targets.
+fixed	4.8:11			Missing verb forms, offering phrase, and service links. Corrected the face phrase.
+fixed	4.8:12			Missing imperative, sin-offering phrase, and second numeral.
+fixed	4.8:13			Missing prefixes in both presence phrases, auxiliary, pronoun, and offering phrase.
+fixed	4.8:14			Missing midst component and first-person possessive.
+fixed	4.8:15			Missing temporal component, service verb, pronouns, and offering phrase.
+fixed	4.8:16			Corrected repeated participle and quantifier occurrences. Added missing pronouns and relations.
+fixed	4.8:17			Missing possessive, quantifier, locative prefixes, and temporal-clause links.
+fixed	4.8:18			Missing substitution and group relations.
+unsure	4.8:19			Added clear links. The last two щоб clauses recast Hebrew coordination and time.
+fixed	4.8:20			Missing opening verb, comparison, auxiliary, topic marker, and recipient.
+fixed	4.8:21			Corrected the face phrase and added offering, object, and purification links.
+fixed	4.8:22			Missing temporal component, presence prefixes, comparison, and pronouns.
+ok	4.8:23			
+fixed	4.8:24			Missing topic and age markers, subject pronoun, and work phrase.
+fixed	4.8:25			Missing second source prefix and service noun.
+fixed	4.8:26			Missing auxiliary, subject, work verb, dative prefix, and duty noun.
+refuse	4.8:10.4	4.8:10.7		The separately translated face noun is лице.
+refuse	4.8:11.8	4.8:11.9		The separately translated face noun is лицем.
+refuse	4.8:16.3	4.8:16.3		First Ukrainian repetition requires the first Hebrew participle.
+refuse	4.8:16.18	4.8:16.15		This quantifier modifies womb.
+refuse	4.8:21.12	4.8:21.14		The separately translated face noun is лицем.
+accept	4.8:2.5	4.8:2.4	renders	Part of the compound coordinator та й.
+accept	4.8:2.7	4.8:2.6	renders	Recipient pronoun in the suffix.
+accept	4.8:2.8	4.8:2.7	renders	Temporal use of the prefix.
+accept	4.8:2.14	4.8:2.13	renders	Front component of the spatial phrase.
+accept	4.8:2.17	4.8:2.17	renders	Main verb of the future construction.
+accept	4.8:3.6	4.8:3.6	renders	Front component of the spatial phrase.
+accept	4.8:3.8	4.8:3.10	renders	Lighting the lamps.
+accept	4.8:3.9	4.8:3.11	renders	Possessive suffix on lamps.
+accept	4.8:3.11	4.8:3.12,4.8:3.13	renders	Combined comparison and relative marker.
+accept	4.8:3.14	4.8:3.14	renders	Auxiliary of the command verb.
+accept	4.8:4.8,4.8:4.9	4.8:4.8	renders	First extent marker.
+accept	4.8:4.10,4.8:4.11	4.8:4.9	renders	Base and its possessive suffix.
+accept	4.8:4.12	4.8:4.10	renders	Part of the second extent phrase.
+accept	4.8:4.15	4.8:4.11	renders	Possessive suffix on the floral noun.
+accept	4.8:4.18	4.8:4.14	renders	Conformity to the pattern.
+accept	4.8:4.23	4.8:4.18	renders	Auxiliary of the showing verb.
+accept	4.8:4.26	4.8:4.23	renders	Subject encoded by the making verb.
+accept	4.8:6.3	4.8:6.6	renders	Midst component of the compound preposition.
+accept	4.8:6.7	4.8:6.9	renders	Part of the compound coordinator та й.
+accept	4.8:6.9	4.8:6.11	renders	Object pronoun on the suffixed marker.
+accept	4.8:7.4	4.8:7.4	renders	Recipient in the suffixed preposition.
+accept	4.8:7.5	4.8:7.5	renders	Purpose prefix.
+accept	4.8:7.9,4.8:7.10	4.8:7.8	renders	Preposition and its pronominal suffix.
+accept	4.8:7.12,4.8:7.13,4.8:7.14	4.8:7.10	renders	Expanded sin-offering expression.
+accept	4.8:7.18	4.8:7.13	renders	Razor used for shaving.
+accept	4.8:7.28	4.8:7.21	renders	Becoming clean is expressed by the verb.
+accept	4.8:8.2	4.8:8.2	renders	Plural subject encoded by the verb.
+accept	4.8:8.4	4.8:8.4,4.8:8.5	renders	Renders the young-of-cattle expression.
+accept	4.8:8.15	4.8:8.15	renders	Second animal.
+accept	4.8:8.16	4.8:8.16,4.8:8.17	renders	Renders the second young-of-cattle expression.
+accept	4.8:8.18	4.8:8.19	renders	Marks the intended use.
+accept	4.8:8.20	4.8:8.20	renders	Part of the expanded sin-offering term.
+accept	4.8:9.4	4.8:9.6	renders	Direction toward the tent.
+accept	4.8:9.9	4.8:9.13	renders	Whole assembly.
+accept	4.8:10.4	4.8:10.6	renders	Preposition in the presence phrase.
+accept	4.8:10.6	4.8:10.7	renders	Face noun.
+accept	4.8:11.2	4.8:11.2	renders	Future auxiliary of the dedication verb.
+accept	4.8:11.6,4.8:11.7	4.8:11.7	renders	Offering expressed as a role.
+accept	4.8:11.8	4.8:11.8	renders	Preposition in the presence phrase.
+accept	4.8:11.10	4.8:11.9	renders	Face noun.
+accept	4.8:11.11	4.8:11.12	renders	Component of the compound source preposition.
+accept	4.8:11.15,4.8:11.16	4.8:11.16	renders	Verb of being and its plural subject.
+accept	4.8:11.17	4.8:11.17	renders	Purpose prefix.
+accept	4.8:11.18	4.8:11.18	renders	Service infinitive rendered as a noun.
+accept	4.8:12.10	4.8:12.12	renders	Imperative to make.
+accept	4.8:12.12,4.8:12.13	4.8:12.16	renders	Components of the sin-offering term.
+accept	4.8:12.16	4.8:12.20	renders	Second occurrence of one.
+accept	4.8:13.4	4.8:13.6	renders	Prefix of the first presence phrase.
+accept	4.8:13.7	4.8:13.10	renders	Prefix of the second presence phrase.
+accept	4.8:13.11	4.8:13.14	renders	Future auxiliary of the dedication verb.
+accept	4.8:13.13	4.8:13.15	renders	Object pronoun on the suffixed marker.
+accept	4.8:13.14,4.8:13.15	4.8:13.16	renders	Offering expressed as a role.
+accept	4.8:14.4	4.8:14.7	renders	Midst component of the compound preposition.
+accept	4.8:14.10	4.8:14.12	renders	First-person possession expressed by the suffixed preposition.
+accept	4.8:15.3	4.8:15.3	renders	Demonstrative component of after this.
+accept	4.8:15.7	4.8:15.8	renders	Infinitive of service.
+accept	4.8:15.12	4.8:15.13	renders	Second-person subject encoded by the verb.
+accept	4.8:15.13	4.8:15.14	renders	Object pronoun of purification.
+accept	4.8:15.16	4.8:15.16	renders	Presentation of the offering.
+accept	4.8:15.17	4.8:15.17	renders	Object pronoun of presentation.
+accept	4.8:15.18,4.8:15.19,4.8:15.20	4.8:15.18	renders	Expanded offering designation.
+accept	4.8:16.2	4.8:16.4	renders	Shared subject of the repeated predicate.
+accept	4.8:16.3	4.8:16.2	renders	First occurrence of given.
+accept	4.8:16.6	4.8:16.3	renders	Second occurrence of given.
+accept	4.8:16.7	4.8:16.7	renders	Midst component of the compound preposition.
+accept	4.8:16.10	4.8:16.10	renders	Substitution relation.
+accept	4.8:16.12	4.8:16.15	renders	Quantifier for the firstborn.
+accept	4.8:16.13	4.8:16.16	renders	Source prefix before the second Israelite phrase.
+accept	4.8:16.16	4.8:16.11	renders	Relative clause expands the opener noun.
+accept	4.8:16.18	4.8:16.12	renders	Quantifier for womb.
+accept	4.8:16.20	4.8:16.19	renders	Verb of taking.
+accept	4.8:16.22	4.8:16.20	renders	Object pronoun on the suffixed marker.
+accept	4.8:16.23	4.8:16.21	renders	First-person recipient.
+accept	4.8:17.2	4.8:17.2	renders	First-person possession.
+accept	4.8:17.3	4.8:17.3	renders	First quantifier for firstborn.
+accept	4.8:17.5	4.8:17.5	renders	Among the Israelites.
+accept	4.8:17.8	4.8:17.8	renders	Among humans.
+accept	4.8:17.11	4.8:17.12	renders	Among livestock.
+accept	4.8:17.14	4.8:17.15	renders	Temporal genitive renders the time prefix.
+accept	4.8:17.15	4.8:17.16	renders	Relative connector expresses the temporal construct relation.
+accept	4.8:17.16	4.8:17.17	renders	First-person subject suffix on striking.
+accept	4.8:17.25	4.8:17.24	renders	Object pronoun on the suffixed marker.
+accept	4.8:17.26	4.8:17.25	renders	First-person beneficiary.
+accept	4.8:18.5	4.8:18.6	renders	Substitution relation.
+accept	4.8:18.8	4.8:18.9	renders	Among the Israelites.
+accept	4.8:19.5	4.8:19.6	renders	Marks the role expressed by the gift participle.
+accept	4.8:19.7	4.8:19.7	renders	Aaron's dative renders the prefix.
+accept	4.8:19.9	4.8:19.10	renders	The sons' dative renders the prefix.
+accept	4.8:19.11	4.8:19.13	renders	Midst component of the compound preposition.
+accept	4.8:19.14	4.8:19.16	renders	Purpose prefix for service.
+accept	4.8:19.16	4.8:19.17	renders	Verb of performing service.
+accept	4.8:19.24	4.8:19.27	renders	Atonement rendered as purification.
+accept	4.8:19.29	4.8:19.33	renders	Existential verb in the plague clause.
+accept	4.8:20.2	4.8:20.2	renders	First making verb.
+accept	4.8:20.14	4.8:20.14,4.8:20.16	renders	Comparison and relative relation combined.
+accept	4.8:20.17	4.8:20.17	renders	Auxiliary of the command verb.
+accept	4.8:20.19	4.8:20.21	renders	Prefix marking what the command concerns.
+accept	4.8:20.23	4.8:20.26	renders	Plural recipient in the suffix.
+accept	4.8:21.10	4.8:21.9,4.8:21.12	renders	One verb renders presentation as an offering.
+accept	4.8:21.11	4.8:21.11	renders	Object pronoun of presentation.
+accept	4.8:21.12	4.8:21.13	renders	Preposition in the presence phrase.
+accept	4.8:21.14	4.8:21.14	renders	Face noun.
+accept	4.8:21.17	4.8:21.18	renders	Object pronoun rendered from the prepositional suffix.
+accept	4.8:21.19	4.8:21.20	renders	Purpose prefix.
+accept	4.8:21.20,4.8:21.21	4.8:21.21	renders	Predication of becoming clean.
+accept	4.8:22.3	4.8:22.3	renders	Demonstrative component of afterward.
+accept	4.8:22.13	4.8:22.14	renders	Prefix of the first presence phrase.
+accept	4.8:22.16	4.8:22.18	renders	Prefix of the second presence phrase.
+accept	4.8:22.19	4.8:22.21,4.8:22.22	renders	Combined comparison and relative marker.
+accept	4.8:22.27	4.8:22.32	renders	Plural recipient in the suffix.
+accept	4.8:22.29	4.8:22.31	renders	Plural subject encoded by the verb.
+accept	4.8:24.2	4.8:24.3	renders	Prefix marking who the provision concerns.
+accept	4.8:24.4	4.8:24.6	renders	Starting age prefix.
+accept	4.8:24.13	4.8:24.14	renders	Plural pronoun renders the collective verbal subject.
+accept	4.8:24.14	4.8:24.15	renders	Prefix introducing work.
+accept	4.8:24.15	4.8:24.16,4.8:24.17	renders	One noun renders the work verb and cognate noun.
+accept	4.8:24.16	4.8:24.18	renders	Preposition introducing the sphere of service.
+accept	4.8:25.7	4.8:25.7	renders	Source prefix for withdrawing from service.
+accept	4.8:25.8	4.8:25.8	renders	One noun renders the combined service phrase.
+accept	4.8:26.2,4.8:26.3	4.8:26.2	renders	Future auxiliary and collective verbal subject.
+accept	4.8:26.17	4.8:26.14	renders	Main work verb in the negative clause.
+accept	4.8:26.20	4.8:26.17	renders	The Levites' dative renders the prefix.
+accept	4.8:26.23	4.8:26.21	renders	Duty noun in the closing instruction.

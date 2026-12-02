@@ -1,0 +1,204 @@
+kind	from	to	relation	reason
+ok	3.20:1			
+fixed	3.20:2			Missing prepositions, relatives, and passive auxiliary.
+fixed	3.20:3			Demonstrative linked to the article. Several verb and preposition links were missing.
+fixed	3.20:4			Finite verb and subject pronoun were mislinked. Other clause links were missing.
+fixed	3.20:5			Demonstrative linked to the article. Preposition and suffix links were missing.
+fixed	3.20:6			Missing links for the spirit phrase, demonstrative, and pronouns.
+fixed	3.20:7			Missing future auxiliary.
+fixed	3.20:8			Missing future auxiliary and object pronouns.
+fixed	3.20:9			Missing links in both clauses and the bloodguilt formula.
+fixed	3.20:10			Missing links for both adultery clauses and the penalty.
+fixed	3.20:11			Missing relative, auxiliaries, and pronouns.
+fixed	3.20:12			Missing links for the relative clause, offence, and bloodguilt formula.
+fixed	3.20:13			Missing links for the comparison, offence, and penalty.
+fixed	3.20:14			Missing clause links. The singular object ї́ї differs from the Hebrew feminine plural.
+fixed	3.20:15			Missing links for the relative, compound action, and auxiliary.
+fixed	3.20:16			Missing relative, purpose, and penalty links.
+fixed	3.20:17			Missing predicate, subject, auxiliary, and preposition links.
+fixed	3.20:18			Missing links for the menstrual phrase, first source, and plural subject.
+fixed	3.20:19			The generic subject shifts to second person. Verb, mood, and subject links were missing.
+fixed	3.20:20			Missing relative, auxiliary, preposition, and subject links.
+fixed	3.20:21			The Hebrew demonstrative renders це. The verb supplies він.
+fixed	3.20:22			Missing links for the statutes, object pronouns, destination, and purpose clause.
+fixed	3.20:23			Missing finite verb components, pronouns, and demonstrative.
+fixed	3.20:24			Missing speech, inheritance, flow, and object links.
+fixed	3.20:25			Missing contrast, instrumental, locative, and purpose links.
+fixed	3.20:26			Missing benefactive, subject, object, and purpose links.
+unsure	3.20:27			Fixed the stoning links. The Hebrew target for викликати is uncertain.
+refuse	3.20:3.7	3.20:3.7		The demonstrative renders הוּא.
+refuse	3.20:4.7	3.20:4.3		The emphasis renders the infinitive absolute.
+refuse	3.20:4.14	3.20:4.14		This demonstrative modifies чоловіка.
+refuse	3.20:5.7	3.20:5.7		The demonstrative renders הוּא.
+refuse	3.20:21.9	3.20:21.9		This pronoun belongs to the following verb.
+refuse	3.20:27.16	3.20:27.16		The instrument renders the stone phrase.
+refuse	3.20:27.18	3.20:27.18		This is the object of stoning.
+accept	3.20:2.8	3.20:2.8	renders	Partitive preposition.
+accept	3.20:2.14	3.20:2.16	renders	Relative for the dwelling participle.
+accept	3.20:2.18	3.20:2.19	renders	Relative introducing the giver.
+accept	3.20:2.23	3.20:2.23	renders	Dative renders the recipient prefix.
+accept	3.20:2.24	3.20:2.27	renders	Passive auxiliary.
+accept	3.20:2.31	3.20:2.32	renders	Instrumental case renders the prefix.
+accept	3.20:3.3	3.20:3.3	renders	Verb in the face-setting idiom.
+accept	3.20:3.6	3.20:3.6	renders	Preposition meaning against.
+accept	3.20:3.7	3.20:3.10	renders	Postnominal demonstrative.
+accept	3.20:3.12	3.20:3.15	renders	Among component of the compound preposition.
+accept	3.20:3.16	3.20:3.18	renders	Partitive preposition before seed.
+accept	3.20:3.20	3.20:3.20	renders	Subject of gave.
+accept	3.20:3.21	3.20:3.21	renders	Dative renders the recipient prefix.
+accept	3.20:4.3	3.20:4.3	renders	Infinitive absolute supplies emphasis.
+accept	3.20:4.4	3.20:4.5	renders	People of the land.
+accept	3.20:4.7	3.20:4.4	renders	Finite verb meaning hide.
+accept	3.20:4.11	3.20:4.14	renders	Demonstrative modifying man.
+accept	3.20:4.13	3.20:4.15	renders	Temporal prefix on the infinitive.
+accept	3.20:4.14	3.20:4.16	renders	Infinitive suffix expresses the giver.
+accept	3.20:4.19	3.20:4.19	renders	Dative renders the recipient prefix.
+accept	3.20:4.20	3.20:4.22	renders	Purpose prefix.
+accept	3.20:4.22	3.20:4.24	renders	Infinitive meaning put to death.
+accept	3.20:4.23	3.20:4.25	renders	Suffixed object pronoun.
+accept	3.20:5.6	3.20:5.6	renders	Preposition against the man.
+accept	3.20:5.7	3.20:5.10	renders	Postnominal demonstrative.
+accept	3.20:5.10	3.20:5.12	renders	Preposition against the family.
+accept	3.20:5.18	3.20:5.21	renders	Relative for the participle.
+accept	3.20:5.21	3.20:5.22	renders	Suffix on after him.
+accept	3.20:5.23	3.20:5.25	renders	Preposition before Moloch.
+accept	3.20:5.25	3.20:5.29	renders	Midst component of the compound preposition.
+accept	3.20:5.27	3.20:5.30	renders	Reflexive possessive renders the plural suffix.
+accept	3.20:6.6	3.20:6.8	renders	Dead is part of the spirit term.
+accept	3.20:6.10	3.20:6.12	renders	Soothsayers.
+accept	3.20:6.14	3.20:6.15	renders	Suffix on after them.
+accept	3.20:6.20	3.20:6.20	renders	Preposition meaning against.
+accept	3.20:6.21	3.20:6.24	renders	Demonstrative modifying soul.
+accept	3.20:6.25	3.20:6.27	renders	Suffixed object pronoun.
+accept	3.20:6.26	3.20:6.29	renders	Midst component of the compound preposition.
+accept	3.20:7.3	3.20:7.2	renders	Future auxiliary of sanctify yourselves.
+accept	3.20:8.8	3.20:8.6	renders	Future auxiliary of carry out.
+accept	3.20:8.10	3.20:8.7	renders	Suffixed object pronoun.
+accept	3.20:8.15	3.20:8.10	renders	Object suffix on sanctify.
+accept	3.20:9.7	3.20:9.7	renders	Father in the first clause.
+accept	3.20:9.8	3.20:9.8	renders	Disjunctive rendering of the first conjunction.
+accept	3.20:9.11	3.20:9.12	renders	Passive auxiliary.
+accept	3.20:9.16	3.20:9.14	renders	Disjunctive rendering of the second conjunction.
+accept	3.20:9.19,3.20:9.20	3.20:9.16	renders	Second cursing verb and its subject.
+accept	3.20:9.23,3.20:9.24	3.20:9.18	renders	Preposition and its singular suffix.
+accept	3.20:10.4,3.20:10.6	3.20:10.4	renders	Auxiliary and noun of the first adultery verb.
+accept	3.20:10.8	3.20:10.7	renders	Indefinite possessive renders the woman's husband.
+accept	3.20:10.10	3.20:10.8	renders	Second relative.
+accept	3.20:10.11,3.20:10.12,3.20:10.13	3.20:10.9	renders	Second adultery verb rendered as a phrase.
+accept	3.20:10.18	3.20:10.14	renders	Passive auxiliary.
+accept	3.20:10.23	3.20:10.19	renders	Feminine adultery participle.
+accept	3.20:11.2	3.20:11.2,3.20:11.3	renders	Free relative renders man who.
+accept	3.20:11.3	3.20:11.4	renders	Future auxiliary of lie with.
+accept	3.20:11.5	3.20:11.5	renders	Preposition meaning with.
+accept	3.20:11.9	3.20:11.10	renders	Subject of uncovered.
+accept	3.20:11.14	3.20:11.12	renders	Passive auxiliary.
+accept	3.20:11.18	3.20:11.13	renders	Suffix on both of them.
+accept	3.20:11.21,3.20:11.22	3.20:11.15	renders	Preposition and its plural suffix.
+accept	3.20:12.2	3.20:12.2,3.20:12.3	renders	Free relative renders man who.
+accept	3.20:12.3	3.20:12.4	renders	Future auxiliary of lie with.
+accept	3.20:12.5	3.20:12.5	renders	Preposition meaning with.
+accept	3.20:12.7	3.20:12.6	renders	Possessive suffix on daughter-in-law.
+accept	3.20:12.8	3.20:12.8	renders	Passive auxiliary.
+accept	3.20:12.12	3.20:12.9	renders	Suffix on both of them.
+accept	3.20:12.13	3.20:12.10	renders	The offence committed.
+accept	3.20:12.14,3.20:12.15	3.20:12.11	renders	Verb meaning committed and its subject.
+accept	3.20:12.18,3.20:12.19	3.20:12.13	renders	Preposition and its plural suffix.
+accept	3.20:13.2	3.20:13.2,3.20:13.3	renders	Free relative renders man who.
+accept	3.20:13.4	3.20:13.5	renders	Preposition meaning with.
+accept	3.20:13.5	3.20:13.6	renders	Male partner.
+accept	3.20:13.6,3.20:13.7	3.20:13.7	renders	Comparative rendering of the manner construct.
+accept	3.20:13.10	3.20:13.10	renders	Verb meaning committed.
+accept	3.20:13.12	3.20:13.11	renders	Suffix on both of them.
+accept	3.20:13.13	3.20:13.13	renders	Passive auxiliary.
+accept	3.20:13.18,3.20:13.19	3.20:13.15	renders	Preposition and its plural suffix.
+accept	3.20:14.2	3.20:14.2,3.20:14.3	renders	Free relative renders man who.
+accept	3.20:14.8	3.20:14.10	renders	Predicate naming the offence.
+accept	3.20:14.9	3.20:14.11	renders	Pronoun of the nominal clause.
+accept	3.20:14.13	3.20:14.16	renders	Masculine singular object suffix.
+accept	3.20:14.18	3.20:14.21	renders	Written verb meaning be.
+accept	3.20:14.20	3.20:14.23,3.20:14.24	renders	Renders in the midst of.
+accept	3.20:14.21	3.20:14.24	renders	Plural suffix on midst.
+accept	3.20:15.2	3.20:15.2,3.20:15.3	renders	Free relative renders man who.
+accept	3.20:15.3	3.20:15.4,3.20:15.5	renders	Single verb renders the copulation idiom.
+accept	3.20:15.4	3.20:15.6	renders	Preposition introducing the animal.
+accept	3.20:15.6	3.20:15.9	renders	Passive auxiliary.
+accept	3.20:16.3	3.20:16.3	renders	Relative introducing the woman's action.
+accept	3.20:16.8	3.20:16.8	renders	Purpose prefix.
+accept	3.20:16.11	3.20:16.10	renders	Feminine singular object suffix.
+accept	3.20:16.19,3.20:16.22	3.20:16.21	renders	Passive auxiliary and plural subject.
+accept	3.20:16.25,3.20:16.26	3.20:16.23	renders	Preposition and its plural suffix.
+accept	3.20:17.2	3.20:17.2,3.20:17.3	renders	Free relative renders man who.
+accept	3.20:17.19	3.20:17.18	renders	Her act of seeing.
+accept	3.20:17.22	3.20:17.21	renders	Predicate meaning disgrace.
+accept	3.20:17.25,3.20:17.26	3.20:17.24	renders	Passive auxiliary and plural subject.
+accept	3.20:17.28	3.20:17.25	renders	Prefix in the before-the-eyes idiom.
+accept	3.20:17.33	3.20:17.31	renders	Subject of uncovered.
+accept	3.20:17.38	3.20:17.33	renders	Subject of shall bear.
+accept	3.20:18.2	3.20:18.2,3.20:18.3	renders	Free relative renders man who.
+accept	3.20:18.3	3.20:18.4	renders	Future auxiliary of lie with.
+accept	3.20:18.5	3.20:18.5	renders	Preposition meaning with.
+accept	3.20:18.7,3.20:18.9	3.20:18.7	renders	The adjective expresses the menstrual condition.
+accept	3.20:18.14	3.20:18.14	renders	Subject of laid bare.
+accept	3.20:18.15,3.20:18.16	3.20:18.13	renders	First source and its possessive suffix.
+accept	3.20:18.26	3.20:18.23	renders	Suffix on both of them.
+accept	3.20:18.29	3.20:18.25	renders	Midst component of the compound preposition.
+accept	3.20:19.15,3.20:19.16,3.20:19.17	3.20:19.13	renders	Exposure verb rendered with conditional mood and a generic second-person subject.
+accept	3.20:19.18	3.20:19.15	renders	Plural subject of shall bear.
+accept	3.20:20.2	3.20:20.2,3.20:20.3	renders	Free relative renders man who.
+accept	3.20:20.3	3.20:20.4	renders	Future auxiliary of lie with.
+accept	3.20:20.5	3.20:20.5	renders	Preposition meaning with.
+accept	3.20:20.8	3.20:20.9	renders	Subject of uncovered.
+accept	3.20:21.2	3.20:21.2,3.20:21.3	renders	Free relative renders man who.
+accept	3.20:21.7	3.20:21.9	renders	Pronoun of the nominal clause.
+accept	3.20:21.9	3.20:21.12	renders	Subject of uncovered.
+accept	3.20:22.4	3.20:22.2	renders	Verb meaning observe.
+accept	3.20:22.10	3.20:22.9	renders	Judgments or ordinances.
+accept	3.20:22.13	3.20:22.11	renders	Future auxiliary of carry out.
+accept	3.20:22.15	3.20:22.12	renders	Object of carry out.
+accept	3.20:22.19	3.20:22.16	renders	Object of vomit out.
+accept	3.20:22.22	3.20:22.23	renders	Directional adverb supplies whither.
+accept	3.20:22.25	3.20:22.22	renders	Object of bring.
+accept	3.20:22.26	3.20:22.24	renders	Purpose prefix.
+accept	3.20:22.27,3.20:22.28	3.20:22.25	renders	Dwelling infinitive and its understood subject.
+accept	3.20:22.29,3.20:22.30	3.20:22.26	renders	Preposition and its feminine suffix.
+accept	3.20:23.3,3.20:23.4	3.20:23.3	renders	Future auxiliary and subject of walk.
+accept	3.20:23.13	3.20:23.12	renders	Plural suffix in the before-you idiom.
+accept	3.20:23.16	3.20:23.16	renders	Demonstrative after all.
+accept	3.20:23.17,3.20:23.18	3.20:23.17	renders	Verb meaning did and its plural subject.
+accept	3.20:23.20	3.20:23.19	renders	First-person subject of detested.
+accept	3.20:23.21	3.20:23.20	renders	Plural suffix identifies those detested.
+accept	3.20:24.3	3.20:24.2	renders	First-person subject of said.
+accept	3.20:24.4,3.20:24.5	3.20:24.3	renders	Preposition and its plural suffix.
+accept	3.20:24.14	3.20:24.11	renders	Dative renders the suffixed recipient preposition.
+accept	3.20:24.15	3.20:24.12	renders	Preposition expressing the purpose of the gift.
+accept	3.20:24.16	3.20:24.13	renders	Noun renders the inheriting infinitive.
+accept	3.20:24.17	3.20:24.14	renders	Object of inherit.
+accept	3.20:24.19	3.20:24.16	renders	Relative for the flowing participle.
+accept	3.20:24.30	3.20:24.25	renders	Object of separated.
+accept	3.20:25.7	3.20:25.8	renders	Introduces the second term of the cattle contrast.
+accept	3.20:25.13	3.20:25.17	renders	Introduces the second term of the bird contrast.
+accept	3.20:25.17	3.20:25.22	renders	Verb meaning make detestable.
+accept	3.20:25.20	3.20:25.25	renders	Instrumental case renders the cattle prefix.
+accept	3.20:25.22	3.20:25.29	renders	Instrumental case renders the bird prefix.
+accept	3.20:25.24	3.20:25.33	renders	Instrumental case renders the prefix on all.
+accept	3.20:25.25	3.20:25.35	renders	Relative introducing what swarms.
+accept	3.20:25.26	3.20:25.36	renders	Verb meaning swarm or creep.
+accept	3.20:25.27	3.20:25.38	renders	Preposition expresses the ground as location.
+accept	3.20:25.30	3.20:25.40	renders	First-person subject of separated.
+accept	3.20:25.32,3.20:25.33	3.20:25.41	renders	Benefactive preposition and its suffix.
+accept	3.20:25.34	3.20:25.42	renders	Prefix introducing classification as unclean.
+accept	3.20:26.3	3.20:26.3	renders	Benefactive preposition.
+accept	3.20:26.11	3.20:26.10	renders	First-person subject of separated.
+accept	3.20:26.13	3.20:26.11	renders	Object of separated.
+accept	3.20:26.17	3.20:26.15	renders	Purpose prefix.
+accept	3.20:26.18,3.20:26.19	3.20:26.16	renders	Infinitive be and its understood subject.
+accept	3.20:26.20	3.20:26.17	renders	Possessive renders belonging to me.
+accept	3.20:27.5	3.20:27.5	renders	Conditional conjunction.
+accept	3.20:27.6	3.20:27.6	renders	Existential verb recast as a future auxiliary.
+accept	3.20:27.7	3.20:27.7	renders	Suffix identifies the people made subjects in Ukrainian.
+accept	3.20:27.10	3.20:27.8	renders	Dead is part of the spirit term.
+accept	3.20:27.12	3.20:27.10	renders	Soothsayer rendered by the activity of divining.
+accept	3.20:27.13	3.20:27.12	renders	Passive auxiliary.
+accept	3.20:27.16	3.20:27.13,3.20:27.15	renders	Instrumental case and noun render with stones.
+accept	3.20:27.18	3.20:27.17	renders	Plural object of stoning.
+accept	3.20:27.21,3.20:27.22	3.20:27.19	renders	Preposition and its plural suffix.

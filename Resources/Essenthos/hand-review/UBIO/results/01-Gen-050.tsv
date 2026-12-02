@@ -1,0 +1,162 @@
+kind	from	to	relation	reason
+fixed	1.50:1			Missing links for the compound conjunction, weeping phrase, and kissing clause.
+fixed	1.50:2			The command verb was unlinked.
+fixed	1.50:3			Missing links for both pronouns and the weeping verb.
+fixed	1.50:4			Missing links for mourning, speech, favor, and the closing quotation formula.
+fixed	1.50:5			Missing links for tense, request, pronouns, location, and the final connective.
+fixed	1.50:6			The comparative expression and both pronouns were unlinked.
+fixed	1.50:7			Missing links for the burial purpose and the phrase meaning with him.
+fixed	1.50:8			The shared noun and possessive also render the first livestock term.
+fixed	1.50:9			Missing links for the pronoun and the second correlative particle.
+fixed	1.50:10			Missing parts of the place name, location, lament, and mourning duration.
+fixed	1.50:11			Missing links in the seeing, speaking, naming, and location phrases.
+fixed	1.50:12			Missing links in the action, comparison, and command clauses.
+fixed	1.50:13			The first object pronoun linked to the possessive on sons. Several other links were missing.
+fixed	1.50:14			The two father phrases were swapped. Other burial and travel links were missing.
+fixed	1.50:15			Missing links for the connective, apprehension, emphasis, pronouns, and past action.
+fixed	1.50:16			Missing links for the message, recipient, tense, and temporal expression.
+fixed	1.50:17			Missing links for speech, the recipient, offenses, and the final temporal clause.
+fixed	1.50:18			Missing links in the bowing and offer of service.
+fixed	1.50:19			The addressee phrase, question particle, and substitution preposition were unlinked.
+fixed	1.50:20			Missing links for tense, intent, purpose, the date expression, and preservation of life.
+fixed	1.50:21			Missing links for fear, object pronouns, the narrative subject, and the heart phrase.
+ok	1.50:22			
+fixed	1.50:23			Missing links for the possessive relation, generation, and birth verb.
+fixed	1.50:24			Missing links for emphasis, object pronouns, past tense, and the three recipients.
+fixed	1.50:25			Missing links for the oath, emphasis, object pronoun, departure verb, and source.
+fixed	1.50:26			Missing links for the age expression, embalming object, and passive subject and auxiliary.
+refuse	1.50:13.3	1.50:13.4		Direct object of carrying, not the possessive on sons.
+refuse	1.50:14.6	1.50:14.16		Father in the earlier burial clause.
+refuse	1.50:14.7	1.50:14.16		Possessive in the earlier burial clause.
+refuse	1.50:14.22	1.50:14.20		Father in the purpose clause.
+refuse	1.50:14.23	1.50:14.20		Possessive in the purpose clause.
+accept	1.50:1.9	1.50:1.7	renders	Part of the compound conjunction.
+accept	1.50:1.11,1.50:1.12	1.50:1.9	renders	Preposition and its pronominal suffix.
+accept	1.50:1.14	1.50:1.11	renders	Kissing verb.
+accept	1.50:1.15	1.50:1.12	renders	Object rendered from the suffix on לֹו.
+accept	1.50:2.2	1.50:2.2	renders	Command verb.
+accept	1.50:3.3	1.50:3.3	renders	Dative pronoun.
+accept	1.50:3.12	1.50:3.13	renders	Weeping verb.
+accept	1.50:3.13	1.50:3.14	renders	Suffix on the object marker.
+accept	1.50:4.5,1.50:4.6	1.50:4.4	renders	Weeping noun and its possessive suffix.
+accept	1.50:4.8	1.50:4.6	renders	Joseph's speech verb.
+accept	1.50:4.17	1.50:4.16	renders	Favor found in their eyes.
+accept	1.50:4.23	1.50:4.21	renders	Preposition governing ears.
+accept	1.50:4.26	1.50:4.25	renders	Renders the closing quotation formula.
+accept	1.50:5.4	1.50:5.2	renders	Past auxiliary of the oath verb.
+accept	1.50:5.14	1.50:5.11	renders	First-person subject of digging.
+accept	1.50:5.15	1.50:5.12	renders	Reflexive dative renders for myself.
+accept	1.50:5.17	1.50:5.13	renders	Locative prefix on land.
+accept	1.50:5.22	1.50:5.17	renders	First-person object suffix of bury.
+accept	1.50:5.25	1.50:5.20,1.50:5.21	renders	Expresses the volitive request.
+accept	1.50:5.26	1.50:5.20	renders	First-person subject of going up.
+accept	1.50:5.33	1.50:5.26	renders	Part of the compound conjunction.
+accept	1.50:6.9	1.50:6.9,1.50:6.10	renders	Renders the compound comparative expression.
+accept	1.50:6.11,1.50:6.12	1.50:6.11	renders	Subject and object encoded by the oath verb.
+accept	1.50:7.4	1.50:7.4	renders	Infinitive expresses purpose of going.
+accept	1.50:7.8,1.50:7.9	1.50:7.10	renders	Preposition with its pronominal suffix.
+accept	1.50:8.19,1.50:8.20	1.50:8.13	renders	Shared noun and possessive also render their flocks.
+accept	1.50:9.4	1.50:9.3	renders	Suffix on with.
+accept	1.50:9.7	1.50:9.6	renders	Second member of the paired additive construction.
+accept	1.50:10.5	1.50:10.6	renders	Second element of the place name.
+accept	1.50:10.7	1.50:10.8	renders	Locative prefix.
+accept	1.50:10.8	1.50:10.9	renders	Other side renders the locative noun.
+accept	1.50:10.12	1.50:10.13	renders	Lamenting verb.
+accept	1.50:10.17	1.50:10.18	renders	Intensity of the lament.
+accept	1.50:10.18	1.50:10.15	renders	Noun for the lament.
+accept	1.50:10.20,1.50:10.21	1.50:10.21	renders	Verb and its third-person subject.
+accept	1.50:10.22	1.50:10.22	renders	Dative ending renders the preposition.
+accept	1.50:10.24	1.50:10.25,1.50:10.26	renders	Compound adjective renders seven days.
+accept	1.50:11.2	1.50:11.2	renders	Seeing verb.
+accept	1.50:11.9	1.50:11.12	renders	First element of the place name.
+accept	1.50:11.11	1.50:11.15	renders	Part of the compound conjunction.
+accept	1.50:11.13	1.50:11.19	renders	Demonstrative in the spoken clause.
+accept	1.50:11.14	1.50:11.18	renders	Adjective describing the mourning.
+accept	1.50:11.18	1.50:11.22	renders	Completes the causal expression meaning therefore.
+accept	1.50:11.20	1.50:11.24	renders	Naming verb.
+accept	1.50:11.21,1.50:11.22	1.50:11.25	renders	Name and its possessive suffix.
+accept	1.50:11.25	1.50:11.28	renders	Locative prefix.
+accept	1.50:11.26	1.50:11.29	renders	That side renders the locative noun.
+accept	1.50:12.2	1.50:12.2	renders	Verb for what the sons did.
+accept	1.50:12.3	1.50:12.4	renders	Dative pronoun.
+accept	1.50:12.6	1.50:12.5	renders	Manner adverb meaning thus.
+accept	1.50:12.7	1.50:12.6,1.50:12.7	renders	Compound comparative expression.
+accept	1.50:12.8,1.50:12.9,1.50:12.11	1.50:12.8	renders	Subject, object suffix, and past auxiliary.
+accept	1.50:13.2	1.50:13.2	renders	Carrying verb.
+accept	1.50:13.3	1.50:13.3	renders	Object pronoun of carrying.
+accept	1.50:13.6	1.50:13.5	renders	Renders the directional ending.
+accept	1.50:13.10	1.50:13.7	renders	Part of the compound conjunction.
+accept	1.50:13.12	1.50:13.9	renders	Object pronoun of burial.
+accept	1.50:13.20	1.50:13.16	renders	Past auxiliary of the purchase verb.
+accept	1.50:13.22	1.50:13.21	renders	Prefix marking the purpose of the purchase.
+accept	1.50:13.24	1.50:13.22	renders	Expresses the intended use in the construct relation.
+accept	1.50:13.26	1.50:13.25	renders	Completes the compound source preposition.
+accept	1.50:13.29	1.50:13.29	renders	Completes the compound expression meaning opposite.
+accept	1.50:14.3	1.50:14.17	renders	Temporal connector of the completed burial clause.
+accept	1.50:14.4,1.50:14.5	1.50:14.18	renders	Burial infinitive and its subject suffix.
+accept	1.50:14.6,1.50:14.7	1.50:14.20	renders	Father and possessive in the completed burial clause.
+accept	1.50:14.17,1.50:14.18	1.50:14.11	renders	Relative clause renders the participle.
+accept	1.50:14.19,1.50:14.20	1.50:14.12	renders	Preposition and its pronominal suffix.
+accept	1.50:14.21	1.50:14.13,1.50:14.14	renders	Infinitive expresses the purpose of the journey.
+accept	1.50:14.22,1.50:14.23	1.50:14.16	renders	Father and possessive in the purpose clause.
+accept	1.50:15.10	1.50:15.8	renders	Part of the compound conjunction.
+accept	1.50:15.13,1.50:15.14	1.50:15.10	renders	Apprehensive conditional meaning what if.
+accept	1.50:15.16	1.50:15.11	renders	First-person plural object suffix.
+accept	1.50:15.19	1.50:15.14	renders	Emphasis of the infinitive absolute.
+accept	1.50:15.26	1.50:15.23	renders	Pronoun carried by the suffixed object marker.
+accept	1.50:15.27,1.50:15.28	1.50:15.22	renders	Past auxiliary and verb for doing harm.
+accept	1.50:16.2,1.50:16.3	1.50:16.2	renders	Message verb and its plural subject.
+accept	1.50:16.4	1.50:16.3	renders	Dative ending renders the recipient preposition.
+accept	1.50:16.9	1.50:16.8	renders	Past auxiliary of the command verb.
+accept	1.50:16.10	1.50:16.9	renders	Completes the compound preposition meaning before.
+accept	1.50:16.11,1.50:16.12	1.50:16.11	renders	Death noun and its possessive suffix.
+accept	1.50:17.2	1.50:17.2	renders	Speech verb in the instruction.
+accept	1.50:17.3	1.50:17.3	renders	Dative ending renders the recipient prefix.
+accept	1.50:17.6	1.50:17.8	renders	First offense to forgive.
+accept	1.50:17.11	1.50:17.11	renders	Second offense to forgive.
+accept	1.50:17.13,1.50:17.14,1.50:17.16	1.50:17.14	renders	Plural subject, object suffix, and past auxiliary.
+accept	1.50:17.21	1.50:17.20	renders	Offense in the second request.
+accept	1.50:17.29	1.50:17.27	renders	Prefix introducing the temporal clause.
+accept	1.50:17.30	1.50:17.28	renders	Plural subject suffix of speaking.
+accept	1.50:17.33	1.50:17.29	renders	Addressee suffix on the preposition.
+accept	1.50:18.8	1.50:18.7	renders	Prefix in the expression meaning before him.
+accept	1.50:18.9,1.50:18.10	1.50:18.8	renders	Face noun and its possessive suffix.
+accept	1.50:18.12	1.50:18.9	renders	Part of the compound conjunction.
+accept	1.50:18.15	1.50:18.11	renders	First-person plural suffix on behold.
+accept	1.50:18.16	1.50:18.12	renders	Second-person dative pronoun.
+accept	1.50:18.17	1.50:18.13	renders	Prefix introducing the role of servants.
+accept	1.50:19.4,1.50:19.5	1.50:19.3	renders	Preposition and its addressee suffix.
+accept	1.50:19.9	1.50:19.8	renders	Marks the rhetorical question.
+accept	1.50:19.12	1.50:19.9	renders	Preposition meaning in place of.
+accept	1.50:20.3	1.50:20.3	renders	Past auxiliary of their planning verb.
+accept	1.50:20.4,1.50:20.5	1.50:20.4	renders	Preposition and first-person suffix.
+accept	1.50:20.10	1.50:20.7	renders	Object suffix of God's planning verb.
+accept	1.50:20.11	1.50:20.8	renders	Prefix marking the intended outcome.
+accept	1.50:20.14	1.50:20.11	renders	Verb meaning to do.
+accept	1.50:20.15	1.50:20.12	renders	Comparative prefix meaning as.
+accept	1.50:20.17	1.50:20.16	renders	Today also renders the demonstrative in this day.
+accept	1.50:20.19,1.50:20.20,1.50:20.21	1.50:20.18	renders	Together render the causative verb keep alive.
+accept	1.50:21.4	1.50:21.4	renders	Verb meaning fear.
+accept	1.50:21.8	1.50:21.7	renders	Second-person plural suffix on the object marker.
+accept	1.50:21.13	1.50:21.12	renders	Subject encoded by the consoling verb.
+accept	1.50:21.15	1.50:21.13	renders	Object pronoun of consoling.
+accept	1.50:21.18	1.50:21.16	renders	Preposition governing heart.
+accept	1.50:21.19,1.50:21.20	1.50:21.17	renders	Heart noun and its possessive suffix.
+accept	1.50:23.4	1.50:23.4	renders	Introduces the possessive relation with Ephraim.
+accept	1.50:23.7,1.50:23.8	1.50:23.7	renders	Together specify the third generation.
+accept	1.50:23.15	1.50:23.13	renders	Birth verb.
+accept	1.50:24.11	1.50:24.10	renders	Emphasis of the infinitive absolute.
+accept	1.50:24.13	1.50:24.12	renders	Object pronoun of God's remembering.
+accept	1.50:24.16	1.50:24.15	renders	Object pronoun of bringing out.
+accept	1.50:24.24	1.50:24.25	renders	Past auxiliary of the oath verb.
+accept	1.50:24.25	1.50:24.26	renders	Abraham's dative renders the prefix.
+accept	1.50:24.26	1.50:24.28	renders	Isaac's dative renders the prefix.
+accept	1.50:24.28	1.50:24.31	renders	Jacob's dative renders the prefix.
+accept	1.50:25.3	1.50:25.2	renders	Verb for making them swear.
+accept	1.50:25.7	1.50:25.9	renders	Emphasis of the infinitive absolute.
+accept	1.50:25.10	1.50:25.12	renders	Suffix on the object marker.
+accept	1.50:25.13	1.50:25.14	renders	Verb for carrying the bones out.
+accept	1.50:25.14	1.50:25.17,1.50:25.18	renders	Renders the whole expression from here.
+accept	1.50:26.4,1.50:26.5	1.50:26.4	renders	Renders the idiomatic age introducer.
+accept	1.50:26.12	1.50:26.11	renders	Object pronoun of embalming.
+accept	1.50:26.14,1.50:26.15	1.50:26.13	renders	Subject and auxiliary of the passive verb.

@@ -1,0 +1,173 @@
+kind	from	to	relation	reason
+ok	4.6:1			
+fixed	4.6:2			Distinguished the vow from the verb and restored the dedication links.
+fixed	4.6:3			Completed the drink and grape clauses.
+fixed	4.6:4			Restored the eating clause and the grapevine expression.
+fixed	4.6:5			Corrected the Nazirite wording and restored the shaving and hair links.
+fixed	4.6:6			Restored the dedication and dead-body clause.
+fixed	4.6:7			Corrected the kinship prepositions and restored the death clause.
+ok	4.6:8			
+unsure	4.6:9			The two suddenness adverbs overlap. Their individual targets are uncertain.
+fixed	4.6:10			Restored the time, bringing, and young-pigeon links.
+fixed	4.6:11			Moved the demonstrative to its source and completed the offering and atonement clauses.
+fixed	4.6:12			Completed the renewed dedication, yearling, and forfeited-days clauses.
+fixed	4.6:13			Restored the time clause and the object of bringing. Priest is supplied.
+fixed	4.6:14			Completed the yearling descriptions and offering phrases.
+fixed	4.6:15			Restored the basket, flour, wafer, and oil links.
+fixed	4.6:16			Separated the preposition from face and completed the sin-offering phrase.
+fixed	4.6:17			Linked sacrifice to its own noun and restored both offering verbs.
+fixed	4.6:18			Restored the location and dedication links and corrected the sacrifice noun.
+fixed	4.6:19			Restored the cooked shoulder and the temporal shaving clause.
+fixed	4.6:20			Corrected the wave-offering occurrence and restored the missing prepositions and verbs.
+fixed	4.6:21			Completed the construct, exception, and vow expressions.
+ok	4.6:22			
+fixed	4.6:23			Restored the suffixed recipient.
+fixed	4.6:24			Restored the jussive particles and verbal pronouns.
+fixed	4.6:25			Restored both jussives and their recipient expressions.
+fixed	4.6:26			Restored both jussive predicates and the recipients.
+fixed	4.6:27			Restored the subject and future expression for putting on the name.
+refuse	4.6:2.14	4.6:2.14		Vow noun linked to the verb.
+refuse	4.6:5.6	4.6:5.3		Nazirite status linked to the vow noun.
+refuse	4.6:7.13	4.6:7.10		Preposition linked to sister.
+refuse	4.6:11.27	4.6:11.26		Demonstrative linked to the elided article.
+refuse	4.6:16.4	4.6:16.6		Preposition linked to face.
+refuse	4.6:17.5	4.6:17.7		Sacrifice renders the separate sacrifice noun.
+refuse	4.6:18.26	4.6:18.26		Sacrifice renders the separate sacrifice noun.
+refuse	4.6:20.7	4.6:20.18		Later occurrence of wave offering.
+refuse	4.6:20.8	4.6:20.8		Preposition linked to face.
+accept	4.6:2.7	4.6:2.7	renders	Suffixed recipient.
+accept	4.6:2.13	4.6:2.14	renders	Verb in making a vow.
+accept	4.6:2.14	4.6:2.15	renders	Vow noun.
+accept	4.6:2.17,4.6:2.18	4.6:2.18	renders	Reflexive dedication expression.
+accept	4.6:2.19	4.6:2.19	renders	Dative renders the prefix.
+accept	4.6:3.2	4.6:3.5	renders	Subject encoded by the verb.
+accept	4.6:3.8	4.6:3.4	renders	First strong-drink expression.
+accept	4.6:3.16	4.6:3.9	renders	Source relation in the vinegar construct.
+accept	4.6:3.22	4.6:3.15	renders	Grape liquid rendered as juice.
+accept	4.6:3.28	4.6:3.24	renders	Negation applied to the first alternative.
+accept	4.6:3.29	4.6:3.21	renders	Fresh grapes.
+accept	4.6:3.30	4.6:3.22	renders	Conjunction of the second negative alternative.
+accept	4.6:3.31	4.6:3.23	renders	Dried grapes.
+accept	4.6:3.32	4.6:3.20	renders	Grapes in the eating clause.
+accept	4.6:4.6,4.6:4.7	4.6:4.18	renders	Future auxiliary and subject of eating.
+accept	4.6:4.9	4.6:4.5	renders	Any under negation.
+accept	4.6:4.12	4.6:4.8	renders	Source prefix before grapevine.
+accept	4.6:4.13	4.6:4.9,4.6:4.11	renders	Grapevine renders the wine-vine expression.
+accept	4.6:4.16	4.6:4.15	renders	Part of the endpoint expression.
+accept	4.6:5.5,4.6:5.6	4.6:5.4	renders	Explicates the kind of consecration.
+accept	4.6:5.7	4.6:5.5	renders	Razor.
+accept	4.6:5.9	4.6:5.7	renders	Passing over the head rendered as touching.
+accept	4.6:5.17	4.6:5.15	renders	Dedication verb.
+accept	4.6:5.18	4.6:5.16	renders	Dative renders the prefix.
+accept	4.6:5.19	4.6:5.19	renders	Subject of the written copula.
+accept	4.6:5.22,4.6:5.23	4.6:5.20	renders	Obligation to let the hair grow.
+accept	4.6:5.24	4.6:5.21	renders	Hair also renders the loose locks.
+accept	4.6:6.3,4.6:6.4	4.6:6.3	renders	Dedication and its possessive suffix.
+accept	4.6:6.5	4.6:6.4	renders	Dative renders the prefix.
+accept	4.6:6.7,4.6:6.8	4.6:6.10	renders	Approach verb and its subject.
+accept	4.6:6.9	4.6:6.6	renders	Preposition of approach.
+accept	4.6:6.11	4.6:6.7	renders	Person rendered as body in context.
+accept	4.6:7.2	4.6:7.1	renders	Preposition before father.
+accept	4.6:7.6	4.6:7.4	renders	Preposition before mother.
+accept	4.6:7.9	4.6:7.6	renders	Preposition before brother.
+accept	4.6:7.13	4.6:7.9	renders	Preposition before sister.
+accept	4.6:7.17	4.6:7.12	renders	Verb of defilement.
+accept	4.6:7.18	4.6:7.13	renders	Preposition with plural suffix.
+accept	4.6:7.19	4.6:7.14	renders	Temporal force of the prefix.
+accept	4.6:7.21,4.6:7.22	4.6:7.15	renders	Their death recast as a clause.
+accept	4.6:9.3	4.6:9.4	renders	Substantival participle supplies the person.
+accept	4.6:9.4	4.6:9.3	renders	Finite verb of dying.
+accept	4.6:9.5,4.6:9.6	4.6:9.5	renders	Suffixed proximity preposition.
+accept	4.6:9.10	4.6:9.10	renders	Subject encoded by the verb.
+accept	4.6:9.25	4.6:9.19	renders	Temporal genitive renders the prefix.
+accept	4.6:9.27	4.6:9.24	renders	Object suffix of the second shaving verb.
+accept	4.6:10.3	4.6:10.2	renders	Temporal genitive renders the prefix.
+accept	4.6:10.4,4.6:10.5	4.6:10.7	renders	Bringing verb and its subject.
+accept	4.6:10.10	4.6:10.12	renders	Young pigeons includes the offspring noun.
+accept	4.6:11.3	4.6:11.2	renders	Performing the offering rendered as bringing.
+accept	4.6:11.5	4.6:11.6	renders	Purpose prefix for the sin offering.
+accept	4.6:11.7	4.6:11.7	renders	Part of the sin-offering expression.
+accept	4.6:11.10	4.6:11.9	renders	Second occurrence of one.
+accept	4.6:11.11	4.6:11.10	renders	Purpose prefix for the burnt offering.
+accept	4.6:11.15	4.6:11.14	renders	Suffixed recipient of atonement.
+accept	4.6:11.16	4.6:11.15	renders	Source prefix before the relative.
+accept	4.6:11.17	4.6:11.16	renders	Substantive part of the relative expression.
+accept	4.6:11.20	4.6:11.17	renders	Subject of the defilement verb.
+accept	4.6:11.22	4.6:11.18,4.6:11.20	renders	Body noun and causal instrumental.
+accept	4.6:11.24	4.6:11.22	renders	Consecrating verb.
+accept	4.6:11.27	4.6:11.29	renders	Written demonstrative.
+accept	4.6:11.28	4.6:11.25	renders	Temporal genitive renders the prefix.
+accept	4.6:12.3,4.6:12.4	4.6:12.2	renders	Subject and renewed dedication.
+accept	4.6:12.8	4.6:12.3	renders	Dative renders the prefix.
+accept	4.6:12.11	4.6:12.12	renders	Year completes the age expression.
+accept	4.6:12.12	4.6:12.10	renders	Lamb.
+accept	4.6:12.13	4.6:12.13	renders	Purpose prefix for the guilt offering.
+accept	4.6:12.15	4.6:12.14	renders	Part of the guilt-offering expression.
+accept	4.6:12.18	4.6:12.19	renders	Former days.
+accept	4.6:12.21,4.6:12.22	4.6:12.20	renders	The earlier days will lapse.
+accept	4.6:13.4	4.6:13.3	renders	Topic relation expressed by the construct.
+accept	4.6:13.7	4.6:13.6,4.6:13.7	renders	Day noun with temporal prefix.
+accept	4.6:13.8	4.6:13.7	renders	Temporal construct recast with when.
+accept	4.6:13.10	4.6:13.9	renders	Days that are completed.
+accept	4.6:13.14	4.6:13.11	renders	Verb of bringing.
+accept	4.6:13.15	4.6:13.12	renders	Suffixed object pronoun.
+accept	4.6:14.3	4.6:14.2	renders	Subject of bringing the offering.
+accept	4.6:14.4	4.6:14.5	renders	Dative renders the prefix.
+accept	4.6:14.9	4.6:14.9	renders	Year completes the male lamb's age expression.
+accept	4.6:14.10	4.6:14.7	renders	Male lamb.
+accept	4.6:14.11	4.6:14.12	renders	Purpose prefix for the burnt offering.
+accept	4.6:14.15	4.6:14.19	renders	Unblemished ewe.
+accept	4.6:14.16	4.6:14.17,4.6:14.18	renders	Female yearling expression.
+accept	4.6:14.17	4.6:14.15	renders	Young ewe.
+accept	4.6:14.18	4.6:14.20	renders	Purpose prefix for the sin offering.
+accept	4.6:14.20	4.6:14.21	renders	Part of the sin-offering expression.
+accept	4.6:14.26	4.6:14.26	renders	Purpose prefix for the peace offering.
+accept	4.6:15.2	4.6:15.2	renders	Basket.
+accept	4.6:15.4	4.6:15.4	renders	Fine flour expressed as the material.
+accept	4.6:15.12	4.6:15.12	renders	Unleavened modifier of the wafers.
+accept	4.6:15.13	4.6:15.11	renders	Wafers.
+accept	4.6:15.15	4.6:15.14	renders	Instrumental renders the oil prefix.
+accept	4.6:16.4	4.6:16.5	renders	Prepositional part of before the face.
+accept	4.6:16.6	4.6:16.6	renders	Face noun.
+accept	4.6:16.8	4.6:16.9	renders	Second offering verb.
+accept	4.6:16.9,4.6:16.10,4.6:16.11	4.6:16.11	renders	Suffixed sin offering rendered as a phrase.
+accept	4.6:17.3	4.6:17.5	renders	First offering verb.
+accept	4.6:17.5	4.6:17.6	renders	Separate sacrifice noun.
+accept	4.6:17.8	4.6:17.10	renders	Preposition before basket.
+accept	4.6:17.13	4.6:17.15	renders	Second offering verb.
+accept	4.6:18.7	4.6:18.10	renders	First consecration noun.
+accept	4.6:18.8	4.6:18.5	renders	Entrance noun used as a locative.
+accept	4.6:18.19	4.6:18.17	renders	Part of the compound conjunction.
+accept	4.6:18.26	4.6:18.24	renders	Separate sacrifice noun.
+accept	4.6:19.4	4.6:19.8	renders	Cooked modifier.
+accept	4.6:19.5	4.6:19.7	renders	Shoulder cut.
+accept	4.6:19.19	4.6:19.23	renders	Part of the compound conjunction.
+accept	4.6:19.24	4.6:19.29	renders	Introduces the temporal sequence.
+accept	4.6:19.25,4.6:19.26	4.6:19.30	renders	Shaving infinitive with its subject suffix.
+accept	4.6:20.5	4.6:20.3	renders	Suffixed object pronoun.
+accept	4.6:20.6,4.6:20.7	4.6:20.6	renders	First wave offering with its role expressed.
+accept	4.6:20.8	4.6:20.7	renders	Prepositional part of before the face.
+accept	4.6:20.10	4.6:20.8	renders	Face noun.
+accept	4.6:20.15	4.6:20.15	renders	Preposition before breast.
+accept	4.6:20.19	4.6:20.20	renders	Preposition before thigh.
+accept	4.6:20.24	4.6:20.25	renders	Completes the expression for afterward.
+accept	4.6:20.27,4.6:20.28	4.6:20.26	renders	Permissive drinking clause.
+accept	4.6:21.3	4.6:21.2	renders	Topic relation expressed by the construct.
+accept	4.6:21.9	4.6:21.8	renders	Dative renders the prefix.
+accept	4.6:21.13	4.6:21.12,4.6:21.13,4.6:21.14	renders	Compound preposition meaning besides.
+accept	4.6:21.14	4.6:21.15	renders	Substantive part of the free relative.
+accept	4.6:21.20	4.6:21.19	renders	Part of the idiom meaning according to.
+accept	4.6:21.22	4.6:21.20	renders	Possessive suffix on vow.
+accept	4.6:21.26	4.6:21.24	renders	Subject encoded by the verb.
+accept	4.6:21.30	4.6:21.26	renders	Topic relation expressed by the second construct.
+accept	4.6:23.14	4.6:23.15	renders	Suffixed recipient of saying.
+accept	4.6:24.1,4.6:24.4	4.6:24.1	renders	Jussive particle and object of blessing.
+accept	4.6:24.6,4.6:24.7,4.6:24.8	4.6:24.4	renders	Jussive particle and pronouns of keeping.
+accept	4.6:25.1,4.6:25.3	4.6:25.1	renders	Jussive of shining.
+accept	4.6:25.4,4.6:25.5	4.6:25.4	renders	Preposition with recipient suffix.
+accept	4.6:25.9,4.6:25.12,4.6:25.13	4.6:25.6	renders	Jussive particle and suffixed recipient of favor.
+accept	4.6:26.1,4.6:26.3	4.6:26.1	renders	Jussive of lifting the face.
+accept	4.6:26.4,4.6:26.5	4.6:26.4	renders	Preposition with recipient suffix.
+accept	4.6:26.9,4.6:26.10	4.6:26.6	renders	Jussive of granting peace.
+accept	4.6:26.11	4.6:26.7	renders	Suffixed recipient of peace.
+accept	4.6:27.1,4.6:27.2,4.6:27.3	4.6:27.2	renders	Subject and future expression for placing the name.

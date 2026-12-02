@@ -1,0 +1,134 @@
+kind	from	to	relation	reason
+unsure	2.6:1			Restored verbs, case links, and a preposition. Both instances of «змушений» may explicate the strong-hand phrase.
+fixed	2.6:2			Completed the compound conjunction and linked the recipient.
+fixed	2.6:3			Restored verb, pronoun, and case links.
+fixed	2.6:4			Restored the verb phrases, recipients, and relative clause.
+fixed	2.6:5			Linked the causative verb and its object.
+fixed	2.6:6			Restored verbs, objects, prepositions, and instrumental links.
+fixed	2.6:7			Restored object, recipient, case, and relative links.
+fixed	2.6:8			Restored the oath phrase, pronouns, and case links.
+fixed	2.6:9			Linked the subject, both causes, and the shared preposition.
+fixed	2.6:10			Linked the main speech verb.
+fixed	2.6:11			Linked the jussive verb, particle, and subject.
+fixed	2.6:12			Corrected the preposition and completed the verb, question, and compound links.
+fixed	2.6:13			Linked the main speech verb.
+fixed	2.6:14			Linked the adjective for the fathers.
+ok	2.6:15			
+fixed	2.6:16			Linked the genealogical noun and its preposition.
+fixed	2.6:17			Moved the preposition to the Hebrew prefix.
+ok	2.6:18			
+fixed	2.6:19			Moved the preposition to the Hebrew prefix.
+fixed	2.6:20			Corrected the kinship link and restored the possessive and marriage phrase.
+ok	2.6:21			
+ok	2.6:22			
+fixed	2.6:23			Linked the marriage preposition and both recipients.
+fixed	2.6:24			Linked the demonstrative.
+fixed	2.6:25			Restored recipient and household links and corrected the clan preposition.
+fixed	2.6:26			Linked the identifying demonstrative and recipient.
+fixed	2.6:27			Completed the substantival participle links.
+fixed	2.6:28			Linked the temporal connector to the construct noun.
+fixed	2.6:29			Restored speech verbs, the dative relation, and the recipient.
+fixed	2.6:30			Corrected the preposition and completed the compound, question, and future verb links.
+refuse	2.6:12.4	2.6:12.5		Preposition goes on the relational prefix.
+refuse	2.6:17.6	2.6:17.7		Preposition goes on the prefix.
+refuse	2.6:19.10	2.6:19.12		Preposition goes on the prefix.
+refuse	2.6:20.5	2.6:20.5		Kinship noun linked to the name.
+refuse	2.6:25.22	2.6:25.24		Preposition goes on the prefix.
+refuse	2.6:30.4	2.6:30.5		Preposition goes on the relational prefix.
+accept	2.6:1.9	2.6:1.9	renders	Renders the verb for doing.
+accept	2.6:1.11	2.6:1.10	renders	Dative renders the recipient prefix.
+accept	2.6:1.13	2.6:1.16	renders	Subject expressed by the verb form.
+accept	2.6:1.15	2.6:1.13	renders	Instrumental renders the first prefix.
+accept	2.6:1.16	2.6:1.15	renders	First occurrence of strong.
+accept	2.6:1.21	2.6:1.18	renders	Instrumental renders the second prefix.
+accept	2.6:1.23	2.6:1.21	renders	Renders the verb for driving out.
+accept	2.6:1.25	2.6:1.22	renders	Renders the source preposition.
+accept	2.6:2.7	2.6:2.6	renders	Part of the compound conjunction.
+accept	2.6:2.9	2.6:2.8	renders	Renders the suffixed recipient.
+accept	2.6:3.2	2.6:3.2	renders	Renders the verb for appearing.
+accept	2.6:3.4	2.6:3.3	renders	Dative renders the preposition before Abraham.
+accept	2.6:3.5	2.6:3.5	renders	Dative renders the preposition before Isaac.
+accept	2.6:3.7	2.6:3.8	renders	Dative renders the preposition before Jacob.
+accept	2.6:3.8	2.6:3.10,2.6:3.11	renders	Instrumental phrase renders the prefix and divine title.
+accept	2.6:3.14,2.6:3.18	2.6:3.17	renders	Subject and infinitive render the knowing verb.
+accept	2.6:3.17	2.6:3.18	renders	Renders the suffixed recipient.
+accept	2.6:4.3,2.6:4.4,2.6:4.5	2.6:4.3	renders	Subject, verb, and auxiliary render one finite form.
+accept	2.6:4.6,2.6:4.7	2.6:4.6	renders	Renders the preposition with its pronoun suffix.
+accept	2.6:4.10	2.6:4.7	renders	Introduces the giving clause expressed by the prefix.
+accept	2.6:4.11	2.6:4.8	renders	Renders the giving verb.
+accept	2.6:4.12	2.6:4.9	renders	Renders the suffixed recipient.
+accept	2.6:4.18,2.6:4.19	2.6:4.18	renders	Renders the locative preposition and resumptive suffix.
+accept	2.6:4.19	2.6:4.16	renders	Renders the relative marker.
+accept	2.6:4.20,2.6:4.21	2.6:4.17	renders	Subject and verb render the finite form.
+accept	2.6:5.10,2.6:5.13	2.6:5.11	renders	Together render the causative verb for enslavement.
+accept	2.6:5.11	2.6:5.12	renders	Renders the suffixed object.
+accept	2.6:6.3	2.6:6.3	renders	Dative renders the recipient prefix.
+accept	2.6:6.11	2.6:6.12	renders	Renders the under component of the compound preposition.
+accept	2.6:6.15	2.6:6.16	renders	Renders the verb for delivering.
+accept	2.6:6.16	2.6:6.17	renders	Object pronoun in the deliverance clause.
+accept	2.6:6.17	2.6:6.18	renders	Renders the source preposition.
+accept	2.6:6.19	2.6:6.19	renders	Renders the noun for labor.
+accept	2.6:6.21	2.6:6.21	renders	Renders the verb for redeeming.
+accept	2.6:6.22	2.6:6.22	renders	Object pronoun in the redemption clause.
+accept	2.6:6.24	2.6:6.23	renders	Instrumental renders the prefix before arm.
+accept	2.6:6.27	2.6:6.27	renders	Instrumental renders the prefix before judgments.
+accept	2.6:7.3	2.6:7.3	renders	Object pronoun of taking.
+accept	2.6:7.4	2.6:7.4	renders	Reflexive renders the first-person recipient.
+accept	2.6:7.5	2.6:7.5	renders	Renders the prefix expressing role.
+accept	2.6:7.9	2.6:7.9	renders	Renders the suffixed recipient.
+accept	2.6:7.10	2.6:7.10	renders	Predicative instrumental renders the prefix.
+accept	2.6:7.19	2.6:7.19	renders	Relative word expresses the participial clause.
+accept	2.6:7.21	2.6:7.20	renders	Object pronoun of bringing out.
+accept	2.6:7.22	2.6:7.21,2.6:7.22	renders	Compound preposition renders from and under.
+accept	2.6:8.11,2.6:8.12	2.6:8.8	renders	Verb and auxiliary render the same finite form.
+accept	2.6:8.13,2.6:8.14	2.6:8.10	renders	Noun and possessive render the suffixed hand.
+accept	2.6:8.17	2.6:8.13	renders	Object pronoun of the first giving clause.
+accept	2.6:8.18	2.6:8.14	renders	Dative renders the prefix before Abraham.
+accept	2.6:8.19	2.6:8.16	renders	Dative renders the prefix before Isaac.
+accept	2.6:8.21	2.6:8.19	renders	Dative renders the prefix before Jacob.
+accept	2.6:8.25	2.6:8.23	renders	Object pronoun of the second giving clause.
+accept	2.6:8.26	2.6:8.24	renders	Renders the suffixed recipient.
+accept	2.6:8.27	2.6:8.25	renders	Expresses the role conveyed by the bare noun.
+accept	2.6:9.9	2.6:9.10	renders	Subject expressed by the verb form.
+accept	2.6:9.13	2.6:9.17	renders	Shared preposition also governs the second cause.
+accept	2.6:9.14	2.6:9.14,2.6:9.15	renders	Compound renders shortness of spirit.
+accept	2.6:9.17	2.6:9.18	renders	Renders the noun for labor.
+accept	2.6:10.2	2.6:10.2	renders	Renders the main speech verb.
+accept	2.6:11.8,2.6:11.9,2.6:11.10	2.6:11.8	renders	Particle, subject, and verb render the jussive.
+accept	2.6:12.2	2.6:12.2	renders	Renders the main speech verb.
+accept	2.6:12.4	2.6:12.4	renders	Renders the relational prefix before face.
+accept	2.6:12.15	2.6:12.15	renders	Marks the inference introducing the question.
+accept	2.6:12.17	2.6:12.17	renders	Renders the verb's object suffix.
+accept	2.6:12.21	2.6:12.22	renders	The compound also renders lips.
+accept	2.6:13.2	2.6:13.2	renders	Renders the main speech verb.
+accept	2.6:14.3	2.6:14.4	renders	Adjective renders the genitive noun for fathers.
+accept	2.6:16.6	2.6:16.6	renders	Renders the prefix meaning according to.
+accept	2.6:16.8	2.6:16.7	renders	Renders the genealogical noun.
+accept	2.6:17.6	2.6:17.6	renders	Renders the prefix meaning according to.
+accept	2.6:19.10	2.6:19.11	renders	Renders the prefix meaning according to.
+accept	2.6:20.4,2.6:20.5	2.6:20.6	renders	Kinship noun and possessive render his aunt.
+accept	2.6:20.7	2.6:20.7	renders	Recipient of taking in marriage.
+accept	2.6:20.8	2.6:20.8	renders	Renders the prefix marking the role of wife.
+accept	2.6:20.13	2.6:20.12	renders	Recipient in the birth clause.
+accept	2.6:23.9	2.6:23.10	renders	Recipient of taking in marriage.
+accept	2.6:23.10	2.6:23.11	renders	Renders the prefix marking the role of wife.
+accept	2.6:23.15	2.6:23.15	renders	Recipient in the birth clause.
+accept	2.6:24.9	2.6:24.9	renders	Renders the identifying demonstrative.
+accept	2.6:25.6	2.6:25.6	renders	Recipient directly following the taking verb.
+accept	2.6:25.10	2.6:25.11	renders	Renders the prefix marking the role of wife.
+accept	2.6:25.15	2.6:25.15	renders	Recipient in the birth clause.
+accept	2.6:25.20	2.6:25.20	renders	Expresses the ancestral households meant by fathers.
+accept	2.6:25.22	2.6:25.23	renders	Renders the prefix meaning according to.
+accept	2.6:26.1	2.6:26.1	renders	Renders the identifying pronoun.
+accept	2.6:26.8	2.6:26.8	renders	Renders the suffixed recipient.
+accept	2.6:27.2,2.6:27.3	2.6:27.3	renders	Express the people identified by the substantival participle.
+accept	2.6:28.5	2.6:28.4	renders	Expresses the temporal construct relation to the clause.
+accept	2.6:29.2	2.6:29.2	renders	Renders the main speech verb.
+accept	2.6:29.10	2.6:29.11	renders	Dative renders the preposition before Pharaoh.
+accept	2.6:29.16	2.6:29.19	renders	Renders the speaking participle.
+accept	2.6:29.17	2.6:29.20	renders	Renders the suffixed recipient.
+accept	2.6:30.4	2.6:30.4	renders	Renders the relational prefix before face.
+accept	2.6:30.5	2.6:30.5	renders	Renders the noun for face.
+accept	2.6:30.9	2.6:30.10	renders	The compound also renders lips.
+accept	2.6:30.11	2.6:30.11	renders	Marks the inference introducing the question.
+accept	2.6:30.12,2.6:30.13	2.6:30.13	renders	Infinitive and auxiliary render one future verb.

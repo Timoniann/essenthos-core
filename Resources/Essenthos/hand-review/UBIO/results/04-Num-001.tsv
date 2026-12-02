@@ -1,0 +1,116 @@
+kind	from	to	relation	reason
+fixed	4.1:1			Restored date, departure, and speech formula links.
+fixed	4.1:2			Restored the census idiom and corrected preposition links.
+fixed	4.1:3			Restored age, service, and object pronoun links.
+fixed	4.1:4			Restored the accompaniment, distributive, and household links.
+fixed	4.1:5			Restored both parts of the suffixed preposition.
+ok	4.1:6			
+ok	4.1:7			
+ok	4.1:8			
+ok	4.1:9			
+fixed	4.1:10			Restored both tribal representation links.
+ok	4.1:11			
+ok	4.1:12			
+ok	4.1:13			
+ok	4.1:14			
+ok	4.1:15			
+ok	4.1:16			
+fixed	4.1:17			Restored the demonstrative, passive verb, and naming phrase.
+fixed	4.1:18			Removed an article link and restored assembly, date, and census links.
+fixed	4.1:19			Restored the conjunction, tense auxiliary, and subject pronoun.
+fixed	4.1:20			Restored the opening verb and corrected census formula links.
+fixed	4.1:21			Restored tribal affiliation and completed the hundreds link.
+fixed	4.1:22			Corrected formula links. The census suffix is singular.
+fixed	4.1:23			Restored tribal affiliation and the compound hundreds.
+fixed	4.1:24			Corrected prepositions and restored the service formula.
+fixed	4.1:25			Restored tribal affiliation and the compound hundreds.
+fixed	4.1:26			Corrected prepositions and restored the service formula.
+fixed	4.1:27			Restored tribal affiliation, four, and the compound hundreds.
+refuse	4.1:2.6	4.1:2.9		Preposition renders the preceding lamed.
+refuse	4.1:18.5	4.1:18.4		Supplied demonstrative linked to the article.
+refuse	4.1:20.9	4.1:20.9		Preposition renders the preceding lamed.
+refuse	4.1:22.6	4.1:22.6		Preposition renders the preceding lamed.
+refuse	4.1:24.6	4.1:24.6		Preposition renders the preceding lamed.
+refuse	4.1:26.6	4.1:26.6		Preposition renders the preceding lamed.
+accept	4.1:1.13	4.1:1.12,4.1:1.13	renders	Temporal case and implicit day in the date.
+accept	4.1:1.14	4.1:1.18	renders	Ordinal of the month.
+accept	4.1:1.15	4.1:1.14	renders	Genitive renders the day-to-month relation.
+accept	4.1:1.16	4.1:1.23	renders	Ordinal of the year.
+accept	4.1:1.17	4.1:1.19	renders	Genitive expresses the temporal prefix.
+accept	4.1:1.18	4.1:1.24	renders	Marks the departure as the date reference point.
+accept	4.1:1.21	4.1:1.26	renders	Preposition of departure from Egypt.
+accept	4.1:1.24	4.1:1.29	renders	Converb renders the dependent speech construction.
+accept	4.1:2.1	4.1:2.1,4.1:2.3	renders	Renders the Hebrew census idiom.
+accept	4.1:2.6	4.1:2.8	renders	By their clans.
+accept	4.1:2.9	4.1:2.10	renders	By their ancestral houses.
+accept	4.1:2.13	4.1:2.13	renders	Instrumental renders the numerical basis.
+accept	4.1:2.17	4.1:2.18	renders	By headcount.
+accept	4.1:3.1	4.1:3.1	renders	Lower age limit.
+accept	4.1:3.8	4.1:3.8	renders	Relative word expands the participle.
+accept	4.1:3.10	4.1:3.9	renders	Expresses the service complement.
+accept	4.1:3.14	4.1:3.14	renders	By their military divisions.
+accept	4.1:3.19	4.1:3.13	renders	Object pronoun in the suffixed marker.
+accept	4.1:4.2,4.1:4.3	4.1:4.2	renders	Accompaniment and second-person plural suffix.
+accept	4.1:4.5,4.1:4.6	4.1:4.4	renders	First noun of the distributive repetition.
+accept	4.1:4.11	4.1:4.9	renders	Man in the household clause.
+accept	4.1:4.13	4.1:4.11	renders	Genitive expresses the household relation.
+accept	4.1:5.8,4.1:5.9	4.1:5.8	renders	Accompaniment and second-person plural suffix.
+accept	4.1:10.4	4.1:10.4	renders	Marks representation for Ephraim.
+accept	4.1:10.9	4.1:10.9	renders	Marks representation for Manasseh.
+accept	4.1:17.6	4.1:17.10	renders	Renders the demonstrative.
+accept	4.1:17.9,4.1:17.10	4.1:17.12	renders	Auxiliary and participle render the Hebrew passive.
+accept	4.1:17.11	4.1:17.13,4.1:17.14	renders	Adverb renders the phrase by name.
+accept	4.1:18.2,4.1:18.3	4.1:18.6	renders	Assembly verb and its plural subject.
+accept	4.1:18.8	4.1:18.7,4.1:18.8	renders	Temporal case and implicit day in the date.
+accept	4.1:18.10	4.1:18.9	renders	Genitive renders the day-to-month relation.
+accept	4.1:18.15	4.1:18.15	renders	Reflexive registration of their own descent.
+accept	4.1:18.16	4.1:18.18	renders	By their ancestral houses.
+accept	4.1:18.20	4.1:18.21	renders	Instrumental renders the numerical basis.
+accept	4.1:18.22	4.1:18.24	renders	Lower age limit.
+accept	4.1:18.28	4.1:18.30	renders	By headcount.
+accept	4.1:19.1	4.1:19.1,4.1:19.2	renders	Renders the compound conjunction.
+accept	4.1:19.4	4.1:19.3	renders	Past tense auxiliary of commanded.
+accept	4.1:19.7	4.1:19.8	renders	Subject expressed by the verb form.
+accept	4.1:20.2	4.1:20.2	renders	Renders the written verb of being.
+accept	4.1:20.9	4.1:20.8	renders	By their clans.
+accept	4.1:20.12	4.1:20.10	renders	By their ancestral houses.
+accept	4.1:20.16	4.1:20.13	renders	Instrumental renders the numerical basis.
+accept	4.1:20.18	4.1:20.16	renders	By headcount.
+accept	4.1:20.24	4.1:20.20	renders	Lower age limit.
+accept	4.1:20.30	4.1:20.26	renders	Everyone in the service clause.
+accept	4.1:20.31	4.1:20.27	renders	Relative word expands the participle.
+accept	4.1:20.33	4.1:20.28	renders	Expresses the service complement.
+accept	4.1:21.3	4.1:21.2	renders	Marks the counted group's tribal affiliation.
+accept	4.1:21.11	4.1:21.11	renders	Hundreds component of five hundred.
+accept	4.1:22.1	4.1:22.1	renders	Marks the group to which the census applies.
+accept	4.1:22.6	4.1:22.5	renders	By their clans.
+accept	4.1:22.9	4.1:22.7	renders	By their ancestral houses.
+accept	4.1:22.15	4.1:22.11	renders	Instrumental renders the numerical basis.
+accept	4.1:22.17	4.1:22.14	renders	By headcount.
+accept	4.1:22.23	4.1:22.18	renders	Lower age limit.
+accept	4.1:22.29	4.1:22.24	renders	Everyone in the service clause.
+accept	4.1:22.30	4.1:22.25	renders	Relative word expands the participle.
+accept	4.1:22.32	4.1:22.26	renders	Expresses the service complement.
+accept	4.1:23.3	4.1:23.2	renders	Marks the counted group's tribal affiliation.
+accept	4.1:23.11	4.1:23.10,4.1:23.11	renders	Compound three hundred.
+accept	4.1:24.1	4.1:24.1	renders	Marks the group to which the census applies.
+accept	4.1:24.6	4.1:24.5	renders	By their clans.
+accept	4.1:24.9	4.1:24.7	renders	By their ancestral houses.
+accept	4.1:24.13	4.1:24.10	renders	Instrumental renders the numerical basis.
+accept	4.1:24.15	4.1:24.13	renders	Lower age limit.
+accept	4.1:24.21	4.1:24.19	renders	Everyone in the service clause.
+accept	4.1:24.22	4.1:24.20	renders	Relative word expands the participle.
+accept	4.1:24.24	4.1:24.21	renders	Expresses the service complement.
+accept	4.1:25.3	4.1:25.2	renders	Marks the counted group's tribal affiliation.
+accept	4.1:25.11	4.1:25.10,4.1:25.11	renders	Compound six hundred.
+accept	4.1:26.1	4.1:26.1	renders	Marks the group to which the census applies.
+accept	4.1:26.6	4.1:26.5	renders	By their clans.
+accept	4.1:26.9	4.1:26.7	renders	By their ancestral houses.
+accept	4.1:26.13	4.1:26.10	renders	Instrumental renders the numerical basis.
+accept	4.1:26.15	4.1:26.13	renders	Lower age limit.
+accept	4.1:26.21	4.1:26.19	renders	Everyone in the service clause.
+accept	4.1:26.22	4.1:26.20	renders	Relative word expands the participle.
+accept	4.1:26.24	4.1:26.21	renders	Expresses the service complement.
+accept	4.1:27.3	4.1:27.2	renders	Marks the counted group's tribal affiliation.
+accept	4.1:27.8	4.1:27.5	renders	Four in seventy-four thousand.
+accept	4.1:27.11	4.1:27.10,4.1:27.11	renders	Compound six hundred.

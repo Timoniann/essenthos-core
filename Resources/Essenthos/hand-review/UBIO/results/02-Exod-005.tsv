@@ -1,0 +1,164 @@
+kind	from	to	relation	reason
+fixed	2.5:1			Added missing verbs, mood marker, and preposition.
+fixed	2.5:2			Added voice, possessive, and release links.
+fixed	2.5:3			Completed pronoun, cohortative, duration, and case links.
+fixed	2.5:4			Moved the preposition to its prefix and restored missing links.
+fixed	2.5:5			Linked the common people and their work.
+fixed	2.5:6			Moved the demonstrative off the article and added case links.
+fixed	2.5:7			Restored giving, brickmaking, time, and pronoun links.
+fixed	2.5:8			Restored time, prepositional, and sacrifice links.
+fixed	2.5:9			Linked the commands, prohibition, and description of the words.
+fixed	2.5:10			Restored narration verbs and the negative promise.
+fixed	2.5:11			Linked both pronouns, the amount, and the work phrase.
+fixed	2.5:12			Linked the two missing prepositions.
+fixed	2.5:13			Restored the command, work, and time comparison.
+fixed	2.5:14			Corrected the repeated yesterday and restored clause links.
+fixed	2.5:15			Restored the arrival, question, and recipient links.
+unsure	2.5:16			The subject and the people's grammatical role in the final Hebrew clause are uncertain.
+fixed	2.5:17			Restored subject, reason, speech, and sacrifice links.
+fixed	2.5:18			Completed the contrasting statements about straw and bricks.
+fixed	2.5:19			Linked the reflexive, distress, and daily quota phrase.
+fixed	2.5:20			Completed the meeting, relative clause, and departure links.
+fixed	2.5:21			Restored the commands, complaint, and purpose links.
+fixed	2.5:22			Restored the harm, recipient, and sending links.
+fixed	2.5:23			Restored the temporal phrase, harm, and emphatic deliverance links.
+refuse	2.5:4.18	2.5:4.18		The preposition renders the preceding lamed.
+refuse	2.5:6.2	2.5:6.5		The demonstrative renders the written pronoun.
+refuse	2.5:14.25	2.5:14.20		Wrong occurrence of yesterday.
+accept	2.5:1.3	2.5:1.3	renders	They came.
+accept	2.5:1.8	2.5:1.7	renders	Part of the conjunction та й.
+accept	2.5:1.13	2.5:1.12	renders	The Lord said.
+accept	2.5:1.17	2.5:1.16	renders	Release command.
+accept	2.5:1.21	2.5:1.20	renders	Volitive mood.
+accept	2.5:1.25	2.5:1.22	renders	Wilderness preposition.
+accept	2.5:2.8,2.5:2.9	2.5:2.9	renders	Voice and its possessive suffix.
+accept	2.5:2.10	2.5:2.10	renders	Infinitive relation.
+accept	2.5:2.11	2.5:2.11	renders	Release infinitive.
+accept	2.5:2.20	2.5:2.23	renders	Final release verb.
+accept	2.5:3.7,2.5:3.8	2.5:3.7	renders	Encounter preposition and pronoun suffix.
+accept	2.5:3.9,2.5:3.11	2.5:3.8	renders	Cohortative mood and subject.
+accept	2.5:3.10	2.5:3.9	renders	Entreaty particle.
+accept	2.5:3.13	2.5:3.12	renders	Day component of three-day.
+accept	2.5:3.15	2.5:3.13	renders	Wilderness preposition.
+accept	2.5:3.18	2.5:3.17	renders	Part of the sacrifice verb phrase.
+accept	2.5:3.20	2.5:3.18	renders	Dative marks the recipient.
+accept	2.5:3.21	2.5:3.20	renders	God in apposition.
+accept	2.5:3.25,2.5:3.26,2.5:3.27,2.5:3.28	2.5:3.22	renders	Contact verb, subject, and suffixed object.
+accept	2.5:3.29	2.5:3.23,2.5:3.25	renders	Pestilence and instrumental prefix.
+accept	2.5:3.31	2.5:3.27	renders	Instrumental case renders the prefix.
+accept	2.5:4.3,2.5:4.4	2.5:4.3	renders	Preposition and its pronoun suffix.
+accept	2.5:4.7	2.5:4.6	renders	Question word.
+accept	2.5:4.8	2.5:4.10	renders	Second-person plural verb subject.
+accept	2.5:4.15,2.5:4.16	2.5:4.15	renders	Work noun and possessive suffix.
+accept	2.5:4.17	2.5:4.16	renders	Go command.
+accept	2.5:4.18	2.5:4.17	renders	Preposition before the burdens.
+accept	2.5:4.20	2.5:4.18	renders	Work assigned to them.
+accept	2.5:5.8	2.5:5.7,2.5:5.9	renders	People of the land rendered as one noun.
+accept	2.5:5.15	2.5:5.14	renders	Work noun.
+accept	2.5:6.2	2.5:6.8	renders	Written demonstrative.
+accept	2.5:6.3	2.5:6.4	renders	Temporal genitive renders the prefix.
+accept	2.5:6.7	2.5:6.12	renders	Genitive marks whom the taskmasters oversee.
+accept	2.5:7.2	2.5:7.4	renders	Give verb.
+accept	2.5:7.4	2.5:7.6,2.5:7.8	renders	Recipient noun and dative prefix.
+accept	2.5:7.6	2.5:7.9	renders	Purpose prefix.
+accept	2.5:7.7	2.5:7.10	renders	Brickmaking verb.
+accept	2.5:7.10	2.5:7.14	renders	Yesterday in the comparison.
+accept	2.5:7.12	2.5:7.15	renders	Day before yesterday.
+accept	2.5:7.13	2.5:7.17	renders	Volitive force of the command.
+accept	2.5:7.15	2.5:7.16	renders	Emphatic standalone subject pronoun.
+accept	2.5:7.18	2.5:7.20	renders	Suffixed beneficiary rendered reflexively.
+accept	2.5:8.8	2.5:8.9	renders	Yesterday.
+accept	2.5:8.12,2.5:8.13	2.5:8.12	renders	Preposition and pronoun suffix.
+accept	2.5:8.16,2.5:8.17	2.5:8.15	renders	Source preposition and pronoun suffix.
+accept	2.5:8.20	2.5:8.19	renders	Part of the causal expression.
+accept	2.5:8.23	2.5:8.26	renders	Part of the sacrifice verb phrase.
+accept	2.5:8.26	2.5:8.27,2.5:8.28	renders	God as recipient and the dative prefix.
+accept	2.5:9.1,2.5:9.2,2.5:9.3	2.5:9.1	renders	Volitive command to be heavy.
+accept	2.5:9.9	2.5:9.8	renders	Volitive mood of the work command.
+accept	2.5:9.11,2.5:9.12	2.5:9.9	renders	Preposition and feminine pronoun suffix.
+accept	2.5:9.14	2.5:9.11	renders	Volitive force of the prohibition.
+accept	2.5:9.15	2.5:9.11,2.5:9.12	renders	Abandon renders the command to cease heeding.
+accept	2.5:9.16	2.5:9.15	renders	Adjective renders the genitive noun.
+accept	2.5:10.2	2.5:10.2	renders	Going out.
+accept	2.5:10.9	2.5:10.8	renders	Part of the conjunction та й.
+accept	2.5:10.16	2.5:10.16	renders	Pharaoh's speech verb.
+accept	2.5:10.19	2.5:10.18	renders	Negation.
+accept	2.5:10.20,2.5:10.21	2.5:10.19	renders	Future auxiliary and giving verb.
+accept	2.5:10.22	2.5:10.20	renders	Recipient pronoun with lamed.
+accept	2.5:11.1	2.5:11.1	renders	Emphatic standalone subject pronoun.
+accept	2.5:11.4	2.5:11.4	renders	Suffixed beneficiary rendered reflexively.
+accept	2.5:11.9	2.5:11.14	renders	Anything within the scope of negation.
+accept	2.5:11.12	2.5:11.12	renders	Source preposition.
+accept	2.5:11.14	2.5:11.13	renders	Work noun.
+accept	2.5:12.5	2.5:12.5	renders	Preposition of extent.
+accept	2.5:12.12	2.5:12.12	renders	Purpose of the stubble.
+accept	2.5:13.5	2.5:13.7	renders	Finish command.
+accept	2.5:13.8	2.5:13.8,2.5:13.9	renders	Work and its daily assignment expressed together.
+accept	2.5:13.9	2.5:13.11	renders	Temporal preposition.
+accept	2.5:13.10	2.5:13.12	renders	The day allotted for the work.
+accept	2.5:13.11	2.5:13.13	renders	Part of the comparative expression.
+accept	2.5:13.13	2.5:13.14,2.5:13.15	renders	Relative and temporal force of when.
+accept	2.5:14.2	2.5:14.2	renders	Auxiliary of the passive verb.
+accept	2.5:14.8	2.5:14.6	renders	Resumptive object in the relative clause.
+accept	2.5:14.9	2.5:14.7	renders	Appointment verb.
+accept	2.5:14.11	2.5:14.8	renders	Pronoun suffix on the preposition.
+accept	2.5:14.14	2.5:14.12	renders	Speech introduction.
+accept	2.5:14.16,2.5:14.18	2.5:14.15	renders	Completion verb and its subject.
+accept	2.5:14.22	2.5:14.18	renders	Making component of brickmaking.
+accept	2.5:14.24	2.5:14.22	renders	First particle in the yesterday and today pair.
+accept	2.5:14.25	2.5:14.23	renders	Yesterday paired with today.
+accept	2.5:14.28	2.5:14.19	renders	Comparative prefix.
+accept	2.5:14.30	2.5:14.20,2.5:14.21	renders	Earlier time expressed by the paired days.
+accept	2.5:15.2	2.5:15.2	renders	Arrival verb.
+accept	2.5:15.7	2.5:15.6	renders	Part of the conjunction та й.
+accept	2.5:15.12	2.5:15.12	renders	Part of the expression for why.
+accept	2.5:15.14,2.5:15.16	2.5:15.13	renders	Action and second-person subject.
+accept	2.5:15.17	2.5:15.15	renders	Dative renders the recipient prefix.
+accept	2.5:16.5	2.5:16.4	renders	Dative renders the recipient prefix.
+accept	2.5:16.9	2.5:16.9	renders	Recipient pronoun with lamed.
+accept	2.5:16.10	2.5:16.10	renders	Make command.
+accept	2.5:17.2	2.5:17.2	renders	Subject carried by the reply verb.
+accept	2.5:17.7	2.5:17.6	renders	Part of the causal expression.
+accept	2.5:17.9	2.5:17.9	renders	Speech verb.
+accept	2.5:17.11	2.5:17.11	renders	Part of the sacrifice verb phrase.
+accept	2.5:17.13	2.5:17.12	renders	Dative renders the recipient prefix.
+accept	2.5:18.8	2.5:18.8	renders	Giving of straw.
+accept	2.5:18.9	2.5:18.9	renders	Recipient pronoun with lamed.
+accept	2.5:18.10	2.5:18.10	renders	Adversative conjunction.
+accept	2.5:18.12	2.5:18.11	renders	Brick quota noun.
+accept	2.5:18.14,2.5:18.15	2.5:18.13	renders	Final giving verb and its subject.
+accept	2.5:19.5	2.5:19.6	renders	Object suffix rendered reflexively.
+accept	2.5:19.7	2.5:19.8	renders	Distress noun.
+accept	2.5:19.8	2.5:19.9	renders	Circumstantial link to the speech infinitive.
+accept	2.5:19.15	2.5:19.15	renders	Substantivized adjective expresses the daily quota.
+accept	2.5:19.16	2.5:19.17	renders	Temporal preposition.
+accept	2.5:19.17,2.5:19.18	2.5:19.18	renders	Allotted time and its possessive suffix.
+accept	2.5:20.2	2.5:20.2	renders	Meeting verb.
+accept	2.5:20.7	2.5:20.8	renders	Relative marker expands the participle.
+accept	2.5:20.9	2.5:20.9,2.5:20.10	renders	Compound expression for facing them.
+accept	2.5:20.10	2.5:20.10	renders	Pronoun suffix on the encounter word.
+accept	2.5:20.11	2.5:20.11	renders	Temporal prefix on the infinitive.
+accept	2.5:20.14	2.5:20.14	renders	Part of the compound preposition of departure.
+accept	2.5:21.2	2.5:21.1	renders	Part of the conjunction та й.
+accept	2.5:21.4,2.5:21.5	2.5:21.3	renders	Preposition and pronoun suffix.
+accept	2.5:21.6	2.5:21.4	renders	Volitive force of the seeing verb.
+accept	2.5:21.8	2.5:21.6	renders	Pronoun in the seeing clause.
+accept	2.5:21.11	2.5:21.8	renders	Volitive force of the judging verb.
+accept	2.5:21.14	2.5:21.9	renders	Causal use of the relative marker.
+accept	2.5:21.15,2.5:21.16,2.5:21.17	2.5:21.10	renders	Causative verb and plural subject.
+accept	2.5:21.18	2.5:21.12	renders	Scent in the figurative expression.
+accept	2.5:21.34	2.5:21.25	renders	Infinitive expresses the purpose prefix.
+accept	2.5:21.35	2.5:21.26	renders	Object suffix on the killing verb.
+accept	2.5:22.7	2.5:22.6	renders	Part of the conjunction та й.
+accept	2.5:22.12	2.5:22.10	renders	Harm expressed by the causative verb.
+accept	2.5:22.14	2.5:22.15	renders	Demonstrative modifying the people.
+accept	2.5:22.15	2.5:22.11	renders	Dative renders the affected-party prefix.
+accept	2.5:22.18,2.5:22.19	2.5:22.18	renders	Sending verb and first-person object suffix.
+accept	2.5:22.20	2.5:22.17	renders	Demonstrative in the sending question.
+accept	2.5:23.2	2.5:23.2,2.5:23.3	renders	From and then combine as since.
+accept	2.5:23.10	2.5:23.9	renders	Instrumental case renders the prefix.
+accept	2.5:23.11,2.5:23.14,2.5:23.15	2.5:23.11	renders	Subject and phrase for doing harm.
+accept	2.5:23.16	2.5:23.16	renders	Demonstrative modifying the people.
+accept	2.5:23.17	2.5:23.12	renders	Dative renders the affected-party prefix.
+accept	2.5:23.19	2.5:23.18	renders	Emphasis of the infinitive absolute.
+accept	2.5:23.20,2.5:23.22	2.5:23.20	renders	Finite deliverance verb and its subject.
