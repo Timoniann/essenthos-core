@@ -94,12 +94,7 @@ internal static class TextRights
         ["NEN2015"] = new(HolderUrl: OpenBible),
         ["ASD2025"] = new(HolderUrl: "https://open.bible/bibles/biblica-open-tagalog-contemporary-bible-2025"),
         ["SZ2016"] = new(HolderUrl: "https://open.bible/bibles/biblica-open-polish-living-new-testament-2016"),
-        ["ELBBK2019"] = new(ReuseTerms.Own, "https://www.bibelkommentare.de/bibel/elb_bk/vorwort", Say(
-            "Shared under CC BY-NC-ND 4.0: it may be copied and passed on with credit, not commercially and only unchanged.",
-            "Поширюється за CC BY-NC-ND 4.0: її можна копіювати й передавати далі із зазначенням джерела, не комерційно й лише без змін.",
-            "Unter CC BY-NC-ND 4.0: Sie darf mit Quellenangabe kopiert und weitergegeben werden, nicht kommerziell und nur unverändert.",
-            "Bajo CC BY-NC-ND 4.0: puede copiarse y difundirse citando la fuente, sin fines comerciales y solo sin cambios.",
-            "Sob CC BY-NC-ND 4.0: pode ser copiada e repassada com crédito, sem fins comerciais e apenas sem alterações.")),
+        ["ELBBK2019"] = new(HolderUrl: "https://www.bibelkommentare.de/bibel/elb_bk/vorwort"),
         ["BEREIA"] = new(HolderUrl: "https://www.bibliabereia.org/baixar"),
         ["CSP2009"] = new(HolderUrl: "https://biblecsp.cz/"),
         ["UBG2018"] = new(HolderUrl: "https://www.wrotanadziei.org/"),

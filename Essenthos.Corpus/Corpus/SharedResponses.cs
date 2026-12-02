@@ -94,8 +94,8 @@ internal record CorpusResponse(
 
     /// <summary>
     /// What the licence lets a reader do, in one word a page says in the reader's language:
-    /// <c>free</c>, <c>by</c>, <c>by-sa</c>, <c>by-nc</c>, <c>by-nc-sa</c> or <c>own</c> (terms of
-    /// the source's own, or none stated). See <see cref="ReuseTerms"/>.
+    /// <c>free</c>, <c>by</c>, <c>by-sa</c>, <c>by-nc</c>, <c>by-nc-sa</c>, <c>by-nd</c>, <c>by-nc-nd</c>
+    /// or <c>own</c> (terms of the source's own, or none stated). See <see cref="ReuseTerms"/>.
     /// </summary>
     public string? Terms { get; init; }
 

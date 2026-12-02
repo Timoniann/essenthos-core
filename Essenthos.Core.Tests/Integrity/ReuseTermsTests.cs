@@ -18,6 +18,9 @@ public sealed class ReuseTermsTests
     [InlineData("CC BY-NC 4.0", null, ReuseTerms.NonCommercial)]
     [InlineData("CC BY-NC-SA 4.0", null, ReuseTerms.NonCommercialShareAlike)]
     [InlineData("CC BY", null, ReuseTerms.Attribution)]
+    [InlineData("CC-BY-ND-4.0", null, ReuseTerms.NoDerivatives)]
+    [InlineData("CC BY-NC-ND 4.0", "non-commercial-only", ReuseTerms.NonCommercialNoDerivatives)]
+    [InlineData("CC-BY-ND-3.0", null, ReuseTerms.NoDerivatives)]
     [InlineData("CC0 1.0", null, ReuseTerms.Free)]
     [InlineData("Public domain (the Unlicense)", null, ReuseTerms.Free)]
     [InlineData("No licence stated", null, ReuseTerms.Own)]
@@ -53,6 +56,21 @@ public sealed class ReuseTermsTests
 
         TextRights.Terms(slug, definition.Licence, EnumSpelling.Of(definition.Redistribution)).Should().Be(ReuseTerms.Own);
         TextRights.Note(slug)!["en"].Should().Contain("unchanged");
+    }
+
+    /// <summary>
+    /// A NoDerivatives licence lets a text be passed on only unchanged, so neither the Polish UBG nor the
+    /// Elberfelder of bibelkommentare.de is shown as free to adapt.
+    /// </summary>
+    [Theory]
+    [InlineData("UBG2018", ReuseTerms.NoDerivatives)]
+    [InlineData("ELBBK2019", ReuseTerms.NonCommercialNoDerivatives)]
+    [InlineData("CSP2009", ReuseTerms.NonCommercialNoDerivatives)]
+    public void ANoDerivativesTextIsNotShownAsFreeToAdapt(string slug, string terms)
+    {
+        var definition = TextCorpus.Definitions.Single(d => d.Slug == slug);
+
+        TextRights.Terms(slug, definition.Licence, EnumSpelling.Of(definition.Redistribution)).Should().Be(terms);
     }
 
     /// <summary>The fields reach the wire through the source-generated serializer, which is where a missing registration fails.</summary>
