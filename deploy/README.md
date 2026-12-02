@@ -547,11 +547,15 @@ replace one restore of a real backup with the owner's key.
 ## Being told when it breaks
 
 `watch.sh` runs on the host from deploy's crontab every five minutes and writes to a Telegram group
-(TSK-1282): the site and `/v1/health/ready`, every container up and healthy, both disks under 85%, a
-dump of the accounts in the last 26 hours, ten or more API 5xx in ten minutes, readers' browsers
-reporting crashes or failed calls, and the certificate. A problem is told after two runs in a row,
-again every six hours while it lasts, and when it is gone; every day at 9:00 Kyiv time it says all is
-well. Its own log is `/srv/essenthos/logs/watch.log`.
+(TSK-1282), in English: the site and `/v1/health/ready`, every container up and healthy, both disks
+under 85%, a dump of the accounts in the last 26 hours, ten or more API 5xx in ten minutes (with the
+commonest status and routes), readers' browsers reporting crashes or failed calls (bots left out, with
+up to three examples: route, browser, message), and the certificate. A problem is told after two runs
+in a row, again every six hours while it lasts, and when it is gone. Every day at 7:00 UTC (9:00 Kyiv)
+it sends a digest of the day before (TSK-2167): visitors and page views, the top pages, new accounts and
+sign-ins, AI search questions, spend and balance, crashes (readers and bots), the API's requests, 5xx and
+slowest routes, disks, the release served, the backup's age and the certificate's days left. Counts and
+page names only. Its own log is `/srv/essenthos/logs/watch.log`.
 
 Once, by the owner:
 
@@ -562,8 +566,10 @@ Once, by the owner:
    `.env` and says hello there.
 
 Once, on a new machine: `(crontab -l; echo "*/5 * * * * /bin/sh /srv/essenthos/deploy/watch.sh >>
-/srv/essenthos/logs/watch.log 2>&1") | crontab -` as deploy. `watch.sh --dry` checks and prints what it
-found without sending anything.
+/srv/essenthos/logs/watch.log 2>&1") | crontab -` as deploy. `watch.sh --dry` checks and prints every
+problem and what it would send now, `watch.sh --dry --digest` the digest; neither sends anything or writes
+the state in `/srv/essenthos/watch`. `watch.sh --digest` sends the digest at once. A copy elsewhere (say
+`/tmp`) finds the `.env` through `WATCH_ENV_FILE=/srv/essenthos/deploy/.env`.
 
 ## When more space is needed
 

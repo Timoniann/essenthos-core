@@ -1,5 +1,6 @@
 #!/bin/sh
-# Tells the owner in Telegram when production needs him (TSK-1282), and once a day that it does not.
+# Tells the owner in Telegram when production needs him (TSK-1282), and once a day how yesterday went
+# (TSK-2167).
 #
 # It runs on the host as deploy, from deploy's crontab, every five minutes:
 #   */5 * * * * /bin/sh /srv/essenthos/deploy/watch.sh >> /srv/essenthos/logs/watch.log 2>&1
@@ -11,24 +12,53 @@
 #   container  each of the services that should run is up and not unhealthy
 #   disk       / and /srv/essenthos under 85%
 #   backup     a dump of the readers' accounts written in the last 26 hours
-#   api-5xx    ten or more server errors from the API in ten minutes
-#   browser    readers' browsers reporting crashes (3+ visits) or failed API calls (30+) in an hour
+#   api-5xx    ten or more server errors from the API in ten minutes, with the routes behind them
+#   browser    readers' browsers reporting crashes (3+ visitors) or failed API calls (30+) in an hour,
+#              bots left out, with up to three examples
 #   tls        the certificate valid for 14 days more (Caddy renews it at 30)
 # A problem is told once it is seen on two runs in a row, again every six hours while it lasts,
 # and once more when it is gone. While /srv/essenthos/maintenance/on exists the site checks rest.
 #
+# Every day at 7:00 UTC it sends a digest of the day before: visitors and page views, the top pages,
+# new accounts and sign-ins, AI search questions and spend, crashes, the API's errors and slowest
+# routes, disks, the release served, the backup's age and the certificate. Counts and page names only:
+# no address, no e-mail, nothing a reader wrote.
+#
+# Bots, for the browser alerts and the digest: an event whose `bot` is "yes" (bundles from TSK-2167 on
+# send it), or a session with a single page view from Linux, 1920x1080, en-US. That last is a scraper
+# fleet: in the week to 2026-12-02 all 70 sessions with that screen, system and language viewed one page
+# each, from many countries, and 12 of them made up most of the crashes; no reader's session matched it.
+#
 # Telegram: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in the .env beside this file. Neither is ever
 # printed: the token goes to curl on its standard input, never on its command line.
-#   watch.sh --hello   finds the group the bot was added to, writes its TELEGRAM_CHAT_ID, says hello
-#   watch.sh --dry     checks and prints what it found, sends nothing, keeps no state
+#   watch.sh --hello         finds the group the bot was added to, writes its TELEGRAM_CHAT_ID, says hello
+#   watch.sh --dry           checks and prints what it would send now; sends nothing, writes no state
+#   watch.sh --digest        sends the digest of yesterday now; writes no state
+#   watch.sh --dry --digest  prints that digest instead
 
 set -u
 DIR=$(cd "$(dirname "$0")" && pwd)
-ENV_FILE="$DIR/.env"
+ENV_FILE=${WATCH_ENV_FILE:-$DIR/.env} # another path only to try a copy of this script elsewhere
 DATA=/srv/essenthos
 STATE="$DATA/watch"
 SITE=https://essenthos.org
-MODE=${1:-}
+DRY=
+DIGEST=
+HELLO=
+for arg in "$@"; do
+  case "$arg" in
+    --dry) DRY=1 ;;
+    --digest) DIGEST=1 ;;
+    --hello) HELLO=1 ;;
+    *) echo "usage: watch.sh [--dry] [--digest] | --hello" >&2; exit 2 ;;
+  esac
+done
+# Where a database's complaints go: the screen on a dry run, nowhere on the five-minute one, where a
+# counter that is off would fill the log.
+ERRORS=/dev/null
+[ -z "$DRY" ] || ERRORS=/dev/stderr
+# Lines inside one message are joined by this character, since the list of problems is one per line.
+US=$(printf '\037')
 
 env_value() { sed -n "s/^$1=//p" "$ENV_FILE" 2>/dev/null | tail -n 1 | sed 's/^"\(.*\)"$/\1/'; }
 TOKEN=$(env_value TELEGRAM_BOT_TOKEN)
@@ -41,25 +71,73 @@ telegram() { # method, then curl data arguments
 }
 
 say() {
-  if [ "$MODE" = "--dry" ]; then
-    printf 'would send: %s\n' "$1"
+  text=$(printf '%s' "$1" | tr "$US" '\n')
+  if [ -n "$DRY" ]; then
+    printf 'would send:\n%s\n\n' "$text"
     return
   fi
   if [ -z "$TOKEN" ] || [ -z "$CHAT" ]; then
-    printf '%s no Telegram set, not sent: %s\n' "$(date -u +%FT%TZ)" "$1"
+    printf '%s no Telegram set, not sent: %s\n' "$(date -u +%FT%TZ)" "$text"
     return
   fi
-  telegram sendMessage -o /dev/null --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$1" \
-    || printf '%s Telegram did not take: %s\n' "$(date -u +%FT%TZ)" "$1"
+  telegram sendMessage -o /dev/null --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$text" \
+    || printf '%s Telegram did not take: %s\n' "$(date -u +%FT%TZ)" "$text"
 }
 
-umami() { # one number from the counter's database; empty where the counter is off
-  printf '%s\n' "set default_transaction_read_only = on; $1" \
-    | docker exec -i essenthos-db-1 sh -c 'psql -qAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d essenthos_umami' 2>/dev/null \
-    | tail -n 1
+sql() { # database, then statements; prints the rows, one line each, read-only; nothing where it fails
+  printf '%s\n' "set default_transaction_read_only = on; set statement_timeout = '20s'; $2" \
+    | docker exec -i essenthos-db-1 sh -c "psql -qAt -v ON_ERROR_STOP=1 -U \"\$POSTGRES_USER\" -d $1" 2>"$ERRORS"
 }
 
-if [ "$MODE" = "--hello" ]; then
+lines() { printf '%s\n' "$1" | sed '/^$/d' | sed "s/^/  /" | tr '\n' "$US" | sed "s/$US\$//"; } # rows as message lines
+
+# What readers' browsers reported, as the CTE `tagged`: one row per event of the name given, in the
+# window given (a condition on e.created_at), with what it carries and whether it came from a bot.
+browser_events() {
+  cat <<EOF
+with ev as (
+  select e.event_id, e.session_id, e.created_at,
+    max(d.string_value) filter (where d.data_key = 'bot') as bot,
+    max(d.string_value) filter (where d.data_key = 'route') as route,
+    max(d.string_value) filter (where d.data_key = 'browser') as browser,
+    max(d.string_value) filter (where d.data_key = 'message') as message,
+    max(d.string_value) filter (where d.data_key = 'error') as error,
+    max(d.string_value) filter (where d.data_key = 'api') as api,
+    max(coalesce(round(d.number_value)::text, d.string_value)) filter (where d.data_key = 'status') as status
+  from website_event e left join event_data d on d.website_event_id = e.event_id
+  where e.event_name = '$1' and $2
+  group by e.event_id, e.session_id, e.created_at
+), tagged as (
+  select ev.*, coalesce(ev.browser, s.browser, '?') as shown_browser,
+    left(regexp_replace(coalesce(ev.message, ev.error, ''), '[[:cntrl:]]+', ' ', 'g'), 120) as shown_message,
+    coalesce(ev.bot = 'yes', false)
+      or coalesce(s.os = 'Linux' and s.screen = '1920x1080' and s.language = 'en-US'
+        and (select count(*) from website_event p where p.session_id = ev.session_id and p.event_type = 1) <= 1,
+        false) as is_bot
+  from ev join session s on s.session_id = ev.session_id
+)
+EOF
+}
+
+# The number of readers (crashes: visitors; failed calls: events), then up to three examples.
+browser_alert() { # event name
+  if [ "$1" = crash ]; then
+    counted="count(distinct session_id)"
+    example="concat_ws(' · ', coalesce(route, '?'), shown_browser, nullif(shown_message, ''))"
+  else
+    counted="count(*)"
+    example="concat_ws(' · ', concat_ws(' ', coalesce(api, '?'), status), 'on ' || coalesce(route, '?'), shown_browser, nullif(shown_message, ''))"
+  fi
+  sql essenthos_umami "$(browser_events "$1" "e.created_at > now() - interval '1 hour'")
+select line from (
+  select 0 as o, now() as t, $counted::text as line from tagged where not is_bot
+  union all
+  (select 1, max(created_at), x from (select created_at, $example as x from tagged where not is_bot) y
+   group by x order by 2 desc limit 3)
+) z order by o, t desc;"
+}
+
+if [ -n "$HELLO" ]; then
   [ -n "$TOKEN" ] || { echo "Put TELEGRAM_BOT_TOKEN=<token> into $ENV_FILE first."; exit 1; }
   if [ -z "$CHAT" ]; then
     CHAT=$(telegram getUpdates | grep -o '"chat":{"id":-[0-9]*' | tail -n 1 | sed 's/.*://')
@@ -70,20 +148,19 @@ if [ "$MODE" = "--hello" ]; then
     printf '\nTELEGRAM_CHAT_ID=%s\n' "$CHAT" >> "$ENV_FILE"
     echo "Found the group and wrote TELEGRAM_CHAT_ID into .env."
   fi
-  MODE=
-  say "Essenthos: сторож на зв'язку. Писатиму сюди, коли сайт, бекап, диск чи помилки потребуватимуть уваги, і раз на день о 9:00, що все гаразд."
+  say "👋 Essenthos watcher here. I write when the site, a backup, the disk or errors need you, and every morning at 7:00 UTC with how yesterday went."
   exit 0
 fi
 
 problems=""
-problem() { problems="$problems$1|$2
-"; }
+problem() { problems="$problems$1|$2|$3
+"; } # key, level (red or warn), message
 
 # The site, unless it is closed for an update on purpose.
 if [ ! -e "$DATA/maintenance/on" ]; then
   for path in / /v1/health/ready; do
     code=$(curl -s -o /dev/null -m 15 -w '%{http_code}' --resolve essenthos.org:443:127.0.0.1 "$SITE$path")
-    [ "$code" = "200" ] || problem "site$(echo "$path" | tr '/' '-')" "Сайт не відповідає: $path дає $code."
+    [ "$code" = "200" ] || problem "site$(echo "$path" | tr '/' '-')" red "Site down: $path answers $code."
   done
 fi
 
@@ -96,86 +173,191 @@ running=$(docker ps -a --filter name=essenthos- --format '{{.Names}} {{.Status}}
 for service in $services; do
   line=$(printf '%s\n' "$running" | grep "^essenthos-$service-1 " || true)
   case "$line" in
-    "") problem "container-$service" "Контейнера $service немає." ;;
-    *"(unhealthy)"*) problem "container-$service" "Контейнер $service нездоровий: ${line#* }." ;;
+    "") problem "container-$service" red "Container $service is missing." ;;
+    *"(unhealthy)"*) problem "container-$service" red "Container $service is unhealthy: ${line#* }." ;;
     *" Up "* | *" Up"*) ;;
-    *) problem "container-$service" "Контейнер $service не працює: ${line#* }." ;;
+    *) problem "container-$service" red "Container $service is not running: ${line#* }." ;;
   esac
 done
 
 # Disks.
-full=$(df -P / "$DATA" | awk 'NR > 1 { sub("%", "", $5); if ($5 + 0 >= 85) { key = $6; gsub("/", "-", key); print "disk" key "|Диск " $6 " заповнений на " $5 "%." } }')
-[ -z "$full" ] || problems="$problems$full
-"
+disks=$(df -P / "$DATA" | awk 'NR > 1 { sub("%", "", $5); printf "%s %d %.0f\n", $6, $5, $4 / 1048576 }')
+while read -r mount used free; do
+  [ -n "$mount" ] || continue
+  [ "$used" -lt 85 ] || problem "disk$(echo "$mount" | tr '/' '-')" warn "Disk $mount is $used% full, $free GB free."
+done <<EOF
+$disks
+EOF
 
 # The nightly dump of readers' accounts, encrypted: only a .dump.gpg goes offsite (backup-offsite.sh),
 # so a plain dump does not count as a fresh backup here (PRB-2152).
-if [ -z "$(find "$DATA/backups" -name 'essenthos_app-*.dump.gpg' -mmin -1560 2>/dev/null | head -n 1)" ]; then
+newest_backup=$(find "$DATA/backups" -name 'essenthos_app-*.dump.gpg' -printf '%T@ %f\n' 2>/dev/null | sort -n | tail -n 1)
+backup_hours=
+[ -z "$newest_backup" ] || backup_hours=$(( ($(date +%s) - ${newest_backup%%.*}) / 3600 ))
+if [ -z "$backup_hours" ] || [ "$backup_hours" -ge 26 ]; then
   newest=$(ls -t "$DATA/backups" 2>/dev/null | grep '^essenthos_app-' | head -n 1)
-  problem backup "Нічний бекап акаунтів не з'явився за 26 годин. Останній: ${newest:-немає}."
+  problem backup warn "No account backup in 26 hours. Newest: ${newest:-none}${backup_hours:+, $backup_hours h old}."
 fi
 
-# Server errors from the API.
-errors=$(docker logs --since 10m essenthos-api-1 2>&1 | awk '/RequestTiming\[/ && $5 ~ /^5/ { n++ } END { print n + 0 }')
-[ "$errors" -lt 10 ] || problem api-5xx "API дав $errors помилок 5xx за 10 хвилин."
+# Server errors from the API: how many, then the commonest status and route.
+fivexx=$(docker logs --since 10m essenthos-api-1 2>&1 | awk '/RequestTiming\[1\]/ && $5 ~ /^5/ { n++; k[$5 " " $3 " " $4]++ }
+  END { print n + 0; for (x in k) print k[x] "× " x }')
+errors=$(printf '%s\n' "$fivexx" | head -n 1)
+if [ "$errors" -ge 10 ]; then
+  problem api-5xx warn "API: $errors server errors (5xx) in 10 minutes.$US$(lines "$(printf '%s\n' "$fivexx" | tail -n +2 | sort -rn | head -n 3)")"
+fi
 
-# What readers' browsers reported.
-crashes=$(umami "select count(distinct session_id) from website_event where event_name = 'crash' and created_at > now() - interval '1 hour';")
-failed=$(umami "select count(*) from website_event where event_name = 'api-failed' and created_at > now() - interval '1 hour';")
-[ "${crashes:-0}" -lt 3 ] || problem browser-crash "У $crashes відвідувачів сторінка впала за останню годину."
-[ "${failed:-0}" -lt 30 ] || problem browser-api "Браузери читачів повідомили про $failed невдалих запитів до API за годину."
+# What readers' browsers reported, bots left out.
+crash_rows=$(browser_alert crash)
+crashes=$(printf '%s\n' "$crash_rows" | head -n 1)
+[ "${crashes:-0}" -lt 3 ] \
+  || problem browser-crash warn "Pages crashed for $crashes visitors in the last hour (bots left out).$US$(lines "$(printf '%s\n' "$crash_rows" | tail -n +2)")"
+failed_rows=$(browser_alert api-failed)
+failed=$(printf '%s\n' "$failed_rows" | head -n 1)
+[ "${failed:-0}" -lt 30 ] \
+  || problem browser-api warn "Readers' browsers saw $failed failed API calls in the last hour (bots left out).$US$(lines "$(printf '%s\n' "$failed_rows" | tail -n +2)")"
 
 # The certificate.
 until=$(echo | openssl s_client -connect 127.0.0.1:443 -servername essenthos.org 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | sed 's/notAfter=//')
+tls_left=
 if [ -n "$until" ]; then
-  left=$(( ($(date -d "$until" +%s) - $(date +%s)) / 86400 ))
-  [ "$left" -ge 14 ] || problem tls "Сертифікат essenthos.org спливає через $left дн."
+  tls_left=$(( ($(date -d "$until" +%s) - $(date +%s)) / 86400 ))
+  [ "$tls_left" -ge 14 ] || problem tls warn "TLS certificate for essenthos.org expires in $tls_left days."
 fi
 
-if [ "$MODE" = "--dry" ]; then
-  printf '%s' "${problems:-nothing wrong
-}"
-  echo "errors=$errors crashes=${crashes:-} failed=${failed:-} tls_until=${until:-}"
+icon() { if [ "$1" = red ]; then printf '🔴'; else printf '⚠️'; fi; }
+
+# The digest of yesterday (UTC), as one message.
+digest() {
+  day=$(date -u -d yesterday +%F)
+  today=$(date -u +%F)
+  from="'$day 00:00:00+00'"
+  to="'$today 00:00:00+00'"
+  window="e.created_at >= $from and e.created_at < $to"
+  out="📊 Essenthos, $(date -u -d "$day" '+%a %-d %b %Y') (UTC)"
+  if [ -z "$problems" ]; then
+    out="$out$US✅ All checks pass now."
+  else
+    out="$out$US$(icon warn) Open now: $(printf '%s' "$problems" | cut -d'|' -f1 | tr '\n' ' ' | sed 's/ $//; s/ /, /g')"
+  fi
+
+  visits=$(sql essenthos_umami "select format('%s visitors (%s likely scrapers), %s page views',
+      count(distinct e.session_id),
+      count(distinct e.session_id) filter (where s.os = 'Linux' and s.screen = '1920x1080' and s.language = 'en-US'
+        and (select count(*) from website_event p where p.session_id = e.session_id and p.event_type = 1) <= 1),
+      count(*))
+    from website_event e join session s on s.session_id = e.session_id where e.event_type = 1 and $window;")
+  out="$out$US👥 ${visits:-Visitors: no counts}"
+  top=$(sql essenthos_umami "select count(*) || '  ' || e.url_path from website_event e
+    where e.event_type = 1 and $window group by e.url_path order by count(*) desc, e.url_path limit 5;")
+  [ -z "$top" ] || out="$out${US}Top pages:$US$(lines "$top")"
+
+  accounts=$(sql essenthos_app "select format('new %s, sign-ins %s (by %s), in all %s',
+      (select count(*) from account where created_at >= $from and created_at < $to),
+      count(*), count(distinct account_id), (select count(*) from account))
+    from session where created_at >= $from and created_at < $to;")
+  out="$out$US🔑 Accounts: ${accounts:-not read}"
+
+  ai=$(sql essenthos_app "select format('%s questions (%s answered, %s from cache), \$%s spent; balance %s',
+      count(*), count(*) filter (where state = 'answered'), count(*) filter (where cached),
+      coalesce(round(sum(cost_usd), 4), 0),
+      (select coalesce('\$' || round(b.amount_usd - coalesce((select sum(q.cost_usd) from ai_question q where q.at > b.at), 0), 2), 'not set')
+         from (select 1) one left join lateral (select * from ai_balance_event order by at desc, id desc limit 1) b on true))
+    from ai_question where at >= $from and at < $to;")
+  [ -z "$ai" ] || out="$out$US🤖 AI search: $ai"
+
+  crash_split=$(sql essenthos_umami "$(browser_events crash "$window")
+    select format('%s visitors, %s bot sessions', count(distinct session_id) filter (where not is_bot),
+      count(distinct session_id) filter (where is_bot)) from tagged;")
+  failed_split=$(sql essenthos_umami "$(browser_events api-failed "$window")
+    select format('%s from readers, %s from bots', count(*) filter (where not is_bot), count(*) filter (where is_bot)) from tagged;")
+  out="$out$US💥 Crashes: ${crash_split:-not read}. Failed API calls: ${failed_split:-not read}."
+
+  # The API's log holds only what the running container wrote: a deploy yesterday shortens the day.
+  api=$(docker logs --since "${day}T00:00:00Z" --until "${today}T00:00:00Z" essenthos-api-1 2>&1 | awk '
+    /RequestTiming\[1\]/ { n++; k = $3 " " $4; c[k]++; split($6, t, "="); ms[k] += t[2]; if ($5 ~ /^5/) { e++; ek[$5 " " k]++ } }
+    END {
+      printf "total %d %d\n", n, e
+      for (x in ek) printf "err %d %s\n", ek[x], x
+      for (x in c) if (c[x] >= 20) printf "slow %d %d %s\n", ms[x] / c[x], c[x], x
+    }')
+  set -- $(printf '%s\n' "$api" | sed -n 's/^total //p')
+  out="$out$US🖥 API: ${1:-0} requests, ${2:-0} server errors (5xx)."
+  errs=$(printf '%s\n' "$api" | sed -n 's/^err //p' | sort -rn | head -n 3 | sed 's/^\([0-9]*\) /\1× /')
+  [ -z "$errs" ] || out="$out$US$(lines "$errs")"
+  slow=$(printf '%s\n' "$api" | sed -n 's/^slow //p' | sort -rn | head -n 3 \
+    | awk '{ ms = $1; n = $2; $1 = ""; $2 = ""; sub(/^  /, ""); if (ms >= 1000) t = sprintf("%.1f s", ms / 1000); else t = ms " ms"; print $0 ": " t " avg over " n }')
+  [ -z "$slow" ] || out="$out${US}Slowest routes (20+ requests):$US$(lines "$slow")"
+  started=$(docker ps --filter name=essenthos-api-1 --format '{{.CreatedAt}}' | cut -d' ' -f1-2)
+  if [ -n "$started" ] && [ "$(date -u -d "$started" +%s 2>/dev/null || echo 0)" -gt "$(date -u -d "$day" +%s)" ]; then
+    out="$out$US  (the API's log starts at its deploy, $started UTC)"
+  fi
+
+  disk_line=$(printf '%s\n' "$disks" | awk '$1 != "" { printf "%s%s %d%% (%d GB free)", sep, ($1 == "/" ? "system" : "data"), $2, $3; sep = ", " }')
+  out="$out$US💾 Disk: $disk_line"
+  version=$(curl -s -m 10 --resolve essenthos.org:443:127.0.0.1 "$SITE/v1/health/version")
+  release=$(printf '%s' "$version" | sed -n 's/.*"release":{"name":"\([^"]*\)".*/\1/p')
+  api_commit=$(printf '%s' "$version" | sed -n 's/.*"commit":"\([0-9a-f]\{8\}\).*/\1/p' | head -n 1)
+  web_commit=$(env_value WEB_IMAGE | sed -n 's/.*:\([0-9a-f]\{8\}\).*/\1/p')
+  out="$out$US📦 Corpus ${release:-?}, API ${api_commit:-?}, web ${web_commit:-?}"
+  out="$out$US🗄 Backup ${backup_hours:-?} h old. TLS ${tls_left:-?} days left."
+  say "$out"
+}
+
+if [ -n "$DIGEST" ]; then
+  digest
   exit 0
 fi
 
-# Tell what is new, what lasts, and what is gone.
-mkdir -p "$STATE"
+if [ -n "$DRY" ]; then
+  echo "checked: errors=$errors crashes=${crashes:-} failed=${failed:-} backup_hours=${backup_hours:-} tls_left=${tls_left:-}"
+  printf '%s' "$problems" | while IFS='|' read -r key level message; do
+    [ -n "$key" ] || continue
+    printf 'problem %s:\n%s %s\n\n' "$key" "$(icon "$level")" "$(printf '%s' "$message" | tr "$US" '\n')"
+  done
+  [ -n "$problems" ] || printf 'nothing wrong\n\n'
+fi
+
+# Tell what is new, what lasts, and what is gone. A dry run reads the state and writes none.
+[ -n "$DRY" ] || mkdir -p "$STATE"
 now=$(date +%s)
-printf '%s' "$problems" | while IFS='|' read -r key message; do
+printf '%s' "$problems" | while IFS='|' read -r key level message; do
   [ -n "$key" ] || continue
   file="$STATE/$key"
   count=1
   sent=0
   [ -f "$file" ] && { count=$(( $(sed -n 1p "$file") + 1 )); sent=$(sed -n 2p "$file"); }
   if [ "$count" -ge 2 ] && { [ "$sent" -eq 0 ] || [ $((now - sent)) -ge 21600 ]; }; then
-    if [ "$sent" -eq 0 ]; then say "⚠️ $message"; else say "⚠️ Досі: $message"; fi
+    if [ "$sent" -eq 0 ]; then say "$(icon "$level") $message"; else say "$(icon "$level") Still: $message"; fi
     sent=$now
+  elif [ -n "$DRY" ]; then
+    printf 'not sent this run: %s (seen %s run(s) in a row)\n\n' "$key" "$count"
   fi
-  printf '%s\n%s\n%s\n' "$count" "$sent" "$message" > "$file"
+  [ -n "$DRY" ] || printf '%s\n%s\n%s\n' "$count" "$sent" "$message" > "$file"
 done
 for file in "$STATE"/*; do
   [ -f "$file" ] || continue
   key=$(basename "$file")
   if ! printf '%s' "$problems" | grep -q "^$key|"; then
-    [ "$(sed -n 2p "$file")" -eq 0 ] || say "✅ Минуло: $(sed -n 3p "$file")"
-    rm -f "$file"
+    # The message's first line: the examples under it were the problem's, not its end.
+    [ "$(sed -n 2p "$file")" -eq 0 ] || say "✅ Resolved: $(sed -n 3p "$file" | cut -d"$US" -f1)"
+    [ -n "$DRY" ] || rm -f "$file"
   fi
 done
 
-# Once a day, at 7:00 UTC (9:00 in Kyiv), that all is well, with yesterday in two numbers.
+# Once a day, at 7:00 UTC (9:00 in Kyiv), the digest of yesterday.
 today=$(date -u +%F)
 if [ "$(date -u +%H)" = "07" ] && [ "$(cat "$STATE/.daily" 2>/dev/null)" != "$today" ]; then
-  echo "$today" > "$STATE/.daily"
-  if [ -z "$problems" ]; then
-    visits=$(umami "select count(distinct session_id) from website_event where event_type = 1 and created_at >= current_date - 1 and created_at < current_date;")
-    disk=$(df -P "$DATA" | awk 'NR == 2 { print $5 }')
-    say "Essenthos працює. Учора відвідувачів: ${visits:-?}. Диск даних: $disk. Бекап свіжий."
+  if [ -n "$DRY" ]; then
+    echo "the digest is due this hour; watch.sh --dry --digest shows it"
+  else
+    echo "$today" > "$STATE/.daily"
+    digest
   fi
 fi
 
 # The log stays small.
 log="$DATA/logs/watch.log"
-if [ -f "$log" ] && [ "$(wc -c < "$log")" -gt 1000000 ]; then
+if [ -z "$DRY" ] && [ -f "$log" ] && [ "$(wc -c < "$log")" -gt 1000000 ]; then
   tail -n 2000 "$log" > "$log.tmp" && mv "$log.tmp" "$log"
 fi
