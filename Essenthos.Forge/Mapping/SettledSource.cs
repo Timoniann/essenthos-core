@@ -17,9 +17,13 @@ namespace Essenthos.Core.Mapping;
 ///
 /// The kinds:
 /// <list type="bullet">
-/// <item><see cref="VerseAbsent"/>: a verse of a book both texts hold that the other text has at none of its frame addresses,
-/// one row for the whole verse, so the merge sets it only where not one word of the verse is linked: a verse the other text
-/// tells elsewhere keeps its links across the verse boundary and is not settled. A lettered verse (3 Kingdoms 2:35a, Esther
+/// <item><see cref="PlusVerse"/> and <see cref="MinusVerse"/>: a verse of a book both texts hold that the other text has at
+/// none of its frame addresses, a verse of the FROM text (an <c>expands</c>) or of the TO text (an <c>omits</c>). One row for
+/// the whole verse, so the merge sets it only where not one word of the verse is linked: a verse the other text tells
+/// elsewhere and is linked there keeps those links across the verse boundary and is not settled. The two are switched on
+/// apart because they measure apart: against BHSA, Brenton's lettered additions read right, while the Hebrew verses the
+/// Greek lacks at their place include material the Greek moved chapters away (1 Kings 5:6 at 3 Kingdoms 2:46i, 14:11 at
+/// 12:24m, Jeremiah 23:7-8 after 23:40) and verses it shortened (Jeremiah 2:1), which are not absent. A lettered verse (3 Kingdoms 2:35a, Esther
 /// 4:17a) stands at the address of the verse it follows, so it is held only by a verse of the other text with the same label
 /// (linking conventions L41); a label beginning with a hyphen is a run of verses printed as one, not an addition.</item>
 /// <item><see cref="ObjectMarker"/>: the Hebrew object marker אֵת (H853) without a pronominal suffix, against a Greek text,
@@ -32,11 +36,21 @@ internal sealed class SettledSource : IPairSource
     /// <summary>The hand file naming each pair and the kinds of evidence it settles by.</summary>
     public const string PairsProduct = MappingProducts.Folder + "/settled-pairs";
 
-    public const string VerseAbsent = "verse-absent";
+    /// <summary>A verse of the FROM text the TO text does not have.</summary>
+    public const string PlusVerse = "plus-verse";
+
+    /// <summary>A verse of the TO text the FROM text does not have.</summary>
+    public const string MinusVerse = "minus-verse";
 
     public const string ObjectMarker = "object-marker";
 
-    private static readonly string[] Kinds = [VerseAbsent, ObjectMarker];
+    /// <summary>
+    /// How sure a settled word is: the bar a kind must pass on a pair before the hand file switches it on there, 38 of 40 words
+    /// of a blind sample read right (NOT-0228). A kind measured under it is switched off, not kept at a lower confidence.
+    /// </summary>
+    public const double Confidence = 0.95;
+
+    private static readonly string[] Kinds = [PlusVerse, MinusVerse, ObjectMarker];
 
     private const string Hebrew = "hbo";
     private const string Greek = "grc";
@@ -68,8 +82,8 @@ internal sealed class SettledSource : IPairSource
         var to = texts[toText];
         var rows = new List<MappingRow>();
 
-        var fromAbsent = kinds.Contains(VerseAbsent) ? AbsentVerses(from, to) : [];
-        var toAbsent = kinds.Contains(VerseAbsent) ? AbsentVerses(to, from) : [];
+        var fromAbsent = kinds.Contains(PlusVerse) ? AbsentVerses(from, to) : [];
+        var toAbsent = kinds.Contains(MinusVerse) ? AbsentVerses(to, from) : [];
         rows.AddRange(fromAbsent.Select(verse => VerseRow(from, to, verse, true)));
         rows.AddRange(toAbsent.Select(verse => VerseRow(to, from, verse, false)));
         log($"{fromAbsent.Count} verses of {fromText} and {toAbsent.Count} of {toText} the other text does not have");
@@ -138,8 +152,8 @@ internal sealed class SettledSource : IPairSource
             ? $"{here.Slug} {verse} is an addition; {there.Slug} has no verse {verse}"
             : $"{there.Slug} has no verse at {address.Book}.{address.Chapter}:{address.Verse}";
         return fromSide
-            ? new MappingRow(keys, string.Empty, "expands", MappingMethods.Settled, null, Sources.SettledVerseAbsentCredit, evidence, null, null)
-            : new MappingRow(string.Empty, keys, "omits", MappingMethods.Settled, null, Sources.SettledVerseAbsentCredit, evidence, null, null);
+            ? new MappingRow(keys, string.Empty, "expands", MappingMethods.Settled, Confidence, Sources.SettledVerseAbsentCredit, evidence, null, null)
+            : new MappingRow(string.Empty, keys, "omits", MappingMethods.Settled, Confidence, Sources.SettledVerseAbsentCredit, evidence, null, null);
     }
 
     private static IEnumerable<MappingRow> ObjectMarkers(ProductText here, ProductText there, List<VerseKey> absent, bool fromSide)
@@ -163,8 +177,8 @@ internal sealed class SettledSource : IPairSource
                 var key = word.Key.Own.ToString();
                 const string Evidence = "L18, L39: the object marker has no counterpart unless it carries a suffix";
                 yield return fromSide
-                    ? new MappingRow(key, string.Empty, "expands", MappingMethods.Settled, null, Sources.SettledObjectMarkerCredit, Evidence, null, null)
-                    : new MappingRow(string.Empty, key, "omits", MappingMethods.Settled, null, Sources.SettledObjectMarkerCredit, Evidence, null, null);
+                    ? new MappingRow(key, string.Empty, "expands", MappingMethods.Settled, Confidence, Sources.SettledObjectMarkerCredit, Evidence, null, null)
+                    : new MappingRow(string.Empty, key, "omits", MappingMethods.Settled, Confidence, Sources.SettledObjectMarkerCredit, Evidence, null, null);
             }
         }
     }

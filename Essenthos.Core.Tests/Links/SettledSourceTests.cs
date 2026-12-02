@@ -31,9 +31,8 @@ public sealed class SettledSourceTests : IDisposable
     [Fact]
     public void A_verse_the_other_text_lacks_is_one_absence_on_its_side_and_an_addition_is_held_only_by_its_own_label()
     {
-        var store = Store("verse-absent");
-
-        var rows = new SettledSource().Rows(new ProductTexts(store), Pair, _ => { }).ToList();
+        var rows = new SettledSource().Rows(new ProductTexts(Store("plus-verse,minus-verse")), Pair, _ => { }).ToList();
+        var plus = new SettledSource().Rows(new ProductTexts(Store("plus-verse")), Pair, _ => { }).ToList();
 
         rows.Select(row => (row.From, row.To, row.Relation)).Should().Equal(
             ("17.4:17a.1 17.4:17a.2", "", "expands"),
@@ -43,16 +42,17 @@ public sealed class SettledSourceTests : IDisposable
         {
             row.Method.Should().Be(MappingMethods.Settled);
             row.Source.Should().Be(Sources.SettledVerseAbsentCredit);
-            row.Confidence.Should().BeNull();
+            row.Confidence.Should().Be(SettledSource.Confidence);
         });
         rows.Should().NotContain(row => row.From.StartsWith("70.", StringComparison.Ordinal), "BHSA holds no book of Tobit to lack a verse of");
+        plus.Select(row => row.Relation).Should().Equal(["expands", "expands"], "the Hebrew verses the Greek lacks are a kind of their own");
     }
 
     [Fact]
     public void The_object_marker_without_a_suffix_has_no_counterpart_in_the_greek_except_in_ecclesiastes()
     {
         var alone = new SettledSource().Rows(new ProductTexts(Store("object-marker")), Pair, _ => { }).ToList();
-        var both = new SettledSource().Rows(new ProductTexts(Store("verse-absent,object-marker")), Pair, _ => { })
+        var both = new SettledSource().Rows(new ProductTexts(Store("minus-verse,object-marker")), Pair, _ => { })
             .Where(row => row.Source == Sources.SettledObjectMarkerCredit).ToList();
 
         alone.Select(row => row.To).Should().Equal(["1.1:1.2", "24.33:14.2"], "אֹתוֹ carries its pronoun and Ecclesiastes renders אֵת by σύν");
@@ -63,7 +63,7 @@ public sealed class SettledSourceTests : IDisposable
     [Fact]
     public void A_pair_the_hand_file_does_not_name_is_not_spoken_about()
     {
-        var store = Store("verse-absent,object-marker");
+        var store = Store("minus-verse,object-marker");
 
         new SettledSource().States(store, Pair).Should().BeTrue();
         new SettledSource().States(store, "SWETE-BHSA").Should().BeFalse();
@@ -75,11 +75,11 @@ public sealed class SettledSourceTests : IDisposable
     [Fact]
     public void An_unknown_kind_is_refused_naming_the_kinds()
     {
-        var store = Store("verse-absent,everything");
+        var store = Store("plus-verse,everything");
 
         var read = () => SettledSource.Declared(store);
 
-        read.Should().Throw<InvalidDataException>().WithMessage("*everything*verse-absent, object-marker*");
+        read.Should().Throw<InvalidDataException>().WithMessage("*everything*plus-verse, minus-verse, object-marker*");
     }
 
     [Fact]
@@ -133,7 +133,7 @@ public sealed class SettledSourceTests : IDisposable
     }
 
     private static MappingRow Settled(string from, string to, string relation) =>
-        new(from, to, relation, MappingMethods.Settled, null, Sources.SettledVerseAbsentCredit, null, null, null);
+        new(from, to, relation, MappingMethods.Settled, SettledSource.Confidence, Sources.SettledVerseAbsentCredit, null, null, null);
 
     /// <summary>
     /// Brenton's Greek with an addition after Esther 4:17, Psalm 151 and a verse of Tobit; BHSA with Esther 4:17, Psalm 150,
