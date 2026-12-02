@@ -4,15 +4,23 @@
 # exported   from essenthos_core
 # owner-rows  rows settled on the owner's review lists, applied by forge owner-rows, last on 2026-11-10
 # quoted     from the Bíblia Bereia (CC0 1.0): each clause the words of its verses with words left out, none added or changed, by claude-sonnet-5-5 through Claude Code on 2026-12-02 and read again by a second, separate reading; proved word by word against the verses by scripts/portuguese-records/known_for_check.py
+# rendered   the clauses no quote from the Bíblia Bereia says, rendered into Portuguese from the English clause and its verses, names and terms as the Bereia prints them, by claude-opus-5-5 through Claude Code on 2026-12-02; listed in scripts/portuguese-records/known-for-rendered.tsv, which known_for_check.py accepts as renderings, not quotes
 slug	ordinal	text
 aaron	0	lançou a sua vara diante do Faraó, e ela se transformou numa serpente
 aaron	1	recebeu o ouro das mãos deles e fez dele um bezerro fundido
 aaron	2	colocou o incenso e fez expiação pelo povo, e a praga foi detida
 aaron	3	morreu ali no topo da montanha
 aarons-rod	0	se transformou numa serpente, engoliu as varas deles
+aarons-rod	1	foi erguida e golpeou as águas do Nilo, e elas se transformaram em sangue
 aarons-rod	2	havia brotado: produzira botões, florescera e dera amêndoas
+abarim	0	foi onde YaHWeH mandou Moisés subir para ver a terra dada aos filhos de Israel
 abel	0	era pastor de ovelhas; trouxe dos primogênitos do seu rebanho; YaHWeH olhou com favor para Abel e sua oferta
+abelbethmaacah	0	foi sitiada pelas tropas de Joabe, que perseguiam Seba
+abelbethmaacah	1	foi atacada pelos comandantes de Ben-Hadade, rei da Síria
+abelbethmaacah	2	foi capturada por Tiglate-Pileser, rei da Assíria, e o seu povo foi levado cativo
 abiathar	0	escapou, fugiu para junto de Davi
+abiathar	1	apoiou Adonias na sua tentativa de se tornar rei
+abiathar	2	foi banido do sacerdócio por Salomão e mandado para Anatote
 abigail	0	tomou duzentos pães, dois odres de vinho, cinco ovelhas já preparadas, cinco medidas de grão torrado
 abigail	1	seguiu os mensageiros de Davi e se tornou esposa dele
 abihu	0	subiram, e viram o Deus de Israel
@@ -22,8 +30,10 @@ abijam	1	perseguiu Jeroboão e tomou dele algumas cidades: Betel e suas aldeias,
 abimelech-2	0	sobre uma mesma pedra, matou os seus setenta irmãos
 abimelech-2	1	capturou a cidade e matou o povo que estava nela, demoliu a cidade e a semeou com sal
 abimelech-2	2	uma mulher jogou a pedra superior de um moinho sobre a cabeça de Abimeleque e lhe esmagou o crânio; o seu escudeiro o traspassou, e ele morreu
+abiram	0	recusou-se a vir quando Moisés mandou chamá-lo
 abiram	1	a terra abriu a boca e os engoliu junto com Corá
 abishag	0	encontraram Abisague, a sunamita, e a trouxeram ao rei; cuidava do rei e o servia
+abishag	1	foi pedida como esposa por Adonias por meio de Bate-Seba, o que levou Salomão a condená-lo à morte
 abishai	0	Naquela noite, Davi e Abisai chegaram até as tropas; estava Saul, deitado e dormindo no centro do acampamento
 abishai	1	veio em seu socorro, feriu o filisteu e o matou
 abishai	2	brandiu a sua lança contra trezentos homens, matou-os
@@ -31,6 +41,7 @@ abner	0	tomou Isbosete, filho de Saul, levou-o a Maanaim, e o fez rei sobre todo
 abner	1	enfiou a extremidade traseira da lança no abdômen dele, e ele caiu ali e morreu
 abner	2	chegou a Davi em Hebrom
 abram	0	partiu, como YaHWeH lhe havia dito, e Ló foi com ele; partiram para a terra de Canaã
+abram	1	recebeu a promessa de uma descendência tão numerosa quanto as estrelas
 abram	2	amarrou seu filho Isaque e o colocou sobre o altar, estendeu a mão e pegou a faca para sacrificar seu filho
 absalom	0	os jovens de Absalão fizeram com Amnom como Absalão havia ordenado; Absalão fugiu e foi para Gesur
 absalom	1	roubou o coração dos homens de Israel; enviou espiões por todas as tribos de Israel
@@ -41,6 +52,7 @@ achan	1	foi selecionado; todo o Israel o apedrejou
 achbor-2	0	o rei ordenou a Acbor, filho de Micaías; Vão e consultem YaHWeH por mim; Acbor, Safã e Asaías foram à profetisa Hulda
 achish	0	disse aos seus escravos: o homem está louco
 achish	1	lhe deu Ziclague
+achish	2	mandou Davi de volta porque ele não era bem-visto pelos governantes dos filisteus
 achsah	0	Calebe lhe deu a sua filha Acsa em casamento
 achsah	1	Calebe lhe deu as fontes superiores e as fontes inferiores
 adam	0	YaHWeH Deus formou o homem do pó do solo; YaHWeH Deus tomou o homem e o colocou no jardim do Éden
@@ -62,6 +74,7 @@ agrippa	1	disse a Paulo: Em tão pouco tempo você está me persuadindo a me tor
 ahab	0	foi, serviu e adorou Baal
 ahab	1	ouviu que Nabote estava morto, levantou-se e desceu à vinha de Nabote, o jezreelita, para tomar posse dela
 ahab	2	um homem puxou o arco ao acaso e atingiu o rei de Israel entre as juntas e a armadura; naquela tarde ele morreu
+ahasuerus	0	ordenou que Vasti nunca mais entrasse na sua presença, depois que ela se recusou a vir à sua ordem
 ahasuerus	1	amou Ester mais do que todas as mulheres; colocou a coroa real sobre a cabeça dela e a fez rainha no lugar de Vasti
 ahasuerus	2	tirou o seu anel de sinete da mão e o entregou a Hamã; a ordem foi escrita exatamente como Hamã ordenou, em nome do rei Xerxes e selada com o anel de sinete do rei
 ahaz	0	sitiaram Acaz e não conseguiram vencê-lo
@@ -99,17 +112,21 @@ amasa	1	o rei disse a Amasa: Convoque os homens de Judá; Amasa foi convocar Jud
 amaziah	0	foi ao Vale do Sal e abateu dez mil homens de Seir
 amaziah	1	Em Bete-Semes, Jeoás, rei de Israel, capturou Amazias, rei de Judá; Jeoás foi a Jerusalém e derrubou o muro de Jerusalém
 amaziah	2	Formaram uma conspiração contra ele em Jerusalém, e ele fugiu para Laquis, e o mataram ali
+ammon	0	foi dado por YaHWeH aos descendentes de Ló como posse
 ammon	1	Jefté atravessou até os amonitas, os derrotou, com uma matança muito grande
 ammon	2	Joabe lutou contra Rabá dos amonitas e capturou a cidade real
 amnon	0	foi mais forte do que ela, e a violentou e se deitou com ela
 amnon	1	Absalão havia ordenado aos seus jovens: Firam Amnom e matem-no; os jovens de Absalão fizeram com Amnom como Absalão havia ordenado
 amon-2	0	sacrificou a todos os ídolos que seu pai Manassés havia feito e os serviu
 amon-2	1	os escravos de Amom conspiraram contra ele e mataram o rei em seu palácio
+amos	0	foi tirado por YaHWeH de trás do rebanho e enviado a profetizar a Israel
 amos	1	Amazias, o sacerdote de Betel, mandou dizer a Jeroboão, rei de Israel: Amós conspirou contra você; Amazias disse a Amós: Fuja para a terra de Judá; não profetize mais em Betel
+anah-son-of-zibeon	0	encontrou as fontes quentes no deserto
 ananias-2	0	Ananias partiu e entrou na casa e, impondo as mãos sobre ele, disse: o Senhor Jesus me enviou para que você recupere a vista e fique cheio do Espírito Santo
 ananias-3	0	ordenou aos que estavam perto de Paulo que lhe batessem na boca
 ananias-3	1	desceu com alguns anciãos e um advogado chamado Tértulo, que apresentaram ao governador as acusações contra Paulo
 anathoth-3	0	o rei disse a Abiatar, o sacerdote: Vá para Anatote, para os seus campos
+anathoth-3	1	foi onde Jeremias comprou o campo do seu primo Hanameel
 andrew	0	imediatamente eles deixaram as redes e O seguiram
 andrew	1	encontrou primeiro o seu próprio irmão Simão e lhe disse: Encontramos o Messias; André o levou a Jesus
 annas	0	os guardas dos judeus prenderam Jesus e O amarraram; O levaram primeiro a Anás; Anás O enviou amarrado a Caifás
@@ -119,11 +136,15 @@ antioch	2	Na igreja de Antioquia havia profetas e mestres; o Espírito Santo dis
 apollos	0	havia sido instruído no caminho do Senhor e, fervoroso de espírito, falava e ensinava com exatidão a respeito de Jesus, embora conhecesse apenas o batismo de João
 apollos	1	ele começou a falar com ousadia na sinagoga; Priscila e Áquila o ouviram, chamaram-no à parte e lhe explicaram com mais exatidão o caminho de Deus
 aquila	0	Priscila e Áquila o ouviram, chamaram-no à parte e lhe explicaram com mais exatidão o caminho de Deus
+aquila	1	com Priscila, arriscou o próprio pescoço pela vida de Paulo
+ar	0	foi dada por YaHWeH aos descendentes de Ló como posse
 ar	1	Ar de Moabe está devastada, destruída numa noite
 arabia	0	todos os reis da Arábia e os governadores da terra traziam ouro e prata a Salomão
 aram-4	0	Davi colocou guarnições em Arã de Damasco, e os arameus se tornaram escravos de Davi e lhe trouxeram tributo
 aram-4	1	Jacó fugiu para a terra de Arã e Israel trabalhou por uma esposa
+araunah	0	vendeu a Davi a sua eira e os seus bois para um altar a YaHWeH
 aristarchus	0	A cidade ficou cheia de confusão. Correram de comum acordo para o teatro, arrastando consigo Gaio e Aristarco, macedônios
+aristarchus	1	foi companheiro de prisão de Paulo
 ark-of-bulrushes	0	tomou um cesto de papiro e o revestiu com betume e piche; colocou a criança no cesto e o pôs entre os juncos
 ark-of-bulrushes	1	A filha do Faraó desceu para banhar-se no Nilo; Viu o cesto entre os juncos, mandou sua escrava e o tomou
 ark-of-the-covenant	0	Os sacerdotes que carregavam a arca da aliança de YaHWeH permaneceram firmes em terra seca no meio do Jordão, enquanto todo o Israel atravessava em terra seca
@@ -146,6 +167,7 @@ ashkelon	0	Judá capturou Ascalom e o seu território
 ashkelon	1	desceu a Ascalom, matou trinta homens dali, tomou os despojos deles
 asia	0	foram impedidos pelo Espírito Santo de falar a palavra na província da Ásia
 asia	1	todos os que moravam na província da Ásia, tanto judeus como gregos, ouviram a palavra do Senhor
+asia	2	foi onde Paulo e os seus companheiros foram sobrecarregados além das suas forças, a ponto de desesperarem até da própria vida
 assyria	0	o rei da Assíria capturou Samaria, e exilou os israelitas para a Assíria
 assyria	1	o Anjo de YaHWeH saiu e feriu cento e oitenta e cinco mil no acampamento da Assíria
 athaliah	0	viu que seu filho estava morto, levantou-se e aniquilou todos os herdeiros reais
@@ -180,6 +202,7 @@ baruch-4	1	o rei ordenou que prendessem o escriba Baruque e o profeta Jeremias. 
 baruch-4	2	escreveu nele todas as palavras do rolo que Jeoaquim, rei de Judá, havia queimado no fogo
 barzillai	0	Maquir, filho de Amiel, de Lo-Debar, e Barzilai, o gileadita, de Rogelim, trouxeram camas, bacias e vasilhas de barro, para Davi e para o povo que estava com ele comerem
 barzillai	1	atravessou o Jordão com o rei, para despedir-se dele no Jordão. O rei beijou Barzilai e o abençoou
+bashan	0	teve todas as suas cidades tomadas por Israel quando o rei Ogue e o seu povo foram destruídos
 bathsheba	0	Davi enviou mensageiros e a tomou. Ela veio até ele, e ele se deitou com ela. A mulher concebeu
 bathsheba	1	foi até o rei no quarto. O rei era muito idoso. Ela lhe respondeu: Meu senhor, você mesmo jurou à sua escrava por YaHWeH, seu Deus: Certamente seu filho Salomão reinará depois de mim
 bathsheba	2	foi ao rei Salomão para lhe falar a favor de Adonias. ela disse: Que Abisague, a sunamita, seja dada a seu irmão Adonias como esposa
@@ -219,6 +242,7 @@ bethshemesh	0	viram a arca, alegraram-se ao vê-la; os homens de Bete-Semes ofer
 bethshemesh	1	Deus feriu alguns dos homens de Bete-Semes porque olharam para dentro da arca de YaHWeH
 bethshemesh	2	Em Bete-Semes, Jeoás, rei de Israel, capturou Amazias, rei de Judá
 bethuel	0	Labão e Betuel responderam: De YaHWeH saiu isso; Rebeca está diante de você. Leve-a e vá, e que ela seja a mulher do filho do seu senhor
+bezalel	0	foi cheio do Espírito de Deus, com sabedoria e com habilidade em todo tipo de artesanato
 bezalel	1	fez a arca de madeira de acácia
 bezalel	2	fez tudo que YaHWeH havia ordenado a Moisés
 bildad	0	Os três amigos de Jó vieram, cada um do seu lugar, e combinaram ir juntos para compadecer-se dele e consolá-lo
@@ -229,6 +253,7 @@ bilhah	1	Rúben foi e se deitou com Bila, concubina de seu pai
 boaz	0	ordenou aos seus rapazes: Que ela colha espigas até entre os feixes, e não a humilhem
 boaz	1	disse aos anciãos e a todo o povo: Vocês são testemunhas hoje de que estou adquirindo de Noemi tudo o que pertencia a Elimeleque
 boaz	2	tomou Rute, e ela se tornou sua esposa; ela deu à luz um filho
+boaz-pillar	0	foi erguida no pórtico do templo e chamada de Boaz
 boaz-pillar	1	Os caldeus quebraram as colunas de bronze que estavam na casa de YaHWeH, e levaram o bronze deles para Babilônia
 book-of-jashar	0	Não está isso escrito no Livro de Jasar? O sol se deteve no meio do céu
 book-of-jashar	1	Davi entoou este lamento por Saul e por seu filho Jônatas; está escrito no Livro de Jasar
@@ -256,6 +281,8 @@ cain	3	estava construindo uma cidade e deu à cidade o nome de seu filho, Enoque
 caleb	0	acalmou o povo diante de Moisés e disse: Subamos sem falta e tomemos posse da terra
 caleb	1	somente Josué, filho de Num, e Calebe, filho de Jefoné, permaneceram vivos
 caleb	2	Josué o abençoou e deu Hebrom a Calebe, filho de Jefoné, como herança. Calebe expulsou dali os três filhos de Anaque
+canaan	0	foi amaldiçoado por Noé a ser escravo dos escravos para os seus irmãos
+canaan-2	0	foi prometida por Deus a Abraão e à sua descendência como possessão eterna
 canaan-2	1	os filhos de Israel herdaram na terra de Canaã. A herança deles foi atribuída por sorteio para as nove tribos e meia
 capernaum	0	deixando Nazaré, foi morar em Cafarnaum
 capernaum	1	no sábado Jesus entrou na sinagoga e ensinava
@@ -267,6 +294,7 @@ chebar	0	entre os exilados junto ao rio Quebar, os céus se abriram
 chedorlaomer	0	Durante doze anos tinham servido a Quedorlaomer, mas no décimo terceiro ano se rebelaram; Quedorlaomer e os reis que estavam com ele vieram e derrotaram os refains em Asterote-Carnaim, os zuzins em Hã, os emins em Savé-Quiriataim
 chedorlaomer	1	Quedorlaomer, rei de Elão, Tidal, rei de Goim, Anrafel, rei de Sinar, e Arioque, rei de Elasar, quatro reis contra os cinco. Os quatro reis tomaram todos os bens de Sodoma e Gomorra; Levaram o sobrinho de Abrão, Ló, e seus bens
 chedorlaomer	2	Abrão voltou de derrotar Quedorlaomer e os reis que estavam com ele
+cilicia	0	foi a terra de Tarso, onde Paulo nasceu
 cilicia	1	Paulo percorria a Síria e a Cilícia, fortalecendo as igrejas
 cityofdavid	0	Davi capturou a fortaleza de Sião, que é a Cidade de Davi
 cityofdavid	1	Davi foi e trouxe a arca de Deus da casa de Obede-Edom para a Cidade de Davi com alegria
@@ -275,6 +303,8 @@ claudius	0	Cláudio havia ordenado que todos os judeus saíssem de Roma
 corinth	0	muitos dos coríntios, ao ouvirem, criam e eram batizados; Paulo permaneceu um ano e seis meses, ensinando entre eles a palavra de Deus
 corinth	1	os judeus se levantaram de comum acordo contra Paulo e o levaram perante o tribunal; Gálio disse aos judeus: Eu me recuso a ser juiz dessas coisas
 cornelius	0	teve uma visão clara de um anjo de Deus; Cornélio chamou dois dos servos e um soldado piedoso dentre os que o serviam, os enviou a Jope
+cornelius	1	recebeu o Espírito Santo com os da sua casa e foi batizado
+crete	0	foi onde Tito foi deixado para pôr em ordem o que faltava e designar líderes maduros em cada cidade
 cross-of-christ	0	carregando a Sua própria cruz, Ele saiu para o chamado Lugar da Caveira, que em hebraico se chama Gólgota
 cross-of-christ	1	Ali O crucificaram
 cross-of-christ	2	Pilatos escreveu um título e o colocou sobre a cruz; estava escrito: JESUS, O NAZARENO, O REI DOS JUDEUS
@@ -292,8 +322,10 @@ damascus	2	Saulo começou a proclamar Jesus nas sinagogas
 dan-2	0	foram a Laís; queimaram a cidade no fogo; Os danitas reconstruíram a cidade e se estabeleceram ali; Chamaram-na de Dã
 dan-2	1	o rei fez dois bezerros de ouro; Colocou um bezerro em Betel e o outro em Dã; o povo ia até Dã para adorar diante de um dos bezerros
 daniel-2	0	Nem sábios, nem encantadores, nem magos, nem adivinhos podem declarar ao rei o mistério; Daniel foi capaz de revelar este mistério
+daniel-2	1	leu e interpretou a inscrição que apareceu diante de Belsazar
 daniel-2	2	trouxeram Daniel e o lançaram na cova dos leões; Daniel foi tirado da cova, e nenhuma ferida foi encontrada nele
 darius	0	emitiu um decreto, e fizeram uma busca nos arquivos guardados no tesouro de Babilônia
+darius	1	decretou que quem alterasse a sua palavra fosse empalado e a sua casa transformada num monte de ruínas
 darius-2	0	decreto de que, por trinta dias, todo aquele que fizer petição a qualquer deus ou homem, exceto ao senhor, ó rei, será lançado na cova dos leões; o rei Dario assinou o documento e o decreto
 darius-2	1	ordenou que tirassem Daniel da cova; Daniel foi tirado da cova, e nenhuma ferida foi encontrada nele
 darius-2	2	escreveu aos povos de toda nação e língua que habitam em toda a terra: em todo domínio tremam e temam diante do Deus de Daniel
@@ -310,6 +342,7 @@ deborah-2	0	profetisa, julgava Israel
 deborah-2	1	mandou chamar Baraque; Débora se levantou e foi com Baraque
 deborah-2	2	Débora e Baraque, filho de Abinoão, cantaram
 dedan-3	0	era mercador em mantas de sela para cavalgar
+dedan-3	1	foi advertido a fugir porque YaHWeH traria calamidade sobre ele
 delilah	0	Ela o pressionou todos os dias com as suas palavras e insistiu com ele; Sansão lhe contou tudo o que tinha no coração
 delilah	1	mandou chamar os governantes dos filisteus; Ela o fez adormecer no colo dela, chamou o homem e raspou as sete tranças da cabeça dele
 derbe	0	partiu com Barnabé para Derbe; Anunciaram as boas-novas naquela cidade e fizeram muitos discípulos
@@ -319,6 +352,7 @@ doeg	0	respondeu: Eu vi o filho de Jessé ir a Aimeleque, filho de Aitube, em No
 doeg	1	se virou e feriu os sacerdotes ele mesmo; matou oitenta e cinco homens que usavam éfode de linho
 ebedmelech	0	saiu do palácio do rei e disse ao rei: estes homens agiram com maldade em tudo o que fizeram ao profeta Jeremias; Lançaram-no na cisterna
 ebedmelech	1	levou os homens consigo; puxaram Jeremias com as cordas e o tiraram da cisterna
+ebedmelech	2	recebeu de YaHWeH a promessa de livramento, porque confiou em YaHWeH
 eden-2	0	YaHWeH Deus plantou um jardim no Éden, ao oriente, e ali colocou o homem que havia formado
 eden-2	1	YaHWeH Deus o mandou embora do jardim do Éden; Ele expulsou o homem e colocou querubins ao lado leste do jardim do Éden, junto com uma espada flamejante
 edom	0	se recusou a permitir que Israel passasse por seu território
@@ -343,11 +377,13 @@ eleazar	0	tomou os incensários de bronze que os queimados haviam apresentado, e
 eleazar	1	Moisés removeu as vestes de Arão e as colocou no filho dele, Eleazar, e Arão morreu ali no topo da montanha
 eleazar	2	Eleazar, o sacerdote, Josué, filho de Num, e os chefes das famílias das tribos de Israel distribuíram por sorteio em Siló
 eli	0	respondeu: Vá em paz, e que o Deus de Israel conceda o pedido que você Lhe fez
+eli	1	ouviu de Samuel que YaHWeH julgaria a sua casa para sempre, porque ele não repreendeu os seus filhos
 eli	2	a arca de Deus foi capturada; Eli caiu da cadeira para trás, quebrou o pescoço e morreu
 eliab-3	0	Samuel viu Eliabe e disse: Certamente o Seu ungido está diante de YaHWeH. YaHWeH disse a Samuel: Eu o rejeitei
 eliab-3	1	a ira de Eliabe se acendeu contra Davi: Eu conheço o seu orgulho e a maldade do seu coração
 eliakim	0	disseram ao Rabsaqué: Por favor, fale com seus escravos em aramaico, e não fale conosco em hebraico aos ouvidos do povo
 eliakim	1	enviou Eliaquim, o administrador do palácio, ao profeta Isaías
+eliakim	2	recebeu de YaHWeH a promessa da autoridade e da chave da casa de Davi
 eliakim-2	0	o Faraó Neco fez Eliaquim, filho de Josias, rei em lugar de seu pai Josias e lhe mudou o nome para Jeoaquim
 eliakim-2	1	se tornou escravo dele por três anos; se voltou e se rebelou contra ele
 eliakim-2	2	queimou o rolo e as palavras que Baruque tinha escrito conforme Jeremias ditava
@@ -380,6 +416,7 @@ enoch-2	0	andou com Deus, e já não existia, porque Deus o havia levado
 enoch-2	1	profetizou a respeito deles, dizendo: o Senhor vem com dezenas de milhares de Seus santos
 enrogel	0	Jônatas e Aimaás estavam em En-Rogel; eles iam informar o rei Davi
 enrogel	1	Adonias sacrificou ovelhas, bois e novilhos cevados junto à pedra de Zoelete, que fica perto de En-Rogel; Convidou todos os seus irmãos
+epaphroditus	0	levou a Paulo as ofertas que os filipenses lhe haviam enviado
 epaphroditus	1	ficou doente, à beira da morte; Deus teve misericórdia dele
 ephesus	0	Muitos dos que haviam praticado artes mágicas trouxeram os seus livros e os queimaram diante de todos
 ephesus	1	Demétrio reuniu os artesãos; ficaram furiosos e começaram a gritar: Grande é a Ártemis dos efésios; A cidade ficou cheia de confusão
@@ -393,12 +430,18 @@ esau	2	correu ao seu encontro, o abraçou
 eshtaol	0	o Espírito de YaHWeH começou a movê-lo em Maané-Dã, entre Zorá e Estaol
 eshtaol	1	o sepultaram entre Zorá e Estaol, no túmulo do seu pai Manoá
 eshtaol	2	partiram seiscentos homens do clã dos danitas, de Zorá e Estaol, equipados com armas de guerra
+euphrates	0	foi onde Jeremias escondeu um cinto e depois o encontrou estragado
+euphrates	1	foi onde Nabucodonosor derrotou o exército de Faraó Neco
 euphrates	2	o sexto anjo derramou a sua taça sobre o grande rio Eufrates, e a sua água secou
 eve	0	Da costela que YaHWeH Deus havia tirado do homem, Ele formou uma mulher
 eve	1	A mulher viu que a árvore era boa para alimento; tomou do seu fruto e comeu. Deu também ao seu marido
 eve	2	concebeu e deu à luz Caim; deu à luz o irmão de Caim, Abel; deu à luz um filho e o chamou de Sete
 evilmerodach	0	libertou Joaquim, rei de Judá, da prisão
+ezekiel	0	viu visões de Deus junto ao rio Quebar, quando os céus se abriram
+ezekiel	1	foi posto num vale de ossos secos e profetizou, e eles viveram
+ezekiel	2	perdeu a esposa e foi proibido de fazer luto
 ezekiels-temple	0	a glória de YaHWeH entrou no templo pelo portão voltado para o leste; a glória de YaHWeH encheu o templo
+ezekiels-temple	1	tinha águas que fluíam de debaixo da sua soleira em direção ao leste
 eziongeber	0	O rei Salomão construiu uma frota de navios em Eziom-Géber
 eziongeber	1	Josafá construiu navios de Társis para ir a Ofir buscar ouro, e nunca navegaram, pois se despedaçaram em Eziom-Géber
 ezra	0	No sétimo ano do rei Artaxerxes, Esdras chegou a Jerusalém
@@ -419,6 +462,7 @@ gad-2	0	disse a Davi: Não fique na fortaleza; Parta e vá para a terra de Judá
 gad-2	1	Gade foi a Davi, informou-o e lhe disse: Virão sobre você sete anos de fome na sua terra, ou três meses fugindo dos seus inimigos enquanto o perseguem, ou três dias de peste na sua terra
 gad-2	2	veio a Davi e lhe disse: Suba, erga um altar a YaHWeH na eira de Araúna, o jebuseu
 galatia	0	Paulo partiu e percorreu sucessivamente a região da Galácia e da Frígia, fortalecendo todos os discípulos
+galatia	1	tinha igrejas às quais Paulo deu ordens sobre a coleta para os santos
 galilee	0	Tiglate-Pileser, rei da Assíria, veio e capturou Galileia, incluindo toda a terra de Naftali, e levou o povo cativo para a Assíria
 galilee	1	Jesus percorria toda a Galileia, ensinando nas sinagogas deles, proclamando as boas-novas do Reino e curando toda doença e toda enfermidade entre o povo
 galilee	2	Jesus realizou este, o primeiro dos sinais, em Caná da Galileia
@@ -455,16 +499,20 @@ gibeon	0	os habitantes de Gibeão ... se fizeram passar por enviados, Josué fez
 gibeon	1	os cinco reis dos amorreus ... diante de Gibeão e guerrearam contra ela, YaHWeH os lançou em confusão
 gibeon	2	Em Gibeão, YaHWeH apareceu a Salomão ... em sonho
 gideon	0	Gideão tomou dez homens ... e fez como YaHWeH lhe havia dito, estava o altar de Baal derrubado
+gideon	1	pediu a Deus um sinal com um velo de lã
 gideon	2	Gideão ... reteve os trezentos homens ... YaHWeH fez com que cada homem em todo o acampamento voltasse a espada contra o seu companheiro
 gideons-ephod	0	Gideão fez um éfode e o colocou em Ofra
 gideons-ephod	1	se tornou uma armadilha para Gideão e a sua família
 gihon-2	0	Zadoque, o sacerdote, e Natã, o profeta, o ungiram rei em Giom
 gihon-2	1	Foi Ezequias quem bloqueou a saída superior das águas de Giom e as canalizou para baixo, até o lado oeste da Cidade de Davi
+gilead-4	0	foi onde Labão alcançou Jacó
 gilead-4	1	Os descendentes de Maquir, filho de Manassés, foram a Gileade, a capturaram e expulsaram os amorreus
 gilead-4	2	Tiglate-Pileser, rei da Assíria, veio e capturou ... Gileade
 gilgal	0	em Gilgal Josué ergueu estas doze pedras que haviam tirado do Jordão
 gilgal	1	YaHWeH disse a Josué: Hoje Eu rolei para longe de vocês a vergonha do Egito. Aquele lugar é chamado Gilgal
 gilgal	2	Todo o povo foi a Gilgal e ali fez Saul rei na presença de YaHWeH
+gog-2	0	foi trazido por Deus contra a terra de Israel nos últimos dias
+gog-2	1	foi feito voltar por Deus
 golden-calf	0	todo o povo tirou os brincos de ouro que estavam em suas orelhas e os trouxe a Arão, fez dele um bezerro fundido, se curvaram diante dele
 golden-calf	1	Moisés se aproximou do acampamento, viu o bezerro, o queimou no fogo, o moeu até reduzi-lo a pó e espalhou o pó sobre a superfície da água, ele obrigou os filhos de Israel a bebê-la
 goliath	0	Golias parou, gritou para as fileiras de Israel
@@ -477,6 +525,10 @@ goshen	0	Israel se estabeleceu na terra do Egito, na terra de Gósen ... foram f
 goshen	1	a terra de Gósen, ... de modo que não haverá ali enxame de moscas
 goshen	2	Somente na terra de Gósen, onde os filhos de Israel viviam, não caiu granizo
 gozan	0	o rei da Assíria capturou Samaria, e exilou os israelitas para a Assíria e os estabeleceu em Halá, em Gozã junto ao rio Habor
+gozan	1	foi destruído pelos reis da Assíria
+greece	0	foi visitada por Paulo, que ficou ali três meses
+habakkuk	0	clamou a YaHWeH contra a violência e a iniquidade que via
+habakkuk	1	orou para que YaHWeH reavivasse a Sua obra e, na ira, Se lembrasse da compaixão
 hadad-3	0	YaHWeH levantou contra Salomão um adversário: Hadade, o edomita
 hadad-3	1	ainda menino, havia fugido para o Egito
 hadad-3	2	encontrou tanta graça diante de Faraó que este lhe deu em casamento a irmã da sua esposa
@@ -588,6 +640,7 @@ ibzan	0	tinha trinta filhos e trinta filhas, que deu em casamento a homens de fo
 iconium	0	Em Icônio, Paulo e Barnabé entraram juntos na sinagoga judaica e falaram de tal modo que uma grande multidão, tanto de judeus como de gregos, creu
 inscription-on-the-cross	0	Pilatos escreveu um título e o colocou sobre a cruz: JESUS, O NAZARENO, O REI DOS JUDEUS
 inscription-on-the-cross	1	muitos dos judeus leram esse título, estava escrito em hebraico, latim e grego
+inscription-on-the-cross	2	foi mantida como estava escrita quando Pilatos recusou o pedido dos principais sacerdotes de alterá-la
 isaac	0	Abraão amarrou seu filho Isaque e o colocou sobre o altar
 isaac	1	tomou Rebeca, e ela se tornou sua mulher
 isaac	2	não o reconheceu, porque as mãos estavam peludas como as de seu irmão Esaú; e o abençoou
@@ -597,12 +650,15 @@ isaiah	2	andou nu e descalço por três anos como sinal e prodígio contra o Egi
 ishbosheth	0	Abner tomou Isbosete, filho de Saul, levou-o a Maanaim, e o fez rei sobre todo o Israel
 ishbosheth	1	Recabe e Baaná chegaram à casa de Isbosete enquanto ele estava deitado na sua cama, no seu quarto, mataram-no
 ishmael	0	tinha treze anos quando foi circuncidado; Abraão e seu filho Ismael foram circuncidados
+ishmael	1	foi abençoado por Deus, que prometeu torná-lo fértil e fazer dele uma grande nação
+ishmael	2	sepultou Abraão com Isaque na caverna de Macpela
 ishmael-2	0	feriram à espada Gedalias, filho de Aicão, filho de Safã; matou todos os judeus que estavam com Gedalias em Mispa
 ishmael-2	1	vieram de Siquém, Siló e Samaria oitenta homens, Ismael, filho de Netanias, e os homens que estavam com ele os mataram e os lançaram na cisterna
 ishmael-2	2	levou cativo todo o remanescente do povo que estava em Mispa e partiu para passar aos amonitas
 italy	0	Áquila havia chegado recentemente da Itália com sua esposa Priscila
 italy	1	Paulo e alguns outros prisioneiros foram entregues a um centurião, o centurião encontrou um navio alexandrino que navegava para a Itália
 ithamar	0	serviram como sacerdotes durante a vida de seu pai Arão
+ithamar	1	foi repreendido por Moisés por não ter comido a oferta pelo pecado no lugar santo
 ittai	0	respondeu ao rei: onde quer que esteja o meu senhor, o rei, seja para a morte ou para a vida, ali estará o seu escravo
 ittai	1	Davi enviou as tropas; um terço sob Itai, o giteu
 jabbok	0	Jacó tomou as suas duas mulheres, as suas duas escravas e os seus onze filhos, e atravessou a passagem do Jaboque
@@ -614,6 +670,7 @@ jabin	0	enviou mensagem a Jobabe, rei de Madom; ao rei de Sinrom e ao rei de Acs
 jabin	1	YaHWeH os vendeu nas mãos de Jabim, rei de Canaã; ele havia oprimido duramente os filhos de Israel por vinte anos
 jabin-king-of-canaan	0	havia oprimido duramente os filhos de Israel por vinte anos
 jabin-king-of-canaan	1	Deus subjugou Jabim, rei de Canaã, diante dos filhos de Israel; destruíram Jabim, rei de Canaã
+jachin-pillar	0	foi fundida em bronze por Hurão de Tiro
 jachin-pillar	1	os caldeus quebraram as colunas de bronze e levaram o bronze deles para Babilônia
 jacob	0	Esaú lhe jurou e vendeu o seu direito de primogenitura a Jacó; seu irmão veio com engano e tomou a sua bênção
 jacob	1	teve um sonho: ali estava uma escada posta na terra, e o seu topo alcançava o céu
@@ -628,8 +685,10 @@ james	0	Jesus os chamou, e imediatamente eles deixaram o barco e o pai e O segui
 james	1	Jesus tomou Consigo Pedro, Tiago e João, seu irmão, e os levou a um alto monte; Ali Ele foi transfigurado diante deles
 james	2	o rei Herodes matou à espada Tiago, irmão de João
 james-3	0	apareceu a Tiago
+james-3	1	com Cefas e João, deu a mão direita de comunhão a Paulo e a Barnabé
 japheth	0	Naquele mesmo dia, Noé entrou na arca, junto com Sem, Cam e Jafé, filhos de Noé
 japheth	1	Sem e Jafé tomaram uma veste, cobriram a nudez de seu pai
+jar-of-manna	0	foi enchida com um ômer de maná e colocada diante de YaHWeH para ser preservada para as gerações de Israel
 jason	0	arrastaram Jasom e alguns irmãos perante as autoridades da cidade
 jazer	0	Moisés mandou espiar Jazer, Israel capturou as aldeias dela
 jeduthun	0	Hemã, Jedutum e os demais escolhidos e designados por nome para dar graças a YaHWeH; Hemã e Jedutum tinham trombetas e címbalos para a música e instrumentos para os cânticos de Deus
@@ -644,6 +703,7 @@ jehoiada-2	0	mandou chamar os comandantes de centenas dos careítas e dos guarda
 jehoiada-2	1	firmou uma aliança entre YaHWeH, o rei e o povo, de que seriam o povo de YaHWeH
 jehoiada-2	2	tomou um cofre, e o colocou ao lado do altar, e ali os sacerdotes porteiros depositavam todo o dinheiro trazido à casa de YaHWeH
 jehonadab	0	Jonadabe, filho de Recabe; Jeú o ajudou a subir ao carro, para junto de si
+jehonadab	1	ordenou aos seus filhos que não bebessem vinho e habitassem em tendas, e eles obedeceram
 jehoram	0	se consolidou sobre o reino de seu pai e matou à espada todos os seus irmãos
 jehoram	1	YaHWeH despertou contra Jeorão o espírito dos filisteus e dos árabes; marcharam contra Judá, invadiram-no e levaram todos os bens encontrados no palácio real, e também os seus filhos
 jehoram	2	YaHWeH afligiu Jeorão com uma doença incurável dos intestinos
@@ -709,6 +769,7 @@ joash-3	2	Seus escravos se levantaram, formaram uma conspiração e feriram Joá
 joash-4	0	bateu três vezes e parou
 joash-4	1	retomou de Ben-Hadade, filho de Hazael, as cidades; o derrotou três vezes e recuperou as cidades de Israel
 joash-4	2	capturou Amazias, rei de Judá, e derrubou o muro de Jerusalém
+job	0	perdeu num só dia os seus rebanhos, o seu gado e os seus filhos, e adorou a YaHWeH
 job	1	Satanás feriu Jó com úlceras terríveis, da sola dos pés ao alto da cabeça
 job	2	orou pelos seus amigos, e YaHWeH adicionou em dobro tudo o que Jó possuía
 johanan	0	vieram a Gedalias em Mispa e lhe disseram: Baalis, rei dos amonitas, enviou Ismael, filho de Netanias, para tirar-lhe a vida
@@ -775,14 +836,17 @@ judas	1	chegou acompanhado de uma grande multidão armada com espadas e paus, en
 judas	2	encheu-se de remorso; jogou as moedas de prata no templo e saiu. Depois foi e se enforcou
 judea	0	Toda a região da Judeia e todos os moradores de Jerusalém saíam ao encontro dele. Confessando os seus pecados, eram batizados por ele no rio Jordão
 judea	1	Jesus e os Seus discípulos foram para a região da Judeia; ali Jesus permanecia com eles e batizava
+judea-2	0	foi onde a casa de Deus estava sendo reconstruída, e a obra prosperava
 kadesh	0	foram até Moisés, Arão e toda a congregação dos filhos de Israel no deserto de Parã, em Cades. Trouxeram um relatório a eles e a toda a congregação e lhes mostraram os frutos da terra
 kadesh	1	o povo ficou em Cades. Ali Miriã morreu e foi sepultada
+kadesh	2	foi onde Moisés e Arão se rebelaram contra a ordem de Deus junto às águas de Meribá
 kadmiel	0	Jesua, seus filhos e irmãos, Cadmiel e seus filhos; se uniram para supervisionar os que trabalhavam na casa de Deus
 kadmiel	1	Os levitas, Jesua, Cadmiel, Bani, Hasabnias, Serebias, Hodias, Sebanias e Petaías, disseram: Levantem-se e bendigam a YaHWeH, o seu Deus
 kedar-2	0	Dentro de um ano, toda a glória de Quedar terá acabado. Os que restarem do número dos arqueiros, os guerreiros dos filhos de Quedar, serão poucos
 kedar-2	1	Acerca de Quedar, assim diz YaHWeH: Tomarão as suas tendas e os seus rebanhos
 kedar-2	2	todos os príncipes de Quedar eram os seus mercadores, negociando cordeiros, carneiros e bodes
 keilah-2	0	Davi e seus homens lutaram contra os filisteus, desferindo-lhes um grande golpe; Davi salvou os habitantes de Queila
+keilah-2	1	foi onde Davi soube que os seus cidadãos o entregariam a Saul, e ele partiu
 kibrothhattaavah	0	YaHWeH feriu o povo com uma praga muito severa; ali enterraram o povo que tivera cobiça
 kidron	0	O rei atravessou o vale do Cedrom, e todo o povo seguiu pelo caminho do deserto
 kidron	1	Tirou o poste de Aserá ao vale do Cedrom, e o queimou no vale do Cedrom, reduziu-o a pó
@@ -793,6 +857,7 @@ kingofai	2	pendurou o rei de Ai num madeiro; tiraram o corpo dele do madeiro e o
 kingofthenorth	0	a filha do rei do Sul irá ao rei do Norte para selar o acordo
 kingofthesouth	0	se enfurecerá e sairá para lutar contra o rei do Norte
 kir	0	o rei da Assíria marchou contra Damasco e a capturou, e a deportou para Quir
+kir	1	foi o lugar de onde YaHWeH fez subir os arameus
 kirhareseth	0	somente as muralhas de pedra de Quir-Haresete ficaram em pé, e homens com fundas a cercaram e a atacaram
 kiriathjearim	0	a arca ficou em Quiriate-Jearim, foram vinte anos
 kiriathjearim	1	Davi e todo Israel subiram a Baalá de Judá (isto é, Quiriate-Jearim) para trazer de lá a arca de Deus
@@ -805,12 +870,16 @@ korah-3	0	Corá, Datã e Abirão lideraram uma rebelião contra Moisés e Arão
 korah-3	1	A terra abriu a boca e os engoliu junto com Corá
 laban	0	tomou sua filha Lia e a trouxe a Jacó
 laban	1	perseguiu-o numa jornada de sete dias e o alcançou na região montanhosa de Gileade
+laban	2	fez uma aliança com Jacó junto a um monte de pedras, como testemunho entre eles
 lachish	0	YaHWeH entregou Laquis nas mãos de Israel, e Josué a tomou no segundo dia
 lachish	1	Formaram uma conspiração contra ele em Jerusalém, e ele fugiu para Laquis, e enviaram homens atrás dele a Laquis e o mataram ali
 lachish	2	Senaqueribe, rei da Assíria, enquanto estava em Laquis com todas as suas forças, enviou seus escravos a Jerusalém
 laish-2	0	foram a Laís, contra um povo tranquilo e desprevenido; os passaram ao fio da espada e queimaram a cidade no fogo
 laish-2	1	Os danitas reconstruíram a cidade e se estabeleceram ali. Chamaram-na de Dã
 landoftheeast	0	deu presentes aos filhos das suas concubinas e os enviou para a terra do leste
+laodicea	0	foi repreendida por ser morna, nem fria nem quente
+laodicea	1	devia ter a carta de Paulo lida na sua igreja
+lazarus-2	0	foi ressuscitado dentre os mortos por Jesus
 lazarus-2	1	os principais sacerdotes deliberaram matar também Lázaro
 leah	0	Ao anoitecer, Labão tomou sua filha Lia e a trouxe a Jacó
 leah	1	concebeu e deu à luz um filho, e o chamou de Rúben
@@ -845,6 +914,7 @@ makkedah	1	Josué tomou Maqueda e a passou ao fio da espada, junto com o rei del
 mamre-2	0	Abrão mudou a sua tenda e foi morar perto dos carvalhos de Manre, em Hebrom, e ali construiu um altar a YaHWeH
 mamre-2	1	YaHWeH apareceu a Abraão junto aos carvalhos de Manre
 mamre-2	2	Abraão sepultou sua mulher Sara na caverna do campo de Macpela, perto de Manre
+manasseh	0	foi reivindicado por Jacó como seu, assim como Rúben e Simeão
 manasseh	1	Jacó os abençoou; colocou Efraim antes de Manassés
 manasseh-3	0	Reconstruiu os lugares altos que seu pai Ezequias havia destruído. Nos dois pátios da casa de YaHWeH, construiu altares a todo o exército dos céus
 manasseh-3	1	derramou tanto sangue inocente que encheu Jerusalém de ponta a ponta, além do seu pecado, que ele levou Judá a cometer
@@ -854,6 +924,7 @@ manoah	1	tomou o cabrito e a oferta de cereais e os ofereceu sobre a rocha a YaH
 maon-2	0	Davi e seus homens estavam no deserto de Maom. Saul soube disso e perseguiu Davi no deserto de Maom
 marah	0	chegaram a Mará, e não podiam beber a água de Mará, pois era amarga
 marah	1	YaHWeH lhe mostrou um pedaço de madeira. E ele o lançou nas águas, e as águas se tornaram doces
+mareshah-3	0	foi construída como uma das cidades fortificadas em Judá e Benjamim
 mareshah-3	1	se puseram em formação de batalha no vale de Zefatá, perto de Maressa. YaHWeH derrotou os cuxitas diante de Asa
 martha	0	uma mulher chamada Marta O recebeu. Marta estava distraída com muito serviço
 martha	1	respondeu: Sim, Senhor, eu creio que Tu és o Cristo, o Filho de Deus
@@ -878,30 +949,37 @@ media	0	o rei da Assíria exilou os israelitas para a Assíria e os estabeleceu 
 media	1	YaHWeH despertou o espírito dos reis dos medos, porque o Seu plano está dirigido contra a Babilônia
 megiddo	0	o rei Josias foi ao encontro dele, e Neco o matou em Megido
 megiddo	1	Acazias, rei de Judá; Jeú o perseguiu; ele fugiu para Megido e morreu lá
+megiddo	2	foi construída pelo rei Salomão
 melchizedek	0	trouxe pão e vinho; e o abençoou; Abrão lhe deu o dízimo de tudo
 memphis	0	Mênfis será devastada, destruída e desabitada
 memphis	1	Assim diz o Senhor YaHWeH: Destruirei os ídolos e acabarei com as imagens de Mênfis
+memucan	0	aconselhou ao rei que Vasti nunca mais entrasse na presença dele
 menachem	0	atacou Tifsa, tudo o que havia nela, porque a cidade não lhe abriu as portas
 menachem	1	deu a Pul mil talentos de prata para obter o apoio dele
 menorah	0	fez o candelabro de ouro puro, de ouro batido, de uma só peça, fez as suas sete lâmpadas
 menorah	1	colocou o candelabro na Tenda do Encontro, no lado sul do tabernáculo, e acendeu as lâmpadas diante de YaHWeH
 mephibosheth	0	a sua ama o pegou no colo e fugiu; ele caiu e ficou manco
+mephibosheth	1	recebeu de Davi a promessa de toda a terra de Saul e de um lugar à sua mesa
 mephibosheth	2	o rei poupou Mefibosete, por causa do juramento de YaHWeH que havia entre eles, entre Davi e Jônatas
 merab	0	Quando chegou o tempo de dar a filha de Saul, Merabe, a Davi, ela foi dada em casamento a Adriel, o meolatita
 mercy-seat	0	fez um propiciatório de ouro puro, dois querubins de ouro; de ouro batido os fez, nas duas extremidades do propiciatório
 mercy-seat	1	Moisés ouvia a voz que lhe falava de entre os dois querubins acima do propiciatório
+mercy-seat	2	foi aspergido com o sangue do novilho e do bode
 meshech-2	0	trocavam seres humanos e utensílios de bronze
 meshech-2	1	estão lá com toda a sua multidão, incircuncisos, mortos pela espada
+meshech-2	2	teve Gogue como príncipe maior, contra o qual YaHWeH Se pôs
 mesopotamia	0	o Deus da glória apareceu ao nosso pai Abraão quando ele estava na Mesopotâmia, antes de habitar em Harã
 mesopotamia	1	Otniel; YaHWeH entregou nas mãos dele Cusã-Risataim, rei de Arã
 micah	0	tinha um santuário, fez um éfode e ídolos domésticos e consagrou um dos seus filhos
 micah	1	consagrou o levita, e o jovem se tornou o seu sacerdote
+micah	2	perdeu os seus deuses e o seu sacerdote para os danitas, que eram mais fortes do que ele
 micah-4	0	disse a todo o povo de Judá que assim diz YaHWeH dos Exércitos: Sião será arada como um campo, Jerusalém se tornará um monte de ruínas
 micahs-image	0	a mãe tomou duzentos siclos de prata e os deu ao ourives, e ele fez deles uma imagem esculpida e uma imagem fundida
 micahs-image	1	os cinco homens que tinham ido espiar a terra, entraram na casa de Mica e pegaram a imagem esculpida
 micahs-image	2	os danitas levantaram a imagem esculpida para si
 micaiah	0	disse: YaHWeH pôs um espírito mentiroso na boca de todos esses seus profetas, e YaHWeH decretou a desgraça contra você
 micaiah	1	Zedequias, filho de Quenaana, se aproximou, deu uma bofetada no rosto de Micaías
+michael-9	0	veio ajudar contra a oposição do príncipe da Pérsia
 michael-9	1	disputava com o diabo e debatia a respeito do corpo de Moisés
 michael-9	2	houve guerra no céu: Miguel e os seus anjos lutaram contra o dragão
 michal	0	desceu Davi pela janela, e ele partiu, fugiu e escapou
@@ -953,6 +1031,7 @@ mounthor	0	Moisés removeu as vestes de Arão e as colocou no filho dele, Eleaza
 mountofolives	0	Davi continuou subindo o Monte das Oliveiras, chorando enquanto subia; o povo que estava com ele cobriu a cabeça e subia chorando
 mountofolives	1	Jesus estava sentado no Monte das Oliveiras, os discípulos vieram a Ele em particular e perguntaram: qual será o sinal da Tua vinda
 mountofolives	2	depois de cantarem um hino, saíram para o Monte das Oliveiras
+mountseir	0	foi dado por YaHWeH a Esaú como posse
 mountseir	1	os horeus habitavam antes em Seir, mas os descendentes de Esaú os expulsaram; destruíram os horeus diante de si e se estabeleceram no lugar deles
 mountseir	2	os amonitas e moabitas se levantaram contra os habitantes do monte Seir para consagrá-los à destruição e exterminá-los
 mountsinai	0	o Monte Sinai estava completamente envolto em fumaça, porque YaHWeH havia descido sobre ele em fogo, todo o monte tremia violentamente
@@ -961,6 +1040,8 @@ mounttabor	0	Baraque, filho de Abinoão, havia subido ao monte Tabor; Baraque de
 mountzion	0	escolheu o Monte Sião, que Ele amava
 mountzion	1	monte Sião jaz desolado, por onde andam raposas
 naaman-2	0	Naamã desceu e mergulhou no Jordão sete vezes, ele ficou limpo
+naaman-2	1	prometeu não oferecer sacrifício a nenhum deus senão a YaHWeH
+nabal	0	negou aos homens de Davi as provisões que pediam e os insultou
 nabal	1	o coração dele morreu dentro dele; dez dias depois, YaHWeH feriu Nabal, e ele morreu
 naboth	0	respondeu a Acabe: YaHWeH me livre de entregar a herança dos meus pais a você
 naboth	1	Jezabel escreveu cartas em nome de Acabe; homens perversos testemunharam contra Nabote diante do povo; o levaram para fora da cidade e o apedrejaram até a morte
@@ -969,6 +1050,7 @@ nadab	1	Nadabe e Abiú ofereceram fogo não autorizado perante YaHWeH; fogo saiu
 nadab-2	0	fez o que era mau aos olhos de YaHWeH e andou no caminho de seu pai
 nadab-2	1	Nadabe e todo o Israel sitiavam Gibetom
 nahash	0	subiu e sitiou Jabes-Gileade
+nahash	1	mostrou amor fiel a Davi, e, quando morreu, o seu filho reinou em seu lugar
 naioth	0	Davi fugiu e escapou; ele e Samuel foram a Naiote e ficaram ali
 naioth	1	Saul foi para Naiote, em Ramá, tirou as suas roupas e também profetizou, caído, nu, todo aquele dia e toda a noite
 naomi	0	Elimeleque, marido de Noemi, morreu; e a mulher ficou sem seus dois filhos e sem o marido
@@ -994,8 +1076,11 @@ nebuchadnezzars-image	1	todos os povos ouviam o som da trombeta, de toda espéci
 nebuchadnezzars-image	2	Sadraque, Mesaque e Abede-Nego não servem os seus deuses nem adoram a estátua de ouro
 nebuzaradan	0	incendiou a casa de YaHWeH, e todas as casas de Jerusalém
 nebuzaradan	1	levou para a Babilônia o restante do povo que tinha permanecido na cidade
+nebuzaradan	2	deixou Jeremias partir de Ramá
 negev	0	Josué conquistou toda a terra, a região montanhosa, o Neguebe, sem deixar sobreviventes
 negev	1	os amalequitas haviam feito uma incursão contra o Neguebe
+nehemiah	0	pediu ao rei Artaxerxes permissão para reconstruir Jerusalém
+nehemiah	1	liderou a reconstrução do muro da cidade
 nehushtan	0	Moisés fez uma serpente de bronze e a colocou sobre uma haste; se uma serpente mordia alguém e este olhava para a serpente de bronze, vivia
 nehushtan	1	fez em pedaços a serpente de bronze que Moisés havia feito, pois até aquele tempo os filhos de Israel queimavam incenso a ela
 nergalsarezer-2	0	todos os oficiais do rei da Babilônia entraram e se sentaram na Porta do Meio
@@ -1023,10 +1108,12 @@ obededom	0	a arca de YaHWeH permaneceu na casa de Obede-Edom, o giteu, por três
 og	0	Ogue, rei de Basã, e todo o seu exército saíram ao encontro deles para combater em Edrei; Derrotaram Ogue, juntamente com seus filhos e todo o seu exército
 og	1	somente Ogue, rei de Basã, tinha restado do remanescente dos refains; a cama dele era uma cama de ferro, nove côvados de comprimento
 ogs-bed	0	mede nove côvados de comprimento e quatro côvados de largura
+oholiab	0	recebeu no coração a capacidade de ensinar e foi cheio de habilidade para fazer todo tipo de obra
 oholiab	1	Bezalel, Ooliabe e toda pessoa habilidosa, a quem YaHWeH concedeu habilidade e capacidade para saber como executar toda a obra do serviço do santuário, realizarão tudo que YaHWeH ordenou
 omri	0	Zinri havia conspirado e também havia matado o rei; todo o Israel proclamou Onri, o comandante do exército, como rei sobre Israel, no acampamento
 omri	1	os seguidores de Onri prevaleceram sobre os de Tibni, filho de Ginate. Tibni morreu, e Onri se tornou rei
 omri	2	comprou o monte de Samaria de Semer por dois talentos de prata e construiu no monte, e chamou a cidade que construiu de Samaria
+on-2	0	foi predito que as suas colunas sagradas seriam quebradas
 on-2	1	jovens de Áven e Pi-Besete cairão pela espada, e essas cidades irão para o cativeiro
 onan	0	derramava o sêmen no chão, para não gerar descendência para o irmão
 ophir-2	0	navegaram até Ofir e tomaram de lá quatrocentos e vinte talentos de ouro, e os trouxeram ao rei Salomão
@@ -1040,6 +1127,7 @@ othniel	1	YaHWeH levantou para os filhos de Israel um libertador, e ele os salvo
 pamphylia	0	Paulo e seus companheiros chegaram a Perge, na Panfília. Mas João se separou deles e voltou a Jerusalém
 paran	0	os filhos de Israel partiram do deserto do Sinai, viajando de lugar em lugar, e a nuvem pousou no deserto de Parã
 paran	1	espiar a terra de Canaã; Moisés os enviou do deserto de Parã
+pathros	0	foi declarado por YaHWeH destinado à devastação
 pekah	0	subiu Rezim, rei de Arã, e Peca, filho de Remalias, rei de Israel, para guerrear contra Jerusalém, e não conseguiu vencê-la
 pekah	1	em um só dia, matou cento e vinte mil em Judá, todos eles homens valentes
 pekah	2	nos dias de Peca, rei de Israel, Tiglate-Pileser, rei da Assíria, veio e capturou Gileade e Galileia, incluindo toda a terra de Naftali
@@ -1055,6 +1143,7 @@ pharaoh	1	YaHWeH afligiu o Faraó e sua casa com graves pragas por causa de Sara
 pharaoh	2	deu ordens a seus homens a respeito de Abrão, e o enviaram embora com sua mulher e todos os seus bens
 pharaoh-2	0	sonhou, sete vacas de boa aparência e gordas, sete outras vacas, feias e magras, sete espigas, graúdas e boas
 pharaoh-2	1	o colocou sobre toda a terra do Egito
+pharaoh-2	2	disse a José que estabelecesse seu pai e seus irmãos na terra de Gósen
 pharaoh-3	0	ordenou a todo o seu povo: Todo menino que nascer aos hebreus, lancem-no no Nilo
 pharaoh-3	1	procurou matar Moisés; Moisés fugiu do Faraó, se estabeleceu na terra de Midiã
 pharaoh-4	0	endureceu o seu coração, e ele não deixou os filhos de Israel irem
@@ -1063,27 +1152,34 @@ pharaoh-4	2	perseguiu os filhos de Israel; As águas voltaram e cobriram os carr
 pharaoh-5	0	havia atacado e conquistado Gezer, Incendiou a cidade, matou os cananeus que nela viviam
 pharaoh-5	1	ele lhe deu uma casa, lhe designou alimento e lhe deu terra
 pharaoh-8	0	O exército de Faraó havia saído do Egito, e os caldeus se retiraram de Jerusalém
+pharaoh-8	1	feriu Gaza
 pharaohneco	0	tomou Jeoacaz e o levou ao Egito
 pharaohneco	1	fez Eliaquim, filho de Josias, rei em lugar de seu pai Josias e lhe mudou o nome para Jeoaquim
+pharaohneco	2	teve o seu exército derrotado por Nabucodonosor em Carquemis
 philip	0	encontrou Natanael e lhe disse: Encontramos Jesus, o filho de José, de Nazaré; Venha e veja
 philip	1	respondeu: Duzentos denários de pão não lhes bastam
 philip	2	foi e disse a André; André e Filipe foram e disseram a Jesus
 philip-3	0	desceu à cidade de Samaria e lhes proclamava o Cristo; tanto homens como mulheres estavam sendo batizados
 philip-3	1	anunciou-lhe as boas-novas a respeito de Jesus; e Filipe o batizou
 philip-3	2	o Espírito do Senhor arrebatou Filipe; Filipe, porém, se achou em Azoto
+philippi	0	foi onde o Senhor abriu o coração de Lídia às palavras de Paulo
+philippi	1	foi onde Paulo e os seus companheiros sofreram e foram ultrajados
 philistia	0	Uzias saiu e guerreou contra os filisteus, e derrubou o muro de Gate, o muro de Jabné e o muro de Asdode
 phinehas	0	tomou uma lança na mão, atravessou ambos, o israelita e a mulher; A praga contra os filhos de Israel foi detida
+phinehas	1	recebeu de YaHWeH a aliança de um sacerdócio perpétuo
 phinehas	2	Os filhos de Israel enviaram Fineias, filho de Eleazar, o sacerdote, à terra de Gileade, aos rubenitas, aos gaditas e à meia tribo de Manassés
 phinehas-2	0	A arca de Deus foi capturada, e os dois filhos de Eli, Hofni e Fineias, morreram
 pilate	0	lavou as mãos diante da multidão, dizendo: Estou inocente do sangue deste homem
 pilate	1	soltou Barrabás. E, depois de açoitar Jesus, entregou-O para ser crucificado
 pilate	2	José de Arimateia pediu a Pilatos que lhe permitisse retirar o corpo de Jesus. E Pilatos permitiu
 pirathon	0	Abdom, filho de Hilel, o piratonita, julgou Israel; morreu e foi sepultado em Piratom
+pisgah	0	foi onde Balaque construiu sete altares e ofereceu um novilho e um carneiro em cada altar
 pisgah	1	Moisés subiu ao topo do Pisga, E YaHWeH lhe mostrou toda a terra
 porcius	0	respondeu que Paulo estava sendo mantido em Cesareia; sentou-se no tribunal e mandou que Paulo fosse trazido
 porcius	1	depois de consultar o seu conselho, respondeu: Você apelou a César. A César irá
 porcius	2	por ordem de Festo, Paulo foi trazido; Festo exclamou em alta voz: Você está louco, Paulo
 priscilla	0	chamaram-no à parte e lhe explicaram com mais exatidão o caminho de Deus
+priscilla	1	arriscou o próprio pescoço pela vida de Paulo
 pul	0	invadiu a terra, e Menaém deu a Pul mil talentos de prata
 pul	1	o Deus de Israel despertou o espírito de Pul, rei da Assíria
 queenofsheba	0	veio prová-lo com perguntas difíceis; Chegou a Jerusalém
@@ -1096,6 +1192,7 @@ rachel	2	furtou os ídolos domésticos de seu pai; os havia colocado na sela do 
 rachel	3	começou a dar à luz, e o parto foi difícil; morreu e foi sepultada no caminho de Efrata
 rahab	0	havia tomado os dois homens e os havia escondido
 rahab	1	Josué poupou Raabe, a prostituta, com a família de seu pai e todos os que lhe pertenciam
+rahabs-scarlet-cord	0	foi indicado pelos espiões para que Raabe o amarrasse na sua janela
 rahabs-scarlet-cord	1	eles partiram, e ela amarrou o cordão escarlate na janela
 ramah	0	Baasa, rei de Israel, subiu contra Judá e fortificou Ramá para impedir que alguém saísse ou entrasse no território de Asa, rei de Judá
 ramah	1	carregaram as pedras e a madeira que Baasa havia usado na construção de Ramá; o rei Asa construiu Geba de Benjamim e Mispa
@@ -1113,6 +1210,7 @@ redsea-2	1	os melhores dos seus oficiais foram afogados no Mar Vermelho
 redsea-3	0	o rei Salomão construiu uma frota de navios em Eziom-Géber, na costa do Mar Vermelho
 rehoboam	0	respondeu ao povo com dureza; e os israelitas voltaram para as suas tendas
 rehoboam	1	Sisaque, rei do Egito, subiu contra Jerusalém. Tomou os tesouros da casa de YaHWeH
+rephidim	0	foi onde Moisés golpeou a rocha e dela saiu água para o povo sedento
 rephidim	1	os amalequitas vieram e lutaram contra Israel em Refidim
 reuben	0	se deitou com Bila, concubina de seu pai
 reuben	1	ouviu e o resgatou das mãos deles: Não tiremos a vida dele
@@ -1140,8 +1238,10 @@ samson	1	raspou as sete tranças da cabeça dele, e a força dele o deixou; Os f
 samson	2	empurrou com força, e o templo desabou sobre os governantes e sobre todo o povo que ali estava
 samuel-2	0	YaHWeH chamou Samuel
 samuel-2	1	julgou Israel durante todos os dias da sua vida
+samuel-2	2	ungiu Saul e depois Davi como rei
 sanballat	0	zombou dos judeus
 sanballat	1	todos conspiraram juntos para vir lutar contra Jerusalém
+sanballat	2	enviou a Neemias mensagens e uma carta aberta, planejando fazer-lhe mal
 sarai	0	tomou Agar, a egípcia, sua escrava, e a deu a Abrão, seu marido, como mulher
 sarai	1	riu consigo mesma; concebeu e deu à luz um filho a Abraão na velhice dele
 satan	0	saiu da presença de YaHWeH e feriu Jó com úlceras terríveis
@@ -1153,9 +1253,12 @@ saul	1	YaHWeH o rejeitou como rei sobre Israel
 saul	2	dia após dia, Saul o procurava, para tirar a vida dele
 saul	3	tomou a espada e se lançou sobre ela
 saul-2	0	perseguia intensamente a igreja de Deus
+saul-2	1	foi encontrado por Jesus no caminho para Damasco
+saul-2	2	pregou aos gentios em muitas cidades e foi levado preso a Roma
 sauls-spear	0	Saul tentou cravar Davi na parede com a lança, e ele se esquivou diante de Saul, e este cravou a lança na parede
 sauls-spear	1	Saul arremessou a lança contra Jônatas para matá-lo
 sauls-spear	2	Davi pegou a lança e o jarro de água que estavam junto à cabeça de Saul, todos estavam dormindo
+seamless-tunic	0	não foi rasgada, mas sorteada pelos soldados que crucificaram Jesus
 seaofgalilee	0	Caminhando junto ao Mar da Galileia, Jesus viu dois irmãos: Simão, chamado Pedro, e André, seu irmão; pois eram pescadores; eles deixaram as redes e O seguiram
 seaofgalilee	1	Jesus foi ao longo do Mar da Galileia; trazendo coxos, cegos, aleijados, mudos e muitos outros, Ele os curou
 second-temple	0	Os construtores lançaram os alicerces do templo de YaHWeH, e todo o povo deu um grande grito de louvor a YaHWeH
@@ -1193,9 +1296,11 @@ shechem-4	2	Roboão foi a Siquém, pois todo o Israel tinha ido a Siquém para f
 shelah-2	0	embora Selá já tivesse crescido, não tinha sido dada a ele como esposa
 shem	0	Noé entrou na arca, junto com Sem, Cam e Jafé, filhos de Noé, a mulher de Noé
 shem	1	Sem e Jafé tomaram uma veste, e cobriram a nudez de seu pai
+shemaiah	0	disse a Roboão e a Judá que não lutassem contra Israel, e eles obedeceram
 shemaiah	1	veio a Roboão e aos líderes de Judá, e lhes disse: Assim diz YaHWeH: Eu também os abandonei nas mãos de Sisaque
 shephelah	0	Josué conquistou toda a terra, a região montanhosa, o Neguebe, as planícies e as encostas, sem deixar sobreviventes
 shephelah	1	Os filisteus invadiram as cidades das terras baixas e do Neguebe de Judá, e capturaram Bete-Semes, Aijalom
+sherebiah-2	0	foi separado como um dos doze sacerdotes líderes para receber a prata, o ouro e os utensílios
 sherebiah-2	1	Serebias, e os levitas instruíam o povo na Lei
 sherebiah-2	2	Serebias, Bani e Quenani ficaram de pé na plataforma dos levitas e clamaram em alta voz a YaHWeH, seu Deus; Serebias, Hodias, Sebanias e Petaías disseram: Levantem-se e bendigam a YaHWeH
 sheshbazzar	0	utensílios de ouro e prata; Sesbazar trouxe tudo isso de Babilônia para Jerusalém
@@ -1232,6 +1337,7 @@ simon	0	Simão, chamado Pedro, e André, seu irmão; eles deixaram as redes e O 
 simon	1	Simão Pedro respondeu: Tu és o Cristo, o Filho do Deus vivo; ele negou diante de todos; novamente ele negou com juramento
 simon	2	Quando chegou o dia de Pentecostes, Pedro, pondo-se de pé com os Onze, levantou a voz e declarou a eles
 sin	0	deserto de Sim; toda a congregação dos filhos de Israel murmurou contra Moisés e Arão
+sion	0	foi onde o Cordeiro estava de pé com os cento e quarenta e quatro mil
 sisera	0	YaHWeH lançou em confusão Sísera, todos os carros e todo o exército, diante de Baraque
 sisera	1	Sísera havia fugido a pé até a tenda de Jael, estava em sono profundo e exausto; e morreu
 sodom	0	Os quatro reis tomaram todos os bens de Sodoma e Gomorra e todos os seus mantimentos, e se foram
@@ -1276,6 +1382,7 @@ table-of-showbread	1	Moisés colocou a mesa na Tenda do Encontro, Ele arrumou o 
 tablets-of-the-covenant	0	Ele terminou de falar com Moisés no monte Sinai, Ele lhe deu as duas tábuas do Testemunho, tábuas de pedra inscritas pelo dedo de Deus
 tablets-of-the-covenant	1	a ira de Moisés se acendeu, e ele atirou as tábuas das suas mãos e as despedaçou na base do monte
 tablets-of-the-covenant	2	Moisés talhou duas tábuas de pedra como as primeiras
+tablets-of-the-covenant	3	foram colocadas por Moisés na arca que ele havia feito
 tahpanhes	0	Entraram na terra do Egito, pois não obedeceram à voz de YaHWeH, e foram até Tafnes
 tahpanhes	1	a palavra de YaHWeH veio a Jeremias em Tafnes, dizendo: Tome na sua mão pedras grandes e enterre-as no barro do pavimento de tijolos
 tamar	0	se cobriu com o véu, se envolveu e se sentou à entrada de Enaim, que fica no caminho de Timna
@@ -1291,6 +1398,7 @@ tattenai	2	Tatenai, governador da região a oeste do Eufrates, Setar-Bozenai e s
 tekoa-2	0	Roboão construiu cidades fortificadas em Judá, Construiu Belém, Etã, Tecoa
 tekoa-2	1	Joabe mandou a Tecoa e trouxe de lá uma mulher sábia
 tekoa-2	2	Amós era um dos criadores de ovelhas de Tecoa
+teman-2	0	foi ameaçado por YaHWeH com fogo enviado contra ele
 teman-2	1	Deus veio de Temã
 tent-of-meeting-outside-the-camp	0	todo aquele que buscava a YaHWeH saía para a Tenda do Encontro fora do acampamento
 tent-of-meeting-outside-the-camp	1	a coluna de nuvem descia e permanecia à entrada da tenda, YaHWeH falava com Moisés face a face
@@ -1303,6 +1411,7 @@ theangelofthelord	3	o Anjo de YaHWeH saiu e feriu cento e oitenta e cinco mil no
 thebes	0	Também ela foi para o exílio; foi para o cativeiro
 thessalonica	0	chegaram a Tessalônica, Paulo entrou na sinagoga e, por três sábados, debateu com eles a partir das Escrituras
 thessalonica	1	os judeus de Tessalônica souberam que a palavra de Deus havia sido proclamada por Paulo também em Bereia, foram também até lá para agitar e perturbar as multidões
+thirty-pieces-of-silver	0	foram prometidas a Judas pelos chefes dos sacerdotes por lhes entregar Jesus
 thirty-pieces-of-silver	1	Judas jogou as moedas de prata no templo
 thirty-pieces-of-silver	2	Os chefes dos sacerdotes recolheram as moedas de prata, compraram com elas o campo do oleiro como lugar de sepultura para estrangeiros
 thomas	0	disse aos outros discípulos: Vamos também nós, para morrermos com Ele
@@ -1315,17 +1424,24 @@ tiglathpileser	2	Tiglate-Pileser, rei da Assíria, levou ao exílio os rubenitas
 timnah-2	0	Sansão desceu a Timna e viu uma mulher em Timna, dentre as filhas dos filisteus
 timnah-2	1	Os filisteus capturaram Timna com suas aldeias, E se estabeleceram ali
 timothy	0	Paulo quis que este o acompanhasse e, tomando-o, o circuncidou por causa dos judeus daquela região
+timothy	1	foi enviado para fortalecer e encorajar outros na sua fé
+timothy	2	foi exortado por Paulo a permanecer em Éfeso e ordenar a certas pessoas que não ensinassem doutrina diferente
 tirzah-2	0	Baasa, filho de Aías, se tornou rei de todo o Israel e reinou em Tirza por vinte e quatro anos
 tirzah-2	1	em Tirza, Zinri entrou, feriu Elá e o matou
 tirzah-2	2	Onri subiu de Gibetom, e todo o Israel com ele, e sitiaram Tirza, a cidade havia sido tomada
+titus	0	consolou Paulo ao trazer notícias da saudade e do zelo dos coríntios por ele
 titus	1	foi até vocês por iniciativa própria
 titus	2	nem mesmo Tito, embora fosse grego, foi obrigado a ser circuncidado
+titus	3	foi deixado em Creta para pôr em ordem o que faltava e designar líderes maduros em cada cidade
 tobiah-2	0	disse: Mesmo que uma raposa subisse no que eles estão construindo, derrubaria o muro de pedras deles
+tobiah-2	1	contratou um falso profeta para amedrontar Neemias e enviou cartas para intimidá-lo
 tobiah-2	2	Eliasibe, o sacerdote, parente de Tobias, lhe havia preparado uma grande sala, nos pátios da casa de Deus
 topheth	0	construíram os altos de Tofete, para queimar os seus filhos e filhas no fogo
 topheth	1	Profanou Tofete, para que ninguém sacrificasse seu filho ou filha no fogo a Moloque
 topheth	2	este lugar já não será chamado Tofete, mas o Vale da Matança; sepultarão os mortos em Tofete até não haver espaço para sepultar
+tower-of-babel	0	foi construída com a cidade por homens que queriam que o seu topo alcançasse os céus e fazer um nome para si
 tower-of-babel	1	YaHWeH desceu para ver a cidade e a torre; YaHWeH confundiu a língua de toda a terra, e YaHWeH os espalhou por toda a face da terra
+tower-of-siloam	0	caiu e matou dezoito pessoas
 tree-of-knowledge-of-good-and-evil	0	da árvore do conhecimento do bem e do mal você não comerá; pois no dia em que dela comer, você certamente morrerá
 tree-of-knowledge-of-good-and-evil	1	A mulher viu que a árvore era boa para alimento; tomou do seu fruto e comeu. Deu também ao seu marido, e ele comeu
 tree-of-life	0	colocou querubins ao lado leste do jardim do Éden, junto com uma espada flamejante para guardar o caminho até a árvore da vida
@@ -1333,7 +1449,11 @@ tree-of-life	1	a árvore da vida, produzindo doze frutos; as folhas da árvore s
 troas	0	desceram a Trôade; apareceu a Paulo uma visão: um homem da Macedônia estava de pé, suplicando-lhe
 troas	1	em Trôade, Paulo falava com eles e prolongou o discurso até a meia-noite
 tubal-2	0	Trocavam seres humanos e utensílios de bronze pelas suas mercadorias
+tubal-2	1	foi uma terra à qual YaHWeH enviaria sobreviventes para declarar a Sua glória
+tychicus	0	foi enviado por Paulo aos colossenses para encorajar os seus corações
+tychicus	1	foi enviado por Paulo a Éfeso
 tyre	0	Hirão, rei de Tiro, enviou mensageiros a Davi, junto com troncos de cedro, carpinteiros e pedreiros
+tyre	1	foi profetizado que Nabucodonosor seria trazido contra ela e que ela se tornaria uma rocha nua
 tyre	2	Jesus Se retirou para a região de Tiro
 uriah	0	não desceu à sua casa; a arca, Israel e Judá estão habitando em tendas
 uriah	1	Joabe designou Urias para um lugar onde sabia que estavam os homens valentes; Urias, o heteu, também morreu
@@ -1349,6 +1469,7 @@ valleyofhinnom	0	construíram os altos de Tofete, no Vale de Ben-Hinom, para que
 valleyofhinnom	1	Profanou Tofete, no Vale de Ben-Hinom, para que ninguém sacrificasse seu filho ou filha no fogo a Moloque
 valleyofhinnom	2	este lugar já não será chamado Vale de Ben-Hinom, mas o Vale da Matança
 valleyofjezreel	0	todos os midianitas, amalequitas e os povos do oriente se reuniram, atravessaram e acamparam no vale de Jezreel
+valleyofjezreel	1	foi onde YaHWeH disse que quebraria o arco de Israel
 valleyofrephaim	0	todos os filisteus subiram à procura de Davi; Os filisteus haviam chegado e se espalhado pelo vale de Refaim; Mais uma vez os filisteus subiram e se espalharam pelo vale de Refaim
 valleyofsalt	0	Davi voltou de abater dezoito mil arameus no vale do Sal
 valleyofsalt	1	Amazias, porém, tomou coragem e liderou o seu povo, e foi ao Vale do Sal e abateu dez mil homens de Seir
@@ -1360,8 +1481,11 @@ veil-of-the-sanctuary	0	fez o véu de fios azuis, púrpura e escarlate, e de lin
 veil-of-the-sanctuary	1	o véu separará o Lugar Santo do Santo dos Santos
 watergate	0	Esdras, o sacerdote, trouxe a Lei; Esdras a leu desde o amanhecer até o meio-dia, de frente para a praça diante da Porta das Águas
 wildernessofsinai	0	depois da saída dos filhos de Israel da terra do Egito, chegaram ao deserto de Sinai; Israel acampou ali, diante do monte
+wildernessofsinai	1	foi onde Moisés contou os filhos de Israel
 wildernessofsinai	2	Nadabe e Abiú morreram na presença de YaHWeH quando ofereceram fogo não autorizado perante YaHWeH no deserto do Sinai
 yhvh	0	criou os céus e a terra; criou o homem à Sua imagem
+yhvh	1	trouxe o dilúvio sobre a terra e depois estabeleceu uma aliança com Noé de nunca mais enviar outro
+yhvh	2	chamou Abrão e lhe prometeu uma terra e uma descendência tão numerosa quanto as estrelas
 yhvh	3	YaHWeH tirou os filhos de Israel da terra do Egito; Ele terminou de falar com Moisés no monte Sinai, Ele lhe deu as duas tábuas do Testemunho
 yhvh	4	enviou o Seu Filho Unigênito ao mundo
 zacharias	0	ele saiu e não conseguia falar com eles; permanecia mudo
@@ -1380,15 +1504,18 @@ zebul	0	enviou secretamente mensageiros a Abimeleque, dizendo: Gaal, filho de Eb
 zebul	1	expulsou Gaal e os seus irmãos de Siquém
 zechariah	0	Salum, filho de Jabes, conspirou contra ele, o feriu diante do povo e o matou, e reinou em seu lugar
 zechariah-13	0	Ageu e Zacarias, filho de Ido, profetizaram aos judeus; Os anciãos dos judeus construíram e prosperaram por meio da profecia de Ageu, o profeta, e de Zacarias, filho de Ido
+zelophehad	0	teve a sua herança transferida às suas filhas pela palavra de YaHWeH
 zephaniah-2	0	o rei Zedequias enviou a ele Pasur, filho de Malquias, e o sacerdote Sofonias, filho de Maaseias
 zephaniah-2	1	leu esta carta aos ouvidos do profeta Jeremias
 zephaniah-2	2	Sofonias, o sacerdote de segundo escalão; Nebuzaradã, capitão da guarda, os tomou e os levou ao rei de Babilônia em Ribla
 zephaniah-3	0	A palavra de YaHWeH veio a Sofonias, nos dias de Josias
 zerah-3	0	saiu o irmão com o fio escarlate no pulso, e foi chamado de Zerá
 zerubbabel-2	0	Jesua, filho de Jozadaque, e Zorobabel, filho de Sealtiel, construíram o altar do Deus de Israel
+zerubbabel-2	1	recusou a oferta dos adversários de ajudar a construir a casa de Deus
 zerubbabel-2	2	obedeceram à voz de YaHWeH, seu Deus, e às palavras do profeta Ageu; vieram e trabalharam na casa de YaHWeH dos Exércitos
 ziba	0	respondeu ao rei: Ainda há um filho de Jônatas, aleijado dos pés
 ziba	1	vinha Ziba, servo de Mefibosete, ao seu encontro. Tinha um par de jumentos selados carregados com duzentos pães, cem cachos de passas, cem frutos de verão e um odre de vinho; tudo o que pertence a Mefibosete é seu
+ziba	2	devia dividir a terra com Mefibosete, conforme Davi decidiu
 ziklag	0	Aquis lhe deu Ziclague
 ziklag	1	os amalequitas haviam feito uma incursão contra o Neguebe e contra Ziclague. Haviam atacado e incendiado Ziclague. Tinham levado cativas as mulheres que estavam ali
 zilpah	0	Lia tomou a sua escrava Zilpá e a deu a Jacó como mulher
@@ -1396,7 +1523,11 @@ zilpah	1	deu um filho a Jacó, deu um segundo filho a Jacó
 zimri-2	0	Assim que começou a reinar, exterminou toda a casa de Baasa
 zimri-2	1	viu que a cidade havia sido tomada, entrou na cidadela do palácio real e incendiou o palácio enquanto estava lá dentro, e morreu
 zin	0	os filhos de Israel entraram no deserto de Zim, e o povo ficou em Cades. Ali Miriã morreu e foi sepultada
+zin	1	foi onde Moisés e Arão se rebelaram contra a ordem de YaHWeH
+ziph-3	0	teve zifeus que disseram a Saul que Davi se escondia entre eles
+ziph-3	1	foi construída como cidade fortificada em Judá
 zoan	0	realizou maravilhas diante dos seus pais, na terra do Egito, no campo de Zoã
+zoar	0	foi poupada da destruição para que Ló pudesse fugir para lá
 zoar	1	Ló chegou a Zoar. Então YaHWeH fez chover enxofre e fogo sobre Sodoma e Gomorra
 zobah	0	Davi derrotou Hadadezer, filho de Reobe, rei de Zobá; Davi capturou dele mil e setecentos cavaleiros e vinte mil soldados de infantaria
 zobah	1	os filhos de Amom enviaram e contrataram vinte mil soldados arameus de infantaria de Bete-Reobe e Zobá
