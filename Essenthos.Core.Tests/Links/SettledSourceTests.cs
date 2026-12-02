@@ -55,7 +55,7 @@ public sealed class SettledSourceTests : IDisposable
         var both = new SettledSource().Rows(new ProductTexts(Store("minus-verse,object-marker")), Pair, _ => { })
             .Where(row => row.Source == Sources.SettledObjectMarkerCredit).ToList();
 
-        alone.Select(row => row.To).Should().Equal(["1.1:1.2", "24.33:14.2"], "אֹתוֹ carries its pronoun and Ecclesiastes renders אֵת by σύν");
+        alone.Select(row => row.To).Should().Equal(["1.1:1.2", "24.33:14.2"], "אֹתוֹ carries its pronoun, Ecclesiastes renders אֵת by σύν and the Greek holds no Exodus");
         alone.Should().AllSatisfy(row => row.Relation.Should().Be("omits"));
         both.Select(row => row.To).Should().Equal(["1.1:1.2"], "a verse settled whole is not settled again word by word");
     }
@@ -161,7 +161,7 @@ public sealed class SettledSourceTests : IDisposable
 
     /// <summary>
     /// Brenton's Greek with an addition after Esther 4:17, Psalm 151 and a verse of Tobit; BHSA with Esther 4:17, Psalm 150,
-    /// and Jeremiah 33:14 the Greek lacks; the object marker bare, with a suffix and in Ecclesiastes.
+    /// and Jeremiah 33:14 the Greek lacks; the object marker bare, with a suffix, in Ecclesiastes and in Exodus, which the Greek lacks.
     /// </summary>
     private ProductStore Store(string kinds, string? additions = null, string objectMarkerBooks = "")
     {
@@ -177,6 +177,7 @@ public sealed class SettledSourceTests : IDisposable
             ("70.1:1", [("βίβλος", null, null)]));
         Text(store, "BHSA", "hbo",
             ("1.1:1", [("בְּ", "H9003", null), ("אֵת", "H853", "{\"pos\": \"prep\"}"), ("אֹתוֹ", "H853", "{\"pos\": \"prep\", \"suffixPerson\": \"p3\"}")]),
+            ("2.1:1", [("אֵת", "H853", "{\"pos\": \"prep\"}")]),
             ("17.4:17", [("וַ", "H9000", null)]),
             ("19.150:1", [("הַלְלוּ", "H1984", null)]),
             ("21.1:1", [("אֵת", "H853", "{\"pos\": \"prep\"}")]),

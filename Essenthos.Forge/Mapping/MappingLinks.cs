@@ -260,7 +260,8 @@ internal sealed class MappingLinks(ProductTexts texts)
     /// would measure and agree with another set of them than the run before (PRB-1914). A link only compositions claim stays
     /// theirs, which every reading but a daughter version's leaves out as the aligner's. An EVIDENTIA row a composed claim
     /// withdrew stays withdrawn: its absence gives way to a composition (<see cref="MappingMethods.EvidentiaAbsence"/>), and read
-    /// back it would keep the composition off its words instead.
+    /// back it would keep the composition off its words instead. A row inherited from another edition (<see cref="InheritedSource"/>)
+    /// is not read at all: it is that edition's link again, so a composition through both would count one testimony twice.
     /// </summary>
     private List<FinalLink> Read(string pair, string fromSlug, string toSlug)
     {
@@ -278,7 +279,12 @@ internal sealed class MappingLinks(ProductTexts texts)
             foreach (var claims in Runs(reader.Rows()))
             {
                 var settled = claims.FirstOrDefault(r => r.Settled) ?? claims[0];
-                var read = settled.Method == MappingMethods.Composed ? claims.FirstOrDefault(r => r.Method != MappingMethods.Composed) ?? settled : settled;
+                if (settled.Method == MappingMethods.Inherited)
+                {
+                    continue;
+                }
+
+                var read =settled.Method == MappingMethods.Composed ? claims.FirstOrDefault(r => r.Method != MappingMethods.Composed) ?? settled : settled;
                 if (Words(settled.From, fromIds) is { } from && Words(settled.To, toIds) is { } to)
                 {
                     links.Add(new FinalLink(settled.Id, settled.Relation, MappingMethods.DatabaseMethod(read.Method), read.Confidence, from, to));

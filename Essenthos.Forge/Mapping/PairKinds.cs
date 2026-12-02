@@ -51,7 +51,7 @@ internal sealed class PairKinds
                 pairs[row.Pair] = kinds = new Dictionary<string, IReadOnlySet<int>?>(StringComparer.Ordinal);
             }
 
-            if (!kinds.TryAdd(row.Kind, Books(product, row)))
+            if (!kinds.TryAdd(row.Kind, Books(product, row.Pair, row.Kind, row.Books)))
             {
                 throw new InvalidDataException($"{product}: {row.Pair} names {row.Kind} on two lines; give it one, with every book it holds in.");
             }
@@ -60,21 +60,22 @@ internal sealed class PairKinds
         return new PairKinds(pairs);
     }
 
-    private static IReadOnlySet<int>? Books(string product, PairKindRow row)
+    /// <summary>The books a line names, canonical ordinals and ranges (<c>17-20,24</c>); null for every book.</summary>
+    internal static IReadOnlySet<int>? Books(string product, string pair, string kind, string written)
     {
-        if (row.Books.Length == 0)
+        if (written.Length == 0)
         {
             return null;
         }
 
         var books = new HashSet<int>();
-        foreach (var part in row.Books.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        foreach (var part in written.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
             var range = part.Split('-');
             if (range.Length is < 1 or > 2 || !int.TryParse(range[0], out var first) || !int.TryParse(range[^1], out var last) || last < first)
             {
                 throw new InvalidDataException(
-                    $"{product}: {row.Pair} {row.Kind} names the books '{row.Books}'; write canonical ordinals and ranges, as 17-20,24.");
+                    $"{product}: {pair} {kind} names the books '{written}'; write canonical ordinals and ranges, as 17-20,24.");
             }
 
             for (var book = first; book <= last; book++)

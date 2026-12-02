@@ -23,7 +23,8 @@ namespace Essenthos.Core.Mapping;
 /// <item>where the same texts are paired the other way round too, a word one pair says has no counterpart and the other
 /// renders goes to the higher-ranked link (<see cref="WithdrawAgainstReverse"/>);</item>
 /// <item>once the links stand, a function word attached to its head word's link joins only beside that link, on words no link
-/// names (<see cref="Attach"/>), and a settled absence only on words nothing names (<see cref="Settle"/>).</item>
+/// names (<see cref="Attach"/>), a row inherited from another edition of the same Greek only on words no link of the pair's
+/// own names (<see cref="Inherit"/>), and a settled absence only on words nothing names (<see cref="Settle"/>).</item>
 /// </list>
 /// Nothing is deleted: every row stays in its method file, and what the merge decided of a row it did not make a claim is
 /// in the pair's <c>statuses</c> (<see cref="Output.Methods"/>). The
@@ -224,6 +225,7 @@ internal static class MappingMerge
 
         var orphans = KeepOrphans(accepted, withdrawn, pinned, held);
         Attach(input, entries, accepted);
+        Inherit(input, entries, accepted);
         Settle(input, entries, accepted);
         accepted.Sort(CompareBySort);
         var (final, collisions) = Finalise(input, accepted);
@@ -635,7 +637,7 @@ internal static class MappingMerge
     }
 
     /// <summary>The methods whose rows take part in no competition: they only fill words the standing links leave silent.</summary>
-    private static bool FillsSilence(string method) => method is MappingMethods.Settled or MappingMethods.Attached;
+    private static bool FillsSilence(string method) => method is MappingMethods.Settled or MappingMethods.Attached or MappingMethods.Inherited;
 
     /// <summary>
     /// Whether the correspondence a row hangs on (<see cref="AttachedSource.Head"/>) stands: a standing link renders both its
@@ -752,6 +754,108 @@ internal static class MappingMerge
             foreach (var key in MappingText.Split(row.To))
             {
                 to.TryAdd(key, MappingMethods.Attached);
+            }
+
+            accepted.Add(candidate);
+        }
+    }
+
+    /// <summary>
+    /// The rows inherited from another edition of the same Greek (<see cref="InheritedSource"/>), once the pair's own links and
+    /// attached words have stood or fallen. An inherited link stands only where no link of the pair's own names any of its words,
+    /// of either text: it fills a silence both sides share and never sets a second word beside one the pair's own reading placed.
+    /// Inherited links do not hold words against each other, so the other edition's phrase and its refinements inside it stand
+    /// together as they stood there. An inherited absence stands only where nothing, an inherited link included, names its words
+    /// on its own side. One that finds a word named is withdrawn by the method naming it.
+    /// </summary>
+    private static void Inherit(Input input, List<Entry> entries, List<Candidate> accepted)
+    {
+        var inherited = entries
+            .Where(e => e.Status is null && e.Row.Method == MappingMethods.Inherited)
+            .GroupBy(e => e.Row.Shape, StringComparer.Ordinal)
+            .Select(group =>
+            {
+                var rows = group.OrderBy(e => e, TopFirst).ToList();
+                return new Candidate(group.Key, rows, rows[0])
+                {
+                    Rank = MappingMethods.GivesWay,
+                    Sort = MappingText.SortKey(rows[0].Row.From, rows[0].Row.To, input.FromText, input.ToText),
+                };
+            })
+            .ToList();
+        if (inherited.Count == 0)
+        {
+            return;
+        }
+
+        inherited.Sort(CompareBySort);
+        var from = new Dictionary<string, string>(StringComparer.Ordinal);
+        var to = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var candidate in accepted)
+        {
+            foreach (var key in MappingText.Split(candidate.Top.Row.From))
+            {
+                from.TryAdd(key, candidate.Top.Row.Method);
+            }
+
+            foreach (var key in MappingText.Split(candidate.Top.Row.To))
+            {
+                to.TryAdd(key, candidate.Top.Row.Method);
+            }
+        }
+
+        static void Withdraw(Candidate candidate, string holder)
+        {
+            foreach (var entry in candidate.Rows)
+            {
+                entry.Status = MappingStatus.WithdrawnBy(holder);
+            }
+        }
+
+        var links = new List<Candidate>();
+        foreach (var candidate in inherited.Where(c => !MappingMethods.IsAbsence(c.Top.Row.Relation)))
+        {
+            var row = candidate.Top.Row;
+            var holder = MappingText.Split(row.From).Select(key => from.GetValueOrDefault(key))
+                .Concat(MappingText.Split(row.To).Select(key => to.GetValueOrDefault(key)))
+                .FirstOrDefault(method => method is not null);
+            if (holder is not null)
+            {
+                Withdraw(candidate, holder);
+                continue;
+            }
+
+            links.Add(candidate);
+        }
+
+        foreach (var candidate in links)
+        {
+            foreach (var key in MappingText.Split(candidate.Top.Row.From))
+            {
+                from.TryAdd(key, MappingMethods.Inherited);
+            }
+
+            foreach (var key in MappingText.Split(candidate.Top.Row.To))
+            {
+                to.TryAdd(key, MappingMethods.Inherited);
+            }
+
+            accepted.Add(candidate);
+        }
+
+        foreach (var candidate in inherited.Where(c => MappingMethods.IsAbsence(c.Top.Row.Relation)))
+        {
+            var row = candidate.Top.Row;
+            var (named, words) = row.Relation == "expands" ? (from, MappingText.Split(row.From).ToList()) : (to, MappingText.Split(row.To).ToList());
+            if (words.Select(key => named.GetValueOrDefault(key)).FirstOrDefault(method => method is not null) is { } holder)
+            {
+                Withdraw(candidate, holder);
+                continue;
+            }
+
+            foreach (var key in words)
+            {
+                named[key] = MappingMethods.Inherited;
             }
 
             accepted.Add(candidate);

@@ -724,12 +724,13 @@ internal sealed class CorpusCheck(AppDbContext db, ILogger<CorpusCheck> logger, 
     /// <summary>
     /// Both sides of every pair some of whose words are settled as having no counterpart (<see cref="PairAccount"/>), each over
     /// the words of the books both texts hold. A word is linked if a link of the pair renders it, stated if not and an absence a
-    /// source, a person or EVIDENTIA writes names it, settled if neither and a settled absence names it, and silent otherwise.
+    /// source, a person or EVIDENTIA writes names it, settled if neither and a settled absence or one inherited from another
+    /// edition names it, and silent otherwise. A pair with inherited rows is counted too.
     /// </summary>
     private static readonly string AccountedSql =
         """
         WITH settled AS (
-            SELECT id FROM provenance WHERE starts_with(source, @settled)
+            SELECT id FROM provenance WHERE starts_with(source, @settled) OR starts_with(source, @inherited)
         ),
         pairs AS (
             SELECT DISTINCT l.from_text_id, l.to_text_id
@@ -1598,7 +1599,11 @@ internal sealed class CorpusCheck(AppDbContext db, ILogger<CorpusCheck> logger, 
         var accounted = sessions.Read("accounted", AccountedSql, reader => new PairAccount(
                 reader.GetString(0), reader.GetString(1), reader.GetString(2), (int)reader.GetInt64(3), (int)reader.GetInt64(4),
                 (int)reader.GetInt64(5), (int)reader.GetInt64(6), (int)reader.GetInt64(7)),
-            parameters: command => command.Parameters.AddWithValue("settled", Sources.SettledCredit));
+            parameters: command =>
+            {
+                command.Parameters.AddWithValue("settled", Sources.SettledCredit);
+                command.Parameters.AddWithValue("inherited", Sources.InheritedCredit);
+            });
 
         var twoParents = sessions.Read("two parents", TwoParentsSql, reader => new TwoParents(
             reader.GetString(0), reader.GetString(1), reader.GetFieldValue<string[]>(2)));

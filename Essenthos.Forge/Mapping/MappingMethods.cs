@@ -37,6 +37,12 @@ internal static partial class MappingMethods
     /// </summary>
     public const string Attached = "attached";
 
+    /// <summary>
+    /// A Septuagint's links to the Hebrew taken from another edition's through the words both print (<see cref="InheritedSource"/>):
+    /// the merge sets one only where none of its words is named by a link of the pair's own.
+    /// </summary>
+    public const string Inherited = "inherited";
+
     /// <summary>A pinned shape outranks every method.</summary>
     public const int Pinned = 1000;
 
@@ -99,6 +105,7 @@ internal static partial class MappingMethods
         "rule-based" when source == PossessivePass.Source => Possessive,
         "rule-based" when source.StartsWith(Corpus.Sources.SettledCredit, StringComparison.Ordinal) => Settled,
         "rule-based" when source.StartsWith(Corpus.Sources.AttachedCredit, StringComparison.Ordinal) => Attached,
+        "rule-based" when source.StartsWith(Corpus.Sources.InheritedCredit, StringComparison.Ordinal) => Inherited,
         "rule-based" => Rule,
         "aligner" when source.StartsWith(CompositionPipeline.Machine + ",", StringComparison.Ordinal) => Composed,
         "aligner" => Aligner,
@@ -113,7 +120,7 @@ internal static partial class MappingMethods
         Lexical => LinkMethod.Lexical,
         Manual or Ruling => LinkMethod.Manual,
         ModelReading => LinkMethod.ModelReading,
-        Evidentia or Names or Possessive or Rule or Settled or Attached => LinkMethod.RuleBased,
+        Evidentia or Names or Possessive or Rule or Settled or Attached or Inherited => LinkMethod.RuleBased,
         Aligner or Composed => LinkMethod.Aligner,
         _ => throw new InvalidDataException($"No corpus method for the mapping method '{method}'."),
     };
@@ -261,6 +268,7 @@ internal static partial class MappingMethods
         Strong => "strong",
         Stated => "the pair's stated loader",
         Lexical => "the pair's lexical loader",
+        Inherited => "inherited-pairs",
         _ => method,
     };
 

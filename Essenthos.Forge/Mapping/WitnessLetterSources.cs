@@ -7,7 +7,7 @@ namespace Essenthos.Core.Mapping;
 
 /// <summary>
 /// Two Greek editions laid against each other by the letters each prints within each address of the canonical frame
-/// (<see cref="SeptuagintLinks"/> has the reasons): Swete against Brenton, Ottley and Swete's Old Greek against Swete,
+/// (<see cref="SeptuagintLinks"/> has the reasons): Swete against Brenton, Ottley, Alexandrinus and Swete's Old Greek against Swete,
 /// the Old Greek against Brenton, and the SBL Greek New Testament against Nestle and Scrivener. Read from both texts' words
 /// and frames; an address either edition fills with two verses is taken whole, the verses in order.
 /// </summary>
@@ -17,8 +17,16 @@ internal sealed class GreekLetterSource : IPairSource
 
     public string Name => "greek-letters";
 
-    public bool States(string pair) =>
-        pair is "SWETE-GRCBRENT" or "OTTLEY-SWETE" or "SWETEOG-SWETE" or "SWETEOG-GRCBRENT" or "SBLGNT-NESTLE1904" or "SBLGNT-TR1894";
+    private static readonly string[] Pairs =
+    [
+        "SWETE-GRCBRENT", "OTTLEY-SWETE", "ALEX-SWETE", "SWETEOG-SWETE", "SWETEOG-GRCBRENT", "SBLGNT-NESTLE1904", "SBLGNT-TR1894",
+    ];
+
+    public bool States(string pair) => Pairs.Contains(pair);
+
+    /// <summary>Its pairs whose two texts the store holds, a pair with no method file yet among them (Alexandrinus against Swete).</summary>
+    public IEnumerable<string> Founds(ProductTexts texts) =>
+        Pairs.Where(pair => MappingProducts.Split(pair) is var (from, to) && texts.Holds(from) && texts.Holds(to));
 
     public bool Makes(string source) => source == SeptuagintLinks.Source;
 
