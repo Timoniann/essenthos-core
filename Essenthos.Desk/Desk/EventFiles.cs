@@ -38,7 +38,36 @@ internal sealed record EventRecord(
     IReadOnlyList<string> CrossReferences,
     string? Confidence,
     IReadOnlyList<string> Disputes,
-    string? Extra);
+    string? Extra)
+{
+    /// <summary>The record a reference stands for, by id, as a cross-reference map set it (the record's <c>target</c>).</summary>
+    public string? Target => ExtraText(EventFiles.TargetKey);
+
+    /// <summary>Why the reference stands for that record (the record's <c>targetRationale</c>).</summary>
+    public string? TargetRationale => ExtraText(EventFiles.TargetRationaleKey);
+
+    private string? ExtraText(string key) =>
+        Extra is not null && JsonNode.Parse(Extra)?[key] is JsonValue value && value.TryGetValue<string>(out var text) ? text : null;
+
+    /// <summary>The record with keys of its <see cref="Extra"/> set, or taken away for a null value.</summary>
+    public EventRecord WithExtra(params (string Key, string? Value)[] values)
+    {
+        var extra = Extra is null ? new JsonObject() : JsonNode.Parse(Extra)!.AsObject();
+        foreach (var (key, value) in values)
+        {
+            if (value is null)
+            {
+                extra.Remove(key);
+            }
+            else
+            {
+                extra[key] = value;
+            }
+        }
+
+        return this with { Extra = extra.Count == 0 ? null : extra.ToJsonString() };
+    }
+}
 
 /// <summary>The owner's events of every book in one: an uploaded file, or the store the console keeps.</summary>
 /// <param name="Meta">The <c>meta</c> object as it came: the store's own description, or a model's file's description of its book.</param>
@@ -51,6 +80,12 @@ internal sealed record EventStore(JsonObject Meta, JsonObject Books, JsonObject 
 
     /// <summary>Whether the file carries its books' descriptions, as the store's export does, rather than being one model's file of a book.</summary>
     public bool Described => Books.Count > 0;
+
+    /// <summary>
+    /// Whether the file is several models' files of books in one (<c>{meta, books: [{book, meta, records}]}</c>): its
+    /// books' descriptions are theirs, and it speaks for those books alone, as the files would one by one.
+    /// </summary>
+    public bool Collection { get; init; }
 }
 
 /// <summary>A file the owner gave that is not an events file: said in a sentence naming where.</summary>
@@ -71,7 +106,7 @@ internal sealed class EventFormatException(string message) : Exception(message);
 /// is still read, to merge it.
 /// </para>
 /// </summary>
-internal static class EventFiles
+internal static partial class EventFiles
 {
     /// <summary>What the stored file says it is, beside the product path.</summary>
     public const string Schema = "essenthos-events 2";
@@ -100,6 +135,28 @@ internal static class EventFiles
 
     private static readonly string[] RootKeys = ["meta", "books", "records"];
 
+    private static readonly string[] CollectionKeys = ["book", "meta", "records"];
+
+    /// <summary>The record key naming the record a reference stands for, set by a cross-reference map.</summary>
+    public const string TargetKey = "target";
+
+    /// <summary>The record key saying why it stands for that record: the map's rationale.</summary>
+    public const string TargetRationaleKey = "targetRationale";
+
+    /// <summary>The key under which a model's file's other top-level keys are kept in its book's description.</summary>
+    public const string FileKeys = "$file";
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"^(\d)(?=\p{L})")]
+    private static partial System.Text.RegularExpressions.Regex LeadingNumber();
+
+    /// <summary>
+    /// A book as a model's files name it: a slug (<c>1-samuel</c>), a name, an abbreviation, or the slug without its
+    /// hyphen (<c>1samuel</c>).
+    /// </summary>
+    public static int? ResolveBook(string? name) =>
+        BookReferences.ResolveOrdinal(name)
+        ?? (name is null ? null : BookReferences.ResolveOrdinal(LeadingNumber().Replace(name.Trim(), "$1 ")));
+
     // Reading the JSON.
 
     public static EventStore FromJson(JsonNode? root)
@@ -109,9 +166,16 @@ internal static class EventFiles
             throw new EventFormatException("The file is not a JSON object with meta and records.");
         }
 
+        if (file["records"] is null && file["books"] is JsonArray collection)
+        {
+            return FromCollection(collection);
+        }
+
         if (file["records"] is not JsonArray records)
         {
-            throw new EventFormatException("The file has no records list at its top level.");
+            throw new EventFormatException(file["entries"] is JsonArray
+                ? "The file is a cross-reference map, not an events file."
+                : "The file has no records list at its top level, nor a list of books each with its records.");
         }
 
         var meta = file["meta"] switch
@@ -156,6 +220,68 @@ internal static class EventFiles
         var flat = new List<EventRecord>();
         Walk(records, null, flat, "records");
         return new EventStore(meta, books, rest, flat);
+    }
+
+    /// <summary>
+    /// Several models' files of books in one: each entry of <c>books</c> is a book's file (<c>book</c>, <c>meta</c>,
+    /// <c>records</c>), its meta the book's description and any other key of it kept under <see cref="FileKeys"/>, as the
+    /// file alone would give. The collection's own <c>meta</c> describes only the bundle and is not kept.
+    /// </summary>
+    private static EventStore FromCollection(JsonArray collection)
+    {
+        var books = new JsonObject();
+        var flat = new List<EventRecord>();
+        for (var index = 0; index < collection.Count; index++)
+        {
+            var at = $"books[{index}]";
+            if (collection[index] is not JsonObject entry)
+            {
+                throw new EventFormatException($"{at} is not an object.");
+            }
+
+            var name = Text(entry, "book", at);
+            var named = name is null ? at : $"the book {name}";
+            if (entry["records"] is not JsonArray records)
+            {
+                throw new EventFormatException($"{named} has no records list.");
+            }
+
+            var start = flat.Count;
+            Walk(records, null, flat, $"{at}.records");
+            var read = EventChecks.BooksOf(flat[start..]).OfType<int>().ToList();
+            var ordinal = ResolveBook(name)
+                ?? (read.Count > 0 ? read[0] : null as int?)
+                ?? throw new EventFormatException($"{named} is not a book of the Bible, and none of its records' verses names one.");
+            var description = entry["meta"] switch
+            {
+                null => new JsonObject(),
+                JsonObject given => (JsonObject)given.DeepClone(),
+                _ => throw new EventFormatException($"The meta of {named} is not an object."),
+            };
+            var rest = new JsonObject();
+            foreach (var (key, value) in entry)
+            {
+                if (!CollectionKeys.Contains(key))
+                {
+                    rest[key] = value?.DeepClone();
+                }
+            }
+
+            if (rest.Count > 0)
+            {
+                description[FileKeys] = rest;
+            }
+
+            var slug = BookReferences.Slug(ordinal);
+            if (books.ContainsKey(slug))
+            {
+                throw new EventFormatException($"The books list holds {BookReferences.Name(ordinal)} twice.");
+            }
+
+            books[slug] = description;
+        }
+
+        return new EventStore(new JsonObject(), books, new JsonObject(), flat) { Collection = true };
     }
 
     private static void Walk(JsonArray array, string? parent, List<EventRecord> into, string where)

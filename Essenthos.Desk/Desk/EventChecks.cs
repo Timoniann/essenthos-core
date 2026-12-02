@@ -12,13 +12,16 @@ namespace Essenthos.Core.Desk;
 /// <param name="Code">What is wrong: <c>id-duplicate</c>, <c>verse-not-there</c>, <c>outside-parent</c>, …</param>
 /// <param name="Severity"><c>error</c>, which stops a save, or <c>warning</c>, which is shown and saved.</param>
 /// <param name="Detail">The value it is about, where there is one: the reference, the id, the number.</param>
-internal sealed record EventIssue(string? Record, string Field, string Code, string Severity, string? Detail);
+/// <param name="Key">The record's key (<see cref="EventChecks.KeyOf"/>), which tells apart references of different books sharing an id.</param>
+internal sealed record EventIssue(string? Record, string Field, string Code, string Severity, string? Detail, string? Key = null);
 
 /// <summary>
 /// Where a record's verses lie, in the numbering its book's references are written in, for the page's verse text and
 /// coverage: a period may start in one book and end in another.
 /// </summary>
-internal sealed record EventSpan(string Id, string StartBook, int StartChapter, int StartVerse, string EndBook, int EndChapter, int EndVerse);
+/// <param name="Key">The record's key (<see cref="EventChecks.KeyOf"/>): references of different books may share an id.</param>
+internal sealed record EventSpan(
+    string Id, string StartBook, int StartChapter, int StartVerse, string EndBook, int EndChapter, int EndVerse, string Key);
 
 /// <summary>A verse a reference names: its book, chapter and verse.</summary>
 internal readonly record struct EventVerse(int Book, int Chapter, int Verse) : IComparable<EventVerse>
@@ -139,10 +142,12 @@ internal sealed class EventVerses(BuildFiles build)
 
 /// <summary>
 /// What is wrong or doubtful in the store before it is saved: ids missing or used twice (which stop the save, since a
-/// child names its parent by id), and, said but saved, verses that cannot be read or are not in their book, a start
-/// after its end, a child outside its parent's verses, years in the wrong order, an importance outside 1-20, a kind or
-/// confidence the schema does not know, a cross reference to no record, and two records of different books that are
-/// probably one (the same kind, much the same title, the same years), until the owner says they are not.
+/// child names its parent by id; references of different books may share an id, since a model writes the stub of a
+/// record of another book once in each book that mentions it), and, said but saved, verses that cannot be read or are
+/// not in their book, a start after its end, a child outside its parent's verses, years in the wrong order, an
+/// importance outside 1-20, a kind or confidence the schema does not know, a cross reference to no record, a reference
+/// that stands for no record or for one the store does not hold, and two records of different books that are probably
+/// one (the same kind, much the same title, the same years), until the owner says they are not.
 /// </summary>
 internal static partial class EventChecks
 {
@@ -150,10 +155,36 @@ internal static partial class EventChecks
 
     public const string Warning = "warning";
 
+    /// <summary>The kind of a record standing for a record of another book: a stub, which may share its id across books.</summary>
+    public const string Reference = "reference";
+
     public static readonly IReadOnlySet<string> Types = new HashSet<string>(StringComparer.Ordinal)
     {
-        "event", "period", "genealogy-note", "law-note", "reference",
+        "event", "period", "genealogy-note", "genealogy", "law-note", "list", Reference,
     };
+
+    /// <summary>Kinds written two ways: the later files write <c>genealogy</c> where the Torah's wrote <c>genealogy-note</c>.</summary>
+    private static readonly IReadOnlyDictionary<string, string> SameKind = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["genealogy"] = "genealogy-note",
+    };
+
+    /// <summary>The kind a type is, its other spelling read as the one it stands for; the type stays as written.</summary>
+    public static string? KindOf(string? type) => type is not null && SameKind.TryGetValue(type, out var kind) ? kind : type;
+
+    /// <summary>
+    /// What tells a record apart in the store: its id, and for a reference its id with its book's slug
+    /// (<c>ref-amalek@genesis</c>), since references of different books may share an id.
+    /// </summary>
+    public static string KeyOf(EventRecord record, int? book) =>
+        record.Type == Reference && book is { } known ? $"{record.Id}@{BookReferences.Slug(known)}" : record.Id;
+
+    /// <summary>The key of each record, by its place in the list.</summary>
+    public static string[] KeysOf(IReadOnlyList<EventRecord> records)
+    {
+        var books = BooksOf(records);
+        return [.. records.Select((record, index) => KeyOf(record, books[index]))];
+    }
 
     public static readonly IReadOnlySet<string> Confidences = new HashSet<string>(StringComparer.Ordinal) { "high", "medium", "low" };
 
@@ -172,7 +203,7 @@ internal static partial class EventChecks
     {
         start = end = default;
         if (reference is null || ReferencePattern().Match(reference) is not { Success: true } match
-            || BookReferences.ResolveOrdinal(match.Groups["book"].Value) is not { } book)
+            || EventFiles.ResolveBook(match.Groups["book"].Value) is not { } book)
         {
             return false;
         }
@@ -217,150 +248,172 @@ internal static partial class EventChecks
         EventStore events, Func<int, IReadOnlyList<int>?> chapters)
     {
         var issues = new List<EventIssue>();
-        var spans = new Dictionary<string, (EventVerse Start, EventVerse End)>(StringComparer.Ordinal);
-        var counts = events.Records.GroupBy(r => r.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
-        var books = BooksOf(events.Records);
-        var rowSpans = new (EventVerse Start, EventVerse End)?[events.Records.Count];
+        var records = events.Records;
+        var counts = records.GroupBy(r => r.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
+        var books = BooksOf(records);
+        var keys = records.Select((record, index) => KeyOf(record, books[index])).ToArray();
+        var keyCounts = keys.GroupBy(k => k, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
+        var heldByOthers = records.Where(r => r.Type != Reference).Select(r => r.Id).ToHashSet(StringComparer.Ordinal);
+        var rowSpans = new (EventVerse Start, EventVerse End)?[records.Count];
 
-        void Say(EventRecord record, string field, string code, string? detail = null, string severity = Warning) =>
-            issues.Add(new EventIssue(record.Id.Length == 0 ? null : record.Id, field, code, severity, detail));
+        void Say(int index, string field, string code, string? detail = null, string severity = Warning)
+        {
+            var record = records[index];
+            issues.Add(new EventIssue(record.Id.Length == 0 ? null : record.Id, field, code, severity, detail, keys[index]));
+        }
 
         // A verse the reference names, said wrong where it cannot be read or is not in its book.
-        bool Verse(EventRecord record, string field, string? reference, out EventVerse start, out EventVerse end)
+        bool Verse(int index, string field, string? reference, out EventVerse start, out EventVerse end)
         {
             if (!TryRead(reference, out start, out end))
             {
-                Say(record, field, "verse-unreadable", reference);
+                Say(index, field, "verse-unreadable", reference);
                 return false;
             }
 
             if (!There(start, chapters(start.Book)) || !There(end, chapters(end.Book)))
             {
-                Say(record, field, "verse-not-there", reference);
+                Say(index, field, "verse-not-there", reference);
                 return false;
             }
 
             return true;
         }
 
-        for (var index = 0; index < events.Records.Count; index++)
+        for (var index = 0; index < records.Count; index++)
         {
-            var record = events.Records[index];
+            var record = records[index];
             if (record.Id.Trim().Length == 0)
             {
-                Say(record, "id", "id-empty", null, Error);
+                Say(index, "id", "id-empty", null, Error);
             }
-            else if (counts[record.Id] > 1)
+            else if (keyCounts[keys[index]] > 1 || (counts[record.Id] > 1 && heldByOthers.Contains(record.Id)))
             {
-                Say(record, "id", "id-duplicate", books[index] is { } book ? BookReferences.Name(book) : record.Id, Error);
+                Say(index, "id", "id-duplicate", books[index] is { } book ? BookReferences.Name(book) : record.Id, Error);
             }
 
             if (record.Type is null || !Types.Contains(record.Type))
             {
-                Say(record, "type", "type-unknown", record.Type);
+                Say(index, "type", "type-unknown", record.Type);
             }
 
             if (string.IsNullOrWhiteSpace(record.Title))
             {
-                Say(record, "title", "title-empty");
+                Say(index, "title", "title-empty");
             }
 
             var hasStart = record.VerseStart is not null;
             var hasEnd = record.VerseEnd is not null;
             EventVerse first = default, last = default;
-            var startRead = hasStart && Verse(record, "verses.start", record.VerseStart, out first, out _);
-            var endRead = hasEnd && Verse(record, "verses.end", record.VerseEnd, out _, out last);
+            var startRead = hasStart && Verse(index, "verses.start", record.VerseStart, out first, out _);
+            var endRead = hasEnd && Verse(index, "verses.end", record.VerseEnd, out _, out last);
             if (!hasStart)
             {
-                Say(record, "verses.start", "verse-missing");
+                Say(index, "verses.start", "verse-missing");
             }
 
             if (!hasEnd)
             {
-                Say(record, "verses.end", "verse-missing");
+                Say(index, "verses.end", "verse-missing");
             }
 
             if (startRead && endRead && first > last)
             {
-                Say(record, "verses.end", "verse-order", $"{record.VerseStart} > {record.VerseEnd}");
+                Say(index, "verses.end", "verse-order", $"{record.VerseStart} > {record.VerseEnd}");
             }
             else if (startRead)
             {
                 rowSpans[index] = (first, endRead ? last : first);
-                spans.TryAdd(record.Id, rowSpans[index]!.Value);
             }
 
             if (record.LocationVerse is not null)
             {
-                Verse(record, "location.verse", record.LocationVerse, out _, out _);
+                Verse(index, "location.verse", record.LocationVerse, out _, out _);
             }
 
             for (var i = 0; i < record.Quotes.Count; i++)
             {
                 if (record.Quotes[i].Ref is { } reference)
                 {
-                    Verse(record, $"quotes.{i}.ref", reference, out _, out _);
+                    Verse(index, $"quotes.{i}.ref", reference, out _, out _);
                 }
             }
 
             if (record.AmStart is { } from && record.AmEnd is { } to && from > to)
             {
-                Say(record, "chronology.amEnd", "am-order", $"{from} > {to}");
+                Say(index, "chronology.amEnd", "am-order", $"{from} > {to}");
             }
 
             if (record.Importance is { } importance && importance is < MostImportant or > LeastImportant)
             {
-                Say(record, "importance", "importance-range", importance.ToString(CultureInfo.InvariantCulture));
+                Say(index, "importance", "importance-range", importance.ToString(CultureInfo.InvariantCulture));
             }
 
             if (record.Confidence is { } confidence && !Confidences.Contains(confidence))
             {
-                Say(record, "confidence", "confidence-unknown", confidence);
+                Say(index, "confidence", "confidence-unknown", confidence);
             }
 
             foreach (var target in record.CrossReferences)
             {
                 if (target == record.Id)
                 {
-                    Say(record, "crossReferences", "crossref-self", target);
+                    Say(index, "crossReferences", "crossref-self", target);
                 }
                 else if (!counts.ContainsKey(target))
                 {
-                    Say(record, "crossReferences", "crossref-unknown", target);
+                    Say(index, "crossReferences", "crossref-unknown", target);
                 }
+            }
+
+            var stands = record.Target;
+            if (stands is not null && (stands == record.Id || !counts.ContainsKey(stands)))
+            {
+                Say(index, EventFiles.TargetKey, "target-unknown", stands);
+            }
+            else if (stands is null && record.Type == Reference)
+            {
+                Say(index, EventFiles.TargetKey, "stub-no-target");
             }
         }
 
         // A child's verses within its parent's: the nearest record before it with the parent's id.
         var latest = new Dictionary<string, int>(StringComparer.Ordinal);
-        for (var index = 0; index < events.Records.Count; index++)
+        for (var index = 0; index < records.Count; index++)
         {
-            var record = events.Records[index];
+            var record = records[index];
             if (record.Parent is { } parent && rowSpans[index] is { } child && latest.TryGetValue(parent, out var at)
                 && rowSpans[at] is { } outer && (child.Start < outer.Start || child.End > outer.End))
             {
-                Say(record, "verses.start", "outside-parent", parent);
+                Say(index, "verses.start", "outside-parent", parent);
             }
 
             latest[record.Id] = index;
         }
 
-        foreach (var (one, other) in ProbablyOne(events, books))
+        var rowOf = new Dictionary<EventRecord, int>(ReferenceEqualityComparer.Instance);
+        for (var index = 0; index < records.Count; index++)
         {
-            Say(one, "id", "probable-duplicate", other.Id);
-            Say(other, "id", "probable-duplicate", one.Id);
+            rowOf.TryAdd(records[index], index);
         }
 
-        var shown = events.Records
-            .Where(record => spans.ContainsKey(record.Id))
-            .DistinctBy(record => record.Id)
-            .Select(record =>
+        foreach (var (one, other) in ProbablyOne(events, books))
+        {
+            Say(rowOf[one], "id", "probable-duplicate", other.Id);
+            Say(rowOf[other], "id", "probable-duplicate", one.Id);
+        }
+
+        var shown = new List<EventSpan>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        for (var index = 0; index < records.Count; index++)
+        {
+            if (rowSpans[index] is { } span && seen.Add(keys[index]))
             {
-                var (start, end) = spans[record.Id];
-                return new EventSpan(record.Id, BookReferences.Slug(start.Book), start.Chapter, start.Verse,
-                    BookReferences.Slug(end.Book), end.Chapter, end.Verse);
-            })
-            .ToList();
+                shown.Add(new EventSpan(records[index].Id, BookReferences.Slug(span.Start.Book), span.Start.Chapter, span.Start.Verse,
+                    BookReferences.Slug(span.End.Book), span.End.Chapter, span.End.Verse, keys[index]));
+            }
+        }
+
         return (issues, shown);
     }
 
@@ -410,7 +463,8 @@ internal static partial class EventChecks
     /// <summary>
     /// The pairs of records of different books, of one kind, whose titles share most of their words and whose years
     /// (where both have them) lie within a year of each other: one event or period told in two books, or split
-    /// between them. Ids used twice are said as such and left out; so are the pairs the owner said are not one.
+    /// between them. Ids used twice are said as such and left out; so are the pairs the owner said are not one, and
+    /// references, whose stubs in two books standing for one record are as they should be.
     /// </summary>
     public static IEnumerable<(EventRecord One, EventRecord Other)> ProbablyOne(EventStore events, int?[] books)
     {
@@ -429,8 +483,8 @@ internal static partial class EventChecks
 
         var candidates = events.Records
             .Select((record, index) => (Record: record, Book: books[index], Words: Words(record.Title)))
-            .Where(c => c.Book is not null && c.Words.Count > 0 && c.Record.Type is not null)
-            .GroupBy(c => c.Record.Type, StringComparer.Ordinal);
+            .Where(c => c.Book is not null && c.Words.Count > 0 && c.Record.Type is not null and not Reference)
+            .GroupBy(c => KindOf(c.Record.Type), StringComparer.Ordinal);
         foreach (var kind in candidates)
         {
             var list = kind.ToList();
