@@ -19,7 +19,7 @@ internal static class PairLinkFiles
     /// <summary>The methods a rule's producer reads.</summary>
     public static IReadOnlyList<string> Read(string method) => method switch
     {
-        MappingMethods.Possessive => Drawn,
+        MappingMethods.Possessive or MappingMethods.Attached or MappingMethods.Settled => Drawn,
         _ => throw new ArgumentException($"No rule over the pair's links writes '{method}'.", nameof(method)),
     };
 

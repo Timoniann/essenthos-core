@@ -168,6 +168,27 @@ internal static class Sources
     /// <summary>The object marker אֵת without a suffix, which a Greek translation does not render (linking conventions L39).</summary>
     public const string SettledObjectMarkerCredit = SettledCredit + ": the object marker without a suffix, by the linking conventions";
 
+    /// <summary>A verse of an addition the other text has nowhere, listed by hand with the reason (mapping/settled-additions).</summary>
+    public const string SettledAdditionCredit = SettledCredit + ": an addition the other text has nowhere, listed by hand";
+
+    /// <summary>A Greek article before a Hebrew noun that is not definite (linking conventions L37), read from its noun's link.</summary>
+    public const string SettledIndefiniteArticleCredit = SettledCredit + ": the article before an indefinite noun, by the linking conventions";
+
+    /// <summary>
+    /// What every link begins with that attaches a function word to the word the linking conventions give it, read from its head
+    /// word's link: the method file <c>attached</c>, whose rows stand only beside the link they were read from.
+    /// </summary>
+    public const string AttachedCredit = "Essenthos, attached by the linking conventions to its head word's link";
+
+    /// <summary>A Greek article on the Hebrew article, on לְ before an infinitive, or with a Hebrew noun definite by itself (L37).</summary>
+    public const string AttachedArticleCredit = AttachedCredit + ": the article";
+
+    /// <summary>A Greek personal pronoun on the Hebrew word whose suffix it renders (L11, L13).</summary>
+    public const string AttachedPronounCredit = AttachedCredit + ": a pronoun on its suffix";
+
+    /// <summary>A Greek preposition on the Hebrew prefix or preposition of its kind (L19, L37).</summary>
+    public const string AttachedPrepositionCredit = AttachedCredit + ": a preposition on its prefix";
+
     /// <summary>What every row drawn from CrossWire's King James begins with, so that one dataset claims them all.</summary>
     public const string KingJamesCredit = "CrossWire's KJV v3.1";
 

@@ -21,7 +21,9 @@ namespace Essenthos.Core.Mapping;
 /// first no surer by its own confidence, unless the two are one rendering of it (<see cref="RenderingWords"/>);</item>
 /// <item>a machine's link across two verses no verse link joins is withdrawn (<see cref="CrossingRule"/>);</item>
 /// <item>where the same texts are paired the other way round too, a word one pair says has no counterpart and the other
-/// renders goes to the higher-ranked link (<see cref="WithdrawAgainstReverse"/>).</item>
+/// renders goes to the higher-ranked link (<see cref="WithdrawAgainstReverse"/>);</item>
+/// <item>once the links stand, a function word attached to its head word's link joins only beside that link, on words no link
+/// names (<see cref="Attach"/>), and a settled absence only on words nothing names (<see cref="Settle"/>).</item>
 /// </list>
 /// Nothing is deleted: every row stays in its method file, and what the merge decided of a row it did not make a claim is
 /// in the pair's <c>statuses</c> (<see cref="Output.Methods"/>). The
@@ -174,7 +176,7 @@ internal static class MappingMerge
             NarrowLaidStrong(entries, pinned, input.Yielded ?? [], report);
         }
 
-        var active = entries.Where(e => e.Status is null && e.Row.Method != MappingMethods.Settled).ToList();
+        var active = entries.Where(e => e.Status is null && !FillsSilence(e.Row.Method)).ToList();
         var candidates = active
             .GroupBy(e => e.Row.Shape, StringComparer.Ordinal)
             .Select(group =>
@@ -221,6 +223,7 @@ internal static class MappingMerge
         }
 
         var orphans = KeepOrphans(accepted, withdrawn, pinned, held);
+        Attach(input, entries, accepted);
         Settle(input, entries, accepted);
         accepted.Sort(CompareBySort);
         var (final, collisions) = Finalise(input, accepted);
@@ -631,6 +634,130 @@ internal static class MappingMerge
         }
     }
 
+    /// <summary>The methods whose rows take part in no competition: they only fill words the standing links leave silent.</summary>
+    private static bool FillsSilence(string method) => method is MappingMethods.Settled or MappingMethods.Attached;
+
+    /// <summary>
+    /// Whether the correspondence a row hangs on (<see cref="AttachedSource.Head"/>) stands: a standing link renders both its
+    /// words. True for a row that hangs on none.
+    /// </summary>
+    private static bool HeadStands(MappingRow row, List<Candidate> accepted, Dictionary<string, List<Candidate>> byFrom)
+    {
+        if (AttachedSource.Head(row.Evidence) is not var (from, to))
+        {
+            return true;
+        }
+
+        var toKeys = MappingText.Split(to).ToList();
+        return MappingText.Split(from).FirstOrDefault() is { } first && byFrom.TryGetValue(first, out var links)
+               && links.Any(link => MappingText.Split(from).All(MappingText.Split(link.Top.Row.From).Contains)
+                                    && toKeys.All(MappingText.Split(link.Top.Row.To).Contains));
+    }
+
+    /// <summary>The standing correspondences by each word of the first text they name.</summary>
+    private static Dictionary<string, List<Candidate>> ByFrom(List<Candidate> accepted)
+    {
+        var byFrom = new Dictionary<string, List<Candidate>>(StringComparer.Ordinal);
+        foreach (var candidate in accepted.Where(c => !MappingMethods.IsAbsence(c.Top.Row.Relation)))
+        {
+            foreach (var key in MappingText.Split(candidate.Top.Row.From))
+            {
+                if (!byFrom.TryGetValue(key, out var list))
+                {
+                    byFrom[key] = list = [];
+                }
+
+                list.Add(candidate);
+            }
+        }
+
+        return byFrom;
+    }
+
+    /// <summary>
+    /// The attached words (<see cref="AttachedSource"/>), once every other link has stood or fallen: an attached row stands only
+    /// where the correspondence it was read from stands, none of its words of the first text is named by a standing link or an
+    /// attached row set before it, and each of its words of the second text is either that correspondence's own (the word carrying
+    /// the suffix a pronoun renders) or named by nothing. It takes no word from a link; one that finds its head gone is
+    /// <see cref="MappingStatus.Unheaded"/>, one that finds a word named is withdrawn by the method naming it.
+    /// </summary>
+    private static void Attach(Input input, List<Entry> entries, List<Candidate> accepted)
+    {
+        var attached = entries
+            .Where(e => e.Status is null && e.Row.Method == MappingMethods.Attached)
+            .GroupBy(e => e.Row.Shape, StringComparer.Ordinal)
+            .Select(group =>
+            {
+                var rows = group.OrderBy(e => e, TopFirst).ToList();
+                return new Candidate(group.Key, rows, rows[0])
+                {
+                    Rank = MappingMethods.GivesWay,
+                    Sort = MappingText.SortKey(rows[0].Row.From, rows[0].Row.To, input.FromText, input.ToText),
+                };
+            })
+            .ToList();
+        if (attached.Count == 0)
+        {
+            return;
+        }
+
+        attached.Sort(CompareBySort);
+        var byFrom = ByFrom(accepted);
+        var from = new Dictionary<string, string>(StringComparer.Ordinal);
+        var to = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var candidate in accepted)
+        {
+            foreach (var key in MappingText.Split(candidate.Top.Row.From))
+            {
+                from.TryAdd(key, candidate.Top.Row.Method);
+            }
+
+            foreach (var key in MappingText.Split(candidate.Top.Row.To))
+            {
+                to.TryAdd(key, candidate.Top.Row.Method);
+            }
+        }
+
+        foreach (var candidate in attached)
+        {
+            var row = candidate.Top.Row;
+            string? status = null;
+            if (!HeadStands(row, accepted, byFrom))
+            {
+                status = MappingStatus.Unheaded;
+            }
+            else
+            {
+                var head = MappingText.Split(AttachedSource.Head(row.Evidence)?.To ?? string.Empty).ToHashSet(StringComparer.Ordinal);
+                var holder = MappingText.Split(row.From).Select(key => from.GetValueOrDefault(key)).FirstOrDefault(m => m is not null)
+                             ?? MappingText.Split(row.To).Where(key => !head.Contains(key)).Select(key => to.GetValueOrDefault(key)).FirstOrDefault(m => m is not null);
+                status = holder is null ? null : MappingStatus.WithdrawnBy(holder);
+            }
+
+            if (status is not null)
+            {
+                foreach (var entry in candidate.Rows)
+                {
+                    entry.Status = status;
+                }
+
+                continue;
+            }
+
+            foreach (var key in MappingText.Split(row.From))
+            {
+                from[key] = MappingMethods.Attached;
+            }
+
+            foreach (var key in MappingText.Split(row.To))
+            {
+                to.TryAdd(key, MappingMethods.Attached);
+            }
+
+            accepted.Add(candidate);
+        }
+    }
+
     /// <summary>
     /// The settled absences (<see cref="SettledSource"/>), once every other link has stood or fallen: a settled row stands only
     /// where no standing link names any of its words on its own side, the TO side for an omission and the FROM side for an
@@ -669,10 +796,21 @@ internal static class MappingMerge
             })
             .ToList();
         settled.Sort(CompareBySort);
+        var byFrom = settled.Any(c => AttachedSource.Head(c.Top.Row.Evidence) is not null) ? ByFrom(accepted) : [];
 
         foreach (var candidate in settled)
         {
             var row = candidate.Top.Row;
+            if (!HeadStands(row, accepted, byFrom))
+            {
+                foreach (var entry in candidate.Rows)
+                {
+                    entry.Status = MappingStatus.Unheaded;
+                }
+
+                continue;
+            }
+
             var (named, words) = row.Relation switch
             {
                 "expands" => (from, MappingText.Split(row.From).ToList()),
@@ -711,7 +849,7 @@ internal static class MappingMerge
             var from = Normal(ruling.From, input.FromText);
             var to = Normal(ruling.To, input.ToText);
             var shape = from + "|" + to;
-            if (!entries.Any(e => e.Status is null && e.Row.Shape == shape && e.Row.Method != MappingMethods.Settled))
+            if (!entries.Any(e => e.Status is null && e.Row.Shape == shape && !FillsSilence(e.Row.Method)))
             {
                 entries.Add(new Entry(MappingMethods.Ruling, -1, new MappingRow(from, to,
                     ruling.Relation.Length == 0 ? "renders" : ruling.Relation, MappingMethods.Ruling, null,
