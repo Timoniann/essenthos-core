@@ -133,6 +133,25 @@ internal static class EbibleTextSource
     public const string BiblicaTagalog = "ASD2025";
 
     /// <summary>
+    /// The Elberfelder in bibelkommentare.de's version of 2019: the unrevised Elberfelder of 1932, its outdated words
+    /// replaced and its numbering made the German Bibles', with the translators' footnotes. Psalm 23:1 reads "Der HERR
+    /// ist mein Hirte" where the 1905 reads "Jehova ist mein Hirte".
+    /// </summary>
+    public const string ElberfelderBibelkommentare = "ELBBK2019";
+
+    /// <summary>
+    /// The Textbibel of Emil Kautzsch and Carl Weizsäcker in its edition of 1906. Psalm 23:1 reads "Jahwe ist mein
+    /// Hirte".
+    /// </summary>
+    public const string Textbibel = "TKW1906";
+
+    /// <summary>
+    /// Biblica's Open Polish Living New Testament (Słowo Życia, otwarty dostęp) of 2016. John 1:1 reads "Na początku
+    /// było Słowo. Było ono u Boga i było Bogiem".
+    /// </summary>
+    public const string BiblicaPolish = "SZ2016";
+
+    /// <summary>
     /// Each text's folder under <c>Resources</c> and the definition it loads with, so the download
     /// and the identifier we publish can differ without either being guessed from the other. The
     /// fetch script names the folder; eBible's own identifier is on the row, in the source URL.
@@ -627,6 +646,108 @@ internal static class EbibleTextSource
                 + "open.bible. “Biblica” is a trademark registered in the United States Patent and Trademark Office by "
                 + "Biblica, Inc. Used with permission.",
         },
+
+        ["ElberfelderBibelkommentare2019"] = Definition(
+            ElberfelderBibelkommentare, "deuelbbk", "Elberfelder Translation (Version of bibelkommentare.de)",
+            "Elberfelder Übersetzung (Version von bibelkommentare.de)", "deu", 1871, "Mixed") with
+        {
+            Versification = Versification.Original,
+            RightsHolder = "Verbreitung des christlichen Glaubens e.V.",
+            Licence = "CC-BY-NC-ND-4.0",
+            LicenceUrl = "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+            Redistribution = Redistribution.NonCommercialOnly,
+            Translators =
+                "John Nelson Darby (1800-1882), Carl Brockhaus (1822-1899) and Julius Anton von Poseck (1816-1896); "
+                + "the words brought up to date by the bibelkommentare.de team",
+            Edition = "bibelkommentare.de's text version 1.2 of 18 June 2021, first released in 2019",
+            EditionYear = 2021,
+            About =
+                "The unrevised Elberfelder the Brethren made at Elberfeld (the New Testament in 1855, the whole Bible in "
+                + "1871), in the text of 1932, with the words bibelkommentare.de's team replaced where German no longer "
+                + "uses them, following the Duden: the divine name is HERR where the older printings have Jehova, so Psalm "
+                + "23:1 reads \"Der HERR ist mein Hirte\", and Pfennig and Heller are Cent. The translators' footnotes, "
+                + "which give the literal wording and other possible renderings, are loaded beside the verse, and the "
+                + "words they supplied are marked. Its numbering is the German Bibles': a psalm's title is its first verse "
+                + "and the Old Testament is numbered as the Hebrew is. Its Greek is the Elberfelder's: the doxology of the "
+                + "Lord's Prayer, Acts 8:37 and the heavenly witnesses of 1 John 5:7 are absent, and the longer ending of "
+                + "Mark stands in square brackets.",
+            RightsNote =
+                "Copyright 2019 Verbreitung des christlichen Glaubens e.V., under Creative Commons Attribution-"
+                + "NonCommercial-NoDerivatives 4.0, as the association states on its own bibelkommentare.de and on "
+                + "open.bible, where it publishes this text. It is served for non-commercial use, every word, footnote and "
+                + "mark of punctuation as the edition prints them, and no correction is made to it; the links beside it say "
+                + "which of its words renders which Hebrew or Greek word and change none of them.",
+            Citation =
+                "Elberfelder Übersetzung (Version von bibelkommentare.de), © 2019 Verbreitung des christlichen Glaubens "
+                + "e.V., www.bibelkommentare.de, CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/), "
+                + "text version 1.2, in the digital edition eBible.org publishes as deuelbbk.",
+        },
+
+        ["Textbibel1906"] = Definition(
+            Textbibel, "deutkw", "Textbibel of Kautzsch and Weizsäcker", "Textbibel von Kautzsch und Weizsäcker", "deu",
+            1899, "Alexandrian") with
+        {
+            Versification = Versification.Original,
+            Translators =
+                "Emil Kautzsch (1841-1910) and his collaborators for the Old Testament (Friedrich Baethgen, Hermann "
+                + "Guthe, Adolf Kamphausen, Rudolf Kittel, Karl Marti, Johann Wilhelm Rothstein, Victor Ryssel, Carl "
+                + "Siegfried, Albert Socin); Carl Weizsäcker (1822-1899) for the New Testament",
+            Edition = "The edition of 1906 (J. C. B. Mohr, Tübingen), as textbibel.de typed it",
+            EditionYear = 1906,
+            About =
+                "The scholars' German Bible of its day: Kautzsch's Old Testament, translated from the Hebrew with nine "
+                + "colleagues and first published in 1894, and Weizsäcker's New Testament of 1875 from Tischendorf's "
+                + "Greek, joined as the Textbibel in 1899. It meant to say what the text says rather than to be read "
+                + "aloud in church, and it writes the divine name as Jahwe: Psalm 23:1 reads \"Jahwe ist mein Hirte\". "
+                + "Its Old Testament is numbered as the Hebrew is, a psalm's title being its first verse. Its spelling is "
+                + "the 1901 reform's (daß), with a few later spellings where the typed copy has them. The doxology of the "
+                + "Lord's Prayer and the heavenly witnesses of 1 John 5:7 are absent; Matthew 23:14, Luke 17:36 and Acts "
+                + "8:37 stand in the text.",
+            RightsNote =
+                "Public domain by age. Published in 1906; Weizsäcker died in 1899, Kautzsch in 1910, and the last of the "
+                + "Old Testament collaborators, Hermann Guthe, in 1936, so seventy years have run for every part. eBible "
+                + "states Public Domain in its catalogue, on its copyright page and in the copy of that page inside the "
+                + "archive, and names its source, textbibel.de, typed with the help of Hans J. Herbst. The section "
+                + "headings of this copy are not loaded.",
+            Citation =
+                "Textbibel des Alten und Neuen Testaments, herausgegeben von E. Kautzsch und C. Weizsäcker, 1906, as "
+                + "textbibel.de typed it, in the digital edition eBible.org publishes as deutkw.",
+        },
+
+        ["BiblicaPolish2016"] = Definition(
+            BiblicaPolish, "polsz", "Biblica® Open Polish Living New Testament 2016",
+            "Biblica® Słowo Życia, otwarty dostęp", "pol", 1991, "Alexandrian") with
+        {
+            RightsHolder = "Biblica, Inc.",
+            Licence = "CC-BY-SA-4.0",
+            LicenceUrl = "https://creativecommons.org/licenses/by-sa/4.0/",
+            Redistribution = Redistribution.ShareAlike,
+            Translators = "Biblica's Polish translation team",
+            Edition = "The open New Testament of 2016",
+            EditionYear = 2016,
+            About =
+                "Biblica's translation of the New Testament into present-day Polish, Słowo Życia, first published in "
+                + "1991, revised in 2005 and 2016, and released under an open licence; no Old Testament has been published. "
+                + "It renders the sense in plain sentences and often says more than the Greek to make it clear: John 1:1 "
+                + "reads \"Na początku było Słowo. Było ono u Boga i było Bogiem\". In a few places it renders two verses as "
+                + "one. The doxology of the Lord's Prayer and Acts 8:37 are absent, and 1 John 5:7 has no heavenly "
+                + "witnesses.",
+            RightsNote =
+                "Copyright 1991, 2005, 2016 Biblica, Inc., under Creative Commons Attribution-ShareAlike 4.0, as Biblica "
+                + "states on its own open.bible and as eBible repeats on its copyright page and in the copy of it inside the "
+                + "archive. ShareAlike binds an adaptation of this text, and not the texts it is read beside or the links "
+                + "that say which of its words renders which Greek word. The text is served unchanged and under Biblica's "
+                + "name and mark, as its terms ask of an unmodified copy; the section headings of this edition are its "
+                + "editors' and are not loaded. \"Biblica\" is a trademark registered in the United States Patent and "
+                + "Trademark Office by Biblica, Inc., used with permission.",
+            Citation =
+                "Biblica® Słowo Życia, otwarty dostęp™ Copyright © 1991, 2005, 2016 by Biblica, Inc. Biblica® Open Polish "
+                + "Living New Testament™ Copyright © 1991, 2005, 2016 by Biblica, Inc., CC BY-SA 4.0, in the digital "
+                + "edition eBible.org publishes as polsz. The original work by Biblica, Inc. is available for free at "
+                + "www.biblica.com and open.bible. „Biblica” jest znakiem towarowym zarejestrowanym w Amerykańskim Urzędzie "
+                + "ds. Patentów i Znaków Towarowych przez Biblica, Inc. Wykorzystano za zgodą. “Biblica” is a trademark "
+                + "registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.",
+        },
     };
 
     /// <summary>
@@ -638,6 +759,7 @@ internal static class EbibleTextSource
         ["BiblicaUkrainian2022"] = [19, .. Enumerable.Range(40, 27)],
         ["BiblicaSlovak2023"] = [.. Enumerable.Range(40, 27)],
         ["BiblicaCzech2012"] = [.. Enumerable.Range(40, 27)],
+        ["BiblicaPolish2016"] = [.. Enumerable.Range(40, 27)],
     };
 
     /// <summary>
@@ -652,7 +774,8 @@ internal static class EbibleTextSource
     /// </summary>
     private static readonly HashSet<string> HeadingsAreTheEditors =
         new(["Segond1910", "VanDyck1865", "IrvHindi2019", "BiblicaUkrainian2022", "BiblicaSlovak2023", "BibliaBereia",
-            "BiblicaPortuguese2007", "BiblicaCzech2012", "BiblicaSwahili2015", "BiblicaTagalog2025"], StringComparer.OrdinalIgnoreCase);
+            "BiblicaPortuguese2007", "BiblicaCzech2012", "BiblicaSwahili2015", "BiblicaTagalog2025", "BiblicaPolish2016",
+            "Textbibel1906"], StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// Editions whose <c>\id</c> names the book in their own language's abbreviation (the Bíblia Bereia writes

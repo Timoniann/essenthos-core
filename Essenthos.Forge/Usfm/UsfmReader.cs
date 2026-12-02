@@ -1129,8 +1129,10 @@ internal static partial class UsfmReader
     /// of an ordinal: typography again, over letters that are the text's. <c>\sc</c> is small
     /// capitals, which Biblica's Ukrainian sets the inscription over the cross in, and <c>\bd</c> bold,
     /// which the Telugu IRV sets over a word of its own. <c>\litl</c> is the total an item of a list carries,
-    /// set apart to the right — the Tagalog's thirty gold dishes of Ezra 1 — and is a word of the verse.
+    /// set apart to the right — the Tagalog's thirty gold dishes of Ezra 1 — and is a word of the verse. <c>\em</c> is
+    /// emphasis, which the Elberfelder of bibelkommentare.de sets over a word the original stresses ("an <em>einen</em>
+    /// Ort", Genesis 1:9): typography over a word of the verse.
     /// </summary>
-    [GeneratedRegex(@"\\\+?(?:wj|qs|bk|nd|it|bd|k|tl|ord|sc|litl)\*?")]
+    [GeneratedRegex(@"\\\+?(?:wj|qs|bk|nd|it|bd|k|tl|ord|sc|litl|em)\*?")]
     private static partial Regex Marked();
 }

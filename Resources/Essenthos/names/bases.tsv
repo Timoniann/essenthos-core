@@ -47,6 +47,8 @@ DRA	1-39	BHSA	for the words VULGCLEM does not link
 DRA	40-66	NESTLE1904	for the words VULGCLEM does not link
 ELB1905	1-39	BHSA	the default for the book
 ELB1905	40-66	NESTLE1904	the default for the book
+ELBBK2019	1-39	BHSA	the default for the book
+ELBBK2019	40-66	NESTLE1904	the default for the book
 GNV1599	1-39	BHSA	same-family-as BHSA
 GNV1599	40-66	NESTLE1904	the default for the book
 IRV2019	1-39	BHSA	the default for the book
@@ -136,8 +138,11 @@ SWETE	22-39	GEEZ81	for the words GRCBRENT does not link
 SWETEOG	27	GRCBRENT	the reference text in grc
 SWETEOG	77-78	GRCBRENT	the reference text in grc
 SWETEOG	27	BHSA	for the words GRCBRENT does not link
+SZ2016	40-66	NESTLE1904	the default for the book
 TISCH	40-66	NESTLE1904	the reference text in grc
 TISCH	40-66	TR1894	for the words NESTLE1904 does not link
+TKW1906	1-39	BHSA	the default for the book
+TKW1906	40-66	NESTLE1904	the default for the book
 TR1550	40-66	TR1894	TR1894 is same-family-as TR1550
 TR1550	40-48	NESTLE1904	for the words TR1894 does not link
 TR1550	50	NESTLE1904	for the words TR1894 does not link
