@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Essenthos.Core.Corpus;
 using Essenthos.Core.Products;
 using Essenthos.Core.Products.Essx;
 
@@ -39,30 +40,47 @@ internal sealed record EventRecord(
     IReadOnlyList<string> Disputes,
     string? Extra);
 
-/// <param name="Meta">The file's <c>meta</c> object as it came.</param>
-/// <param name="Root">Any other key of the file's top level, so nothing of it is lost.</param>
+/// <summary>The owner's events of every book in one: an uploaded file, or the store the console keeps.</summary>
+/// <param name="Meta">The <c>meta</c> object as it came: the store's own description, or a model's file's description of its book.</param>
+/// <param name="Books">Each book's description by its slug (<c>genesis</c>): the <c>meta</c> of the file it was uploaded from.</param>
+/// <param name="Root">Any other key of the top level, so nothing of it is lost.</param>
 /// <param name="Records">Every record, parents before their children, siblings in their order.</param>
-internal sealed record EventBook(JsonObject Meta, JsonObject Root, IReadOnlyList<EventRecord> Records);
+internal sealed record EventStore(JsonObject Meta, JsonObject Books, JsonObject Root, IReadOnlyList<EventRecord> Records)
+{
+    public static EventStore Empty => new(new JsonObject(), new JsonObject(), new JsonObject(), []);
+
+    /// <summary>Whether the file carries its books' descriptions, as the store's export does, rather than being one model's file of a book.</summary>
+    public bool Described => Books.Count > 0;
+}
 
 /// <summary>A file the owner gave that is not an events file: said in a sentence naming where.</summary>
 internal sealed class EventFormatException(string message) : Exception(message);
 
 /// <summary>
 /// The owner's events files in both their forms: the JSON a model writes and he uploads (schema v0.1: <c>meta</c>
-/// and <c>records</c>, each record with its <c>children</c> nested), and the ESSX file the console keeps.
+/// and <c>records</c>, each record with its <c>children</c> nested; the store's export adds <c>books</c>, each book's
+/// description), and the one ESSX file the console keeps for every book.
 ///
 /// <para>
-/// The ESSX file is one per book, <c>events/&lt;book&gt;.essx</c>, of seven tables: <c>records</c> (one row per record
-/// in the book's order, a child naming its <c>parent</c>), the record's lists as tables of their own keyed by record
-/// and ordinal (<c>assumptions</c>, <c>participants</c>, <c>quotes</c>, <c>cross_references</c>, <c>disputes</c>), and
-/// <c>meta</c> (the file's own description, each value as JSON). Verses are kept as the file writes them
-/// (<c>Genesis 1:1</c>); a load into the corpus reads them into keys.
+/// The ESSX file, <c>events/events.essx</c>, has seven tables: <c>records</c> (one row per record, parents before
+/// their children, a child naming its <c>parent</c>), the record's lists as tables of their own keyed by the record's
+/// row and ordinal (<c>assumptions</c>, <c>participants</c>, <c>quotes</c>, <c>cross_references</c>, <c>disputes</c>;
+/// by row, since two records may share an id until the owner tells them apart), and <c>meta</c> (the store's own
+/// description, each book's, and any other top-level key, each value as JSON). Verses are kept as the files write
+/// them (<c>Genesis 1:1</c>); a load into the corpus reads them into keys. The one-file-per-book version (schema 1)
+/// is still read, to merge it.
 /// </para>
 /// </summary>
 internal static class EventFiles
 {
     /// <summary>What the stored file says it is, beside the product path.</summary>
-    public const string Schema = "essenthos-events 1";
+    public const string Schema = "essenthos-events 2";
+
+    /// <summary>The one-file-per-book version, read only to merge it into the store.</summary>
+    public const string SchemaPerBook = "essenthos-events 1";
+
+    /// <summary>The store's file name without its extension.</summary>
+    public const string StoreName = "events";
 
     public const string Producer = ProductHeader.ByHand + " in the owner's console";
 
@@ -80,11 +98,11 @@ internal static class EventFiles
 
     private static readonly string[] QuoteKeys = ["ref", "text"];
 
-    private static readonly string[] RootKeys = ["meta", "records"];
+    private static readonly string[] RootKeys = ["meta", "books", "records"];
 
     // Reading the JSON.
 
-    public static EventBook FromJson(JsonNode? root)
+    public static EventStore FromJson(JsonNode? root)
     {
         if (root is not JsonObject file)
         {
@@ -103,6 +121,29 @@ internal static class EventFiles
             _ => throw new EventFormatException("The file's meta is not an object."),
         };
 
+        var books = new JsonObject();
+        switch (file["books"])
+        {
+            case null:
+                break;
+            case JsonObject given:
+                foreach (var (key, value) in given)
+                {
+                    if (BookReferences.ResolveOrdinal(key) is not { } ordinal || BookReferences.Slug(ordinal) != key)
+                    {
+                        throw new EventFormatException($"The books list names {key}, which is not a book's slug (genesis, 1-samuel).");
+                    }
+
+                    books[key] = value is JsonObject description
+                        ? description.DeepClone()
+                        : throw new EventFormatException($"The description of {key} in the books list is not an object.");
+                }
+
+                break;
+            default:
+                throw new EventFormatException("The file's books is not an object.");
+        }
+
         var rest = new JsonObject();
         foreach (var (key, value) in file)
         {
@@ -114,7 +155,7 @@ internal static class EventFiles
 
         var flat = new List<EventRecord>();
         Walk(records, null, flat, "records");
-        return new EventBook(meta, rest, flat);
+        return new EventStore(meta, books, rest, flat);
     }
 
     private static void Walk(JsonArray array, string? parent, List<EventRecord> into, string where)
@@ -301,12 +342,15 @@ internal static class EventFiles
 
     // Writing the JSON.
 
-    /// <summary>The book as the JSON schema writes it, children nested under their parents.</summary>
-    public static JsonObject ToJson(EventBook book)
+    /// <summary>
+    /// The store as the JSON schema writes it, children nested under their parents (the nearest record before a child
+    /// with its parent's id) and each book's description under <c>books</c>, so that the export uploads back as it is.
+    /// </summary>
+    public static JsonObject ToJson(EventStore store)
     {
         var top = new JsonArray();
         var children = new Dictionary<string, JsonArray>(StringComparer.Ordinal);
-        foreach (var record in book.Records)
+        foreach (var record in store.Records)
         {
             var node = Record(record);
             children[record.Id] = node["children"]!.AsArray();
@@ -320,8 +364,8 @@ internal static class EventFiles
             }
         }
 
-        var file = new JsonObject { ["meta"] = book.Meta.DeepClone(), ["records"] = top };
-        foreach (var (key, value) in book.Root)
+        var file = new JsonObject { ["meta"] = store.Meta.DeepClone(), ["books"] = store.Books.DeepClone(), ["records"] = top };
+        foreach (var (key, value) in store.Root)
         {
             file[key] = value?.DeepClone();
         }
@@ -402,11 +446,18 @@ internal static class EventFiles
 
     // The ESSX file.
 
-    private sealed record ListRow(string Record, long Ordinal, string Value);
+    private sealed record ListRow(long Row, string Record, long Ordinal, string Value);
 
-    private sealed record QuoteRow(string Record, long Ordinal, string? Ref, string? Text, string? Extra);
+    private sealed record QuoteRow(long Row, string Record, long Ordinal, string? Ref, string? Text, string? Extra);
 
     private sealed record MetaRow(string Scope, string Key, string Value);
+
+    /// <summary>The scope of the store's own description, of a book's (keyed by its slug), and of any other top-level key.</summary>
+    private const string MetaScope = "meta";
+
+    private const string BookScope = "book";
+
+    private const string RootScope = "root";
 
     private static readonly ProductSchema<EventRecord> Records = new ProductSchema<EventRecord>()
         .Text("id", r => r.Id)
@@ -432,18 +483,20 @@ internal static class EventFiles
             row.JsonOrNull(15)));
 
     private static ProductSchema<ListRow> List(string value) => new ProductSchema<ListRow>()
+        .Integer("row", r => r.Row)
         .Text("record", r => r.Record)
         .Integer("ordinal", r => r.Ordinal)
         .Text(value, r => r.Value)
-        .Reads(row => new ListRow(row.Text(0), row.Integer(1), row.Text(2)));
+        .Reads(row => new ListRow(row.Integer(0), row.Text(1), row.Integer(2), row.Text(3)));
 
     private static readonly ProductSchema<QuoteRow> QuoteRows = new ProductSchema<QuoteRow>()
+        .Integer("row", r => r.Row)
         .Text("record", r => r.Record)
         .Integer("ordinal", r => r.Ordinal)
         .OptionalText("ref", r => r.Ref)
         .OptionalText("text", r => r.Text)
         .OptionalJson("extra", r => r.Extra)
-        .Reads(row => new QuoteRow(row.Text(0), row.Integer(1), row.TextOrNull(2), row.TextOrNull(3), row.JsonOrNull(4)));
+        .Reads(row => new QuoteRow(row.Integer(0), row.Text(1), row.Integer(2), row.TextOrNull(3), row.TextOrNull(4), row.JsonOrNull(5)));
 
     private static readonly ProductSchema<MetaRow> MetaRows = new ProductSchema<MetaRow>()
         .Text("scope", r => r.Scope)
@@ -461,66 +514,133 @@ internal static class EventFiles
     ];
 
     /// <summary>
-    /// Writes the book into <paramref name="path"/> whole: beside it first, then moved over the old file, so a failed
+    /// Writes the store into <paramref name="path"/> whole: beside it first, then moved over the old file, so a failed
     /// save leaves the previous one.
     /// </summary>
-    public static void Write(string path, string book, EventBook events)
+    public static void Write(string path, EventStore store)
     {
-        var header = new ProductHeader($"{ProductStore.EssenthosFolder}/events/{book}.essx", [], Producer);
+        var header = new ProductHeader($"{ProductStore.EssenthosFolder}/events/{StoreName}.essx", [], Producer);
         header.Notes.Add(new("schema", Schema));
-        header.Notes.Add(new("book", book));
+        header.Notes.Add(new("books", string.Join(",", store.Books.Select(b => b.Key))));
         header.Notes.Add(new("saved", JsonFiles.Now()));
-        if (events.Meta["schemaVersion"] is JsonValue version && version.TryGetValue<string>(out var given))
-        {
-            header.Notes.Add(new("source-schema", given));
-        }
 
         using var file = EssxWriter.Create(path, header);
         var records = file.Table("records", Records);
         var lists = Lists.Select(list => (list.Get, Writer: file.Table(list.Table, List(list.Column)))).ToList();
         var quotes = file.Table("quotes", QuoteRows);
         var meta = file.Table("meta", MetaRows);
-        foreach (var record in events.Records)
+        for (var index = 0; index < store.Records.Count; index++)
         {
+            var record = store.Records[index];
+            var row = index + 1;
             records.Write(record);
             foreach (var (get, writer) in lists)
             {
                 var items = get(record);
                 for (var i = 0; i < items.Count; i++)
                 {
-                    writer.Write(new ListRow(record.Id, i + 1, items[i]));
+                    writer.Write(new ListRow(row, record.Id, i + 1, items[i]));
                 }
             }
 
             for (var i = 0; i < record.Quotes.Count; i++)
             {
                 var quote = record.Quotes[i];
-                quotes.Write(new QuoteRow(record.Id, i + 1, quote.Ref, quote.Text, quote.Extra));
+                quotes.Write(new QuoteRow(row, record.Id, i + 1, quote.Ref, quote.Text, quote.Extra));
             }
         }
 
-        foreach (var (key, value) in events.Meta)
+        foreach (var (scope, part) in new[] { (MetaScope, store.Meta), (BookScope, store.Books), (RootScope, store.Root) })
         {
-            meta.Write(new MetaRow("meta", key, value?.ToJsonString() ?? "null"));
-        }
-
-        foreach (var (key, value) in events.Root)
-        {
-            meta.Write(new MetaRow("root", key, value?.ToJsonString() ?? "null"));
+            foreach (var (key, value) in part)
+            {
+                meta.Write(new MetaRow(scope, key, value?.ToJsonString() ?? "null"));
+            }
         }
 
         file.Complete();
     }
 
-    public static EventBook Read(string path)
+    /// <summary>The schema a stored events file says it has.</summary>
+    public static string? SchemaOf(string path)
+    {
+        using var file = EssxReader.Open(path);
+        return file.Header.Notes.FirstOrDefault(n => n.Key == "schema").Value;
+    }
+
+    public static EventStore Read(string path)
+    {
+        using var file = EssxReader.Open(path);
+        if (file.Header.Notes.FirstOrDefault(n => n.Key == "schema").Value == SchemaPerBook)
+        {
+            throw new InvalidDataException($"{path} is a book's file of the first version; it is read only to be merged (ReadPerBook).");
+        }
+
+        var lists = Lists.ToDictionary(
+            list => list.Table,
+            list => file.Table(list.Table).Rows(List(list.Column))
+                .GroupBy(row => row.Row)
+                .ToDictionary(g => g.Key, g => (IReadOnlyList<string>)[.. g.OrderBy(row => row.Ordinal).Select(row => row.Value)]));
+        var quotes = file.Table("quotes").Rows(QuoteRows)
+            .GroupBy(row => row.Row)
+            .ToDictionary(g => g.Key, g => (IReadOnlyList<EventQuote>)[.. g.OrderBy(row => row.Ordinal).Select(row => new EventQuote(row.Ref, row.Text, row.Extra))]);
+
+        IReadOnlyList<string> Of(string table, long row) => lists[table].GetValueOrDefault(row) ?? [];
+        var records = file.Table("records").Rows(Records)
+            .Select((record, index) => record with
+            {
+                Assumptions = Of("assumptions", index + 1),
+                Participants = Of("participants", index + 1),
+                CrossReferences = Of("cross_references", index + 1),
+                Disputes = Of("disputes", index + 1),
+                Quotes = quotes.GetValueOrDefault(index + 1) ?? [],
+            })
+            .ToList();
+
+        var meta = new JsonObject();
+        var books = new JsonObject();
+        var root = new JsonObject();
+        foreach (var row in file.Table("meta").Rows(MetaRows))
+        {
+            (row.Scope switch { BookScope => books, RootScope => root, _ => meta })[row.Key] = JsonNode.Parse(row.Value);
+        }
+
+        return new EventStore(meta, books, root, records);
+    }
+
+    // The first version's file of one book.
+
+    private sealed record PerBookListRow(string Record, long Ordinal, string Value);
+
+    private sealed record PerBookQuoteRow(string Record, long Ordinal, string? Ref, string? Text, string? Extra);
+
+    private static ProductSchema<PerBookListRow> PerBookList(string value) => new ProductSchema<PerBookListRow>()
+        .Text("record", r => r.Record)
+        .Integer("ordinal", r => r.Ordinal)
+        .Text(value, r => r.Value)
+        .Reads(row => new PerBookListRow(row.Text(0), row.Integer(1), row.Text(2)));
+
+    private static readonly ProductSchema<PerBookQuoteRow> PerBookQuotes = new ProductSchema<PerBookQuoteRow>()
+        .Text("record", r => r.Record)
+        .Integer("ordinal", r => r.Ordinal)
+        .OptionalText("ref", r => r.Ref)
+        .OptionalText("text", r => r.Text)
+        .OptionalJson("extra", r => r.Extra)
+        .Reads(row => new PerBookQuoteRow(row.Text(0), row.Integer(1), row.TextOrNull(2), row.TextOrNull(3), row.JsonOrNull(4)));
+
+    /// <summary>
+    /// A book's file of the first version (<c>events/&lt;book&gt;.essx</c>, schema 1): its records, its description
+    /// (the uploaded file's <c>meta</c>) and any other top-level key it kept. Its ids were unique, so its lists are keyed by id.
+    /// </summary>
+    public static (JsonObject Meta, JsonObject Root, IReadOnlyList<EventRecord> Records) ReadPerBook(string path)
     {
         using var file = EssxReader.Open(path);
         var lists = Lists.ToDictionary(
             list => list.Table,
-            list => file.Table(list.Table).Rows(List(list.Column))
+            list => file.Table(list.Table).Rows(PerBookList(list.Column))
                 .GroupBy(row => row.Record, StringComparer.Ordinal)
                 .ToDictionary(g => g.Key, g => (IReadOnlyList<string>)[.. g.OrderBy(row => row.Ordinal).Select(row => row.Value)], StringComparer.Ordinal));
-        var quotes = file.Table("quotes").Rows(QuoteRows)
+        var quotes = file.Table("quotes").Rows(PerBookQuotes)
             .GroupBy(row => row.Record, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => (IReadOnlyList<EventQuote>)[.. g.OrderBy(row => row.Ordinal).Select(row => new EventQuote(row.Ref, row.Text, row.Extra))], StringComparer.Ordinal);
 
@@ -540,9 +660,9 @@ internal static class EventFiles
         var root = new JsonObject();
         foreach (var row in file.Table("meta").Rows(MetaRows))
         {
-            (row.Scope == "root" ? root : meta)[row.Key] = JsonNode.Parse(row.Value);
+            (row.Scope == RootScope ? root : meta)[row.Key] = JsonNode.Parse(row.Value);
         }
 
-        return new EventBook(meta, root, records);
+        return (meta, root, records);
     }
 }
