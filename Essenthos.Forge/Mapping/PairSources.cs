@@ -77,6 +77,7 @@ internal static class PairSources
         new PossessiveSource(),
         new NamesFirstSource(),
         new ModelReadingSource(),
+        new SettledSource(),
     ];
 
     /// <summary>

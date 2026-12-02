@@ -25,6 +25,12 @@ internal static partial class MappingMethods
     public const string Manual = "manual";
     public const string ModelReading = "model-reading";
 
+    /// <summary>
+    /// Absences this project settles from evidence of its own (<see cref="SettledSource"/>): they compete with nothing, and the
+    /// merge sets one only where no standing link of the pair names any of its words.
+    /// </summary>
+    public const string Settled = "settled";
+
     /// <summary>A pinned shape outranks every method.</summary>
     public const int Pinned = 1000;
 
@@ -85,6 +91,7 @@ internal static partial class MappingMethods
         "rule-based" when source.StartsWith("EVIDENTIA run ", StringComparison.Ordinal) => Evidentia,
         "rule-based" when source == NamesFirstPass.Source => Names,
         "rule-based" when source == PossessivePass.Source => Possessive,
+        "rule-based" when source.StartsWith(Corpus.Sources.SettledCredit, StringComparison.Ordinal) => Settled,
         "rule-based" => Rule,
         "aligner" when source.StartsWith(CompositionPipeline.Machine + ",", StringComparison.Ordinal) => Composed,
         "aligner" => Aligner,
@@ -99,7 +106,7 @@ internal static partial class MappingMethods
         Lexical => LinkMethod.Lexical,
         Manual or Ruling => LinkMethod.Manual,
         ModelReading => LinkMethod.ModelReading,
-        Evidentia or Names or Possessive or Rule => LinkMethod.RuleBased,
+        Evidentia or Names or Possessive or Rule or Settled => LinkMethod.RuleBased,
         Aligner or Composed => LinkMethod.Aligner,
         _ => throw new InvalidDataException($"No corpus method for the mapping method '{method}'."),
     };

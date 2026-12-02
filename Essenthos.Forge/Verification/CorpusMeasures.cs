@@ -360,6 +360,25 @@ internal sealed record SharedAddresses(string Text, bool Labelled, int Addresses
 internal sealed record Unaligned(string Text, int Ordinal, string Book, int Words, int Reached = 0);
 
 /// <summary>
+/// One side of a pair some of whose words are settled as having no counterpart: what of it is accounted for. Coverage reads a
+/// link from its FROM side only, so the TO side of a pair (BHSA's, against Brenton's Septuagint) is counted nowhere else;
+/// here both sides are, each over the words of the books both texts hold.
+/// </summary>
+/// <param name="Text">The side's text.</param>
+/// <param name="Against">The other text of the pair.</param>
+/// <param name="Side">Which side of the pair the text is, <c>from</c> or <c>to</c>.</param>
+/// <param name="Linked">Words a link of the pair renders.</param>
+/// <param name="Stated">Words, not rendered, a source, a person or EVIDENTIA states have no counterpart.</param>
+/// <param name="Settled">Words, neither, settled as having no counterpart from evidence of this project's own.</param>
+/// <param name="Silent">Words nothing of the pair answers for: the gaps.</param>
+internal sealed record PairAccount(string Text, string Against, string Side, int Words, int Linked, int Stated, int Settled, int Silent)
+{
+    public int Accounted => Linked + Stated + Settled;
+
+    public double Share => Words == 0 ? 0 : (double)Accounted / Words;
+}
+
+/// <summary>
 /// Words of a text that no link joins to a witness, whose Strong number the witness prints in the
 /// verse next door and not in their own, where the witness's word is silent too. A link may name
 /// words in two verses, but a pairing that only looks inside one canonical address can never make
@@ -427,7 +446,8 @@ internal sealed record CorpusMeasures(
     IReadOnlyList<Stranded>? Stranded = null,
     IReadOnlyList<Variation>? Variation = null,
     LexiconCounts? Lexicon = null,
-    IReadOnlyList<TwoParents>? TwoParents = null)
+    IReadOnlyList<TwoParents>? TwoParents = null,
+    IReadOnlyList<PairAccount>? Accounted = null)
 {
     /// <summary>
     /// The share of links more than one method claims. It is the number the corpus could not
@@ -553,6 +573,12 @@ internal sealed record CorpusMeasures(
         foreach (var text in (Unaligned ?? []).GroupBy(u => u.Text))
         {
             report.AppendLine($"    {text.Key}: " + string.Join(", ", text.Select(u => $"{u.Book} {u.Words}")));
+        }
+
+        report.AppendLine("accounted     both sides of each pair with settled words, over the books both hold: words, linked, stated absent, settled, silent");
+        foreach (var a in Accounted ?? [])
+        {
+            report.AppendLine($"  {a.Text,-9} {a.Side,-4} {a.Against,-9} {a.Words,8} {a.Linked,8} {a.Stated,8} {a.Settled,8} {a.Silent,8}   {a.Share,7:P1}");
         }
 
         report.AppendLine("reach         lexical    reached   share   stated  attested  inferred, then what reached them");

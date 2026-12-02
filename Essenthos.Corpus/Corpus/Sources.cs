@@ -156,6 +156,18 @@ internal static class Sources
     /// <summary>A Hebrew word CATSS states the Greek leaves out, where Brenton has nothing there either.</summary>
     public const string CatssMinusCredit = CatssCredit + ": a word of the Hebrew it states the Greek lacks";
 
+    /// <summary>
+    /// What every absence this project settles from evidence of its own begins with: the method file <c>settled</c>, whose
+    /// rows only fill words no other link of the pair names.
+    /// </summary>
+    public const string SettledCredit = "Essenthos, settled as having no counterpart";
+
+    /// <summary>A whole verse the other text does not have at its place in the frame, not one word of it linked.</summary>
+    public const string SettledVerseAbsentCredit = SettledCredit + ": a verse the other text does not have";
+
+    /// <summary>The object marker אֵת without a suffix, which a Greek translation does not render (linking conventions L39).</summary>
+    public const string SettledObjectMarkerCredit = SettledCredit + ": the object marker without a suffix, by the linking conventions";
+
     /// <summary>What every row drawn from CrossWire's King James begins with, so that one dataset claims them all.</summary>
     public const string KingJamesCredit = "CrossWire's KJV v3.1";
 
