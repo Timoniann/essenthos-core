@@ -147,6 +147,11 @@ internal sealed class ComposedSource : IPairSource
         new("TKW1906", English, "BHSA", Unmeasured: true),
         new("TKW1906", English, "NESTLE1904", Unmeasured: true),
         new("SZ2016", English, "NESTLE1904", Unmeasured: true),
+
+        // The Tamil Old Version of 1957 (TSK-2172): it carries no Strong numbers or alignment, and nothing in Tamil states the
+        // Old Testament, so it too is written from the threshold and held to hand floors.
+        new("TAMOV1957", English, "BHSA", Unmeasured: true),
+        new("TAMOV1957", English, "NESTLE1904", Unmeasured: true),
     ];
 
     private readonly IReadOnlyList<ComposedPair> _pairs;

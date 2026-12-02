@@ -64,6 +64,7 @@ internal sealed class NamesFirstSource : IPairSource
         "BEREIA-BHSA", "BEREIA-NESTLE1904", "NBV2007-BHSA", "NBV2007-NESTLE1904", "SNC2012-NESTLE1904", "NEN2015-BHSA",
         "NEN2015-NESTLE1904", "ASD2025-BHSA", "ASD2025-NESTLE1904",
         "ELBBK2019-BHSA", "ELBBK2019-NESTLE1904", "TKW1906-BHSA", "TKW1906-NESTLE1904", "SZ2016-NESTLE1904",
+        "TAMOV1957-BHSA", "TAMOV1957-NESTLE1904",
     };
 
     /// <summary>The methods whose links a name is never placed across: every method file of the pair that does not read this one.</summary>

@@ -245,6 +245,11 @@ internal static class TextTaglines
                 "Німецька Біблія науковців Каутча й Вайцзеккера, що називає Бога Jahwe.",
                 "Die Gelehrtenbibel von Kautzsch und Weizsäcker, die Gott Jahwe nennt.",
                 "La Biblia de los eruditos alemanes Kautzsch y Weizsäcker, que llama a Dios Jahwe."),
+            ["TAMOV1957"] = Say(
+                "The Tamil Old Version as printed in 1957, the Bible of generations of Tamil churches.",
+                "Тамільська Стара версія у виданні 1957 року, Біблія поколінь тамільських церков.",
+                "Die tamilische Old Version im Druck von 1957, die Bibel von Generationen tamilischer Gemeinden.",
+                "La Old Version tamil impresa en 1957, la Biblia de generaciones de iglesias tamiles."),
             ["SZ2016"] = Say(
                 "Biblica's New Testament in present-day Polish, in plain sentences.",
                 "Новий Заповіт сучасною польською від Biblica, простими реченнями.",

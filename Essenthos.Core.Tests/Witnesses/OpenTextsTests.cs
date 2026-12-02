@@ -23,6 +23,8 @@ public sealed class OpenTexts
     internal TextSource Textbibel { get; } = EbibleTextSource.Read(TestResources.EbibleFolder("Textbibel1906"));
 
     internal TextSource Polish { get; } = EbibleTextSource.Read(TestResources.EbibleFolder("BiblicaPolish2016"));
+
+    internal TextSource Tamil { get; } = EbibleTextSource.Read(TestResources.EbibleFolder("TamilOldVersion1957"));
 }
 
 /// <summary>
@@ -53,6 +55,7 @@ public class OpenTextsTests(OpenTexts texts) : IClassFixture<OpenTexts>
         (texts.Elberfelder.Books.Count, Verses(texts.Elberfelder).Count()).Should().Be((66, 31_165));
         (texts.Textbibel.Books.Count, Verses(texts.Textbibel).Count()).Should().Be((66, 31_157));
         (texts.Polish.Books.Count, Verses(texts.Polish).Count()).Should().Be((27, 7_915));
+        (texts.Tamil.Books.Count, Verses(texts.Tamil).Count()).Should().Be((66, 31_102));
     }
 
     /// <summary>
@@ -181,5 +184,26 @@ public class OpenTextsTests(OpenTexts texts) : IClassFixture<OpenTexts>
             .Should().Contain(verse => verse.Number == 1 && verse.Label == "-2");
         Text(texts.Czech, 46, 16, 23).Should().EndWith("V jeho lásce, která nás spojuje. Váš Pavel");
         texts.Czech.Definition.Redistribution.Should().Be(Redistribution.ShareAlike);
+    }
+
+    /// <summary>
+    /// The 1957 Sathiyavedam as The Free Bible Foundation typed it: the quotation marks it escapes as HTML read as the marks
+    /// they are, every book named by the Tamil lines of its title, and the Habakkuk 3 subscript inside verse 19.
+    /// </summary>
+    [Fact]
+    public void TheSathiyavedamReadsItsEscapedMarksAndNamesItsBooksInTamil()
+    {
+        texts.Tamil.Definition.Language.Should().Be("tam");
+        texts.Tamil.Definition.Redistribution.Should().Be(Redistribution.PublicDomain);
+        Text(texts.Tamil, 43, 1, 1).Should().Be("ஆதியிலே வார்த்தை இருந்தது, அந்த வார்த்தை தேவனிடத்திலிருந்தது, அந்த வார்த்தை தேவனாயிருந்தது.");
+        Text(texts.Tamil, 19, 14, 1).Should().StartWith("\"தேவன் இல்லை\" என்று");
+        Verses(texts.Tamil).SelectMany(verse => verse.Words)
+            .Should().NotContain(word => word.Surface.Contains('&') || word.Trailer.Contains('&'));
+        Text(texts.Tamil, 35, 3, 19).Should().EndWith("இராகத்தலைவனுக்கு ஒப்புவிக்கப்பட்ட சங்கீதம்.");
+        texts.Tamil.Books[0].NameNative.Should().Be("ஆதியாகமம்");
+        texts.Tamil.Books.Single(book => book.CanonicalOrdinal == 9).NameNative.Should().Be("சாமுவேலின் முதலாம் புஸ்தகம்");
+        texts.Tamil.Books.Single(book => book.CanonicalOrdinal == 22).NameNative.Should().Be("சாலொமோனின் உன்னதப்பாட்டு");
+        texts.Tamil.Books.Single(book => book.CanonicalOrdinal == 37).NameNative.Should().Be("ஆகாய் தீர்க்கதரிசியின் புஸ்தகம்");
+        texts.Tamil.Books.Should().OnlyContain(book => !string.IsNullOrEmpty(book.NameNative) && !book.NameNative!.Any(char.IsAsciiLetter));
     }
 }
