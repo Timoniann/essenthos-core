@@ -9,9 +9,17 @@ the verses' order, every word exactly as the Bereia prints it (the clause's firs
 case only), taken in at most MAX_PIECES unbroken runs: the verses with words left out, never a word
 added, changed or moved.
 
+A clause no quote says may instead be rendered into Portuguese from its English: known-for-rendered.tsv
+(`id TAB english TAB portuguese`) lists those. A rendering is not proved against the verses; it is
+accepted only for a clause with no quote, and only while its English is still the clause's English.
+Every other row must pass as a quote.
+
+Without --answers the rows are read from the Portuguese file itself, so the shipped file can be proved
+again from the repository alone: every row is a quote that passes, or the rendering the list gives.
+
 Usage:
-  python known_for_check.py --resources <Resources> --store <Resources/Essenthos> --answers <dir of *.out.tsv>
-      [--write] [--report <file.tsv>]
+  python known_for_check.py --resources <Resources> --store <Resources/Essenthos> [--answers <dir of *.out.tsv>]
+      [--rendered <known-for-rendered.tsv>] [--write] [--report <file.tsv>]
 Without --write it checks and writes nothing; it exits 1 when any answer fails.
 """
 import argparse
@@ -83,14 +91,29 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--resources', required=True)
     parser.add_argument('--store', required=True)
-    parser.add_argument('--answers', required=True)
+    parser.add_argument('--answers', help="the quoters' answers; without it, the rows of the Portuguese file")
+    parser.add_argument('--rendered', default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                            'known-for-rendered.tsv'))
     parser.add_argument('--write', action='store_true')
     parser.add_argument('--report')
     args = parser.parse_args()
 
     clauses = {c['id']: c for c in known_for_work.load(args.resources, args.store)}
     answers, problems = {}, []
-    for path in sorted(glob.glob(os.path.join(args.answers, '*.out.tsv'))):
+    por_path = os.path.join(args.store, 'records', 'i18n', 'por', 'known-for.tsv')
+    answer_files = sorted(glob.glob(os.path.join(args.answers, '*.out.tsv'))) if args.answers else []
+    if not args.answers:
+        for row in known_for_work.rows(por_path):
+            key = f'{row["slug"]}#{row["ordinal"]}'
+            if key not in clauses:
+                problems.append(f'{key}: no such clause')
+            elif key in answers:
+                problems.append(f'{key}: two rows')
+            else:
+                answers[key] = unicodedata.normalize('NFC', row['text'].strip())
+        for key in clauses:
+            answers.setdefault(key, '')
+    for path in answer_files:
         with open(path, encoding='utf-8') as f:
             for number, line in enumerate(f, 1):
                 line = line.rstrip('\r\n')
@@ -108,8 +131,32 @@ def main():
                 else:
                     answers[key] = text
 
+    rendered = {}
+    for row in known_for_work.rows(args.rendered) if os.path.exists(args.rendered) else []:
+        key, text = row['id'], unicodedata.normalize('NFC', row['portuguese'].strip())
+        if key not in clauses:
+            problems.append(f'{key}: rendered, but no such clause')
+        elif key in rendered:
+            problems.append(f'{key}: rendered twice')
+        elif row['english'] != clauses[key]['english']:
+            problems.append(f'{key}: rendered from an English the clause no longer has: {row["english"]}')
+        elif not text or not ALLOWED.match(text) or text.endswith('.'):
+            problems.append(f'{key}: the rendering is empty, holds a character no clause holds or ends with a full stop: {text}')
+        else:
+            rendered[key] = text
+    for key, text in rendered.items():
+        answer = answers.get(key, '')
+        if args.answers and answer:
+            problems.append(f'{key}: both quoted and rendered: {answer}')
+        elif not args.answers and answer != text:
+            problems.append(f'{key}: the file says other than its rendering: {answer}')
+        answers[key] = None
+
     passed, report = {}, []
     for key, text in answers.items():
+        if text is None:
+            report.append((key, 'rendered', rendered[key], ''))
+            continue
         if not text:
             report.append((key, 'empty', '', ''))
             continue
@@ -137,25 +184,26 @@ def main():
     counts = {}
     for row in report:
         counts[row[1]] = counts.get(row[1], 0) + 1
-    print(f'{len(clauses)} clauses, {len(answers)} answered, {len(passed)} quoted, '
+    print(f'{len(clauses)} clauses, {len(answers)} answered, {len(passed)} quoted, {len(rendered)} rendered, '
           f'{counts.get("empty", 0)} left English, {len(missing)} not answered, {len(problems)} problems; '
-          f'pieces {dict(sorted((k, v) for k, v in counts.items() if k != "empty"))}')
+          f'pieces {dict(sorted((k, v) for k, v in counts.items() if k not in ("empty", "rendered")))}')
     for problem in problems:
         print('  ' + problem)
     if problems:
         return 1
     if args.write:
-        path = os.path.join(args.store, 'records', 'i18n', 'por', 'known-for.tsv')
+        path = por_path
         with open(path, encoding='utf-8') as f:
             comments = [line for line in f if line.startswith('#')]
         with open(path, 'w', encoding='utf-8', newline='\n') as f:
             f.writelines(comments)
             f.write('slug\tordinal\ttext\n')
             for key in clauses:
-                if key in passed:
+                text = passed.get(key) or rendered.get(key)
+                if text:
                     slug, ordinal = key.split('#')
-                    f.write(f'{slug}\t{ordinal}\t{passed[key]}\n')
-        print(f'written {len(passed)} rows to {path}')
+                    f.write(f'{slug}\t{ordinal}\t{text}\n')
+        print(f'written {len(passed)} quoted and {len(rendered)} rendered rows to {path}')
     return 0
 
 
