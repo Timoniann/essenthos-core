@@ -187,6 +187,11 @@ Resources/Essenthos/geez/*
 # too, read by model-reading-pairs; the backup keeps them.
 Resources/Essenthos/model-links/
 
+# The owner's events, periods and genealogy notes, one ESSX file per book (events/<book>.essx), uploaded and edited in his
+# console, with the versions each save replaced under events/history/. His own data, kept out of git because it is large
+# and binary; the backup mirrors Resources/ whole, which is its second copy.
+Resources/Essenthos/events/
+
 # Raw model output of generation runs: tens to hundreds of MB, rewritten while a run works. A run writes under
 # Resources/Essenthos/generation/<run>/ (the backup mirrors Resources/ whole, so it is kept there while it works); what a
 # loader reads from it is committed under its own path, and the finished run folder moves to

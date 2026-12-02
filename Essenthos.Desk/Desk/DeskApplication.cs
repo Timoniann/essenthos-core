@@ -57,6 +57,8 @@ internal static class DeskApplication
         builder.Services.AddSingleton<Visitors>();
         builder.Services.AddSingleton<EssxInspector>();
         builder.Services.AddSingleton<EssxConverter>();
+        builder.Services.AddSingleton<EventVerses>();
+        builder.Services.AddSingleton<EventBoard>();
         builder.Services.AddSingleton(new OperationAllowance(
             builder.Configuration.GetSection("Desk:Operations").Get<string[]>() ?? []));
         builder.Services.AddSingleton<Operations>();
@@ -94,6 +96,7 @@ internal static class DeskApplication
         desk.MapVisitors();
         desk.MapEssx();
         desk.MapEssxConversion();
+        desk.MapEvents();
 
         return app;
     }
