@@ -174,7 +174,7 @@ internal static class MappingMerge
             NarrowLaidStrong(entries, pinned, input.Yielded ?? [], report);
         }
 
-        var active = entries.Where(e => e.Status is null).ToList();
+        var active = entries.Where(e => e.Status is null && e.Row.Method != MappingMethods.Settled).ToList();
         var candidates = active
             .GroupBy(e => e.Row.Shape, StringComparer.Ordinal)
             .Select(group =>
@@ -221,6 +221,7 @@ internal static class MappingMerge
         }
 
         var orphans = KeepOrphans(accepted, withdrawn, pinned, held);
+        Settle(input, entries, accepted);
         accepted.Sort(CompareBySort);
         var (final, collisions) = Finalise(input, accepted);
         if (input.Verses is { } verses)
@@ -631,6 +632,75 @@ internal static class MappingMerge
     }
 
     /// <summary>
+    /// The settled absences (<see cref="SettledSource"/>), once every other link has stood or fallen: a settled row stands only
+    /// where no standing link names any of its words on its own side, the TO side for an omission and the FROM side for an
+    /// expansion, and no settled row set before it does. It takes no word from a link and keeps none from being made; one
+    /// that finds its word named is withdrawn by that link's method.
+    /// </summary>
+    private static void Settle(Input input, List<Entry> entries, List<Candidate> accepted)
+    {
+        var from = new Dictionary<string, string>(StringComparer.Ordinal);
+        var to = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var candidate in accepted)
+        {
+            var method = candidate.Top.Row.Method;
+            foreach (var key in MappingText.Split(candidate.Top.Row.From))
+            {
+                from.TryAdd(key, method);
+            }
+
+            foreach (var key in MappingText.Split(candidate.Top.Row.To))
+            {
+                to.TryAdd(key, method);
+            }
+        }
+
+        var settled = entries
+            .Where(e => e.Status is null && e.Row.Method == MappingMethods.Settled)
+            .GroupBy(e => e.Row.Shape, StringComparer.Ordinal)
+            .Select(group =>
+            {
+                var rows = group.OrderBy(e => e, TopFirst).ToList();
+                return new Candidate(group.Key, rows, rows[0])
+                {
+                    Rank = MappingMethods.GivesWay,
+                    Sort = MappingText.SortKey(rows[0].Row.From, rows[0].Row.To, input.FromText, input.ToText),
+                };
+            })
+            .ToList();
+        settled.Sort(CompareBySort);
+
+        foreach (var candidate in settled)
+        {
+            var row = candidate.Top.Row;
+            var (named, words) = row.Relation switch
+            {
+                "expands" => (from, MappingText.Split(row.From).ToList()),
+                "omits" => (to, MappingText.Split(row.To).ToList()),
+                _ => throw new InvalidDataException(
+                    $"{input.Pair}: a settled row states an absence, expands or omits, not '{row.Relation}' ({row.From}|{row.To})."),
+            };
+
+            if (words.Select(key => named.GetValueOrDefault(key)).FirstOrDefault(method => method is not null) is { } holder)
+            {
+                foreach (var entry in candidate.Rows)
+                {
+                    entry.Status = MappingStatus.WithdrawnBy(holder);
+                }
+
+                continue;
+            }
+
+            foreach (var key in words)
+            {
+                named[key] = MappingMethods.Settled;
+            }
+
+            accepted.Add(candidate);
+        }
+    }
+
+    /// <summary>
     /// An accepted shape no standing claim proposes becomes a link of method ruling. Run after the steps that withdraw
     /// claims (floors, supersession), so a shape proposed only by a claim they withdraw still stands.
     /// </summary>
@@ -641,7 +711,7 @@ internal static class MappingMerge
             var from = Normal(ruling.From, input.FromText);
             var to = Normal(ruling.To, input.ToText);
             var shape = from + "|" + to;
-            if (!entries.Any(e => e.Status is null && e.Row.Shape == shape))
+            if (!entries.Any(e => e.Status is null && e.Row.Shape == shape && e.Row.Method != MappingMethods.Settled))
             {
                 entries.Add(new Entry(MappingMethods.Ruling, -1, new MappingRow(from, to,
                     ruling.Relation.Length == 0 ? "renders" : ruling.Relation, MappingMethods.Ruling, null,

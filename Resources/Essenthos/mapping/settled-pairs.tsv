@@ -1,0 +1,5 @@
+# product    Essenthos/mapping/settled-pairs.tsv
+# producer   by hand
+# The pairs whose words are settled as having no counterpart in the other text, and the kinds of evidence each settles by (settled-pairs; FTR-2049). verse-absent: a whole verse the other text does not have, set only where not one word of it is linked. object-marker: the Hebrew object marker without a suffix against a Greek text (linking conventions L18, L39). A settled word only fills silence: the merge sets it only where no other link of the pair names it. A kind is switched on for a pair once a blind sample of 40 of its words reads 38 right (mapping/measures).
+pair	kinds	note
+GRCBRENT-BHSA	verse-absent,object-marker	Brenton's Septuagint against BHSA: its additions and Psalm 151, the verses the Greek lacks; the bare object marker

@@ -1144,7 +1144,9 @@ public static class Datasets
             + "placed on the words of the original that name the same person, place or people; and the "
             + "words a translation's own italics or brackets set apart as its translators', marked as "
             + "absent from the original. Every one of them carries a "
-            + "confidence, which is how it is told apart from testimony. And the parallel passages — "
+            + "confidence, which is how it is told apart from testimony. And the words shown to have no "
+            + "counterpart where the other text lacks their verse or the linking conventions give them "
+            + "none, set only where no other link names them. And the parallel passages — "
             + "Samuel and Kings beside Chronicles, the psalms written twice, the first three gospels — "
             + "found where two passages share a long run of the same words in the Hebrew or the Greek.",
             "Essenthos", Links: true, OwnWork: true, Methods:
@@ -1178,6 +1180,11 @@ public static class Datasets
                 "Young's Literal Translation 1898, the words its square brackets mark as the translator's own",
                 "Biblica Open New Ukrainian Translation 2022, the words it marks as added",
                 "Brenton 1844, the words its italics print as the translator's own",
+
+                // Words settled as having no counterpart in the other text from evidence of our own: a
+                // verse the other text does not have, a grammatical word the linking conventions give
+                // no counterpart. They only fill words no other link of the pair names.
+                Sources.SettledCredit,
                 // Literally how the rows begin, because these double as the source-string
                 // prefixes the dataset claims: the English of the lexicon is public domain and the
                 // rendering into a reader's language is this project's, so the row names the model,

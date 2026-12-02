@@ -233,6 +233,7 @@ Resources/Essenthos/editions/
 Resources/Essenthos/mapping/*
 !Resources/Essenthos/mapping/measures.tsv
 !Resources/Essenthos/mapping/redraw-holds.tsv
+!Resources/Essenthos/mapping/settled-pairs.tsv
 !Resources/Essenthos/mapping/*/
 Resources/Essenthos/mapping/*/*
 !Resources/Essenthos/mapping/*/rulings.tsv

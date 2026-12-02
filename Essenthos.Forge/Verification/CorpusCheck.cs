@@ -721,6 +721,54 @@ internal sealed class CorpusCheck(AppDbContext db, ILogger<CorpusCheck> logger, 
     /// than a rounding.
     /// </para>
     /// </summary>
+    /// <summary>
+    /// Both sides of every pair some of whose words are settled as having no counterpart (<see cref="PairAccount"/>), each over
+    /// the words of the books both texts hold. A word is linked if a link of the pair renders it, stated if not and an absence a
+    /// source, a person or EVIDENTIA writes names it, settled if neither and a settled absence names it, and silent otherwise.
+    /// </summary>
+    private static readonly string AccountedSql =
+        """
+        WITH settled AS (
+            SELECT id FROM provenance WHERE starts_with(source, @settled)
+        ),
+        pairs AS (
+            SELECT DISTINCT l.from_text_id, l.to_text_id
+            FROM link l
+            WHERE l.provenance_id IN (SELECT id FROM settled)
+        ),
+        claimed AS (
+            SELECT lw.word_id, lw.side, l.from_text_id, l.to_text_id,
+                   bool_or(l.relation IN ('renders', 'equals')) AS rendered,
+                   bool_or(l.relation IN ('omits', 'expands', 'transposes') AND l.provenance_id NOT IN (SELECT id FROM settled)) AS stated,
+                   bool_or(l.relation IN ('omits', 'expands') AND l.provenance_id IN (SELECT id FROM settled)) AS settled
+            FROM pairs p
+            JOIN link l ON l.from_text_id = p.from_text_id AND l.to_text_id = p.to_text_id
+            JOIN link_word lw ON lw.link_id = l.id
+            GROUP BY lw.word_id, lw.side, l.from_text_id, l.to_text_id
+        ),
+        sides AS (
+            SELECT from_text_id, to_text_id, 'from' AS side, from_text_id AS text_id, to_text_id AS other_id FROM pairs
+            UNION ALL
+            SELECT from_text_id, to_text_id, 'to', to_text_id, from_text_id FROM pairs
+        )
+        SELECT t.slug, o.slug, s.side, count(*),
+               count(*) FILTER (WHERE c.rendered),
+               count(*) FILTER (WHERE c.rendered IS NOT TRUE AND c.stated),
+               count(*) FILTER (WHERE c.rendered IS NOT TRUE AND c.stated IS NOT TRUE AND c.settled),
+               count(*) FILTER (WHERE c.rendered IS NOT TRUE AND c.stated IS NOT TRUE AND c.settled IS NOT TRUE)
+        FROM sides s
+        JOIN text t ON t.id = s.text_id
+        JOIN text o ON o.id = s.other_id
+        JOIN book b ON b.text_id = s.text_id
+        JOIN verse v ON v.book_id = b.id
+        JOIN word w ON w.verse_id = v.id
+        LEFT JOIN claimed c ON c.word_id = w.id AND c.side = s.side
+            AND c.from_text_id = s.from_text_id AND c.to_text_id = s.to_text_id
+        WHERE EXISTS (SELECT 1 FROM book ob WHERE ob.text_id = s.other_id AND ob.canonical_ordinal = b.canonical_ordinal)
+        GROUP BY t.slug, o.slug, s.side
+        ORDER BY t.slug, o.slug, s.side
+        """;
+
     private const string AbsenceSql =
         """
         WITH stated AS (
@@ -1547,6 +1595,11 @@ internal sealed class CorpusCheck(AppDbContext db, ILogger<CorpusCheck> logger, 
                 command.Parameters.AddWithValue("texts", Varied);
             });
 
+        var accounted = sessions.Read("accounted", AccountedSql, reader => new PairAccount(
+                reader.GetString(0), reader.GetString(1), reader.GetString(2), (int)reader.GetInt64(3), (int)reader.GetInt64(4),
+                (int)reader.GetInt64(5), (int)reader.GetInt64(6), (int)reader.GetInt64(7)),
+            parameters: command => command.Parameters.AddWithValue("settled", Sources.SettledCredit));
+
         var twoParents = sessions.Read("two parents", TwoParentsSql, reader => new TwoParents(
             reader.GetString(0), reader.GetString(1), reader.GetFieldValue<string[]>(2)));
 
@@ -1585,7 +1638,7 @@ internal sealed class CorpusCheck(AppDbContext db, ILogger<CorpusCheck> logger, 
         return new CorpusMeasures(
             await coverage, Reach.Gather(await reach), await contention, await crowding, Absence.Gather(await absence),
             await pairing, await agreement, await vote, integrityFound, await shared, await unaligned,
-            await stranded, await variation, lexicon, parents);
+            await stranded, await variation, lexicon, parents, await accounted);
     }
 
     /// <summary>
