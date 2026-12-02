@@ -1,0 +1,90 @@
+{
+  "about": "The project owner's choices about the pictures on person and place pages, made in his console: a picture hidden from the site, the one a page leads with, a caption of his own. Each names the person or place by its slug and the picture by its path under Resources/Images. The image loader applies them on its next run (the Forge images verb).",
+  "images": [
+    {
+      "entity": "elijah",
+      "file": "generated/elijah.webp",
+      "hidden": true
+    },
+    {
+      "entity": "erastus-2",
+      "file": "generated/erastus-2.webp",
+      "hidden": true
+    },
+    {
+      "entity": "joshua-4",
+      "file": "generated/jeshua-3.webp",
+      "hidden": true
+    },
+    {
+      "entity": "jesus",
+      "file": "generated/jesus.webp",
+      "hidden": true
+    },
+    {
+      "entity": "david",
+      "file": "generated/david.webp",
+      "hidden": true
+    },
+    {
+      "entity": "solomon",
+      "file": "generated/solomon.webp",
+      "hidden": true
+    },
+    {
+      "entity": "jeremiah-6",
+      "file": "generated/jeremiah-6.webp",
+      "hidden": true
+    },
+    {
+      "entity": "hezekiah",
+      "file": "generated/hezekiah.webp",
+      "hidden": true
+    },
+    {
+      "entity": "pharaoh-4",
+      "file": "generated/pharaoh-4.webp",
+      "hidden": true
+    },
+    {
+      "entity": "judah",
+      "file": "generated/judah.webp",
+      "hidden": true
+    },
+    {
+      "entity": "john",
+      "file": "generated/john.webp",
+      "hidden": true
+    },
+    {
+      "entity": "elijah",
+      "file": "generated/elijah-7.webp",
+      "hidden": true
+    },
+    {
+      "entity": "jeroboam",
+      "file": "generated/jeroboam.webp",
+      "hidden": true
+    },
+    {
+      "entity": "elisha",
+      "file": "generated/elisha.webp",
+      "hidden": true
+    },
+    {
+      "entity": "balaam",
+      "file": "generated/balaam.webp",
+      "hidden": true
+    },
+    {
+      "entity": "josiah",
+      "file": "generated/josiah.webp",
+      "hidden": true
+    },
+    {
+      "entity": "samson",
+      "file": "generated/samson.webp",
+      "hidden": true
+    }
+  ]
+}
