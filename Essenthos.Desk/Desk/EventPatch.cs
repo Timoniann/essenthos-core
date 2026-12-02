@@ -10,15 +10,17 @@ internal sealed record EventFieldChange(string Field, JsonNode? Before, JsonNode
 /// <param name="Title">The record's title in the version that stays: the new one, or the stored one of a removal.</param>
 /// <param name="Parent">The record's parent in that version, null at the top.</param>
 /// <param name="Fields">Field by field what moved: every field of an addition or removal that holds something, the changed ones of a change.</param>
+/// <param name="Key">The record's key (<see cref="EventChecks.KeyOf"/>), which the owner's acceptance names: references of different books may share an id.</param>
 internal sealed record EventRecordChange(
     string Id,
     string Change,
     string? Title,
     string? Type,
     string? Parent,
-    IReadOnlyList<EventFieldChange> Fields);
+    IReadOnlyList<EventFieldChange> Fields,
+    string Key);
 
-/// <summary>The children of one parent (or the top level, <see cref="Parent"/> empty) stand in another order, read over the records both versions keep there.</summary>
+/// <summary>The children of one parent (or the top level, <see cref="Parent"/> empty) stand in another order, read over the records both versions keep there; each named by its key.</summary>
 internal sealed record EventOrderChange(string Parent, IReadOnlyList<string> Before, IReadOnlyList<string> After);
 
 /// <summary>What a new version changes against the stored one.</summary>
@@ -34,7 +36,7 @@ internal sealed record EventDiff(
 }
 
 /// <summary>What the owner took of an uploaded version, record by record.</summary>
-/// <param name="Records">The ids whose addition, change or removal he accepted.</param>
+/// <param name="Records">The keys of the records whose addition, change or removal he accepted.</param>
 /// <param name="Meta">Whether the file's new description replaces the stored one.</param>
 /// <param name="Order">The parents (empty for the top level) whose new order of children he accepted.</param>
 internal sealed record EventAcceptance(IReadOnlySet<string> Records, bool Meta, IReadOnlySet<string> Order);
@@ -79,21 +81,21 @@ internal static class EventPatch
     public static EventDiff Diff(EventStore before, EventStore after, EventScope? scope = null)
     {
         scope ??= EventScope.All;
-        var stored = First(before);
-        var incoming = First(after);
+        var stored = Index(before);
+        var incoming = Index(after);
         var spoken = InScope(before, scope);
         var changes = new List<EventRecordChange>();
         var unchanged = 0;
-        foreach (var record in incoming.Values)
+        foreach (var (key, _, record) in incoming.Values)
         {
-            if (!stored.TryGetValue(record.Id, out var was))
+            if (!stored.TryGetValue(key, out var was))
             {
                 changes.Add(new EventRecordChange(record.Id, Added, record.Title, record.Type, record.Parent,
-                    [.. Fields(record).Where(f => Holds(f.Value)).Select(f => new EventFieldChange(f.Name, null, f.Value))]));
+                    [.. Fields(record).Where(f => Holds(f.Value)).Select(f => new EventFieldChange(f.Name, null, f.Value))], key));
                 continue;
             }
 
-            var moved = Fields(was).Zip(Fields(record))
+            var moved = Fields(was.Record).Zip(Fields(record))
                 .Where(pair => !JsonNode.DeepEquals(pair.First.Value, pair.Second.Value))
                 .Select(pair => new EventFieldChange(pair.First.Name, pair.First.Value, pair.Second.Value))
                 .ToList();
@@ -103,18 +105,18 @@ internal static class EventPatch
             }
             else
             {
-                changes.Add(new EventRecordChange(record.Id, Changed, record.Title, record.Type, record.Parent, moved));
+                changes.Add(new EventRecordChange(record.Id, Changed, record.Title, record.Type, record.Parent, moved, key));
             }
         }
 
-        foreach (var record in stored.Values.Where(r => !incoming.ContainsKey(r.Id) && spoken.Contains(r.Id)))
+        foreach (var (key, _, record) in stored.Values.Where(e => !incoming.ContainsKey(e.Key) && spoken.Contains(e.Key)))
         {
             changes.Add(new EventRecordChange(record.Id, Removed, record.Title, record.Type, record.Parent,
-                [.. Fields(record).Where(f => Holds(f.Value)).Select(f => new EventFieldChange(f.Name, f.Value, null))]));
+                [.. Fields(record).Where(f => Holds(f.Value)).Select(f => new EventFieldChange(f.Name, f.Value, null))], key));
         }
 
         return new EventDiff(changes, MetaChanges(before, after, scope),
-            OrderChanges(stored.Values.Where(r => spoken.Contains(r.Id)), incoming), unchanged);
+            OrderChanges(stored.Values.Where(e => spoken.Contains(e.Key)), incoming.Values), unchanged);
     }
 
     /// <summary>
@@ -127,29 +129,29 @@ internal static class EventPatch
     public static EventStore Merge(EventStore before, EventStore after, EventAcceptance accepted, EventScope? scope = null)
     {
         scope ??= EventScope.All;
-        var stored = First(before);
-        var incoming = First(after);
+        var stored = Index(before);
+        var incoming = Index(after);
         var spoken = InScope(before, scope);
-        var chosen = new Dictionary<string, (EventRecord Record, bool New)>(StringComparer.Ordinal);
-        foreach (var id in stored.Keys.Union(incoming.Keys))
+        var chosen = new Dictionary<string, Entry>(StringComparer.Ordinal);
+        foreach (var key in stored.Keys.Union(incoming.Keys))
         {
-            var take = accepted.Records.Contains(id);
-            switch (stored.TryGetValue(id, out var was), incoming.TryGetValue(id, out var now))
+            var take = accepted.Records.Contains(key);
+            switch (stored.TryGetValue(key, out var was), incoming.TryGetValue(key, out var now))
             {
                 case (true, true):
-                    chosen[id] = take ? (now!, true) : (was!, false);
+                    chosen[key] = take ? now! : was!;
                     break;
-                case (true, false) when !take || !spoken.Contains(id):
-                    chosen[id] = (was!, false);
+                case (true, false) when !take || !spoken.Contains(key):
+                    chosen[key] = was!;
                     break;
                 case (false, true) when take:
-                    chosen[id] = (now!, true);
+                    chosen[key] = now!;
                     break;
             }
         }
 
         var problems = chosen.Values
-            .Where(c => c.Record.Parent is { } parent && !chosen.ContainsKey(parent))
+            .Where(c => c.Parent is { } parent && !chosen.ContainsKey(parent))
             .Select(c => $"{c.Record.Id} would stay without its parent {c.Record.Parent}: keep the parent, or take {c.Record.Id} away with it.")
             .ToList();
         if (problems.Count > 0)
@@ -157,16 +159,16 @@ internal static class EventPatch
             throw new EventMergeException(problems);
         }
 
-        var storedChildren = Children(before.Records.Where(r => stored[r.Id] == r));
-        var incomingChildren = Children(after.Records.Where(r => incoming[r.Id] == r));
+        var storedChildren = Children(stored.Values);
+        var incomingChildren = Children(incoming.Values);
         var children = chosen.Values
-            .GroupBy(c => c.Record.Parent ?? Top, StringComparer.Ordinal)
+            .GroupBy(c => c.Parent ?? Top, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
 
         List<string> Ordered(string parent)
         {
             var mine = children.GetValueOrDefault(parent) ?? [];
-            var ids = mine.Select(c => c.Record.Id).ToHashSet(StringComparer.Ordinal);
+            var ids = mine.Select(c => c.Key).ToHashSet(StringComparer.Ordinal);
             var newOrder = accepted.Order.Contains(parent) || (parent != Top && !stored.ContainsKey(parent));
             var (primary, secondary) = newOrder
                 ? (incomingChildren.GetValueOrDefault(parent) ?? [], storedChildren.GetValueOrDefault(parent) ?? [])
@@ -186,9 +188,9 @@ internal static class EventPatch
                 }
             }
 
-            foreach (var id in mine.Select(c => c.Record.Id).Where(id => !order.Contains(id)))
+            foreach (var key in mine.Select(c => c.Key).Where(key => !order.Contains(key)))
             {
-                order.Add(id);
+                order.Add(key);
             }
 
             return order;
@@ -197,10 +199,10 @@ internal static class EventPatch
         var records = new List<EventRecord>(chosen.Count);
         void Walk(string parent)
         {
-            foreach (var id in Ordered(parent))
+            foreach (var key in Ordered(parent))
             {
-                records.Add(chosen[id].Record);
-                Walk(id);
+                records.Add(chosen[key].Record);
+                Walk(key);
             }
         }
 
@@ -261,33 +263,48 @@ internal static class EventPatch
             .Select(b => KeyValuePair.Create(b.Key, b.Value?.DeepClone())));
     }
 
-    /// <summary>The ids of the stored records of the books the version speaks for.</summary>
+    /// <summary>The keys of the stored records of the books the version speaks for.</summary>
     private static HashSet<string> InScope(EventStore store, EventScope scope)
     {
         var books = EventChecks.BooksOf(store.Records);
-        return store.Records.Where((_, index) => scope.Covers(books[index])).Select(r => r.Id).ToHashSet(StringComparer.Ordinal);
+        return store.Records
+            .Select((record, index) => (Key: EventChecks.KeyOf(record, books[index]), Book: books[index]))
+            .Where(r => scope.Covers(r.Book))
+            .Select(r => r.Key)
+            .ToHashSet(StringComparer.Ordinal);
     }
 
-    /// <summary>Each record by its id; where an id is used twice, its first record (the check refuses such a book).</summary>
-    private static Dictionary<string, EventRecord> First(EventStore store)
+    /// <param name="Parent">The parent's key: that of the nearest record before it with the parent's id.</param>
+    private sealed record Entry(string Key, string? Parent, EventRecord Record);
+
+    /// <summary>
+    /// Each record by its key, in the version's order; where a key is used twice, its first record (the check refuses
+    /// such a store).
+    /// </summary>
+    private static Dictionary<string, Entry> Index(EventStore store)
     {
-        var byId = new Dictionary<string, EventRecord>(StringComparer.Ordinal);
-        foreach (var record in store.Records)
+        var keys = EventChecks.KeysOf(store.Records);
+        var latest = new Dictionary<string, string>(StringComparer.Ordinal);
+        var byKey = new Dictionary<string, Entry>(StringComparer.Ordinal);
+        for (var index = 0; index < store.Records.Count; index++)
         {
-            byId.TryAdd(record.Id, record);
+            var record = store.Records[index];
+            var parent = record.Parent is { } id ? latest.GetValueOrDefault(id) ?? id : null;
+            byKey.TryAdd(keys[index], new Entry(keys[index], parent, record));
+            latest[record.Id] = keys[index];
         }
 
-        return byId;
+        return byKey;
     }
 
-    private static Dictionary<string, List<string>> Children(IEnumerable<EventRecord> records) =>
-        records.GroupBy(r => r.Parent ?? Top, StringComparer.Ordinal)
-            .ToDictionary(g => g.Key, g => g.Select(r => r.Id).ToList(), StringComparer.Ordinal);
+    private static Dictionary<string, List<string>> Children(IEnumerable<Entry> entries) =>
+        entries.GroupBy(e => e.Parent ?? Top, StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => g.Select(e => e.Key).ToList(), StringComparer.Ordinal);
 
-    private static List<EventOrderChange> OrderChanges(IEnumerable<EventRecord> stored, Dictionary<string, EventRecord> incoming)
+    private static List<EventOrderChange> OrderChanges(IEnumerable<Entry> stored, IEnumerable<Entry> incoming)
     {
         var before = Children(stored);
-        var after = Children(incoming.Values);
+        var after = Children(incoming);
         var changes = new List<EventOrderChange>();
         foreach (var (parent, was) in before)
         {
@@ -373,7 +390,12 @@ internal static class EventPatch
         yield return ("crossReferences", Strings(record.CrossReferences));
         yield return ("confidence", record.Confidence);
         yield return ("disputes", Strings(record.Disputes));
-        yield return ("extra", record.Extra is null ? null : JsonNode.Parse(record.Extra));
+        var extra = record.Extra is null ? null : JsonNode.Parse(record.Extra)!.AsObject();
+        yield return (EventFiles.TargetKey, extra?[EventFiles.TargetKey]?.DeepClone());
+        yield return (EventFiles.TargetRationaleKey, extra?[EventFiles.TargetRationaleKey]?.DeepClone());
+        extra?.Remove(EventFiles.TargetKey);
+        extra?.Remove(EventFiles.TargetRationaleKey);
+        yield return ("extra", extra is null || extra.Count == 0 ? null : extra);
     }
 
     private static JsonArray Strings(IEnumerable<string> items) => new([.. items.Select(item => (JsonNode?)JsonValue.Create(item))]);

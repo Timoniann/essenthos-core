@@ -70,6 +70,7 @@ internal sealed record EventMergeRequest(string? Note);
 /// <param name="Stored">Whether the store exists already, so that the upload is a patch and not the first version.</param>
 /// <param name="BaseSha">The stored file's hash, for the apply.</param>
 /// <param name="Whole">Whether the upload is the store's own export, which describes the store as well as its books.</param>
+/// <param name="Map">What a cross-reference map does entry by entry; null for an events file.</param>
 internal sealed record EventPatchView(
     IReadOnlyList<EventBookInfo> Books,
     bool Detected,
@@ -77,7 +78,8 @@ internal sealed record EventPatchView(
     string? BaseSha,
     int Records,
     bool Whole,
-    EventCheckView Check);
+    EventCheckView Check,
+    EventMapView? Map = null);
 
 internal sealed record EventRefusal(string Problem, IReadOnlyList<EventIssue> Issues);
 
@@ -97,7 +99,13 @@ internal sealed record EventRefusal(string Problem, IReadOnlyList<EventIssue> Is
 /// The first version kept one file per book (<c>events/&lt;book&gt;.essx</c>). <see cref="MergeBooks"/> reads them all
 /// into the store once, ids as they were, and moves each into <c>events/history/&lt;book&gt;/</c> as the version the
 /// store replaced. Ids two books share and records two books probably both tell are not merged: the checks name them
-/// on the page, and the store refuses uploads until no id is shared.
+/// on the page, and the store refuses uploads until no id is shared. References are the exception: a model writes the
+/// stub of a record of another book once in each book that mentions it, so stubs of different books may share an id,
+/// and a record is told apart by its key (<see cref="EventChecks.KeyOf"/>).
+/// </para>
+/// <para>
+/// A cross-reference map (<see cref="EventMaps"/>) uploads on the same page and is previewed and kept like a patch: it
+/// gives stubs their <c>target</c>, and is logged as <c>action: map</c>.
 /// </para>
 /// </summary>
 internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses verses)
@@ -113,7 +121,7 @@ internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses ver
     private const int LoggedValues = 8000;
 
     /// <summary>The key under which a model's file's other top-level keys are kept in its book's description.</summary>
-    public const string FileKeys = "$file";
+    public const string FileKeys = EventFiles.FileKeys;
 
     private readonly SemaphoreSlim _gate = new(1, 1);
 
@@ -126,7 +134,7 @@ internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses ver
     private string History(string name) => Path.Combine(Folder, "history", name);
 
     public static (string Slug, int Ordinal)? Book(string? book) =>
-        BookReferences.ResolveOrdinal(book) is { } ordinal ? (BookReferences.Slug(ordinal), ordinal) : null;
+        EventFiles.ResolveBook(book) is { } ordinal ? (BookReferences.Slug(ordinal), ordinal) : null;
 
     public EventStoreView Read()
     {
@@ -222,6 +230,17 @@ internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses ver
     {
         var books = EventChecks.BooksIn(incoming).ToHashSet();
         var detected = books.Count > 0;
+        if (incoming.Collection)
+        {
+            foreach (var (slug, _) in incoming.Books)
+            {
+                books.Add(Book(slug)!.Value.Ordinal);
+            }
+
+            return (new EventStore(new JsonObject(), incoming.Books.DeepClone().AsObject(), new JsonObject(), incoming.Records),
+                new EventScope(books, Whole: false), detected);
+        }
+
         if (!detected && !incoming.Described)
         {
             if (named is null)
@@ -267,13 +286,17 @@ internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses ver
             var bookOf = new Dictionary<string, int?>(StringComparer.Ordinal);
             for (var i = 0; i < stored.Records.Count; i++)
             {
-                bookOf.TryAdd(stored.Records[i].Id, storedBooks[i]);
+                if (stored.Records[i].Type != EventChecks.Reference)
+                {
+                    bookOf.TryAdd(stored.Records[i].Id, storedBooks[i]);
+                }
             }
 
             var uploadBooks = EventChecks.BooksOf(upload.Records);
             for (var i = 0; i < upload.Records.Count; i++)
             {
-                if (bookOf.TryGetValue(upload.Records[i].Id, out var was) && was is { } wasBook && uploadBooks[i] is { } nowBook && wasBook != nowBook)
+                if (upload.Records[i].Type != EventChecks.Reference
+                    && bookOf.TryGetValue(upload.Records[i].Id, out var was) && was is { } wasBook && uploadBooks[i] is { } nowBook && wasBook != nowBook)
                 {
                     said.Add(new EventIssue(upload.Records[i].Id, "id", "id-other-book", EventChecks.Warning, BookReferences.Name(wasBook)));
                 }
@@ -306,12 +329,57 @@ internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses ver
             }
 
             var offered = EventPatch.Diff(stored ?? EventStore.Empty, upload, scope);
-            var taken = accepted with
-            {
-                Records = accepted.Records.Where(id => offered.Records.Any(r => r.Id == id)).ToHashSet(StringComparer.Ordinal),
-            };
-            return EventPatch.Merge(stored ?? EventStore.Empty, upload, taken, scope);
+            return EventPatch.Merge(stored ?? EventStore.Empty, upload, Offered(accepted, offered), scope);
         }, "upload", note, baseSha);
+    }
+
+    /// <summary>What the owner took, of what was offered: anything else he named is let go.</summary>
+    private static EventAcceptance Offered(EventAcceptance accepted, EventDiff offered)
+    {
+        var keys = offered.Records.Select(r => r.Key).ToHashSet(StringComparer.Ordinal);
+        return accepted with { Records = accepted.Records.Where(keys.Contains).ToHashSet(StringComparer.Ordinal) };
+    }
+
+    /// <summary>
+    /// A cross-reference map read as a patch on the store: the stubs it gives a target and the records it adds a cross
+    /// reference to, with what each entry did, and the problems of the records it changes.
+    /// </summary>
+    public EventPatchView PreviewMap(JsonNode? document)
+    {
+        var (meta, entries) = EventMaps.Read(document);
+        var stored = Stored() ?? EventStore.Empty;
+        var (after, outcomes) = EventMaps.Apply(stored, entries);
+        var diff = EventPatch.Diff(stored, after);
+        var changed = diff.Records.Select(r => r.Key).ToHashSet(StringComparer.Ordinal);
+        var (issues, spans) = Inspect(after);
+        var touched = Touched(stored, after, diff);
+        return new EventPatchView(Books(after, touched), false, File.Exists(StorePath), FileView()?.Sha256, entries.Count, false,
+            new EventCheckView([.. issues.Where(i => i.Key is not null && changed.Contains(i.Key))],
+                [.. spans.Where(s => changed.Contains(s.Key))], diff),
+            new EventMapView(meta["name"] is JsonValue name && name.TryGetValue<string>(out var text) ? text : null, entries.Count, outcomes));
+    }
+
+    /// <summary>Keeps what the owner accepted of a cross-reference map.</summary>
+    public Task<EventSaveResult> ApplyMap(JsonNode? document, EventAcceptance accepted, string? note, string? baseSha)
+    {
+        var (_, entries) = EventMaps.Read(document);
+        return Store(stored =>
+        {
+            if (stored is null)
+            {
+                throw new EventMergeException(["Nothing is stored yet, so a map has no stubs to resolve. Upload the books first."]);
+            }
+
+            if (SharedIds(stored).Any())
+            {
+                throw new EventMergeException([
+                    "Two records of the store share an id, so the map cannot tell which of them it changes. Rename one of each pair on the page first.",
+                ]);
+            }
+
+            var (after, _) = EventMaps.Apply(stored, entries);
+            return EventPatch.Merge(stored, after, Offered(accepted, EventPatch.Diff(stored, after)));
+        }, "map", note, baseSha);
     }
 
     private async Task<EventSaveResult> Store(Func<EventStore?, EventStore> make, string action, string? note, string? baseSha)
@@ -490,19 +558,19 @@ internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses ver
     private static IReadOnlyList<int> Touched(EventStore before, EventStore after, EventDiff diff)
     {
         var books = new SortedSet<int>();
-        void Of(EventStore store, IReadOnlySet<string> ids)
+        void Of(EventStore store, IReadOnlySet<string> keys)
         {
             var of = EventChecks.BooksOf(store.Records);
             for (var i = 0; i < store.Records.Count; i++)
             {
-                if (ids.Contains(store.Records[i].Id) && of[i] is { } book)
+                if (of[i] is { } book && keys.Contains(EventChecks.KeyOf(store.Records[i], book)))
                 {
                     books.Add(book);
                 }
             }
         }
 
-        var ids = diff.Records.Select(r => r.Id).ToHashSet(StringComparer.Ordinal);
+        var ids = diff.Records.Select(r => r.Key).ToHashSet(StringComparer.Ordinal);
         Of(before, ids);
         Of(after, ids);
         foreach (var field in diff.Meta.Select(m => m.Field).Where(f => f.StartsWith("books.", StringComparison.Ordinal)))
@@ -519,16 +587,19 @@ internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses ver
     private static string Label(IReadOnlyList<int> books) =>
         books.Count == 0 ? "Events" : string.Join(", ", books.Select(BookReferences.Name));
 
-    /// <summary>What a save did, as the log line's <c>after</c>: the count, the books touched, and the records added, changed (with their fields) and removed.</summary>
+    /// <summary>
+    /// What a save did, as the log line's <c>after</c>: the count, the books touched, and the records added, changed
+    /// (with their fields) and removed, each by its key (its id; a reference's with its book, <c>ref-amalek@numbers</c>).
+    /// </summary>
     private static JsonObject Summary(EventStore events, EventDiff diff, IReadOnlyList<int> touched)
     {
-        JsonArray Ids(string change) => new([.. diff.Records.Where(r => r.Change == change).Select(r => (JsonNode?)JsonValue.Create(r.Id))]);
+        JsonArray Ids(string change) => new([.. diff.Records.Where(r => r.Change == change).Select(r => (JsonNode?)JsonValue.Create(r.Key))]);
 
         var changed = diff.Records.Where(r => r.Change == EventPatch.Changed).ToList();
         var withValues = new JsonObject();
         foreach (var record in changed)
         {
-            withValues[record.Id] = new JsonObject(record.Fields.Select(f =>
+            withValues[record.Key] = new JsonObject(record.Fields.Select(f =>
                 KeyValuePair.Create(f.Field, (JsonNode?)new JsonArray(f.Before?.DeepClone(), f.After?.DeepClone()))));
         }
 
@@ -539,7 +610,7 @@ internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses ver
             ["added"] = Ids(EventPatch.Added),
             ["changed"] = withValues.ToJsonString().Length <= LoggedValues
                 ? withValues
-                : new JsonObject(changed.Select(r => KeyValuePair.Create(r.Id,
+                : new JsonObject(changed.Select(r => KeyValuePair.Create(r.Key,
                     (JsonNode?)new JsonArray([.. r.Fields.Select(f => (JsonNode?)JsonValue.Create(f.Field))])))),
             ["removed"] = Ids(EventPatch.Removed),
         };
@@ -663,7 +734,9 @@ internal static class EventEndpoints
 
             try
             {
-                return Results.Ok(board.Preview(EventFiles.FromJson(document), string.IsNullOrWhiteSpace(book) ? null : book));
+                return Results.Ok(EventMaps.Is(document)
+                    ? board.PreviewMap(document)
+                    : board.Preview(EventFiles.FromJson(document), string.IsNullOrWhiteSpace(book) ? null : book));
             }
             catch (EventFormatException exception)
             {
@@ -673,16 +746,29 @@ internal static class EventEndpoints
 
         routes.MapPost("/events/patch/apply", async (EventApplyRequest request, EventBoard board) =>
         {
+            const string Moved = "The store was saved from somewhere else since this page read it. Reload it and make the change again.";
+            var accepted = new EventAcceptance(
+                (request.Accept ?? []).ToHashSet(StringComparer.Ordinal),
+                request.Meta,
+                (request.Order ?? []).ToHashSet(StringComparer.Ordinal));
+            if (EventMaps.Is(request.Document))
+            {
+                try
+                {
+                    return Saved(await board.ApplyMap(request.Document, accepted, request.Note, request.BaseSha), Moved);
+                }
+                catch (EventFormatException exception)
+                {
+                    return Unreadable(exception.Message);
+                }
+            }
+
             var parsed = Parse(request.Document);
             if (parsed.Problem is not null)
             {
                 return parsed.Problem;
             }
 
-            var accepted = new EventAcceptance(
-                (request.Accept ?? []).ToHashSet(StringComparer.Ordinal),
-                request.Meta,
-                (request.Order ?? []).ToHashSet(StringComparer.Ordinal));
             try
             {
                 return Saved(await board.Apply(parsed.Store!, string.IsNullOrWhiteSpace(request.Book) ? null : request.Book, accepted,

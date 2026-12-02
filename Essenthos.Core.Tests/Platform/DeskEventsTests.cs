@@ -444,7 +444,7 @@ public sealed class DeskEventsTests : IAsyncLifetime
         var genesis = EventBoard.Upload(Store(Genesis), null).Upload;
         var exodusFirst = Store(Edited(document => document["records"]!.AsArray().RemoveAt(0), Exodus).ToJsonString());
         var both = EventPatch.Merge(genesis, EventBoard.Upload(exodusFirst, null).Upload,
-            new EventAcceptance(new HashSet<string> { "exo-wilderness", "ref-exodus" }, true, new HashSet<string>()),
+            new EventAcceptance(new HashSet<string> { "exo-wilderness", "ref-exodus@exodus" }, true, new HashSet<string>()),
             EventBoard.Upload(exodusFirst, null).Scope);
         Ids(EventFiles.ToJson(both)).Should().Equal("gen-creation", "gen-eden", "exo-wilderness", "ref-exodus");
         both.Books.Select(b => b.Key).Should().Equal("genesis", "exodus");
@@ -496,12 +496,12 @@ public sealed class DeskEventsTests : IAsyncLifetime
             ("gen-eden", "location.verse", "verse-not-there"),
             ("gen-eden", "quotes.0.ref", "verse-unreadable"),
         ]);
-        spans.Should().ContainSingle(s => s.Id == "gen-creation").Which.Should().Be(new EventSpan("gen-creation", "genesis", 1, 1, "genesis", 2, 3));
+        spans.Should().ContainSingle(s => s.Id == "gen-creation").Which.Should().Be(new EventSpan("gen-creation", "genesis", 1, 1, "genesis", 2, 3, "gen-creation"));
         spans.Should().NotContain(s => s.Id == "gen-eden");
 
         var outside = Store(Edited(document => Record(document, 0, 0)["verses"]!["end"] = "Genesis 2:10").ToJsonString());
         EventChecks.Check(outside, Hebrew).Issues.Should().ContainSingle()
-            .Which.Should().Be(new EventIssue("gen-day-one", "verses.start", "outside-parent", EventChecks.Warning, "gen-creation"));
+            .Which.Should().Be(new EventIssue("gen-day-one", "verses.start", "outside-parent", EventChecks.Warning, "gen-creation", "gen-day-one"));
         EventChecks.Check(Store(Genesis), Hebrew).Issues.Should().BeEmpty();
         EventChecks.BooksIn(Store(Genesis)).Should().Equal(1);
     }
@@ -526,9 +526,8 @@ public sealed class DeskEventsTests : IAsyncLifetime
 
         var (issues, spans) = EventChecks.Check(store, Hebrew);
 
-        spans.Should().Contain(new EventSpan("exo-wilderness", "exodus", 15, 22, "numbers", 36, 13));
-        issues.Where(i => i.Severity == EventChecks.Error).Select(i => (i.Record, i.Code, i.Detail)).Should().Equal(
-            ("ref-exodus", "id-duplicate", "Exodus"), ("ref-exodus", "id-duplicate", "Numbers"));
+        spans.Should().Contain(new EventSpan("exo-wilderness", "exodus", 15, 22, "numbers", 36, 13, "exo-wilderness"));
+        issues.Should().NotContain(i => i.Severity == EventChecks.Error, "references of different books may share an id");
         issues.Where(i => i.Code == "probable-duplicate").Select(i => (i.Record, i.Detail)).Should().Equal(
             ("exo-wilderness", "num-wilderness"), ("num-wilderness", "exo-wilderness"));
 
@@ -557,7 +556,7 @@ public sealed class DeskEventsTests : IAsyncLifetime
         var first = await Json<EventStoreView>(await _http.PostAsJsonAsync("/desk-api/events/patch/apply", new
         {
             document = JsonNode.Parse(Genesis),
-            accept = preview.Check.Diff.Records.Select(r => r.Id),
+            accept = preview.Check.Diff.Records.Select(r => r.Key),
             meta = true,
             order = Array.Empty<string>(),
             note = "first upload",
@@ -589,7 +588,7 @@ public sealed class DeskEventsTests : IAsyncLifetime
         var two = await Json<EventStoreView>(await _http.PostAsJsonAsync("/desk-api/events/patch/apply", new
         {
             document = JsonNode.Parse(Exodus),
-            accept = exodus.Check.Diff.Records.Select(r => r.Id),
+            accept = exodus.Check.Diff.Records.Select(r => r.Key),
             meta = true,
             baseSha = exodus.BaseSha,
         }, Web));
@@ -671,7 +670,7 @@ public sealed class DeskEventsTests : IAsyncLifetime
         var genesis = Store(Edited(document =>
             document["records"]!.AsArray().Add(new JsonObject
             {
-                ["id"] = "ref-exodus", ["type"] = "reference", ["title"] = "The Exodus from Egypt (Beyond Genesis)",
+                ["id"] = "ref-exodus", ["type"] = "event", ["title"] = "The Exodus from Egypt (Beyond Genesis)",
                 ["verses"] = new JsonObject { ["start"] = "Genesis 50:24", ["end"] = "Genesis 50:25" },
                 ["crossReferences"] = new JsonArray(),
             })).ToJsonString());
@@ -709,7 +708,7 @@ public sealed class DeskEventsTests : IAsyncLifetime
 
         (await _http.PostAsJsonAsync("/desk-api/events/merge-books", new { note = (string?)null }, Web)).StatusCode.Should().Be(HttpStatusCode.Conflict);
 
-        // An upload waits until the shared id is told apart; renaming one on the page lets it through.
+        // An upload waits until the shared id (an event's, which a reference may not share) is told apart; renaming one on the page lets it through.
         var upload = await _http.PostAsync("/desk-api/events/patch", new StringContent(Exodus, Encoding.UTF8, "application/json"));
         var preview = await Json<EventPatchView>(upload);
         preview.Check.Issues.Should().Contain(i => i.Code == "store-id-duplicate" && i.Severity == EventChecks.Error);
@@ -738,8 +737,8 @@ public sealed class DeskEventsTests : IAsyncLifetime
         var (issues, spans) = EventChecks.Check(book, Hebrew);
         issues.Select(i => (i.Record, i.Field, i.Code, i.Detail)).Should().Equal(
             ("gen-paddan-aram", "verses.end", "verse-not-there", "Genesis 31:55"));
-        spans.Should().Contain(new EventSpan("gen-jacob-wrestles", "genesis", 32, 23, "genesis", 32, 33));
-        spans.Should().Contain(new EventSpan("gen-laban-departs", "genesis", 32, 1, "genesis", 32, 1));
+        spans.Should().Contain(new EventSpan("gen-jacob-wrestles", "genesis", 32, 23, "genesis", 32, 33, "gen-jacob-wrestles"));
+        spans.Should().Contain(new EventSpan("gen-laban-departs", "genesis", 32, 1, "genesis", 32, 1, "gen-laban-departs"));
         var events = book.Records.Where(r => r.Type == "event").Select(r => r.Id).ToHashSet();
         var covered = spans.Where(s => events.Contains(s.Id)).ToList();
         Enumerable.Range(1, Chapters[31])
@@ -776,5 +775,240 @@ public sealed class DeskEventsTests : IAsyncLifetime
         unknown.Check.Issues.Select(i => (i.Record, i.Field, i.Code, i.Detail)).Should().Equal(
             ((string?)null, "books.genesis.versification", "versification-unknown", "Vulgate"),
             ("gen-paddan-aram", "verses.end", "verse-not-there", "Genesis 31:55"));
+    }
+
+    /// <summary>
+    /// Records of three books: the stub of Amalek written once in Genesis and once in Numbers (a model writes a stub in
+    /// each book that mentions the record), the record they stand for in Exodus, and the kinds the later books add.
+    /// </summary>
+    private const string Stubs = """
+        {
+          "meta": { "title": "Stubs" },
+          "records": [
+            { "id": "gen-amalek-struck", "type": "event", "title": "Chedorlaomer strikes the country of the Amalekites",
+              "verses": { "start": "Genesis 14:7", "end": "Genesis 14:7" }, "crossReferences": ["ref-amalek"] },
+            { "id": "ref-amalek", "type": "reference", "title": "Reference: Amalek",
+              "verses": { "start": "Genesis 14:7", "end": "Genesis 14:7" } },
+            { "id": "gen-perez", "type": "genealogy", "title": "Perez and Zerah",
+              "verses": { "start": "Genesis 38:27", "end": "Genesis 38:30" } },
+            { "id": "exo-amalek-battle", "type": "event", "title": "The battle with Amalek",
+              "verses": { "start": "Exodus 17:8", "end": "Exodus 17:16" } },
+            { "id": "exo-officers", "type": "list", "title": "The officers of thousands",
+              "verses": { "start": "Exodus 18:21", "end": "Exodus 18:26" } },
+            { "id": "num-oracles", "type": "event", "title": "Balaam's last oracles",
+              "verses": { "start": "Numbers 24:15", "end": "Numbers 24:25" }, "crossReferences": ["ref-amalek"] },
+            { "id": "ref-amalek", "type": "reference", "title": "Reference: Amalek (Numbers)",
+              "verses": { "start": "Numbers 24:20", "end": "Numbers 24:20" } }
+          ]
+        }
+        """;
+
+    private static EventStore With(EventStore store, params EventRecord[] more) => store with { Records = [.. store.Records, .. more] };
+
+    private static EventRecord Blank(string id, string type, string start) =>
+        new(id, null, type, id, null, start, start, null, null, null, null, null, [], null, null, [], [], [], null, [], null);
+
+    [Fact]
+    public void ReferencesOfDifferentBooksMayShareAnIdAndListsAndGenealogiesAreKinds()
+    {
+        var store = Store(Stubs);
+        EventChecks.KeysOf(store.Records).Should().Equal(
+            "gen-amalek-struck", "ref-amalek@genesis", "gen-perez", "exo-amalek-battle", "exo-officers", "num-oracles", "ref-amalek@numbers");
+
+        var (issues, spans) = EventChecks.Check(store, Hebrew);
+        issues.Select(i => (i.Key, i.Code)).Should().Equal(
+            ("ref-amalek@genesis", "stub-no-target"), ("ref-amalek@numbers", "stub-no-target"));
+        spans.Select(s => s.Key).Should().Contain(["ref-amalek@genesis", "ref-amalek@numbers"]);
+        spans.Single(s => s.Key == "ref-amalek@numbers").Should().Match<EventSpan>(s => s.Id == "ref-amalek" && s.StartChapter == 24);
+        EventChecks.KindOf("genealogy").Should().Be("genealogy-note");
+        EventChecks.KindOf("list").Should().Be("list");
+
+        // A reference standing for a record the store holds says nothing; one standing for no record is said.
+        var resolved = store with
+        {
+            Records = [.. store.Records.Select(r => r.Id == "ref-amalek" && r.VerseStart!.StartsWith("Numbers")
+                ? r.WithExtra((EventFiles.TargetKey, "exo-amalek-battle"), (EventFiles.TargetRationaleKey, "The battle the oracle recalls."))
+                : r.Id == "ref-amalek" ? r.WithExtra((EventFiles.TargetKey, "exo-nowhere")) : r)],
+        };
+        EventChecks.Check(resolved, Hebrew).Issues.Select(i => (i.Key, i.Code, i.Detail)).Should().Equal(
+            ("ref-amalek@genesis", "target-unknown", "exo-nowhere"));
+        resolved.Records[6].Target.Should().Be("exo-amalek-battle");
+        resolved.Records[6].TargetRationale.Should().Be("The battle the oracle recalls.");
+
+        // An id a reference shares with a record of another kind, or two references of one book share, is a clash.
+        var clash = With(store, Blank("ref-amalek", "event", "Exodus 17:14"));
+        EventChecks.Check(clash, Hebrew).Issues.Where(i => i.Severity == EventChecks.Error).Select(i => i.Key)
+            .Should().Equal("ref-amalek@genesis", "ref-amalek@numbers", "ref-amalek");
+        var twice = With(store, Blank("ref-amalek", "reference", "Numbers 24:7"));
+        EventChecks.Check(twice, Hebrew).Issues.Where(i => i.Severity == EventChecks.Error).Select(i => i.Key)
+            .Should().Equal("ref-amalek@numbers", "ref-amalek@numbers");
+    }
+
+    [Fact]
+    public void AnUploadChangesTheStubOfItsOwnBookAndLeavesTheOtherBooksStubs()
+    {
+        var stored = Store(Stubs);
+        var numbers = Store("""
+            {
+              "records": [
+                { "id": "num-oracles", "type": "event", "title": "Balaam's last oracles",
+                  "verses": { "start": "Numbers 24:15", "end": "Numbers 24:25" }, "crossReferences": ["ref-amalek"] },
+                { "id": "ref-amalek", "type": "reference", "title": "Reference: Amalek, first of the nations",
+                  "verses": { "start": "Numbers 24:20", "end": "Numbers 24:20" } }
+              ]
+            }
+            """);
+        var (upload, scope, _) = EventBoard.Upload(numbers, null);
+        var diff = EventPatch.Diff(stored, upload, scope);
+        diff.Records.Select(r => (r.Id, r.Key, r.Change)).Should().Equal(("ref-amalek", "ref-amalek@numbers", "changed"));
+        var kept = EventPatch.Merge(stored, upload, new EventAcceptance(new HashSet<string> { "ref-amalek@numbers" }, false, new HashSet<string>()), scope);
+        kept.Records.Where(r => r.Id == "ref-amalek").Select(r => r.Title).Should().Equal("Reference: Amalek", "Reference: Amalek, first of the nations");
+
+        var joshua = Store("""
+            { "records": [ { "id": "ref-amalek", "type": "reference", "title": "Reference: Amalek (Joshua)",
+                             "verses": { "start": "Joshua 13:1", "end": "Joshua 13:1" } } ] }
+            """);
+        var (fromJoshua, joshuaScope, _) = EventBoard.Upload(joshua, null);
+        EventPatch.Diff(kept, fromJoshua, joshuaScope).Records.Select(r => (r.Key, r.Change)).Should().Equal(("ref-amalek@joshua", "added"));
+        var three = EventPatch.Merge(kept, fromJoshua, new EventAcceptance(new HashSet<string> { "ref-amalek@joshua" }, false, new HashSet<string>()), joshuaScope);
+        three.Records.Count(r => r.Id == "ref-amalek").Should().Be(3);
+        EventChecks.Check(three, Hebrew).Issues.Should().NotContain(i => i.Severity == EventChecks.Error);
+    }
+
+    [Fact]
+    public async Task SeveralBooksInOneFileUploadAsTheirFilesWouldOneByOne()
+    {
+        var exodus = JsonNode.Parse(Exodus)!.AsObject();
+        var samuel = JsonNode.Parse("""
+            { "meta": { "title": "1 Samuel" }, "records": [ { "id": "1sam-hannah", "type": "event", "title": "Hannah's prayer",
+              "verses": { "start": "1Samuel 1:9", "end": "1Samuel 1:18" } } ] }
+            """)!.AsObject();
+        var collection = new JsonObject
+        {
+            ["meta"] = new JsonObject { ["title"] = "Historical books", ["booksIncluded"] = new JsonArray("exodus", "1samuel") },
+            ["books"] = new JsonArray(
+                new JsonObject { ["book"] = "exodus", ["meta"] = exodus["meta"]!.DeepClone(), ["records"] = exodus["records"]!.DeepClone() },
+                new JsonObject { ["book"] = "1samuel", ["meta"] = samuel["meta"]!.DeepClone(), ["records"] = samuel["records"]!.DeepClone(), ["seam"] = "checked" }),
+        };
+
+        var read = EventFiles.FromJson(collection);
+        read.Collection.Should().BeTrue();
+        read.Books.Select(b => b.Key).Should().Equal("exodus", "1-samuel");
+        read.Books["1-samuel"]!["$file"]!["seam"]!.GetValue<string>().Should().Be("checked");
+        var (upload, scope, _) = EventBoard.Upload(read, null);
+        scope.Whole.Should().BeFalse();
+        scope.Books.Should().BeEquivalentTo([2, 9]);
+        upload.Meta.Should().BeEmpty("the collection's own description is of the bundle, not of a book or of the store");
+
+        var preview = await Json<EventPatchView>(await _http.PostAsync("/desk-api/events/patch",
+            new StringContent(collection.ToJsonString(), Encoding.UTF8, "application/json")));
+        preview.Books.Select(b => b.Book).Should().Equal("exodus", "1-samuel");
+        var one = await Json<EventPatchView>(await _http.PostAsync("/desk-api/events/patch", new StringContent(Exodus, Encoding.UTF8, "application/json")));
+        var other = await Json<EventPatchView>(await _http.PostAsync("/desk-api/events/patch", new StringContent(samuel.ToJsonString(), Encoding.UTF8, "application/json")));
+        preview.Check.Diff!.Records.Select(r => r.Key).Should().Equal(
+            [.. one.Check.Diff!.Records.Select(r => r.Key), .. other.Check.Diff!.Records.Select(r => r.Key)]);
+
+        var kept = await Json<EventStoreView>(await _http.PostAsJsonAsync("/desk-api/events/patch/apply", new
+        {
+            document = collection,
+            accept = preview.Check.Diff.Records.Select(r => r.Key),
+            meta = true,
+            baseSha = (string?)null,
+        }, Web));
+        Ids(kept.Document).Should().Equal("exo-oppression", "exo-wilderness", "ref-exodus", "1sam-hannah");
+        kept.Document!["books"]!["exodus"]!["title"]!.GetValue<string>().Should().Be("Exodus: events and periods");
+        kept.Document["books"]!["1-samuel"]!["title"]!.GetValue<string>().Should().Be("1 Samuel");
+        JsonNode.Parse(File.ReadAllLines(Log).Last())!["label"]!.GetValue<string>().Should().Be("Exodus, 1 Samuel");
+    }
+
+    /// <summary>A map as the model writes it beside the books' files: one stub resolved, one joint, one with no target, one the store lacks.</summary>
+    private const string Map = """
+        {
+          "meta": { "name": "torah-crossrefs.json" },
+          "entries": [
+            { "stubId": "ref-amalek", "inFile": "numbers-events-periods.json", "topic": "Amalek",
+              "mentionedAtVerses": [ { "recordId": "num-oracles", "verses": "Numbers 24:20" } ],
+              "stubRecordVerses": "Numbers 24:20", "status": "resolved-candidate",
+              "candidateTarget": { "file": "exodus-events-periods.json", "recordId": "exo-amalek-battle", "title": "The battle with Amalek",
+                                   "verses": { "start": "Exodus 17:8", "end": "Exodus 17:16" }, "rationale": "The battle the oracle recalls." } },
+            { "stubId": "ref-officers", "inFile": "genesis-events-periods.json", "topic": "The officers",
+              "note": "Not a stub in the book file: the map carries the joint so the merge can add the link.",
+              "mentionedAtVerses": [ { "recordId": "gen-amalek-struck", "verses": "Genesis 14:7" } ],
+              "status": "resolved-candidate",
+              "candidateTarget": { "file": "exodus-events-periods.json", "recordId": "exo-officers", "rationale": "A joint." } },
+            { "stubId": "ref-amalek", "inFile": "genesis-events-periods.json", "topic": "Amalek",
+              "mentionedAtVerses": [ { "recordId": "gen-amalek-struck", "verses": "Genesis 14:7" } ],
+              "status": "no-target", "reason": "Amalek is not yet born." },
+            { "stubId": "ref-ghost", "inFile": "ruth-events-periods.json", "mentionedAtVerses": [ { "recordId": "ruth-nobody" } ],
+              "status": "resolved-candidate", "candidateTarget": { "recordId": "exo-amalek-battle", "rationale": "None." } }
+          ],
+          "coverage": { "verification": "by hand" }
+        }
+        """;
+
+    [Fact]
+    public async Task ACrossReferenceMapGivesStubsTheirTargetsPreviewedKeptAndLogged()
+    {
+        var refused = await Json<EventRefusal>(await _http.PostAsJsonAsync("/desk-api/events/patch/apply",
+            new { document = JsonNode.Parse(Map), accept = Array.Empty<string>(), meta = false, baseSha = (string?)null }, Web),
+            HttpStatusCode.UnprocessableEntity);
+        refused.Problem.Should().Contain("Upload the books first");
+
+        var stubs = await Json<EventPatchView>(await _http.PostAsync("/desk-api/events/patch", new StringContent(Stubs, Encoding.UTF8, "application/json")));
+        var stored = await Json<EventStoreView>(await _http.PostAsJsonAsync("/desk-api/events/patch/apply", new
+        {
+            document = JsonNode.Parse(Stubs),
+            accept = stubs.Check.Diff!.Records.Select(r => r.Key),
+            meta = true,
+            baseSha = (string?)null,
+        }, Web));
+        stored.Check.Issues.Should().NotContain(i => i.Severity == EventChecks.Error);
+        EventMaps.BookOfFile("1samuel-events-periods.json").Should().Be(9);
+        EventMaps.BookOfFile("2chronicles-events-periods.json").Should().Be(14);
+
+        var preview = await Json<EventPatchView>(await _http.PostAsync("/desk-api/events/patch", new StringContent(Map, Encoding.UTF8, "application/json")));
+        preview.Map!.Name.Should().Be("torah-crossrefs.json");
+        preview.Map.Outcomes.Select(o => (o.Stub, o.Book, o.Applied)).Should().Equal(
+            ("ref-amalek", "numbers", EventMaps.Applied), ("ref-officers", "genesis", EventMaps.Joined),
+            ("ref-amalek", "genesis", EventMaps.Unresolved), ("ref-ghost", "ruth", EventMaps.NotFound));
+        preview.Map.Outcomes[2].Reason.Should().Be("Amalek is not yet born.");
+        preview.Check.Diff!.Records.Select(r => (r.Key, r.Change)).Should().Equal(
+            ("gen-amalek-struck", "changed"), ("ref-amalek@numbers", "changed"));
+        preview.Check.Diff.Records[1].Fields.Select(f => f.Field).Should().Equal("target", "targetRationale");
+        preview.Check.Diff.Records[0].Fields.Select(f => f.Field).Should().Equal("crossReferences");
+        preview.Check.Issues.Should().NotContain(i => i.Severity == EventChecks.Error);
+        preview.Books.Select(b => b.Book).Should().Equal("genesis", "numbers");
+
+        var kept = await Json<EventStoreView>(await _http.PostAsJsonAsync("/desk-api/events/patch/apply", new
+        {
+            document = JsonNode.Parse(Map),
+            accept = preview.Check.Diff.Records.Select(r => r.Key),
+            meta = false,
+            note = "the Torah's map",
+            baseSha = preview.BaseSha,
+        }, Web));
+        var records = kept.Document!["records"]!.AsArray();
+        records[6]!["target"]!.GetValue<string>().Should().Be("exo-amalek-battle");
+        records[6]!["targetRationale"]!.GetValue<string>().Should().Be("The battle the oracle recalls.");
+        records[1]!["target"].Should().BeNull("the map gives Genesis's stub no target");
+        records[0]!["crossReferences"]!.AsArray().Select(c => c!.GetValue<string>()).Should().Equal("ref-amalek", "exo-officers");
+        kept.Check.Issues.Where(i => i.Code == "stub-no-target").Select(i => i.Key).Should().Equal("ref-amalek@genesis");
+
+        var line = JsonNode.Parse(File.ReadAllLines(Log).Last())!;
+        line["section"]!.GetValue<string>().Should().Be("events");
+        line["action"]!.GetValue<string>().Should().Be("map");
+        line["label"]!.GetValue<string>().Should().Be("Genesis, Numbers");
+        line["after"]!["changed"]!["ref-amalek@numbers"]!["target"]!.AsArray().Select(v => v?.GetValue<string>())
+            .Should().Equal(null, "exo-amalek-battle");
+        line["note"]!.GetValue<string>().Should().Be("the Torah's map");
+
+        var again = await Json<EventPatchView>(await _http.PostAsync("/desk-api/events/patch", new StringContent(Map, Encoding.UTF8, "application/json")));
+        again.Check.Diff!.IsEmpty.Should().BeTrue();
+        again.Map!.Outcomes.Take(2).Select(o => o.Applied).Should().Equal(EventMaps.Same, EventMaps.Same);
+
+        // The store's export carries the targets and uploads back as it is.
+        var exported = await (await _http.GetAsync("/desk-api/events/export")).Content.ReadAsStringAsync();
+        var whole = await Json<EventPatchView>(await _http.PostAsync("/desk-api/events/patch", new StringContent(exported, Encoding.UTF8, "application/json")));
+        whole.Check.Diff!.IsEmpty.Should().BeTrue();
     }
 }
