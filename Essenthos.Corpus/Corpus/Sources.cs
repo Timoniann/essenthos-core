@@ -189,6 +189,21 @@ internal static class Sources
     /// <summary>A Greek preposition on the Hebrew prefix or preposition of its kind (L19, L37).</summary>
     public const string AttachedPrepositionCredit = AttachedCredit + ": a preposition on its prefix";
 
+    /// <summary>
+    /// What every row begins with that a Septuagint takes from another's link to the same Hebrew through the words both print:
+    /// the method file <c>inherited</c>, whose rows only fill words no other link of the pair names.
+    /// </summary>
+    public const string InheritedCredit = "Essenthos, inherited from another edition of the same Greek through the words both print";
+
+    /// <summary>A correspondence of the other edition carried to the words identical or linked to its own.</summary>
+    public const string InheritedLinkCredit = InheritedCredit + ": its link";
+
+    /// <summary>A word the other edition's pair says has no counterpart, carried to the word identical to it.</summary>
+    public const string InheritedAbsenceCredit = InheritedCredit + ": a word it has with no counterpart";
+
+    /// <summary>A word of the other text the edition's pair says it leaves out, where this edition has no word the other lacks there.</summary>
+    public const string InheritedOmissionCredit = InheritedCredit + ": a word it leaves out";
+
     /// <summary>What every row drawn from CrossWire's King James begins with, so that one dataset claims them all.</summary>
     public const string KingJamesCredit = "CrossWire's KJV v3.1";
 

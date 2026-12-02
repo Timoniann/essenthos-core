@@ -5,7 +5,9 @@ namespace Essenthos.Core.Mapping;
 
 /// <summary>
 /// The model-drawn method files no line of the declared graph makes, which the store build draws again after its producers:
-/// every composition (it reads its own pair's final, made from the file it writes) and the aligner files the graph keeps.
+/// every composition (it reads its own pair's final, made from the file it writes), the aligner files the graph keeps, and the
+/// rows a Septuagint inherits from another edition's final (<see cref="InheritedSource"/>), which a declared pair has drawn on
+/// the first build that finds its line.
 ///
 /// <para>
 /// A file is due when its pair's merge lost rows of it on verses whose text moved, or when anything it reads moved since it was
@@ -28,7 +30,7 @@ internal static class Redraws
         public string Name => $"{Pair} {File}";
     }
 
-    private static readonly string[] Files = [MappingMethods.Composed, MappingMethods.Aligner];
+    private static readonly string[] Files = [MappingMethods.Composed, MappingMethods.Aligner, MappingMethods.Inherited];
 
     /// <summary>The kept model-drawn files that are due, and why.</summary>
     public static List<Due> Find(ProductTexts texts, ProductGraph graph, IReadOnlyList<IPairSource>? registry = null)
@@ -38,9 +40,9 @@ internal static class Redraws
         var candidates = new List<(string Pair, string File, List<ProductInput> Inputs, List<string> Reads)>();
         foreach (var file in Files)
         {
-            var kept = MappingProducts.Pairs(store)
-                .Where(pair => store.Exists(MappingProducts.Of(pair, file))
-                               && graph.Find(MappingProducts.Of(pair, file))?.Declaration.Maker == ProductMaker.Kept)
+            var kept = MappingProducts.Pairs(store).Where(pair => store.Exists(MappingProducts.Of(pair, file)))
+                .Concat(registry.Where(source => source.File == file).SelectMany(source => source.Founds(texts)))
+                .Where(pair => graph.Find(MappingProducts.Of(pair, file))?.Declaration.Maker == ProductMaker.Kept)
                 .ToHashSet(StringComparer.Ordinal);
             foreach (var pair in PairSources.Pairs(texts, file, kept))
             {

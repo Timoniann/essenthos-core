@@ -27,8 +27,8 @@ namespace Essenthos.Core.Mapping;
 /// 4:17a) stands at the address of the verse it follows, so it is held only by a verse of the other text with the same label
 /// (linking conventions L41); a label beginning with a hyphen is a run of verses printed as one, not an addition.</item>
 /// <item><see cref="ObjectMarker"/>: the Hebrew object marker אֵת (H853) without a pronominal suffix, against a Greek text,
-/// one row a word (linking conventions L18, L39), outside a verse already settled whole. Ecclesiastes is left out: its Greek
-/// renders אֵת by σύν.</item>
+/// one row a word (linking conventions L18, L39), outside a verse already settled whole and only in a book the Greek text holds
+/// (Ottley's Isaiah settles none of Genesis). Ecclesiastes is left out: its Greek renders אֵת by σύν.</item>
 /// <item><see cref="Addition"/>: a verse listed by hand in <c>mapping/settled-additions</c>, with the reason, as an addition the
 /// other text has nowhere (Esther's additions, Psalm 151, Job 2:9a-d): not a lettered verse that renders material the other
 /// text tells elsewhere (3 Kingdoms 8:53a, Proverbs 20:9a-c), which is a gap for hand linking. One row for the whole verse,
@@ -200,7 +200,8 @@ internal sealed class SettledSource : IPairSource
         }
 
         var settled = absent.ToHashSet();
-        foreach (var verse in here.Verses.Where(verse => verse.Book != Ecclesiastes && !settled.Contains(verse)))
+        var books = there.Verses.Select(verse => verse.Book).ToHashSet();
+        foreach (var verse in here.Verses.Where(verse => verse.Book != Ecclesiastes && books.Contains(verse.Book) && !settled.Contains(verse)))
         {
             foreach (var id in here.InVerse(verse))
             {

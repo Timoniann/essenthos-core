@@ -1147,7 +1147,8 @@ public static class Datasets
             + "confidence, which is how it is told apart from testimony. And the words shown to have no "
             + "counterpart where the other text lacks their verse or the linking conventions give them "
             + "none, set only where no other link names them; and the function words, the article, a pronoun "
-            + "or a preposition, placed by those conventions beside their head word's link. And the parallel passages — "
+            + "or a preposition, placed by those conventions beside their head word's link; and one Septuagint's links to the "
+            + "Hebrew carried to another edition of the same Greek through the words both print. And the parallel passages — "
             + "Samuel and Kings beside Chronicles, the psalms written twice, the first three gospels — "
             + "found where two passages share a long run of the same words in the Hebrew or the Greek.",
             "Essenthos", Links: true, OwnWork: true, Methods:
@@ -1190,6 +1191,10 @@ public static class Datasets
                 // Function words linked to the word the linking conventions give them, read from their head
                 // word's link and set only where that link stands.
                 Sources.AttachedCredit,
+
+                // One Septuagint's links to the Hebrew carried to another edition of the same Greek through the words
+                // both print, and set only on words no other link of the pair names.
+                Sources.InheritedCredit,
                 // Literally how the rows begin, because these double as the source-string
                 // prefixes the dataset claims: the English of the lexicon is public domain and the
                 // rendering into a reader's language is this project's, so the row names the model,

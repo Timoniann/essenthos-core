@@ -241,6 +241,7 @@ Resources/Essenthos/mapping/*
 !Resources/Essenthos/mapping/settled-pairs.tsv
 !Resources/Essenthos/mapping/settled-additions.tsv
 !Resources/Essenthos/mapping/attached-pairs.tsv
+!Resources/Essenthos/mapping/inherited-pairs.tsv
 !Resources/Essenthos/mapping/*/
 Resources/Essenthos/mapping/*/*
 !Resources/Essenthos/mapping/*/rulings.tsv
