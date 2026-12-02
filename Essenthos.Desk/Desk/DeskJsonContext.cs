@@ -66,4 +66,12 @@ namespace Essenthos.Core.Desk;
 [JsonSerializable(typeof(EssxDictionaryView))]
 [JsonSerializable(typeof(EssxFeaturesView))]
 [JsonSerializable(typeof(EssxConversionView))]
+[JsonSerializable(typeof(EventBooksResponse))]
+[JsonSerializable(typeof(EventBookView))]
+[JsonSerializable(typeof(EventCheckView))]
+[JsonSerializable(typeof(EventPatchView))]
+[JsonSerializable(typeof(EventRefusal))]
+[JsonSerializable(typeof(EventDocumentRequest))]
+[JsonSerializable(typeof(EventSaveRequest))]
+[JsonSerializable(typeof(EventApplyRequest))]
 internal sealed partial class DeskJsonContext : JsonSerializerContext;
