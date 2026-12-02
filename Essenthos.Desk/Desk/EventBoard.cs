@@ -20,12 +20,14 @@ internal sealed record EventCheckView(IReadOnlyList<EventIssue> Issues, IReadOnl
 internal sealed record EventFileView(string Path, long Bytes, string Sha256, string Saved, int Versions);
 
 /// <param name="Document">The book in the JSON schema, children nested; null where nothing is stored yet.</param>
-/// <param name="Chapters">The last verse of each chapter in the frame; null where the build store has no verse list.</param>
+/// <param name="Numbering">The text whose numbering the references are written in (<see cref="EventNumbering"/>).</param>
+/// <param name="Chapters">The last verse of each chapter in that numbering; null where the build store has no verse list.</param>
 internal sealed record EventBookView(
     string Book,
     string Name,
     int Ordinal,
     JsonNode? Document,
+    string? Numbering,
     IReadOnlyList<int>? Chapters,
     EventCheckView Check,
     EventFileView? File);
@@ -50,6 +52,7 @@ internal sealed record EventApplyRequest(
 /// <param name="Detected">Whether the book was read from the records' verses rather than named.</param>
 /// <param name="Stored">Whether the book is stored already, so that the upload is a patch and not the first version.</param>
 /// <param name="BaseSha">The stored file's hash, for the apply.</param>
+/// <param name="Numbering">The text whose numbering the file's references are written in.</param>
 internal sealed record EventPatchView(
     string Book,
     string Name,
@@ -58,6 +61,7 @@ internal sealed record EventPatchView(
     bool Stored,
     string? BaseSha,
     int Records,
+    string? Numbering,
     IReadOnlyList<int>? Chapters,
     EventCheckView Check);
 
@@ -123,17 +127,36 @@ internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses ver
     public EventBookView Read(string slug, int ordinal)
     {
         var stored = Stored(slug);
-        var chapters = verses.Chapters(ordinal);
-        var (issues, spans) = stored is null ? ([], []) : EventChecks.Check(stored, ordinal, chapters);
+        var numbering = Numbering(stored ?? Empty, ordinal);
+        var (issues, spans) = stored is null ? ([], []) : Check(stored, ordinal, numbering);
         return new EventBookView(slug, BookReferences.Name(ordinal), ordinal,
-            stored is null ? null : EventFiles.ToJson(stored), chapters, new EventCheckView(issues, spans, null), FileView(slug));
+            stored is null ? null : EventFiles.ToJson(stored), numbering.Text, numbering.Chapters,
+            new EventCheckView(issues, spans, null), FileView(slug));
     }
 
     /// <summary>What a version of the book would be: its problems, where its records' verses lie, what it changes against the stored one.</summary>
     public EventCheckView Check(string slug, int ordinal, EventBook events)
     {
-        var (issues, spans) = EventChecks.Check(events, ordinal, verses.Chapters(ordinal));
+        var (issues, spans) = Check(events, ordinal, Numbering(events, ordinal));
         return new EventCheckView(issues, spans, EventPatch.Diff(Stored(slug) ?? Empty, events));
+    }
+
+    private sealed record BookNumbering(string? Text, string? Unknown, IReadOnlyList<int>? Chapters);
+
+    /// <summary>The numbering a version of the book is written in, and its chapters' verse counts.</summary>
+    private BookNumbering Numbering(EventBook events, int ordinal)
+    {
+        var (text, unknown) = EventNumbering.Of(events.Meta, ordinal, verses.Has);
+        return new BookNumbering(text, unknown, verses.Chapters(text, ordinal));
+    }
+
+    private static (IReadOnlyList<EventIssue> Issues, IReadOnlyList<EventSpan> Spans) Check(
+        EventBook events, int ordinal, BookNumbering numbering)
+    {
+        var (issues, spans) = EventChecks.Check(events, ordinal, numbering.Chapters);
+        return numbering.Unknown is null
+            ? (issues, spans)
+            : ([new EventIssue(null, $"meta.{EventNumbering.Key}", "versification-unknown", EventChecks.Warning, numbering.Unknown), .. issues], spans);
     }
 
     /// <summary>An uploaded file read as a patch on the book it is of, named or read from its records' verses.</summary>
@@ -146,10 +169,10 @@ internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses ver
                           : $"There is no book called {named}.");
         var slug = BookReferences.Slug(ordinal);
         var stored = Stored(slug);
-        var chapters = verses.Chapters(ordinal);
-        var (issues, spans) = EventChecks.Check(incoming, ordinal, chapters);
+        var numbering = Numbering(incoming, ordinal);
+        var (issues, spans) = Check(incoming, ordinal, numbering);
         return new EventPatchView(slug, BookReferences.Name(ordinal), ordinal, detected, stored is not null,
-            FileView(slug)?.Sha256, incoming.Records.Count, chapters,
+            FileView(slug)?.Sha256, incoming.Records.Count, numbering.Text, numbering.Chapters,
             new EventCheckView(issues, spans, EventPatch.Diff(stored ?? Empty, incoming)));
     }
 
@@ -191,7 +214,7 @@ internal sealed class EventBoard(DeskPaths paths, ChangeLog log, EventVerses ver
                 return EventSaveResult.Refused(string.Join(" ", merge.Problems), []);
             }
 
-            var (issues, _) = EventChecks.Check(events, ordinal, verses.Chapters(ordinal));
+            var (issues, _) = Check(events, ordinal, Numbering(events, ordinal));
             if (issues.Any(i => i.Severity == EventChecks.Error))
             {
                 return EventSaveResult.Refused(

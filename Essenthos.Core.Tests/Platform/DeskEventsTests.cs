@@ -104,8 +104,40 @@ public sealed class DeskEventsTests : IAsyncLifetime
         }
         """;
 
-    /// <summary>The last verse of Genesis 1-3, as the test's verse list holds them.</summary>
-    private static readonly int[] Chapters = [31, 25, 24];
+    /// <summary>The last verse of each chapter of Genesis in the King James' numbering.</summary>
+    private static readonly int[] EnglishGenesis =
+    [
+        31, 25, 24, 26, 32, 22, 24, 22, 29, 32, 32, 20, 18, 24, 21, 16, 27, 33, 38, 18, 34, 24, 20, 67, 34,
+        35, 46, 22, 35, 43, 55, 32, 20, 31, 29, 43, 36, 30, 23, 23, 57, 38, 34, 34, 28, 34, 31, 22, 33, 26,
+    ];
+
+    /// <summary>The same in the Hebrew's (BHSA's): Laban's leaving is 32:1 there, and chapter 32 runs to 33.</summary>
+    private static readonly int[] Chapters = [.. EnglishGenesis.Select((last, index) => index switch { 30 => 54, 31 => 33, _ => last })];
+
+    /// <summary>Genesis 31-32 as the owner's files number it, by the Hebrew, with one end written by the King James' numbers.</summary>
+    private const string JacobLeavesLaban = """
+        {
+          "meta": { "title": "Genesis 31-32" },
+          "records": [
+            { "id": "gen-paddan-aram", "type": "period", "title": "Jacob in Paddan-aram",
+              "verses": { "start": "Genesis 28:10", "end": "Genesis 31:55" } },
+            { "id": "gen-mizpah", "type": "event", "title": "The covenant at Mizpah",
+              "verses": { "start": "Genesis 31:43", "end": "Genesis 31:54" } },
+            { "id": "gen-laban-departs", "type": "event", "title": "Laban departs",
+              "verses": { "start": "Genesis 32:1", "end": "Genesis 32:1" } },
+            { "id": "gen-mahanaim", "type": "event", "title": "The angels at Mahanaim",
+              "verses": { "start": "Genesis 32:2", "end": "Genesis 32:3" }, "location": { "name": "Mahanaim", "verse": "Genesis 32:3" } },
+            { "id": "gen-jacob-prepares", "type": "event", "title": "Jacob prepares to meet Esau",
+              "verses": { "start": "Genesis 32:4", "end": "Genesis 32:22" } },
+            { "id": "gen-jacob-wrestles", "type": "event", "title": "Jacob wrestles at Peniel",
+              "verses": { "start": "Genesis 32:23", "end": "Genesis 32:33" }, "location": { "name": "Peniel", "verse": "Genesis 32:31" },
+              "quotes": [ { "ref": "Genesis 32:29", "text": "Your name shall be Israel." } ] }
+          ]
+        }
+        """;
+
+    private static string Versified(string versification) =>
+        JacobLeavesLaban.Replace("\"title\": \"Genesis 31-32\"", $"\"title\": \"Genesis 31-32\", \"versification\": \"{versification}\"");
 
     private readonly string _root = Path.Combine(Path.GetTempPath(), $"desk-events-{Guid.NewGuid():n}");
 
@@ -125,19 +157,8 @@ public sealed class DeskEventsTests : IAsyncLifetime
     {
         Directory.CreateDirectory(Path.Combine(Repository, "Resources", "Essenthos"));
         Directory.CreateDirectory(Path.Combine(_root, "workspace", ".avioniq"));
-        var kjv = Path.Combine(Resources, "Essenthos", "texts", "KJV");
-        Directory.CreateDirectory(kjv);
-        var verses = new StringBuilder("own\tseq\twords\th_text\th_ann\n");
-        var seq = 0;
-        for (var chapter = 1; chapter <= Chapters.Length; chapter++)
-        {
-            for (var verse = 1; verse <= Chapters[chapter - 1]; verse++)
-            {
-                verses.Append($"1.{chapter}:{verse}\t{++seq}\t5\t0000000000000000\t0000000000000000\n");
-            }
-        }
-
-        await File.WriteAllTextAsync(Path.Combine(kjv, "verses.tsv"), verses.ToString());
+        await WriteVerses("BHSA", Chapters);
+        await WriteVerses("KJV", EnglishGenesis);
 
         _app = DeskApplication.Build(
         [
@@ -151,6 +172,24 @@ public sealed class DeskEventsTests : IAsyncLifetime
         ], contentRoot: _root);
         await _app.StartAsync();
         _http = new HttpClient { BaseAddress = new Uri(_app.Urls.First()) };
+    }
+
+    /// <summary>A text's verse list in the build store, holding Genesis with the chapters given.</summary>
+    private async Task WriteVerses(string text, int[] chapters)
+    {
+        var folder = Path.Combine(Resources, "Essenthos", "texts", text);
+        Directory.CreateDirectory(folder);
+        var verses = new StringBuilder("own\tseq\twords\th_text\th_ann\n");
+        var seq = 0;
+        for (var chapter = 1; chapter <= chapters.Length; chapter++)
+        {
+            for (var verse = 1; verse <= chapters[chapter - 1]; verse++)
+            {
+                verses.Append($"1.{chapter}:{verse}\t{++seq}\t5\t0000000000000000\t0000000000000000\n");
+            }
+        }
+
+        await File.WriteAllTextAsync(Path.Combine(folder, "verses.tsv"), verses.ToString());
     }
 
     public async Task DisposeAsync()
@@ -355,6 +394,7 @@ public sealed class DeskEventsTests : IAsyncLifetime
         preview.Detected.Should().BeTrue();
         preview.Stored.Should().BeFalse();
         preview.BaseSha.Should().BeNull();
+        preview.Numbering.Should().Be("BHSA");
         preview.Chapters.Should().Equal(Chapters);
         preview.Check.Diff!.Records.Should().HaveCount(4).And.OnlyContain(r => r.Change == "added");
         File.Exists(Stored).Should().BeFalse();
@@ -372,6 +412,8 @@ public sealed class DeskEventsTests : IAsyncLifetime
         JsonNode.DeepEquals(first.Document, JsonNode.Parse(Genesis)).Should().BeTrue();
         first.File!.Path.Should().Be("Essenthos/events/genesis.essx");
         first.Check.Spans.Should().HaveCount(4);
+        first.Numbering.Should().Be("BHSA");
+        first.Chapters![31].Should().Be(33);
 
         var line = JsonNode.Parse(File.ReadAllLines(Log).Last())!;
         line["section"]!.GetValue<string>().Should().Be("events");
@@ -443,5 +485,55 @@ public sealed class DeskEventsTests : IAsyncLifetime
         var unreadable = await _http.PostAsync("/desk-api/events/patch", new StringContent("{ not json", Encoding.UTF8, "application/json"));
         unreadable.StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity);
         (await _http.GetAsync("/desk-api/events/nowhere")).StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public void ReferencesAreReadInTheOriginalsNumberingUnlessTheFileNamesAnother()
+    {
+        var book = Book(JacobLeavesLaban);
+        EventNumbering.Of(book.Meta, 1, _ => true).Should().Be(("BHSA", (string?)null));
+        EventNumbering.OriginalOf(40).Should().Be("NESTLE1904");
+
+        var (issues, spans) = EventChecks.Check(book, 1, Chapters);
+        issues.Select(i => (i.Record, i.Field, i.Code, i.Detail)).Should().Equal(
+            ("gen-paddan-aram", "verses.end", "verse-not-there", "Genesis 31:55"));
+        spans.Should().Contain(new EventSpan("gen-jacob-wrestles", 32, 23, 32, 33));
+        spans.Should().Contain(new EventSpan("gen-laban-departs", 32, 1, 32, 1));
+        var events = book.Records.Where(r => r.Type == "event").Select(r => r.Id).ToHashSet();
+        var covered = spans.Where(s => events.Contains(s.Id)).ToList();
+        Enumerable.Range(1, Chapters[31])
+            .Where(verse => !covered.Any(s => (s.StartChapter, s.StartVerse).CompareTo((32, verse)) <= 0
+                                              && (s.EndChapter, s.EndVerse).CompareTo((32, verse)) >= 0))
+            .Should().BeEmpty("every verse of Genesis 32, 24-32 among them, lies in an event");
+
+        var english = Book(Versified("kjv"));
+        EventNumbering.Of(english.Meta, 1, text => text == "KJV").Should().Be(("KJV", (string?)null));
+        EventChecks.Check(english, 1, EnglishGenesis).Issues.Select(i => (i.Record, i.Field, i.Code)).Should().Equal(
+            ("gen-jacob-wrestles", "verses.end", "verse-not-there"));
+
+        EventNumbering.Of(Book(Versified("Vulgate")).Meta, 1, text => text == "KJV").Should().Be(("BHSA", "Vulgate"));
+    }
+
+    [Fact]
+    public async Task TheBookIsCheckedInTheNumberingItsFileNames()
+    {
+        async Task<EventPatchView> Preview(string json) =>
+            await Json<EventPatchView>(await _http.PostAsync("/desk-api/events/patch", new StringContent(json, Encoding.UTF8, "application/json")));
+
+        var hebrew = await Preview(JacobLeavesLaban);
+        hebrew.Numbering.Should().Be("BHSA");
+        hebrew.Chapters![30].Should().Be(54);
+        hebrew.Check.Issues.Select(i => i.Detail).Should().Equal("Genesis 31:55");
+
+        var english = await Preview(Versified("KJV"));
+        english.Numbering.Should().Be("KJV");
+        english.Chapters.Should().Equal(EnglishGenesis);
+        english.Check.Issues.Select(i => i.Detail).Should().Equal("Genesis 32:33");
+
+        var unknown = await Preview(Versified("Vulgate"));
+        unknown.Numbering.Should().Be("BHSA");
+        unknown.Check.Issues.Select(i => (i.Record, i.Field, i.Code, i.Detail)).Should().Equal(
+            ((string?)null, "meta.versification", "versification-unknown", "Vulgate"),
+            ("gen-paddan-aram", "verses.end", "verse-not-there", "Genesis 31:55"));
     }
 }

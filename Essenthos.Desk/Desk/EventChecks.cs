@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Essenthos.Core.Corpus;
 using Essenthos.Core.Products;
@@ -13,7 +14,7 @@ namespace Essenthos.Core.Desk;
 /// <param name="Detail">The value it is about, where there is one: the reference, the id, the number.</param>
 internal sealed record EventIssue(string? Record, string Field, string Code, string Severity, string? Detail);
 
-/// <summary>Where a record's verses lie in its book, in the frame's numbering, for the page's verse text and coverage.</summary>
+/// <summary>Where a record's verses lie in its book, in the numbering its file is written in, for the page's verse text and coverage.</summary>
 internal sealed record EventSpan(string Id, int StartChapter, int StartVerse, int EndChapter, int EndVerse);
 
 /// <summary>A verse a reference names: its book, chapter and verse.</summary>
@@ -34,37 +35,77 @@ internal readonly record struct EventVerse(int Book, int Chapter, int Verse) : I
 }
 
 /// <summary>
-/// How many verses each chapter of a book has in the frame the reading API addresses. The frame numbers the books of
-/// the Law as the King James does (Ohienko's own numbers differ in a few chapters, Genesis 31-32 among them, and the
-/// reading API gives his text under the frame's address), so the King James' verse list is read from the build store.
+/// The numbering a book's references are written in: the original's own, BHSA's for the Old Testament and the Nestle
+/// text's for the New, unless the file's <c>meta.versification</c> names another text. References are kept as written;
+/// the checks, the spans and the coverage read them in this numbering, and the page maps each verse to the shared frame
+/// through the text's own numbering (<c>/v1/text/{text}/{book}/numbering</c>) to show it in the translations.
+/// </summary>
+internal static class EventNumbering
+{
+    public const string Key = "versification";
+
+    public const string Original = "original";
+
+    public const string Hebrew = "BHSA";
+
+    public const string Greek = "NESTLE1904";
+
+    private const int LastOfOldTestament = 39;
+
+    private const int LastOfNewTestament = 66;
+
+    /// <summary>The original text a book is numbered by, or null for a book outside both canons.</summary>
+    public static string? OriginalOf(int book) =>
+        book <= LastOfOldTestament ? Hebrew : book <= LastOfNewTestament ? Greek : null;
+
+    /// <summary>
+    /// The text the book's references are numbered by, and the value the file named where it named a text the build
+    /// store has no verse list of (the original's numbering is used then).
+    /// </summary>
+    public static (string? Text, string? Unknown) Of(JsonObject meta, int book, Func<string, bool> known)
+    {
+        var named = meta[Key] is JsonValue value && value.TryGetValue<string>(out var text) ? text.Trim() : null;
+        if (string.IsNullOrEmpty(named) || named.Equals(Original, StringComparison.OrdinalIgnoreCase))
+        {
+            return (OriginalOf(book), null);
+        }
+
+        var slug = named.ToUpperInvariant();
+        return known(slug) ? (slug, null) : (OriginalOf(book), named);
+    }
+}
+
+/// <summary>
+/// How many verses each chapter of a book has in a text's own numbering, from the text's verse list in the build store
+/// (<c>texts/&lt;TEXT&gt;/verses</c>).
 /// </summary>
 internal sealed class EventVerses(BuildFiles build)
 {
-    public const string Product = "texts/KJV/verses";
+    public static string Product(string text) => $"texts/{text}/verses";
 
     private readonly Lock _lock = new();
 
-    private BuildTable? _read;
+    private readonly Dictionary<string, (BuildTable Read, Dictionary<int, int[]> Chapters)> _counted = new(StringComparer.Ordinal);
 
-    private Dictionary<int, int[]> _chapters = [];
+    /// <summary>Whether the build store holds the text's verse list.</summary>
+    public bool Has(string text) => build.Read(Product(text)) is not null;
 
-    /// <summary>The last verse of each chapter of the book, in order from chapter 1; null where the store has no verse list.</summary>
-    public IReadOnlyList<int>? Chapters(int book)
+    /// <summary>The last verse of each chapter of the book in the text, in order from chapter 1; null where the store has no verse list.</summary>
+    public IReadOnlyList<int>? Chapters(string? text, int book)
     {
-        if (build.Read(Product) is not { } table)
+        if (text is null || build.Read(Product(text)) is not { } table)
         {
             return null;
         }
 
         lock (_lock)
         {
-            if (!ReferenceEquals(table, _read))
+            if (!_counted.TryGetValue(text, out var counted) || !ReferenceEquals(counted.Read, table))
             {
-                _chapters = Count(table);
-                _read = table;
+                _counted[text] = counted = (table, Count(table));
             }
 
-            return _chapters.GetValueOrDefault(book);
+            return counted.Chapters.GetValueOrDefault(book);
         }
     }
 
