@@ -61,6 +61,30 @@ public sealed class SettledSourceTests : IDisposable
     }
 
     [Fact]
+    public void An_addition_listed_by_hand_is_one_absence_and_a_verse_the_other_text_has_is_refused()
+    {
+        var listed = new SettledSource().Rows(
+            new ProductTexts(Store("addition", $"{Pair}\tGRCBRENT\t17.4:17a\tAddition C of Esther\n")), Pair, _ => { }).ToList();
+        var wrong = () => new SettledSource().Rows(
+            new ProductTexts(Store("addition", $"{Pair}\tGRCBRENT\t17.4:17\tnot an addition\n")), Pair, _ => { }).ToList();
+
+        listed.Should().ContainSingle();
+        listed[0].From.Should().Be("17.4:17a.1 17.4:17a.2");
+        listed[0].Relation.Should().Be("expands");
+        listed[0].Source.Should().Be(Sources.SettledAdditionCredit);
+        listed[0].Evidence.Should().Contain("Addition C of Esther");
+        wrong.Should().Throw<InvalidDataException>().WithMessage("*17.4:17 is not a verse of GRCBRENT that the other text lacks*");
+    }
+
+    [Fact]
+    public void A_kind_settles_only_in_the_books_its_line_names()
+    {
+        var rows = new SettledSource().Rows(new ProductTexts(Store("object-marker", objectMarkerBooks: "24")), Pair, _ => { }).ToList();
+
+        rows.Select(row => row.To).Should().Equal(["24.33:14.2"], "Genesis is not among the books the line names");
+    }
+
+    [Fact]
     public void A_pair_the_hand_file_does_not_name_is_not_spoken_about()
     {
         var store = Store("minus-verse,object-marker");
@@ -79,7 +103,7 @@ public sealed class SettledSourceTests : IDisposable
 
         var read = () => SettledSource.Declared(store);
 
-        read.Should().Throw<InvalidDataException>().WithMessage("*everything*plus-verse, minus-verse, object-marker*");
+        read.Should().Throw<InvalidDataException>().WithMessage("*everything*plus-verse, minus-verse, object-marker, addition, article-indefinite*");
     }
 
     [Fact]
@@ -139,7 +163,7 @@ public sealed class SettledSourceTests : IDisposable
     /// Brenton's Greek with an addition after Esther 4:17, Psalm 151 and a verse of Tobit; BHSA with Esther 4:17, Psalm 150,
     /// and Jeremiah 33:14 the Greek lacks; the object marker bare, with a suffix and in Ecclesiastes.
     /// </summary>
-    private ProductStore Store(string kinds)
+    private ProductStore Store(string kinds, string? additions = null, string objectMarkerBooks = "")
     {
         var store = new ProductStore(_root);
         Text(store, "GRCBRENT", "grc",
@@ -158,10 +182,21 @@ public sealed class SettledSourceTests : IDisposable
             ("21.1:1", [("אֵת", "H853", "{\"pos\": \"prep\"}")]),
             ("24.33:13", [("בְּ", "H9003", null)]),
             ("24.33:14", [("הִנֵּה", "H2009", null), ("אֵת", "H853", "{\"pos\": \"prep\"}")]));
-        var product = Path.Combine(_root, ProductStore.EssenthosFolder, SettledSource.PairsProduct + ".tsv");
-        Directory.CreateDirectory(Path.GetDirectoryName(product)!);
-        File.WriteAllText(product, $"# producer   by hand\npair\tkinds\tnote\n{Pair}\t{kinds}\ttest\n");
+        var lines = string.Concat(kinds.Split(',').Select(kind => $"{Pair}\t{kind}\t{(kind == "object-marker" ? objectMarkerBooks : string.Empty)}\ttest\n"));
+        Hand(SettledSource.PairsProduct, $"pair\tkind\tbooks\tnote\n{lines}");
+        if (additions is not null)
+        {
+            Hand(SettledSource.AdditionsProduct, $"pair\ttext\tverse\treason\n{additions}");
+        }
+
         return store;
+    }
+
+    private void Hand(string product, string body)
+    {
+        var path = Path.Combine(_root, ProductStore.EssenthosFolder, product + ".tsv");
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, "# producer   by hand\n" + body);
     }
 
     private static void Text(ProductStore store, string text, string language,

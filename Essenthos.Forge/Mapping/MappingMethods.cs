@@ -31,6 +31,12 @@ internal static partial class MappingMethods
     /// </summary>
     public const string Settled = "settled";
 
+    /// <summary>
+    /// Function words attached to the word the linking conventions give them, read from their head word's link
+    /// (<see cref="AttachedSource"/>): the merge sets one only where that link stands and its own words are bare.
+    /// </summary>
+    public const string Attached = "attached";
+
     /// <summary>A pinned shape outranks every method.</summary>
     public const int Pinned = 1000;
 
@@ -92,6 +98,7 @@ internal static partial class MappingMethods
         "rule-based" when source == NamesFirstPass.Source => Names,
         "rule-based" when source == PossessivePass.Source => Possessive,
         "rule-based" when source.StartsWith(Corpus.Sources.SettledCredit, StringComparison.Ordinal) => Settled,
+        "rule-based" when source.StartsWith(Corpus.Sources.AttachedCredit, StringComparison.Ordinal) => Attached,
         "rule-based" => Rule,
         "aligner" when source.StartsWith(CompositionPipeline.Machine + ",", StringComparison.Ordinal) => Composed,
         "aligner" => Aligner,
@@ -106,7 +113,7 @@ internal static partial class MappingMethods
         Lexical => LinkMethod.Lexical,
         Manual or Ruling => LinkMethod.Manual,
         ModelReading => LinkMethod.ModelReading,
-        Evidentia or Names or Possessive or Rule or Settled => LinkMethod.RuleBased,
+        Evidentia or Names or Possessive or Rule or Settled or Attached => LinkMethod.RuleBased,
         Aligner or Composed => LinkMethod.Aligner,
         _ => throw new InvalidDataException($"No corpus method for the mapping method '{method}'."),
     };

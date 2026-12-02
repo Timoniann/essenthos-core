@@ -29,7 +29,15 @@ namespace Essenthos.Core.Mapping;
 /// <item><see cref="ObjectMarker"/>: the Hebrew object marker אֵת (H853) without a pronominal suffix, against a Greek text,
 /// one row a word (linking conventions L18, L39), outside a verse already settled whole. Ecclesiastes is left out: its Greek
 /// renders אֵת by σύν.</item>
+/// <item><see cref="Addition"/>: a verse listed by hand in <c>mapping/settled-additions</c>, with the reason, as an addition the
+/// other text has nowhere (Esther's additions, Psalm 151, Job 2:9a-d): not a lettered verse that renders material the other
+/// text tells elsewhere (3 Kingdoms 8:53a, Proverbs 20:9a-c), which is a gap for hand linking. One row for the whole verse,
+/// set only where not one word of it is linked, as for a verse kind.</item>
+/// <item><see cref="HeadedWords.IndefiniteArticle"/>: a Greek article before a word whose correspondence places it on a Hebrew
+/// noun that is not definite (linking conventions L37), read from the pair's method files like the attached words
+/// (<see cref="HeadedWords"/>); the merge sets it only where that correspondence stands.</item>
 /// </list>
+/// Each kind holds in the books the hand file gives it on the pair's line (<see cref="PairKinds"/>).
 /// </summary>
 internal sealed class SettledSource : IPairSource
 {
@@ -44,13 +52,19 @@ internal sealed class SettledSource : IPairSource
 
     public const string ObjectMarker = "object-marker";
 
+    /// <summary>A verse the hand list names as an addition the other text has nowhere.</summary>
+    public const string Addition = "addition";
+
+    /// <summary>The hand list of additions: a pair, the text and verse, and why the other text has it nowhere.</summary>
+    public const string AdditionsProduct = MappingProducts.Folder + "/settled-additions";
+
     /// <summary>
     /// How sure a settled word is: the bar a kind must pass on a pair before the hand file switches it on there, 38 of 40 words
     /// of a blind sample read right (NOT-0228). A kind measured under it is switched off, not kept at a lower confidence.
     /// </summary>
     public const double Confidence = 0.95;
 
-    private static readonly string[] Kinds = [PlusVerse, MinusVerse, ObjectMarker];
+    public static readonly string[] Kinds = [PlusVerse, MinusVerse, ObjectMarker, Addition, HeadedWords.IndefiniteArticle];
 
     private const string Hebrew = "hbo";
     private const string Greek = "grc";
@@ -67,33 +81,55 @@ internal sealed class SettledSource : IPairSource
 
     /// <summary>A pair the hand file names; and a pair whose file this source wrote before, so a line taken out empties it.</summary>
     public bool States(ProductStore store, string pair) =>
-        Declared(store).ContainsKey(pair) || store.Exists(MappingProducts.Of(pair, MappingMethods.Settled));
+        Declared(store).Names(pair) || store.Exists(MappingProducts.Of(pair, MappingMethods.Settled));
 
     public bool Makes(string source) => source.StartsWith(Sources.SettledCredit, StringComparison.Ordinal);
 
     public IEnumerable<string> Inputs(ProductStore store, string pair) =>
-        store.Find(PairsProduct) is { } file ? [file] : [];
+        new[] { store.Find(PairsProduct), store.Find(AdditionsProduct) }.OfType<string>()
+            .Concat(Declared(store).Has(pair, HeadedWords.IndefiniteArticle) ? PairLinkFiles.Inputs(store, pair, Method) : []);
 
     public IEnumerable<MappingRow> Rows(ProductTexts texts, string pair, Action<string> log)
     {
-        var kinds = Declared(texts.Store).GetValueOrDefault(pair) ?? new HashSet<string>();
+        var declared = Declared(texts.Store);
+        bool Covers(string kind, int book) => declared.Covers(pair, kind, book);
         var (fromText, toText) = MappingProducts.Split(pair);
         var from = texts[fromText];
         var to = texts[toText];
         var rows = new List<MappingRow>();
 
-        var fromAbsent = kinds.Contains(PlusVerse) ? AbsentVerses(from, to) : [];
-        var toAbsent = kinds.Contains(MinusVerse) ? AbsentVerses(to, from) : [];
+        var fromAbsent = declared.Has(pair, PlusVerse) ? AbsentVerses(from, to).Where(verse => Covers(PlusVerse, verse.Book)).ToList() : [];
+        var toAbsent = declared.Has(pair, MinusVerse) ? AbsentVerses(to, from).Where(verse => Covers(MinusVerse, verse.Book)).ToList() : [];
         rows.AddRange(fromAbsent.Select(verse => VerseRow(from, to, verse, true)));
         rows.AddRange(toAbsent.Select(verse => VerseRow(to, from, verse, false)));
         log($"{fromAbsent.Count} verses of {fromText} and {toAbsent.Count} of {toText} the other text does not have");
 
-        if (kinds.Contains(ObjectMarker))
+        if (declared.Has(pair, Addition))
+        {
+            var additions = Additions(texts.Store, pair, from, to).Where(a => Covers(Addition, a.Verse.Book)).ToList();
+            var settled = fromAbsent.Concat(toAbsent).ToHashSet();
+            rows.AddRange(additions.Where(a => !settled.Contains(a.Verse))
+                .Select(a => AdditionRow(a.Text == fromText ? from : to, a.Verse, a.Text == fromText, a.Reason)));
+            log($"{additions.Count} verses listed by hand as additions the other text has nowhere");
+        }
+
+        if (declared.Has(pair, ObjectMarker))
         {
             var before = rows.Count;
-            rows.AddRange(ObjectMarkers(from, to, fromAbsent, true));
-            rows.AddRange(ObjectMarkers(to, from, toAbsent, false));
+            rows.AddRange(ObjectMarkers(from, to, fromAbsent, true).Where(row => Covers(ObjectMarker, Book(row.From))));
+            rows.AddRange(ObjectMarkers(to, from, toAbsent, false).Where(row => Covers(ObjectMarker, Book(row.To))));
             log($"{rows.Count - before} object markers without a suffix");
+        }
+
+        if (declared.Has(pair, HeadedWords.IndefiniteArticle) && HeadedWords.Speaks(from, to))
+        {
+            var articles = HeadedWords.Find(from, to, PairLinkFiles.Rows(texts.Store, pair, Method),
+                    (kind, book) => kind == HeadedWords.IndefiniteArticle && Covers(kind, book))
+                .Where(p => p.Kind == HeadedWords.IndefiniteArticle)
+                .ToList();
+            rows.AddRange(articles.Select(p => new MappingRow(Key(from, p.Greek), string.Empty, "expands", MappingMethods.Settled, Confidence,
+                Sources.SettledIndefiniteArticleCredit, AttachedSource.Evidence(Key(from, p.GreekHead), Key(to, p.HebrewHead), p.Reason), null, null)));
+            log($"{articles.Count} articles before a word linked to an indefinite noun");
         }
 
         return rows;
@@ -140,9 +176,9 @@ internal sealed class SettledSource : IPairSource
 
     /// <summary>A verse the edition labels as an addition beside a numbered one; a hyphen begins a run of verses instead.</summary>
     private static bool Lettered(VerseKey verse) =>
-        Addition(verse.VerseLabel) || Addition(verse.ChapterLabel);
+        IsAddition(verse.VerseLabel) || IsAddition(verse.ChapterLabel);
 
-    private static bool Addition(string label) => label.Length > 0 && label[0] != '-';
+    private static bool IsAddition(string label) => label.Length > 0 && label[0] != '-';
 
     private static MappingRow VerseRow(ProductText here, ProductText there, VerseKey verse, bool fromSide)
     {
@@ -183,42 +219,69 @@ internal sealed class SettledSource : IPairSource
         }
     }
 
-    /// <summary>The kinds each pair of the hand file settles by; empty where the store has no such file.</summary>
-    public static IReadOnlyDictionary<string, IReadOnlySet<string>> Declared(ProductStore store)
+    /// <summary>The kinds each pair of the hand file settles by, and their books; empty where the store has no such file.</summary>
+    public static PairKinds Declared(ProductStore store) => PairKinds.Read(store, PairsProduct, Kinds);
+
+    /// <summary>
+    /// The verses the hand list names for the pair, each checked against the texts: a verse of one of them that the other does
+    /// not have at its place, or the line is refused.
+    /// </summary>
+    public static List<(string Text, VerseKey Verse, string Reason)> Additions(ProductStore store, string pair, ProductText from, ProductText to)
     {
-        if (!store.Exists(PairsProduct))
+        var additions = new List<(string, VerseKey, string)>();
+        if (!store.Exists(AdditionsProduct))
         {
-            return new Dictionary<string, IReadOnlySet<string>>();
+            return additions;
         }
 
-        using var reader = store.Open(PairsProduct, SettledPairRow.Schema);
-        var declared = new Dictionary<string, IReadOnlySet<string>>(StringComparer.Ordinal);
-        foreach (var row in reader.Rows())
+        var absent = new Dictionary<string, HashSet<VerseKey>>(StringComparer.Ordinal)
         {
-            var kinds = row.Kinds.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(StringComparer.Ordinal);
-            if (kinds.FirstOrDefault(kind => !Kinds.Contains(kind)) is { } unknown)
+            [from.Slug] = [.. AbsentVerses(from, to)],
+            [to.Slug] = [.. AbsentVerses(to, from)],
+        };
+        using var reader = store.Open(AdditionsProduct, SettledAdditionRow.Schema);
+        foreach (var row in reader.Rows().Where(row => row.Pair == pair))
+        {
+            if (!absent.TryGetValue(row.Text, out var lacking))
             {
                 throw new InvalidDataException(
-                    $"{PairsProduct}: {row.Pair} names the kind '{unknown}'; the kinds are {string.Join(", ", Kinds)}.");
+                    $"{AdditionsProduct}: {pair} {row.Verse} names the text '{row.Text}'; the pair's texts are {from.Slug} and {to.Slug}.");
             }
 
-            _ = MappingProducts.Split(row.Pair);
-            if (!declared.TryAdd(row.Pair, kinds))
+            var verse = VerseKey.Parse(row.Verse);
+            if (!lacking.Contains(verse))
             {
-                throw new InvalidDataException($"{PairsProduct}: {row.Pair} stands on two lines; give it one, with every kind it settles by.");
+                throw new InvalidDataException(
+                    $"{AdditionsProduct}: {pair} {row.Text} {row.Verse} is not a verse of {row.Text} that the other text lacks; take the line out or correct the verse.");
             }
+
+            additions.Add((row.Text, verse, row.Reason));
         }
 
-        return declared;
+        return additions;
     }
+
+    private static MappingRow AdditionRow(ProductText here, VerseKey verse, bool fromSide, string reason)
+    {
+        var keys = MappingText.Keys(here.InVerse(verse).Select(id => here.Key(id)));
+        var evidence = $"{here.Slug} {verse}: {reason}";
+        return fromSide
+            ? new MappingRow(keys, string.Empty, "expands", MappingMethods.Settled, Confidence, Sources.SettledAdditionCredit, evidence, null, null)
+            : new MappingRow(string.Empty, keys, "omits", MappingMethods.Settled, Confidence, Sources.SettledAdditionCredit, evidence, null, null);
+    }
+
+    private static int Book(string keys) => int.Parse(keys.AsSpan(0, keys.IndexOf('.')), System.Globalization.CultureInfo.InvariantCulture);
+
+    private static string Key(ProductText text, int id) => text.Words[id].Key.Own.ToString();
 }
 
-/// <summary>A line of <c>mapping/settled-pairs</c>: a pair, the kinds of evidence it settles by (comma-separated), and why.</summary>
-internal sealed record SettledPairRow(string Pair, string Kinds, string Note)
+/// <summary>A line of <c>mapping/settled-additions</c>: a pair, the text and verse it lists, and why the other text has it nowhere.</summary>
+internal sealed record SettledAdditionRow(string Pair, string Text, string Verse, string Reason)
 {
-    public static readonly ProductSchema<SettledPairRow> Schema = new ProductSchema<SettledPairRow>()
+    public static readonly ProductSchema<SettledAdditionRow> Schema = new ProductSchema<SettledAdditionRow>()
         .Text("pair", r => r.Pair)
-        .Text("kinds", r => r.Kinds)
-        .Text("note", r => r.Note)
-        .Reads(row => new SettledPairRow(row.Text(0), row.Text(1), row.Text(2)));
+        .Text("text", r => r.Text)
+        .Text("verse", r => r.Verse)
+        .Text("reason", r => r.Reason)
+        .Reads(row => new SettledAdditionRow(row.Text(0), row.Text(1), row.Text(2), row.Text(3)));
 }

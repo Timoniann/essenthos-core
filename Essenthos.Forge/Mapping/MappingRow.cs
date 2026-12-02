@@ -219,6 +219,12 @@ internal static class MappingStatus
     /// </summary>
     public const string Unsupported = "withdrawn-by unsupported";
 
+    /// <summary>
+    /// An attached word or a settled absence read from a head word's link (<see cref="AttachedSource.Head"/>) where that link does
+    /// not stand in the final: what it was read from is gone, so it is not set.
+    /// </summary>
+    public const string Unheaded = "withdrawn-by unheaded";
+
     public const string Stale = "stale";
 
     public static string SupersededBy(int run) => $"superseded-by evidentia run {run}";

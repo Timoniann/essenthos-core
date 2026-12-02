@@ -1,0 +1,7 @@
+# product    Essenthos/mapping/attached-pairs.tsv
+# producer   by hand
+# The pairs whose Greek function words are linked to the Hebrew word the linking conventions give them, read from the link of their head word, one line for each kind with the books it holds in (canonical ordinals and ranges; empty for every book) (attached-pairs; FTR-2049). article: the article on the Hebrew article, τοῦ on the לְ of an infinitive, or with a Hebrew noun definite by itself (L37). pronoun: a personal pronoun beside its head on the head's Hebrew word that carries a suffix of the same person and number (L11, L13). preposition: a preposition before its head on the Hebrew prefix or preposition of its kind (L19, L37). An attached word stands only where the link it was read from stands and only on words no other link names. A kind stands on a pair's line only once a blind sample of 40 of its words reads at least 38 right (mapping/measures). On GRCBRENT-BHSA (2026-12-02, FTR-2049) article read 39 of 40 (its first rule 36, corrected: a name's dative article on לְ, no article read onto a genitive or a preposition after it), pronoun 40 of 40 and preposition 40 of 40, all three on in Esther, Job, Psalms and Proverbs.
+pair	kind	books	note
+GRCBRENT-BHSA	article	17-20	Esther, Job, Psalms and Proverbs, which CATSS does not align
+GRCBRENT-BHSA	pronoun	17-20	Esther, Job, Psalms and Proverbs, which CATSS does not align
+GRCBRENT-BHSA	preposition	17-20	Esther, Job, Psalms and Proverbs, which CATSS does not align

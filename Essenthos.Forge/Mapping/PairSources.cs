@@ -78,6 +78,7 @@ internal static class PairSources
         new NamesFirstSource(),
         new ModelReadingSource(),
         new SettledSource(),
+        new AttachedSource(),
     ];
 
     /// <summary>
