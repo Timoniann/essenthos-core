@@ -1,0 +1,8 @@
+# product    Essenthos/texts/TAMOV1957/corrections.tsv
+# producer   by hand
+# kinds      letters: the word's letters before become after; drop: the word reading before goes
+# The Free Bible Foundation's typing of the 1957 Sathiyavedam (tfbf/Bible-Tamil-Sathiyavedam-1957 at 23abdb4), checked word by word for characters outside the Tamil script on 2026-12-02 (TSK-2172).
+own	kind	before	after	why
+1.4:1.1	letters	/ஆதாம்	ஆதாம்	the typing opens the verse with a slash, which no Tamil word carries
+9.20:42.27	drop	(43	\N	a verse number in parentheses inside the verse, the other numbering's 20:43, not a word of the text
+19.127:5.7	drop	(6	\N	a verse number in parentheses inside the verse, not a word of the text

@@ -80,6 +80,7 @@ internal sealed class TextProblems(Avioniq avioniq, ILogger<TextProblems> logger
         ["ASD2025"] = ["Ang Salita ng Diyos", "Tagalog Contemporary", "Tagalog"],
         ["ELBBK2019"] = ["bibelkommentare", "ELB-BK", "ELBBK"],
         ["TKW1906"] = ["Textbibel", "Kautzsch", "Weizsäcker"],
+        ["TAMOV1957"] = ["Sathiyavedam", "சத்தியவேதம்", "Tamil Old Version"],
         ["SZ2016"] = ["Słowo Życia", "Slowo Zycia", "Polish Living"],
         ["CSP2009"] = ["Český studijní", "Czech Study", "CzeCSP"],
         ["BKR1613"] = ["Kralick", "Kralice"],

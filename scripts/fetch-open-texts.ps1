@@ -14,6 +14,8 @@
         BiblicaPolish2016      eBible polsz      Biblica Open Polish Living New Testament 2016 (SZ2016), CC BY-SA 4.0
         ElberfelderBibelkommentare2019  eBible deuelbbk  Elberfelder Übersetzung, version of bibelkommentare.de (ELBBK2019), CC BY-NC-ND 4.0
         Textbibel1906          eBible deutkw     Textbibel of Kautzsch and Weizsäcker 1906 (TKW1906), public domain by age
+        TamilOldVersion1957    GitHub tfbf       Tamil Sathiyavedam, the Bible Society of India and Ceylon's Old Version of 1957 (TAMOV1957),
+                                                 public domain in India and the EU, typed by The Free Bible Foundation (MIT)
 
     The Tagalog has no copy a program may fetch: open.bible refuses programs and eBible does not carry it. Download
     its "PARATEXT (USFM)" archive of revision 2 from its page on open.bible in a browser and install it with
@@ -26,7 +28,9 @@
     bibelkommentare.de, and both are read again the same way. The Textbibel is public domain by age and has no holder
     to read; eBible's statements and its catalogue row are read. Its downloads are behind a form, so eBible's copy of the same
     editions is taken, with eBible's copyright page, its catalogue row and the copy of the page inside the archive
-    read again before anything is installed. The Bíblia Bereia is taken from its makers' own download page, whose dedication is read again, as is
+    read again before anything is installed. The Tamil Sathiyavedam is taken from The Free Bible Foundation's repository at a
+    pinned commit, file by file, with its README (which says the printing is in the public domain in India) and its MIT
+    LICENSE read again and kept beside the books. The Bíblia Bereia is taken from its makers' own download page, whose dedication is read again, as is
     the LEIA-ME.txt inside the archive.
 
     Every file installed, and every archive downloaded, is held to the hash read on 2026-12-01 in
@@ -125,6 +129,13 @@ $Texts = @(
         Folder = 'Textbibel1906'; Kind = 'ebible'; Id = 'deutkw'; Books = 66; Verses = 31157
         Phrases = @('Public Domain', 'Textbibel von Kautzsch und Weizsäcker')
         Row = 'public domain'
+    }
+    [pscustomobject]@{
+        Folder = 'TamilOldVersion1957'; Kind = 'github'; Books = 66; Verses = 31102
+        Repository = 'tfbf/Bible-Tamil-Sathiyavedam-1957'; Commit = '23abdb4445e54ddc857d5651931292a70baed72a'
+        Readme = 'README.md'
+        ReadmePhrases = @('published by Bible Society of India and Ceylon in the year 1957', 'This Bible is in Public Domain in India')
+        Licence = 'LICENSE'; LicencePhrases = @('MIT License', 'Copyright (c) 2019 The Free Bible Foundation')
     }
 )
 
@@ -268,6 +279,26 @@ try {
                 $text.Phrases "the copr.htm inside $uri" $text.Folder
             $books = @(Get-ChildItem $unpacked -Filter '*.usfm')
             $keep = @($copy)
+        }
+        elseif ($text.Kind -eq 'github') {
+            # A commit's files never change, so each is fetched at it and held to its own pin; the books sit under usfm/.
+            $base = "https://raw.githubusercontent.com/$($text.Repository)/$($text.Commit)"
+            New-Item -ItemType Directory -Force -Path $unpacked | Out-Null
+            Write-Host "$($text.Folder): fetching $($pinned.Count) files of $($text.Repository) at $($text.Commit)"
+            foreach ($file in $pinned) {
+                $name = $file.Substring($text.Folder.Length + 1)
+                $remote = if ($name.EndsWith('.usfm', [StringComparison]::OrdinalIgnoreCase)) { "usfm/$name" } else { $name }
+                curl.exe --silent --show-error --location --fail --max-time 120 --retry 3 --user-agent 'essenthos' `
+                    --output (Join-Path $unpacked $name) "$base/$remote"
+                if ($LASTEXITCODE -ne 0) { throw "$base/$remote could not be fetched; nothing was installed." }
+            }
+
+            $readme = Join-Path $unpacked $text.Readme
+            $licence = Join-Path $unpacked $text.Licence
+            Assert-Says ([IO.File]::ReadAllText($readme)) $text.ReadmePhrases "the $($text.Readme) at $($text.Commit)" $text.Folder
+            Assert-Says ([IO.File]::ReadAllText($licence)) $text.LicencePhrases "the $($text.Licence) at $($text.Commit)" $text.Folder
+            $books = @(Get-ChildItem $unpacked -Filter '*.usfm')
+            $keep = @($readme, $licence)
         }
         elseif ($text.Kind -eq 'hand') {
             Get-Archive $text.Archive $zip

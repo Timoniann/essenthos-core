@@ -152,6 +152,12 @@ internal static class EbibleTextSource
     public const string BiblicaPolish = "SZ2016";
 
     /// <summary>
+    /// The Tamil Sathiyavedam, the Bible Society of India and Ceylon's Old Version as printed at Madras in 1957, typed from
+    /// the scanned printing by The Free Bible Foundation. John 1:1 reads "ஆதியிலே வார்த்தை இருந்தது".
+    /// </summary>
+    public const string TamilOldVersion = "TAMOV1957";
+
+    /// <summary>
     /// Each text's folder under <c>Resources</c> and the definition it loads with, so the download
     /// and the identifier we publish can differ without either being guessed from the other. The
     /// fetch script names the folder; eBible's own identifier is on the row, in the source URL.
@@ -748,7 +754,48 @@ internal static class EbibleTextSource
                 + "ds. Patentów i Znaków Towarowych przez Biblica, Inc. Wykorzystano za zgodą. “Biblica” is a trademark "
                 + "registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.",
         },
+
+        ["TamilOldVersion1957"] = Definition(
+            TamilOldVersion, "-", "Tamil Sathiyavedam, Old Version (1957)", "சத்தியவேதம்", "tam", 1957, "Byzantine") with
+        {
+            SourceUrl = "https://github.com/tfbf/Bible-Tamil-Sathiyavedam-1957/tree/23abdb4445e54ddc857d5651931292a70baed72a",
+            LicenceUrl = "https://archive.org/details/Tamil-Bible-BSI-OV-1957",
+            Translators = "The Bible Society of India and Ceylon",
+            Edition = "The printing of the Bible Society of India and Ceylon, Madras, 1957, as The Free Bible Foundation typed it",
+            About =
+                "The Tamil Bible Protestant churches have read for generations, the Old Version, as the Bible Society of India and "
+                + "Ceylon printed it at Madras in 1957 under the title Sathiyavedam. Its title page says it was translated into Tamil "
+                + "from the original languages and revised with the earlier translations. It is numbered as the English Bibles are "
+                + "and follows the Received Text in the New Testament: the doxology of the Lord's Prayer and Acts 8:37 stand in the "
+                + "text, and the heavenly witnesses of 1 John 5:7 in parentheses. The typed copy leaves out the psalms' titles and "
+                + "the printing's cross references.",
+            RightsNote =
+                "Public domain in India and the EU (Bible Society of India and Ceylon, 1957); digitization MIT, The Free Bible "
+                + "Foundation. A work published in India without its authors' names is protected for sixty years from "
+                + "publication, so this printing has been in the public domain there since 2018, and the EU gives a work from "
+                + "outside it no longer term than its country of origin. The Free Bible Foundation typed it from the scans it "
+                + "published on the Internet Archive and shares its typing under the MIT licence. The text is served as typed, "
+                + "but for a slash the typing sets before Genesis 4:1 and two verse numbers it sets in parentheses inside "
+                + "1 Samuel 20:42 and Psalm 127:5, which are left out.",
+            Citation =
+                "சத்தியவேதம் (Sathiyavedam), The Bible Society of India and Ceylon, Madras, 1957; typed by volunteers of The Free "
+                + "Bible Foundation (www.tfbf.in), github.com/tfbf/Bible-Tamil-Sathiyavedam-1957 at commit 23abdb4, MIT licence, "
+                + "Copyright (c) 2019 The Free Bible Foundation.",
+        },
     };
+
+    /// <summary>
+    /// Editions whose typing escapes characters as HTML does, as The Free Bible Foundation's Tamil writes a quotation mark
+    /// <c>&amp;quot;</c> in twenty verses: the references are read as the characters they stand for.
+    /// </summary>
+    private static readonly HashSet<string> CharacterReferences = new(["TamilOldVersion1957"], StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Editions that give a book no <c>\h</c> or <c>\toc1</c> and print its name only in its title, over two lines where the
+    /// printing sets it so (<c>\mt1 சாமுவேலின்</c>, <c>\mt2 முதலாம் புஸ்தகம்</c>) and with an English line beside them: the
+    /// book is named by the title's lines in the edition's own script, in the order printed.
+    /// </summary>
+    private static readonly HashSet<string> NamedByTheirTitle = new(["TamilOldVersion1957"], StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// The books an edition holds where it is not a whole Bible, by canonical ordinal. Biblica has
@@ -997,9 +1044,28 @@ internal static class EbibleTextSource
     /// <summary>The edition's books by the USFM code of each, read with the edition's own rules.</summary>
     private static Dictionary<string, UsfmBook> Books(string folder, string name) =>
         Directory.GetFiles(folder, "*.usfm")
-            .Select(path => (Path: path, Book: UsfmReader.Read(File.ReadAllText(path), HeadingsAreTheEditors.Contains(name))))
+            .Select(path => (Path: path, Book: Read(File.ReadAllText(path), name)))
             .ToDictionary(read => BooksNumberedByFileName.Contains(name) ? CodeOfFile(read.Path) : read.Book.Book,
                 read => read.Book, StringComparer.Ordinal);
+
+    private static UsfmBook Read(string content, string name)
+    {
+        if (CharacterReferences.Contains(name))
+        {
+            content = System.Net.WebUtility.HtmlDecode(content);
+        }
+
+        var book = UsfmReader.Read(content, HeadingsAreTheEditors.Contains(name));
+        return NamedByTheirTitle.Contains(name) && book.Name.Length == 0 ? book with { Name = Title(content) } : book;
+    }
+
+    /// <summary>The lines of a book's title that are in the edition's own script, joined in the order printed.</summary>
+    internal static string Title(string content) =>
+        string.Join(' ', content.Split('\n')
+            .Select(line => line.Trim())
+            .Where(line => line.StartsWith("\\mt", StringComparison.Ordinal))
+            .Select(line => line[(line.IndexOf(' ') is var space and > 0 ? space + 1 : line.Length)..].Trim())
+            .Where(text => text.Length > 0 && !text.Any(char.IsAsciiLetter)));
 
     private static string CodeOfFile(string path)
     {

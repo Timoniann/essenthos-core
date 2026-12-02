@@ -95,6 +95,12 @@ internal static class TextRights
         ["ASD2025"] = new(HolderUrl: "https://open.bible/bibles/biblica-open-tagalog-contemporary-bible-2025"),
         ["SZ2016"] = new(HolderUrl: "https://open.bible/bibles/biblica-open-polish-living-new-testament-2016"),
         ["ELBBK2019"] = new(HolderUrl: "https://www.bibelkommentare.de/bibel/elb_bk/vorwort"),
+        ["TAMOV1957"] = new(ReuseTerms.Own, "https://github.com/tfbf/Bible-Tamil-Sathiyavedam-1957", Say(
+            "In the public domain in India and the EU. The Free Bible Foundation's typing is shared under the MIT licence.",
+            "Суспільне надбання в Індії та ЄС. Набір тексту від The Free Bible Foundation поширюється за ліцензією MIT.",
+            "In Indien und der EU gemeinfrei. Die Abschrift der Free Bible Foundation steht unter der MIT-Lizenz.",
+            "De dominio público en la India y la UE. La transcripción de The Free Bible Foundation se comparte con licencia MIT.",
+            "De domínio público na Índia e na UE. A transcrição da The Free Bible Foundation é compartilhada sob a licença MIT.")),
         ["BEREIA"] = new(HolderUrl: "https://www.bibliabereia.org/baixar"),
         ["CSP2009"] = new(HolderUrl: "https://biblecsp.cz/"),
         ["UBG2018"] = new(HolderUrl: "https://www.wrotanadziei.org/"),
