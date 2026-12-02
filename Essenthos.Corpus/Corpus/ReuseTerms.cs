@@ -1,7 +1,7 @@
 namespace Essenthos.Core.Corpus;
 
 /// <summary>
-/// What a licence lets a reader do, in one of six words, so that a page can say it in the reader's
+/// What a licence lets a reader do, in one of eight words, so that a page can say it in the reader's
 /// own language instead of printing the licence's name and leaving the reading to them.
 ///
 /// <list type="bullet">
@@ -10,6 +10,8 @@ namespace Essenthos.Core.Corpus;
 /// <item><c>by-sa</c>: with credit, and what is adapted from it under the same licence.</item>
 /// <item><c>by-nc</c>: with credit, and not commercially.</item>
 /// <item><c>by-nc-sa</c>: with credit, not commercially, and adaptations under the same licence.</item>
+/// <item><c>by-nd</c>: free to share unchanged, with credit; adapted versions may not be shared.</item>
+/// <item><c>by-nc-nd</c>: unchanged, with credit and not commercially; adapted versions may not be shared.</item>
 /// <item><c>own</c>: terms of the source's own, or none stated. None stated is not permission.</item>
 /// </list>
 ///
@@ -24,10 +26,12 @@ public static class ReuseTerms
     public const string ShareAlike = "by-sa";
     public const string NonCommercial = "by-nc";
     public const string NonCommercialShareAlike = "by-nc-sa";
+    public const string NoDerivatives = "by-nd";
+    public const string NonCommercialNoDerivatives = "by-nc-nd";
     public const string Own = "own";
 
     public static readonly IReadOnlyList<string> All =
-        [Free, Attribution, ShareAlike, NonCommercial, NonCommercialShareAlike, Own];
+        [Free, Attribution, ShareAlike, NonCommercial, NonCommercialShareAlike, NoDerivatives, NonCommercialNoDerivatives, Own];
 
     private static readonly char[] Separators = [' ', '-', '_', ',', '.', ';', ':', '(', ')'];
 
@@ -42,6 +46,12 @@ public static class ReuseTerms
         var shareAlike = words.Contains("SA");
         if (words.Contains("CC") && words.Contains("BY"))
         {
+            // NoDerivatives forbids the adaptations ShareAlike would bind, so no licence has both.
+            if (words.Contains("ND"))
+            {
+                return nonCommercial ? NonCommercialNoDerivatives : NoDerivatives;
+            }
+
             return nonCommercial
                 ? shareAlike ? NonCommercialShareAlike : NonCommercial
                 : shareAlike ? ShareAlike : Attribution;

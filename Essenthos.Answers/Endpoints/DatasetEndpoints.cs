@@ -293,7 +293,7 @@ public record DatasetResponse(
 {
     /// <summary>
     /// What its licence lets a reader do, in one word: <c>free</c>, <c>by</c>, <c>by-sa</c>,
-    /// <c>by-nc</c>, <c>by-nc-sa</c> or <c>own</c>. See <see cref="ReuseTerms"/>.
+    /// <c>by-nc</c>, <c>by-nc-sa</c>, <c>by-nd</c>, <c>by-nc-nd</c> or <c>own</c>. See <see cref="ReuseTerms"/>.
     /// </summary>
     public string Terms { get; init; } = ReuseTerms.Own;
 
