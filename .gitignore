@@ -226,6 +226,8 @@ Resources/Essenthos/names/exported/
 # The served tables forge tables makes whole from files (TSK-1449): machine products, made again from their sources.
 Resources/Essenthos/tables/
 Resources/Essenthos/carried/
+# Which editions hold each TAGNT word (editions/tagnt, TaggedGreekEditions): a product made again from TAGNT and the texts.
+Resources/Essenthos/editions/
 
 # The mapping: every pair's method files, merge and verse links (2.5 GB). Carried: the rulings and floors people edit, the measured precision, and the redraws held by hand.
 Resources/Essenthos/mapping/*
