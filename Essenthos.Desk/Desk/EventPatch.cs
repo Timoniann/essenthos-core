@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using Essenthos.Core.Corpus;
 
 namespace Essenthos.Core.Desk;
 
@@ -20,8 +21,8 @@ internal sealed record EventRecordChange(
 /// <summary>The children of one parent (or the top level, <see cref="Parent"/> empty) stand in another order, read over the records both versions keep there.</summary>
 internal sealed record EventOrderChange(string Parent, IReadOnlyList<string> Before, IReadOnlyList<string> After);
 
-/// <summary>What a new version of a book changes against the stored one.</summary>
-/// <param name="Meta">The file's description (<c>meta</c> and any other top-level key), field by field.</param>
+/// <summary>What a new version changes against the stored one.</summary>
+/// <param name="Meta">The descriptions (each book's as <c>books.genesis.title</c>, the store's own as <c>meta.…</c>, any other top-level key), field by field.</param>
 /// <param name="Unchanged">Records both hold the same.</param>
 internal sealed record EventDiff(
     IReadOnlyList<EventRecordChange> Records,
@@ -38,6 +39,21 @@ internal sealed record EventDiff(
 /// <param name="Order">The parents (empty for the top level) whose new order of children he accepted.</param>
 internal sealed record EventAcceptance(IReadOnlySet<string> Records, bool Meta, IReadOnlySet<string> Order);
 
+/// <summary>
+/// What a version speaks for: the books whose records it holds (null for every book), and whether it describes the
+/// store itself. An upload of a model's file of Numbers speaks for Numbers alone, so the records of other books are
+/// neither shown as removed nor taken away; the page's own edit and the store's export speak for everything they hold.
+/// </summary>
+internal sealed record EventScope(IReadOnlySet<int>? Books, bool Whole)
+{
+    public static EventScope All { get; } = new(null, true);
+
+    public bool Covers(int? book) => Books is null || (book is { } known && Books.Contains(known));
+
+    /// <summary>The slugs of the books whose descriptions the version may replace; null for every book.</summary>
+    public IEnumerable<string>? Slugs => Books?.Order().Select(BookReferences.Slug);
+}
+
 internal sealed class EventMergeException(IReadOnlyList<string> problems)
     : Exception(string.Join(" ", problems))
 {
@@ -45,8 +61,9 @@ internal sealed class EventMergeException(IReadOnlyList<string> problems)
 }
 
 /// <summary>
-/// The patch between two versions of a book: what an upload adds, changes and removes, field by field, and the book
-/// the owner keeps when he accepts some of it.
+/// The patch between two versions of the store: what an upload adds, changes and removes, field by field, and the
+/// store the owner keeps when he accepts some of it. An upload speaks for the books it holds (<see cref="EventScope"/>):
+/// a stored record of another book is never removed by it, though a record it holds with that record's id changes it.
 /// </summary>
 internal static class EventPatch
 {
@@ -59,10 +76,12 @@ internal static class EventPatch
     /// <summary>The key of the top level among the parents whose order moved.</summary>
     public const string Top = "";
 
-    public static EventDiff Diff(EventBook before, EventBook after)
+    public static EventDiff Diff(EventStore before, EventStore after, EventScope? scope = null)
     {
+        scope ??= EventScope.All;
         var stored = First(before);
         var incoming = First(after);
+        var spoken = InScope(before, scope);
         var changes = new List<EventRecordChange>();
         var unchanged = 0;
         foreach (var record in incoming.Values)
@@ -88,25 +107,29 @@ internal static class EventPatch
             }
         }
 
-        foreach (var record in stored.Values.Where(r => !incoming.ContainsKey(r.Id)))
+        foreach (var record in stored.Values.Where(r => !incoming.ContainsKey(r.Id) && spoken.Contains(r.Id)))
         {
             changes.Add(new EventRecordChange(record.Id, Removed, record.Title, record.Type, record.Parent,
                 [.. Fields(record).Where(f => Holds(f.Value)).Select(f => new EventFieldChange(f.Name, f.Value, null))]));
         }
 
-        return new EventDiff(changes, MetaChanges(before, after), OrderChanges(stored, incoming), unchanged);
+        return new EventDiff(changes, MetaChanges(before, after, scope),
+            OrderChanges(stored.Values.Where(r => spoken.Contains(r.Id)), incoming), unchanged);
     }
 
     /// <summary>
-    /// The book the owner keeps: each record as he chose it (the upload's where he accepted its addition or change, the
-    /// stored one otherwise, none where he accepted its removal or declined its addition), every parent kept, and each
-    /// parent's children in the order he chose; a child the other version alone places goes after every sibling that
-    /// precedes it there.
+    /// The store the owner keeps: each record as he chose it (the upload's where he accepted its addition or change, the
+    /// stored one otherwise, none where he accepted its removal or declined its addition; a record of a book the
+    /// upload does not speak for is never removed), every parent kept, and each parent's children in the order he
+    /// chose. A record the other version alone places goes after the siblings that precede it there, or else before
+    /// those that follow it, or else where its first verse falls among the rest.
     /// </summary>
-    public static EventBook Merge(EventBook before, EventBook after, EventAcceptance accepted)
+    public static EventStore Merge(EventStore before, EventStore after, EventAcceptance accepted, EventScope? scope = null)
     {
+        scope ??= EventScope.All;
         var stored = First(before);
         var incoming = First(after);
+        var spoken = InScope(before, scope);
         var chosen = new Dictionary<string, (EventRecord Record, bool New)>(StringComparer.Ordinal);
         foreach (var id in stored.Keys.Union(incoming.Keys))
         {
@@ -116,7 +139,7 @@ internal static class EventPatch
                 case (true, true):
                     chosen[id] = take ? (now!, true) : (was!, false);
                     break;
-                case (true, false) when !take:
+                case (true, false) when !take || !spoken.Contains(id):
                     chosen[id] = (was!, false);
                     break;
                 case (false, true) when take:
@@ -159,8 +182,7 @@ internal static class EventPatch
                         continue;
                     }
 
-                    var after = source.Take(i).Select(sibling => order.IndexOf(sibling)).DefaultIfEmpty(-1).Max();
-                    order.Insert(after + 1, id);
+                    order.Insert(Place(id, source, i, order), id);
                 }
             }
 
@@ -182,15 +204,75 @@ internal static class EventPatch
             }
         }
 
+        // Where a record goes among the siblings already placed: after those that precede it in its version, else
+        // before those that follow it there, else by its first verse.
+        int Place(string id, List<string> source, int at, List<string> order)
+        {
+            var preceding = source.Take(at).Select(sibling => order.IndexOf(sibling)).DefaultIfEmpty(-1).Max();
+            if (preceding >= 0)
+            {
+                return preceding + 1;
+            }
+
+            var following = source.Skip(at + 1).Select(sibling => order.IndexOf(sibling)).Where(index => index >= 0).DefaultIfEmpty(-1).Min();
+            if (following >= 0)
+            {
+                return following;
+            }
+
+            if (!EventChecks.TryRead(chosen[id].Record.VerseStart, out var verse, out _))
+            {
+                return order.Count;
+            }
+
+            var later = order.FindIndex(other => EventChecks.TryRead(chosen[other].Record.VerseStart, out var there, out _) && there > verse);
+            return later < 0 ? order.Count : later;
+        }
+
         Walk(Top);
-        return accepted.Meta ? new EventBook(after.Meta, after.Root, records) : new EventBook(before.Meta, before.Root, records);
+        return accepted.Meta
+            ? new EventStore(
+                scope.Whole ? after.Meta.DeepClone().AsObject() : before.Meta.DeepClone().AsObject(),
+                Described(before, after, scope),
+                scope.Whole ? after.Root.DeepClone().AsObject() : before.Root.DeepClone().AsObject(),
+                records)
+            : new EventStore(before.Meta, before.Books, before.Root, records);
+    }
+
+    /// <summary>The books' descriptions after the owner took an upload's: those of the books it speaks for replaced by its own.</summary>
+    private static JsonObject Described(EventStore before, EventStore after, EventScope scope)
+    {
+        if (scope.Slugs is not { } slugs)
+        {
+            return after.Books.DeepClone().AsObject();
+        }
+
+        var books = before.Books.DeepClone().AsObject();
+        foreach (var slug in slugs)
+        {
+            if (after.Books[slug] is { } description)
+            {
+                books[slug] = description.DeepClone();
+            }
+        }
+
+        return new JsonObject(books
+            .OrderBy(b => BookReferences.ResolveOrdinal(b.Key) ?? int.MaxValue)
+            .Select(b => KeyValuePair.Create(b.Key, b.Value?.DeepClone())));
+    }
+
+    /// <summary>The ids of the stored records of the books the version speaks for.</summary>
+    private static HashSet<string> InScope(EventStore store, EventScope scope)
+    {
+        var books = EventChecks.BooksOf(store.Records);
+        return store.Records.Where((_, index) => scope.Covers(books[index])).Select(r => r.Id).ToHashSet(StringComparer.Ordinal);
     }
 
     /// <summary>Each record by its id; where an id is used twice, its first record (the check refuses such a book).</summary>
-    private static Dictionary<string, EventRecord> First(EventBook book)
+    private static Dictionary<string, EventRecord> First(EventStore store)
     {
         var byId = new Dictionary<string, EventRecord>(StringComparer.Ordinal);
-        foreach (var record in book.Records)
+        foreach (var record in store.Records)
         {
             byId.TryAdd(record.Id, record);
         }
@@ -202,9 +284,9 @@ internal static class EventPatch
         records.GroupBy(r => r.Parent ?? Top, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => g.Select(r => r.Id).ToList(), StringComparer.Ordinal);
 
-    private static List<EventOrderChange> OrderChanges(Dictionary<string, EventRecord> stored, Dictionary<string, EventRecord> incoming)
+    private static List<EventOrderChange> OrderChanges(IEnumerable<EventRecord> stored, Dictionary<string, EventRecord> incoming)
     {
-        var before = Children(stored.Values);
+        var before = Children(stored);
         var after = Children(incoming.Values);
         var changes = new List<EventOrderChange>();
         foreach (var (parent, was) in before)
@@ -224,10 +306,29 @@ internal static class EventPatch
         return changes;
     }
 
-    private static List<EventFieldChange> MetaChanges(EventBook before, EventBook after)
+    private static List<EventFieldChange> MetaChanges(EventStore before, EventStore after, EventScope scope)
     {
         var changes = new List<EventFieldChange>();
-        foreach (var (prefix, was, now) in new[] { ("meta.", before.Meta, after.Meta), (string.Empty, before.Root, after.Root) })
+        var parts = new List<(string Prefix, JsonObject Was, JsonObject Now)>();
+        if (scope.Whole)
+        {
+            parts.Add(("meta.", before.Meta, after.Meta));
+            parts.Add((string.Empty, before.Root, after.Root));
+        }
+
+        var slugs = scope.Slugs ?? before.Books.Select(b => b.Key).Union(after.Books.Select(b => b.Key))
+            .OrderBy(slug => BookReferences.ResolveOrdinal(slug) ?? int.MaxValue);
+        foreach (var slug in slugs)
+        {
+            if (scope.Books is not null && after.Books[slug] is null)
+            {
+                continue;
+            }
+
+            parts.Add(($"books.{slug}.", before.Books[slug] as JsonObject ?? [], after.Books[slug] as JsonObject ?? []));
+        }
+
+        foreach (var (prefix, was, now) in parts)
         {
             foreach (var key in was.Select(p => p.Key).Union(now.Select(p => p.Key)))
             {
