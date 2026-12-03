@@ -6,8 +6,13 @@
 #   person   the browser said goodbye to a page at least once: it sent the reading report (page-read) or the
 #            speed report, which the site sends when the reader moves to another page, hides the tab or
 #            closes it, touched or not; or the reader used something (search, a word, a setting, panes...).
-#   robot    no goodbye yet, no referrer, and the fingerprint of a known robot: since 2026-12-02 a headless
-#            Chrome on residential proxies, Chrome / Windows 10 / en-US with exactly eight screen sizes.
+#   robot    the fingerprint of a known robot, without a referrer:
+#            - since 2026-12-02 a headless Chrome on residential proxies, Chrome / Windows 10 / en-US with
+#              exactly eight screen sizes, before any goodbye;
+#            - for weeks a renderer on Linux / 1920x1080 / en-US that opens one deep page from residential
+#              addresses all over the world, says goodbye within seconds and uses nothing (its crash reports
+#              name Chrome 158, a version that does not exist); it is a robot even with a goodbye, unless it
+#              used something.
 #   no-exit  the session's day is over and the browser never said goodbye: other robots, and now and then a
 #            phone whose browser the system killed.
 # A session still open with no goodbye has no label yet; it gets one as soon as it says goodbye or its day
@@ -17,7 +22,7 @@
 #   */10 * * * * /bin/sh /srv/essenthos/deploy/umami-label.sh >> /srv/essenthos/logs/umami-label.log 2>&1
 #
 #   umami-label.sh            the sessions with events in the last two days
-#   umami-label.sh --all      every session the counter holds
+#   umami-label.sh --all      every session the counter holds (run after a rule changes)
 #   umami-label.sh --remove   deletes every `traffic` label, and nothing else
 set -eu
 
@@ -45,7 +50,9 @@ with seen as (
         count(*) filter (where e.event_type = 5
             or e.event_name in ('page-read', 'search', 'word', 'setting', 'panes', 'chapter-context', 'phone-fan',
                                 'registration-started', 'registration-finished')) as goodbyes,
-        count(*) filter (where coalesce(e.referrer_domain, '') <> '') as referred
+        count(*) filter (where coalesce(e.referrer_domain, '') <> '') as referred,
+        count(*) filter (where e.event_name in ('search', 'word', 'setting', 'panes', 'chapter-context', 'phone-fan',
+                                                'registration-started', 'registration-finished')) as used
     from website_event e
     where e.created_at > now() - (:'days' || ' days')::interval
     group by e.session_id
@@ -53,6 +60,8 @@ with seen as (
 judged as (
     select s.session_id, s.website_id, s.created_at,
         case
+            when s.os = 'Linux' and s.screen = '1920x1080' and s.language = 'en-US' and seen.referred = 0
+                and seen.used = 0 then 'robot'
             when seen.goodbyes > 0 then 'person'
             when s.browser = 'chrome' and s.os = 'Windows 10' and s.language = 'en-US' and seen.referred = 0
                 and s.screen in ('2560x1440', '3840x2160', '1366x768', '1440x900', '1536x864', '1680x1050',
