@@ -158,9 +158,13 @@ internal static partial class EventChecks
     /// <summary>The kind of a record standing for a record of another book: a stub, which may share its id across books.</summary>
     public const string Reference = "reference";
 
+    /// <summary>
+    /// The kinds the schema knows. <c>poem</c> (a psalm, a song, a lament) and <c>wisdom</c> (a speech of Job, a
+    /// collection of Proverbs, a reflection of Ecclesiastes) came with the poetic and prophetic books.
+    /// </summary>
     public static readonly IReadOnlySet<string> Types = new HashSet<string>(StringComparer.Ordinal)
     {
-        "event", "period", "genealogy-note", "genealogy", "law-note", "list", Reference,
+        "event", "period", "genealogy-note", "genealogy", "law-note", "list", "poem", "wisdom", Reference,
     };
 
     /// <summary>Kinds written two ways: the later files write <c>genealogy</c> where the Torah's wrote <c>genealogy-note</c>.</summary>

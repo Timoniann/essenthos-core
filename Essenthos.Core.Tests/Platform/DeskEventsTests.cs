@@ -809,6 +809,26 @@ public sealed class DeskEventsTests : IAsyncLifetime
         new(id, null, type, id, null, start, start, null, null, null, null, null, [], null, null, [], [], [], null, [], null);
 
     [Fact]
+    public void PoemsAndWisdomAreKinds()
+    {
+        var store = Store("""
+            {
+              "meta": { "title": "Poetry" },
+              "records": [
+                { "id": "gen-song", "type": "poem", "title": "Lamech's song",
+                  "verses": { "start": "Genesis 4:23", "end": "Genesis 4:24" } },
+                { "id": "gen-saying", "type": "wisdom", "title": "A saying",
+                  "verses": { "start": "Genesis 10:9", "end": "Genesis 10:9" } },
+                { "id": "gen-other", "type": "hymn", "title": "Not a kind",
+                  "verses": { "start": "Genesis 4:25", "end": "Genesis 4:25" } }
+              ]
+            }
+            """);
+
+        EventChecks.Check(store, Hebrew).Issues.Select(i => (i.Record, i.Code)).Should().Equal(("gen-other", "type-unknown"));
+    }
+
+    [Fact]
     public void ReferencesOfDifferentBooksMayShareAnIdAndListsAndGenealogiesAreKinds()
     {
         var store = Store(Stubs);
