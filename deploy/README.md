@@ -470,6 +470,18 @@ To stop counting with Umami: `SITE_UMAMI=off`, `docker compose up -d proxy`, and
 `docker compose stop umami`. Its database stays until dropped by hand. To read what it holds without its
 dashboard: `docker compose exec db psql -U postgres -d essenthos_umami`.
 
+### The place database
+
+Umami finds a visitor's country and city in GeoLite2-City, the file its image was built with
+(`/app/geo/GeoLite2-City.mmdb`); it never updates it, so a long-running image places addresses by an ageing
+map. `geo-update.sh` downloads the same redistribution Umami's build uses, checks its published SHA-256 and
+that it looks like the City database, and when it differs from the counter's own copies it in and restarts
+the counter (a few seconds without counting). A container made again by a deploy starts with its image's
+file and the next run puts the newer one back. `geo-update.sh --dry` only says what it would do.
+
+Twice a week, as deploy:
+`(crontab -l; echo "20 3 * * 2,5 /bin/sh /srv/essenthos/deploy/geo-update.sh >> /srv/essenthos/logs/geo.log 2>&1") | crontab -`
+
 ## Backups
 
 Only `essenthos_app` (accounts, and later what readers write) cannot be rebuilt; the page counts in

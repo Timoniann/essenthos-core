@@ -70,7 +70,7 @@ catch {
 
 # Only what the commit tracks goes: .env and the rehearsal's files stay where they are.
 # watch.sh too: cron runs it from here, and left out, the server kept the November watcher after TSK-2167 (2026-12-02).
-$shipped = @('deploy/compose.yaml', 'deploy/Caddyfile', 'deploy/backup.sh', 'deploy/backup-offsite.sh', 'deploy/housekeeping.sh', 'deploy/keep-assets.sh', 'deploy/umami-setup.sh', 'deploy/watch.sh', 'deploy/initdb')
+$shipped = @('deploy/compose.yaml', 'deploy/Caddyfile', 'deploy/backup.sh', 'deploy/backup-offsite.sh', 'deploy/housekeeping.sh', 'deploy/keep-assets.sh', 'deploy/umami-setup.sh', 'deploy/geo-update.sh', 'deploy/watch.sh', 'deploy/initdb')
 $files = @(git -C $repository ls-tree -r --name-only --full-tree $Commit -- @shipped |
     ForEach-Object { $_.Substring('deploy/'.Length) })
 
