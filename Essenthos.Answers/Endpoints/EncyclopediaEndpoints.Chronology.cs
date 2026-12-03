@@ -156,7 +156,7 @@ internal static partial class EncyclopediaEndpoints
                 Parent = p.Parent == null
                     ? null
                     : new { p.Parent.Slug, p.Parent.Name, p.Parent.Kind, Person = p.Parent.Entity == null ? null : p.Parent.Entity.Slug },
-                Entity = p.Entity == null ? null : new { p.Entity.Slug, p.Entity.Name, p.Entity.Distinguisher },
+                Entity = p.Entity == null ? null : new { p.Entity.Id, p.Entity.Slug, p.Entity.Name, p.Entity.Distinguisher, p.Entity.Kind },
                 Opens = p.StartEvent == null ? null : new { p.StartEvent.Slug, p.StartEvent.Name },
                 Closes = p.EndEvent == null ? null : new { p.EndEvent.Slug, p.EndEvent.Name },
                 p.StartEventId,
@@ -201,6 +201,9 @@ internal static partial class EncyclopediaEndpoints
         var titles = await TextTranslations.Of(
             db, [period.Opens?.Name, period.Closes?.Name], ReaderLanguages.Prose(prose, language), cancellationToken);
         var sourceId = Datasets.Of(period.Source);
+        var personNames = period.Entity is null
+            ? []
+            : await EntityNames.Of(db, [period.Entity.Id], language, cancellationToken);
 
         return new PeriodResponse(
             period.Slug,
@@ -219,7 +222,11 @@ internal static partial class EncyclopediaEndpoints
                 LocalName = local.GetValueOrDefault(period.Parent.Slug),
             },
             period.Entity is null ? null : new NamedEntityResponse(
-                period.Entity.Slug, period.Entity.Name, period.Entity.Distinguisher),
+                period.Entity.Slug, period.Entity.Name, period.Entity.Distinguisher)
+            {
+                Kind = EnumSpelling.Of(period.Entity.Kind),
+                LocalName = personNames.GetValueOrDefault(period.Entity.Id),
+            },
             period.Opens is null ? null : Bound(period.Opens.Slug, period.Opens.Name, titles),
             period.Closes is null ? null : Bound(period.Closes.Slug, period.Closes.Name, titles),
             [.. children.Select(c => c.Ref with { LocalName = local.GetValueOrDefault(c.Ref.Slug) })])

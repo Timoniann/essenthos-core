@@ -32,16 +32,7 @@ internal static class FamilyEndpoints
         bool generated = true,
         string? prose = null)
     {
-        // The cards the build made for this pair of languages (record_name, record_line); a pair it did not make is composed
-        // here, the same way.
-        var words = ReaderLanguages.Prose(prose, language);
-        var people = language is { Length: > 0 } && words is { Length: > 0 }
-            ? await Stored(db, slugs, language, words, cancellationToken)
-            : [];
-        if (people.Count == 0)
-        {
-            people = await RecordCards.Of(db, slugs, language, prose, cancellationToken);
-        }
+        var people = await Cards(db, slugs, language, prose, cancellationToken);
 
         var ids = people.Select(p => p.Id).ToList();
 
@@ -105,6 +96,20 @@ internal static class FamilyEndpoints
                     AlsoCalled = p.AlsoCalled,
                 }),
         ]);
+    }
+
+    /// <summary>
+    /// The cards of these records for this pair of languages: those the build made (<c>record_name</c>, <c>record_line</c>),
+    /// else composed here the same way for a pair it did not make.
+    /// </summary>
+    internal static async Task<List<RecordCard>> Cards(
+        AppDbContext db, IReadOnlyCollection<string> slugs, string? language, string? prose, CancellationToken cancellationToken)
+    {
+        var words = ReaderLanguages.Prose(prose, language);
+        var people = language is { Length: > 0 } && words is { Length: > 0 }
+            ? await Stored(db, slugs, language, words, cancellationToken)
+            : [];
+        return people.Count == 0 ? await RecordCards.Of(db, slugs, language, prose, cancellationToken) : people;
     }
 
     /// <summary>The cards the build made of these records for this pair of languages, in one statement; empty where it made none.</summary>

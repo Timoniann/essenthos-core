@@ -107,6 +107,13 @@ internal record EventResponse(
     /// </summary>
     public string? LocalName { get; init; }
 
+    /// <summary>
+    /// The person or place <see cref="EntitySlug"/> names, with what the page writes of them; on one event's answer alone,
+    /// null in a list and where the event has none.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EventPersonResponse? Person { get; init; }
+
     /// <summary>The description in the reader's language, a machine translation, as <see cref="LocalName"/>.</summary>
     public string? LocalDescription { get; init; }
 
@@ -283,7 +290,35 @@ internal record EventRefResponse(string Slug, string Name)
 }
 
 /// <summary>A person or a place, named just enough to link to.</summary>
-internal record NamedEntityResponse(string Slug, string Name, string? Distinguisher);
+internal record NamedEntityResponse(string Slug, string Name, string? Distinguisher)
+{
+    /// <summary>What sort of record it is (<c>person</c>, <c>place</c>…), which a link's address depends on.</summary>
+    public string? Kind { get; init; }
+
+    /// <summary>The name in the reader's language, as <see cref="EventResponse.LocalName"/>; null where none is held.</summary>
+    public string? LocalName { get; init; }
+}
+
+/// <summary>
+/// The person or place an event is tied to, as its page draws it: the name, the line under it and how many verses name
+/// it, so the page does not fetch the whole record for them.
+/// </summary>
+/// <param name="Kind">What sort of record it is, which a link's address depends on.</param>
+/// <param name="Name">The heading the record is filed under, in English.</param>
+/// <param name="LocalName">The name in the reader's language; null where none is held.</param>
+/// <param name="Distinguisher">The source's English line; null where it has none.</param>
+/// <param name="LocalDistinguisher">Our own line in the reader's language, where one was rendered.</param>
+/// <param name="DescriptorLine">What the corpus says the record is, in the reader's words, where there is no local line.</param>
+/// <param name="References">How many verses name it.</param>
+internal record EventPersonResponse(
+    string Slug,
+    string Kind,
+    string Name,
+    string? LocalName,
+    string? Distinguisher,
+    string? LocalDistinguisher,
+    string? DescriptorLine,
+    int References);
 
 internal record PeriodRefResponse(string Slug, string Name, string? Kind, int? StartYear, int? EndYear)
 {

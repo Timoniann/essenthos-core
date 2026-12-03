@@ -150,7 +150,29 @@ internal static partial class EncyclopediaEndpoints
         {
             Credits = DatasetCredits.Of([read.SourceId], settings),
             Periods = periods,
+            Person = read.EntitySlug is { } person ? await PersonOf(db, person, language, prose, cancellationToken) : null,
         };
+    }
+
+    /// <summary>
+    /// The card of the record an event is tied to, from the stored cards rather than the whole record: the page writes the
+    /// name, kind and line under it and the verse count, and the record's answer is some 160 KB for the heaviest of them.
+    /// </summary>
+    private static async Task<EventPersonResponse?> PersonOf(
+        AppDbContext db, string slug, string? language, string? prose, CancellationToken cancellationToken)
+    {
+        if ((await FamilyEndpoints.Cards(db, [slug], language, prose, cancellationToken)).FirstOrDefault(c => c.Slug == slug) is not { } card)
+        {
+            return null;
+        }
+
+        var references = await db.Entities
+            .Where(e => e.Slug == slug)
+            .Select(Summary)
+            .Select(s => s.References)
+            .FirstOrDefaultAsync(cancellationToken);
+        return new EventPersonResponse(
+            card.Slug, card.Kind, card.Name, card.LocalName, card.Distinguisher, card.Local, card.Described, references);
     }
 
     /// <summary>
