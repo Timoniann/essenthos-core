@@ -470,6 +470,19 @@ To stop counting with Umami: `SITE_UMAMI=off`, `docker compose up -d proxy`, and
 `docker compose stop umami`. Its database stays until dropped by hand. To read what it holds without its
 dashboard: `docker compose exec db psql -U postgres -d essenthos_umami`.
 
+### Which sessions are readers
+
+Robots that run a real browser are counted like readers (since 2026-12-02 a headless Chrome on residential
+proxies sends tens of thousands of sessions a day). Nothing is dropped: `umami-label.sh` writes on every
+session one session property, `traffic`: `person` when the browser said goodbye to a page at least once (the
+reading or speed report the site sends on leaving, hiding or closing a page, or a use of search, words,
+settings), `robot` for a known robot's fingerprint without a goodbye, `no-exit` when the session's day ended
+without one. In the dashboard a filter or saved segment "traffic is person" shows the readers. `--all`
+labels every session, `--remove` deletes every label.
+
+Every ten minutes, as deploy:
+`(crontab -l; echo "*/10 * * * * /bin/sh /srv/essenthos/deploy/umami-label.sh >> /srv/essenthos/logs/umami-label.log 2>&1") | crontab -`
+
 ### The place database
 
 Umami finds a visitor's country and city in GeoLite2-City, the file its image was built with
