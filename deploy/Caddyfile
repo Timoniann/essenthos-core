@@ -41,7 +41,7 @@
 # and so are the headers. Caddy rolls a file only by size, so housekeeping.sh is what keeps it under a
 # month: it compresses the day's lines each night and removes what is older than ACCESS_LOG_KEEP_DAYS.
 (access-log) {
-	log {
+	log access {
 		output file /var/log/caddy/access.log {
 			roll_size 100MiB
 			roll_keep 5
@@ -342,6 +342,8 @@ Disallow: /
 &(scraper) {
 	# A route, so the steps run in the order written (see updating).
 	route {
+		# Written to the scraper log, not the access log (see site).
+		log_name scraper
 		header {
 			Cache-Control "public, max-age=3600"
 			X-Robots-Tag "noindex, nofollow"
@@ -432,8 +434,11 @@ Disallow: /
 			<blockquote>Therefore all things whatsoever ye would that men should do to you, do ye even so to them.<cite>Matthew 7:12</cite></blockquote>
 			<blockquote>For nothing is secret, that shall not be made manifest; neither any thing hid, that shall not be known and come abroad.<cite>Luke 8:17</cite></blockquote>
 			
+			<h2>These addresses stay closed</h2>
+			<p>Every address of this network now gets this page, whatever your crawler calls itself. A new User-Agent will not change it: a crawler that hides behind rented proxies has spent its benefit of the doubt here.</p>
+			
 			<h2>How to do it properly</h2>
-			<p>Say who you are: put your crawler's name and a contact in its User-Agent. Read robots.txt and keep to it. Go slowly. And if you want the whole of it, ask: the open texts can be had as files, with their licences, without a single page being crawled.</p>
+			<p>Crawl from your own network, under your own name, with a contact in the User-Agent. Read robots.txt and keep to it. Go slowly. And if you want the whole of it, ask: the open texts can be had as files, with their licences, without a single page being crawled.</p>
 			<p>Every crawler that does so is welcome here, and many already are.</p>
 			
 			<small>If you are a person and you see this page, we are sorry: your network is one a crawler hides in. Please tell us, from another network, through the contact on essenthos.org, and we will let you in.</small>
@@ -447,6 +452,28 @@ Disallow: /
 
 (site) {
 	import access-log
+
+	# What the scraper page answered, apart from the access log and whole: the full address, the time,
+	# the path with its query and the User-Agent, so the ranges can be judged and changed (PRB-2185).
+	# Only requests from the scraper ranges are written here; a reader's never are. Caddy writes a request
+	# to every logger of its site unless log_name says which, so every request is named for the access log
+	# here, and the scraper page names its own (scraper, above).
+	log_name access
+	log scraper {
+		output file /var/log/caddy/scraper.log {
+			roll_size 50MiB
+			roll_keep 10
+		}
+		format filter {
+			fields {
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+				request>remote_port delete
+				request>tls delete
+				resp_headers delete
+			}
+		}
+	}
 	encode zstd gzip
 
 	# No page of the site is meant to be shown inside another site's frame, where a click on it can be

@@ -279,6 +279,34 @@ digest() {
     where e.event_type = 1 and $window group by e.url_path order by count(*) desc, e.url_path limit 5;")
   [ -z "$top" ] || out="$out${US}Readers' top pages:$US$(lines "$top")"
 
+  # What the scraper page answered yesterday (deploy/Caddyfile, PRB-2185), from the proxy's scraper log:
+  # "no requests" once the crawler has gone, which is when its ranges can be taken out again.
+  scraper=$(docker exec essenthos-proxy-1 sh -c 'cd /var/log/caddy 2>/dev/null || exit 1
+    for f in scraper*.log*; do [ -f "$f" ] || continue; case "$f" in *.gz) zcat "$f" ;; *) cat "$f" ;; esac; done' 2>/dev/null \
+    | python3 -c '
+import collections, json, sys
+lo, hi = float(sys.argv[1]), float(sys.argv[2])
+seen = 0; n = 0; ips = set(); nets = set(); agents = collections.Counter()
+for line in sys.stdin:
+    seen += 1
+    try:
+        d = json.loads(line)
+    except ValueError:
+        continue
+    if not lo <= d.get("ts", 0) < hi:
+        continue
+    r = d.get("request", {})
+    ip = r.get("client_ip") or r.get("remote_ip") or "?"
+    n += 1; ips.add(ip); nets.add(ip.rsplit(".", 1)[0])
+    agents[((r.get("headers") or {}).get("User-Agent") or ["-"])[0][:70]] += 1
+if n:
+    agent, count = agents.most_common(1)[0]
+    print("%d requests from %d addresses in %d /24s; commonest agent (%d%%): %s" % (n, len(ips), len(nets), 100 * count // n, agent))
+elif seen:
+    print("no requests")
+' "$(date -u -d "$day" +%s)" "$(date -u -d "$today" +%s)" 2>/dev/null)
+  [ -z "$scraper" ] || out="$out$US🚧 Scraper page: $scraper"
+
   accounts=$(sql essenthos_app "select format('new %s, sign-ins %s (by %s), in all %s',
       (select count(*) from account where created_at >= $from and created_at < $to),
       count(*), count(distinct account_id), (select count(*) from account))
