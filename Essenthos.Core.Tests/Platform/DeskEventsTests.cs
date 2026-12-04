@@ -809,7 +809,7 @@ public sealed class DeskEventsTests : IAsyncLifetime
         new(id, null, type, id, null, start, start, null, null, null, null, null, [], null, null, [], [], [], null, [], null);
 
     [Fact]
-    public void PoemsAndWisdomAreKinds()
+    public void PoemsWisdomAndCustomsAreKinds()
     {
         var store = Store("""
             {
@@ -819,6 +819,8 @@ public sealed class DeskEventsTests : IAsyncLifetime
                   "verses": { "start": "Genesis 4:23", "end": "Genesis 4:24" } },
                 { "id": "gen-saying", "type": "wisdom", "title": "A saying",
                   "verses": { "start": "Genesis 10:9", "end": "Genesis 10:9" } },
+                { "id": "gen-custom", "type": "custom", "title": "A custom",
+                  "verses": { "start": "Genesis 32:32", "end": "Genesis 32:32" } },
                 { "id": "gen-other", "type": "hymn", "title": "Not a kind",
                   "verses": { "start": "Genesis 4:25", "end": "Genesis 4:25" } }
               ]

@@ -160,11 +160,12 @@ internal static partial class EventChecks
 
     /// <summary>
     /// The kinds the schema knows. <c>poem</c> (a psalm, a song, a lament) and <c>wisdom</c> (a speech of Job, a
-    /// collection of Proverbs, a reflection of Ecclesiastes) came with the poetic and prophetic books.
+    /// collection of Proverbs, a reflection of Ecclesiastes) came with the poetic and prophetic books, <c>custom</c> (a
+    /// practice or tradition the churches received, as head coverings or the collection) with the New Testament.
     /// </summary>
     public static readonly IReadOnlySet<string> Types = new HashSet<string>(StringComparer.Ordinal)
     {
-        "event", "period", "genealogy-note", "genealogy", "law-note", "list", "poem", "wisdom", Reference,
+        "event", "period", "genealogy-note", "genealogy", "law-note", "list", "poem", "wisdom", "custom", Reference,
     };
 
     /// <summary>Kinds written two ways: the later files write <c>genealogy</c> where the Torah's wrote <c>genealogy-note</c>.</summary>
