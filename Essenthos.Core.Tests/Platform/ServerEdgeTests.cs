@@ -120,8 +120,8 @@ public sealed class ServerEdgeTests
         compose.Should().Contain("mem_limit: ${API_MEM_LIMIT:-1g}").And.Contain("mem_limit: ${WEB_MEM_LIMIT:-128m}");
 
         var example = Deploy("env.example").Split('\n');
-        example.Should().Contain(["DB_MEM_LIMIT=2g", "DB_PARALLEL_WORKERS=1", "API_MEM_LIMIT=768m", "SITE_DOMAIN="],
-            "the example is the 4 GB server's, with no domain yet");
+        example.Should().Contain(["DB_MEM_LIMIT=2g", "DB_PARALLEL_WORKERS=1", "API_MEM_LIMIT=1g", "SITE_DOMAIN="],
+            "the example is the 4 GB server's (the API at 1g since PRB-2185), with no domain yet");
     }
 
     private static string Checkout()
