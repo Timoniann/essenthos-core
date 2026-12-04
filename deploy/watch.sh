@@ -19,15 +19,21 @@
 # A problem is told once it is seen on two runs in a row, again every six hours while it lasts,
 # and once more when it is gone. While /srv/essenthos/maintenance/on exists the site checks rest.
 #
-# Every day at 7:00 UTC it sends a digest of the day before: visitors and page views, the top pages,
+# Every day at 7:00 UTC it sends a digest of the day before: readers and robots, readers' top pages,
 # new accounts and sign-ins, AI search questions and spend, crashes, the API's errors and slowest
 # routes, disks, the release served, the backup's age and the certificate. Counts and page names only:
 # no address, no e-mail, nothing a reader wrote.
 #
-# Bots, for the browser alerts and the digest: an event whose `bot` is "yes" (bundles from TSK-2167 on
-# send it), or a session with a single page view from Linux, 1920x1080, en-US. That last is a scraper
-# fleet: in the week to 2026-12-02 all 70 sessions with that screen, system and language viewed one page
-# each, from many countries, and 12 of them made up most of the crashes; no reader's session matched it.
+# Readers and robots, for the browser alerts and the digest: umami-label.sh (every ten minutes) writes on
+# each session `traffic` = person, robot or no-exit (deploy/README.md, "Which sessions are readers").
+# The digest counts and lists readers by it: the day before is wholly labelled by 7:00. A browser event
+# is a bot's when its session is labelled robot, its `bot` is "yes" (bundles from TSK-2167 on send it),
+# or its session has a single page view from Linux, 1920x1080, en-US (a scraper fleet seen before the
+# labels; the label catches it too once the session is judged).
+#
+# The API's log keeps about two hours under load (DOCKER_LOG_MAX_SIZE x MAX_FILE), so each run adds what
+# was logged since the run before to $STATE/api/<day>: requests, server errors and time per route, which
+# the digest sums. Three days are kept.
 #
 # Telegram: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in the .env beside this file. Neither is ever
 # printed: the token goes to curl on its standard input, never on its command line.
@@ -111,6 +117,8 @@ with ev as (
   select ev.*, coalesce(ev.browser, s.browser, '?') as shown_browser,
     left(regexp_replace(coalesce(ev.message, ev.error, ''), '[[:cntrl:]]+', ' ', 'g'), 120) as shown_message,
     coalesce(ev.bot = 'yes', false)
+      or exists (select 1 from session_data t where t.session_id = ev.session_id and t.data_key = 'traffic'
+        and t.string_value = 'robot')
       or coalesce(s.os = 'Linux' and s.screen = '1920x1080' and s.language = 'en-US'
         and (select count(*) from website_event p where p.session_id = ev.session_id and p.event_type = 1) <= 1,
         false) as is_bot
@@ -203,6 +211,22 @@ fi
 fivexx=$(docker logs --since 10m essenthos-api-1 2>&1 | awk '/RequestTiming\[1\]/ && $5 ~ /^5/ { n++; k[$5 " " $3 " " $4]++ }
   END { print n + 0; for (x in k) print k[x] "× " x }')
 errors=$(printf '%s\n' "$fivexx" | head -n 1)
+
+# What the API logged since the last run, added to the day's counts (UTC day of this run): one line per
+# route, "count ms errors route". The first run, or one after a gap of over an hour, starts ten minutes back.
+if [ -z "$DRY" ]; then
+  mkdir -p "$STATE/api"
+  until_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  since_at=$(cat "$STATE/api/.since" 2>/dev/null || true)
+  if [ -z "$since_at" ] || [ $(( $(date -u +%s) - $(date -u -d "$since_at" +%s 2>/dev/null || echo 0) )) -gt 3600 ]; then
+    since_at=$(date -u -d '10 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+  fi
+  docker logs --since "$since_at" --until "$until_at" essenthos-api-1 2>&1 | awk '
+    /RequestTiming\[1\]/ { k = $3 " " $4; c[k]++; split($6, t, "="); ms[k] += t[2]; if ($5 ~ /^5/) e[k]++ }
+    END { for (x in c) printf "%d %d %d %s\n", c[x], ms[x], e[x] + 0, x }' >> "$STATE/api/$(date -u +%F)"
+  echo "$until_at" > "$STATE/api/.since"
+  find "$STATE/api" -type f -name '20*' -mtime +3 -delete 2>/dev/null
+fi
 if [ "$errors" -ge 10 ]; then
   problem api-5xx warn "API: $errors server errors (5xx) in 10 minutes.$US$(lines "$(printf '%s\n' "$fivexx" | tail -n +2 | sort -rn | head -n 3)")"
 fi
@@ -241,16 +265,19 @@ digest() {
     out="$out$US$(icon warn) Open now: $(printf '%s' "$problems" | cut -d'|' -f1 | tr '\n' ' ' | sed 's/ $//; s/ /, /g')"
   fi
 
-  visits=$(sql essenthos_umami "select format('%s visitors (%s likely scrapers), %s page views',
-      count(distinct e.session_id),
-      count(distinct e.session_id) filter (where s.os = 'Linux' and s.screen = '1920x1080' and s.language = 'en-US'
-        and (select count(*) from website_event p where p.session_id = e.session_id and p.event_type = 1) <= 1),
-      count(*))
-    from website_event e join session s on s.session_id = e.session_id where e.event_type = 1 and $window;")
+  # Sessions by their label; a session with none (the label job was down) is counted apart.
+  visits=$(sql essenthos_umami "select format('%s readers, %s page views · robots: %s visits, %s page views%s',
+      count(distinct e.session_id) filter (where t.string_value = 'person'), count(*) filter (where t.string_value = 'person'),
+      count(distinct e.session_id) filter (where t.string_value = 'robot'), count(*) filter (where t.string_value = 'robot'),
+      coalesce(' · left without a goodbye: ' || nullif(count(distinct e.session_id) filter (where t.string_value = 'no-exit'), 0), '')
+        || coalesce(' · not labelled: ' || nullif(count(distinct e.session_id) filter (where t.string_value is null), 0), ''))
+    from website_event e left join session_data t on t.session_id = e.session_id and t.data_key = 'traffic'
+    where e.event_type = 1 and $window;")
   out="$out$US👥 ${visits:-Visitors: no counts}"
   top=$(sql essenthos_umami "select count(*) || '  ' || e.url_path from website_event e
+      join session_data t on t.session_id = e.session_id and t.data_key = 'traffic' and t.string_value = 'person'
     where e.event_type = 1 and $window group by e.url_path order by count(*) desc, e.url_path limit 5;")
-  [ -z "$top" ] || out="$out${US}Top pages:$US$(lines "$top")"
+  [ -z "$top" ] || out="$out${US}Readers' top pages:$US$(lines "$top")"
 
   accounts=$(sql essenthos_app "select format('new %s, sign-ins %s (by %s), in all %s',
       (select count(*) from account where created_at >= $from and created_at < $to),
@@ -273,25 +300,25 @@ digest() {
     select format('%s from readers, %s from bots', count(*) filter (where not is_bot), count(*) filter (where is_bot)) from tagged;")
   out="$out$US💥 Crashes: ${crash_split:-not read}. Failed API calls: ${failed_split:-not read}."
 
-  # The API's log holds only what the running container wrote: a deploy yesterday shortens the day.
-  api=$(docker logs --since "${day}T00:00:00Z" --until "${today}T00:00:00Z" essenthos-api-1 2>&1 | awk '
-    /RequestTiming\[1\]/ { n++; k = $3 " " $4; c[k]++; split($6, t, "="); ms[k] += t[2]; if ($5 ~ /^5/) { e++; ek[$5 " " k]++ } }
+  # The day's API counts, as the five-minute runs added them up.
+  api=$(cat "$STATE/api/$day" 2>/dev/null | awk '
+    { k = $4 " " $5; c[k] += $1; ms[k] += $2; e[k] += $3; n += $1; err += $3 }
     END {
-      printf "total %d %d\n", n, e
-      for (x in ek) printf "err %d %s\n", ek[x], x
+      printf "total %d %d\n", n, err
+      for (x in e) if (e[x] > 0) printf "err %d %s\n", e[x], x
       for (x in c) if (c[x] >= 20) printf "slow %d %d %s\n", ms[x] / c[x], c[x], x
     }')
   set -- $(printf '%s\n' "$api" | sed -n 's/^total //p')
-  out="$out$US🖥 API: ${1:-0} requests, ${2:-0} server errors (5xx)."
+  if [ -f "$STATE/api/$day" ]; then
+    out="$out$US🖥 API: ${1:-0} requests, ${2:-0} server errors (5xx)."
+  else
+    out="$out$US🖥 API: no counts for the day (kept from 2026-12-04 on)."
+  fi
   errs=$(printf '%s\n' "$api" | sed -n 's/^err //p' | sort -rn | head -n 3 | sed 's/^\([0-9]*\) /\1× /')
   [ -z "$errs" ] || out="$out$US$(lines "$errs")"
   slow=$(printf '%s\n' "$api" | sed -n 's/^slow //p' | sort -rn | head -n 3 \
     | awk '{ ms = $1; n = $2; $1 = ""; $2 = ""; sub(/^  /, ""); if (ms >= 1000) t = sprintf("%.1f s", ms / 1000); else t = ms " ms"; print $0 ": " t " avg over " n }')
   [ -z "$slow" ] || out="$out${US}Slowest routes (20+ requests):$US$(lines "$slow")"
-  started=$(docker ps --filter name=essenthos-api-1 --format '{{.CreatedAt}}' | cut -d' ' -f1-2)
-  if [ -n "$started" ] && [ "$(date -u -d "$started" +%s 2>/dev/null || echo 0)" -gt "$(date -u -d "$day" +%s)" ]; then
-    out="$out$US  (the API's log starts at its deploy, $started UTC)"
-  fi
 
   disk_line=$(printf '%s\n' "$disks" | awk '$1 != "" { printf "%s%s %d%% (%d GB free)", sep, ($1 == "/" ? "system" : "data"), $2, $3; sep = ", " }')
   out="$out$US💾 Disk: $disk_line"
