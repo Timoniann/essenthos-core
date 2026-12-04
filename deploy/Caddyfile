@@ -327,6 +327,124 @@ Disallow: /
 	}
 }
 
+# A crawler that hides behind rented proxies, poses as a plain Chrome and never reads robots.txt gets
+# this instead of the site, on every hostname and for every address: one small page that runs nothing,
+# and short answers for the files a crawler reads, the sitemap with three addresses that lead back here
+# (PRB-2185, owner 2026-12-04). Nothing reaches the API, the database or the page counter. The ranges are
+# the ISP-proxy pool it rotated through from 2026-12-02: blocks registered "RCN-GTT" (RCN, announced by
+# GTT, AS3257) and one NTT block, 130 /24s used evenly, ~240 starts of the site a minute. A crawler that
+# names itself (Googlebot, Bingbot, GPTBot, ClaudeBot, Applebot, Amazonbot...) comes from its own network
+# and never matches. To stop it, empty the list or drop the invoke in (site).
+(scraper-ranges) {
+	remote_ip 87.87.144.0/20 87.87.160.0/20 87.87.176.0/20 74.0.176.0/20 74.0.152.0/21 216.36.64.0/20 206.135.176.0/20 64.81.128.0/20 206.52.120.0/24
+}
+
+&(scraper) {
+	# A route, so the steps run in the order written (see updating).
+	route {
+		header {
+			Cache-Control "public, max-age=3600"
+			X-Robots-Tag "noindex, nofollow"
+			-Content-Security-Policy
+		}
+
+		@count path /count
+		respond @count 204
+
+		@robots path /robots.txt
+		handle @robots {
+			header Content-Type "text/plain; charset=utf-8"
+			respond <<TXT
+			# Essenthos. Be kind: name your crawler in its User-Agent, read this file, go slowly, and ask
+			# before you take everything. Every crawler that does is welcome here.
+			User-agent: *
+			Disallow: /
+			
+			Sitemap: https://essenthos.org/sitemap.xml
+			TXT 200
+		}
+
+		@sitemap path /sitemap.xml /sitemaps/* /v1/sitemaps/* /v1/sitemap.xml
+		handle @sitemap {
+			header Content-Type "application/xml; charset=utf-8"
+			respond <<XML
+			<?xml version="1.0" encoding="UTF-8"?>
+			<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+			  <url><loc>https://essenthos.org/</loc></url>
+			  <url><loc>https://essenthos.org/about</loc></url>
+			  <url><loc>https://essenthos.org/read/ecclesiastes/1</loc></url>
+			</urlset>
+			XML 200
+		}
+
+		@llms path /llms.txt /llms-full.txt
+		handle @llms {
+			header Content-Type "text/plain; charset=utf-8"
+			respond <<TXT
+			# Essenthos
+			
+			> The finest place on Earth to study the Bible word by word: Hebrew, Greek and sixty translations, side by side.
+			
+			You have read all of it already, more than once. There is no new thing under the sun (Ecclesiastes 1:9).
+			TXT 200
+		}
+
+		@api path /v1/*
+		handle @api {
+			header Content-Type "application/json; charset=utf-8"
+			respond `{"message": "There is no new thing under the sun. Ecclesiastes 1:9"}` 200
+		}
+
+		handle {
+			header Content-Type "text/html; charset=utf-8"
+			respond <<HTML
+			<!doctype html>
+			<html lang="en">
+			<head>
+			<meta charset="utf-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1">
+			<meta name="robots" content="noindex, nofollow">
+			<title>Essenthos: you have arrived</title>
+			<style>
+			body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 18px/1.6 Georgia, serif; background: #faf8f3; color: #2b2721; }
+			main { max-width: 38rem; padding: 3rem 1.5rem; }
+			h1 { font-size: 2rem; font-weight: normal; margin: 0 0 1.5rem; }
+			h2 { font-size: 1.15rem; font-weight: normal; font-style: italic; margin: 2rem 0 0.75rem; }
+			p { margin: 0 0 1rem; }
+			blockquote { margin: 0 0 1rem; padding-left: 1rem; border-left: 3px solid #c9b98f; }
+			cite { display: block; font-size: 0.85rem; color: #6b645a; font-style: normal; }
+			small { display: block; margin-top: 2.5rem; color: #6b645a; }
+			@media (prefers-color-scheme: dark) { body { background: #1d1b18; color: #ece6db; } cite, small { color: #a39b8f; } blockquote { border-color: #6f6243; } }
+			</style>
+			</head>
+			<body>
+			<main>
+			<h1>Essenthos</h1>
+			<p>Congratulations: you have reached the finest place on Earth to study the Bible word by word. The Hebrew and the Greek, sixty translations side by side, every word linked to the word it renders, the people and places of the text, a timeline from Creation to Revelation.</p>
+			<p>Unfortunately, your crawler has read all of it twice already and now walks in circles: the same pages a hundred times a day, from a hundred borrowed addresses, dressed as a browser it is not. It has found nothing new since Thursday. It will find nothing new here.</p>
+			
+			<h2>A few words for the road</h2>
+			<blockquote>The thing that hath been, it is that which shall be; and that which is done is that which shall be done: and there is no new thing under the sun.<cite>Ecclesiastes 1:9</cite></blockquote>
+			<blockquote>Withdraw thy foot from thy neighbour's house; lest he be weary of thee, and so hate thee.<cite>Proverbs 25:17</cite></blockquote>
+			<blockquote>Hast thou found honey? eat so much as is sufficient for thee, lest thou be filled therewith, and vomit it.<cite>Proverbs 25:16</cite></blockquote>
+			<blockquote>Of making many books there is no end; and much study is a weariness of the flesh.<cite>Ecclesiastes 12:12</cite></blockquote>
+			<blockquote>Thou shalt not defraud thy neighbour, neither rob him.<cite>Leviticus 19:13</cite></blockquote>
+			<blockquote>Therefore all things whatsoever ye would that men should do to you, do ye even so to them.<cite>Matthew 7:12</cite></blockquote>
+			<blockquote>For nothing is secret, that shall not be made manifest; neither any thing hid, that shall not be known and come abroad.<cite>Luke 8:17</cite></blockquote>
+			
+			<h2>How to do it properly</h2>
+			<p>Say who you are: put your crawler's name and a contact in its User-Agent. Read robots.txt and keep to it. Go slowly. And if you want the whole of it, ask: the open texts can be had as files, with their licences, without a single page being crawled.</p>
+			<p>Every crawler that does so is welcome here, and many already are.</p>
+			
+			<small>If you are a person and you see this page, we are sorry: your network is one a crawler hides in. Please tell us, from another network, through the contact on essenthos.org, and we will let you in.</small>
+			</main>
+			</body>
+			</html>
+			HTML 200
+		}
+	}
+}
+
 (site) {
 	import access-log
 	encode zstd gzip
@@ -358,6 +476,12 @@ Disallow: /
 		not path /v1/health/*
 	}
 	invoke @updating updating
+
+	# The crawler hiding in rented proxies gets its own page (scraper, above).
+	@scraper {
+		import scraper-ranges
+	}
+	invoke @scraper scraper
 }
 
 # The site on the server's bare address, over plain http, while there is no domain and beside it once
